@@ -50,6 +50,170 @@
   </url>
   <url>
     <loc>https://sdkpod.com/games/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/garden/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/garden/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/garden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/garden/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/garden/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/garden/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/garden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/garden/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/sudoku/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sudoku/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/sudoku/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sudoku/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/sweep/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sweep/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sweep/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sweep/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/sweep/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sweep/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sweep/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sweep/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/lights/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/lights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/lights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/lights/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/lights/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/lights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/lights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/lights/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/cups/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/cups/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/cups/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/cups/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/cups/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/cups/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/cups/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/cups/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/slide/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/slide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/slide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/slide/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/slide/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/slide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/slide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/slide/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/memory/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/memory/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/memory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/memory/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/memory/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/memory/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/memory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/memory/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/receipt/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/receipt/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/receipt/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/receipt/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/golf/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/golf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/golf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/golf/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/golf/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/golf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/golf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/golf/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/tetris/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/tetris/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/tetris/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/tetris/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/tetris/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/tetris/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/tetris/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/tetris/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/snake/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/snake/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/snake/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/snake/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/snake/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/snake/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/snake/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/snake/"/>
   </url>
 </urlset>

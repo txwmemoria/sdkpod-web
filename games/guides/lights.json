@@ -1,0 +1,86 @@
+{
+  "zh": {
+    "metaDesc": "《关灯下班》是一款免费的网页关灯解谜游戏：5×5 的工位台灯，点一盏连旁边四盏一起切换，全部关掉就能下班。一局约两分钟，无需下载和注册，浏览器里直接玩，界面柔和不刺眼。",
+    "intro": [
+      "25 张工位，25 盏台灯，只剩你一个人还没走。点一张桌子，它和上下左右的灯一起翻面。目标很朴素：全部关掉，下班。",
+      "这是经典的关灯谜题，换成了办公室的皮。每局的灯光图案都是随机的，但一定有解。一局大约两分钟，适合等文件、等会议开始的那种空档。"
+    ],
+    "rules": [
+      "棋盘是 5×5，共 25 盏灯。点一张桌子，会翻转它自己和上、下、左、右最多四盏灯的开关，边角的桌子旁边少一两盏。",
+      "25 盏灯全部熄灭，这一局就结束了。没有失败，也没有步数上限。",
+      "每局开局时，电脑从全关的状态随机按 6 到 9 个不同的位置，得到你看到的图案。这个按键数就是标准步数（par）。",
+      "得分 = 1200，每比标准步数多走一步扣 35 分，每过一秒扣 3 分，最低保底 100 分。",
+      "步数不多于标准步数，会解锁成就「一步不多」。"
+    ],
+    "tips": [
+      "顺序不影响结果，只看每张桌子按了奇数次还是偶数次。同一张桌子按两次等于没按，别白费步数。",
+      "每次点击前先想一想：这一下会点亮几盏、熄灭几盏。只熄灭一盏、点亮三盏的步子通常不划算。",
+      "可以一行一行往下推：先清第一行，再用下一行的桌子去消上一行剩下的灯。这招稳，但不一定是最短的。",
+      "走进死胡同就别硬撑，每一步的代价是 35 分，而时间每秒才 3 分，多想几秒往往更划算。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能，所有操作都可以用触屏完成，不用键盘。"
+      },
+      {
+        "q": "每局一定有解吗？",
+        "a": "一定有。图案是从全关状态倒着按出来的，所以总能按回去。"
+      },
+      {
+        "q": "怎么算「最少步数」？",
+        "a": "游戏把开局时随机按下的次数当作标准步数（6 到 9 步）。真正的最优解有可能比它更短，但不会更长，所以做到标准步数以内就能拿成就。"
+      },
+      {
+        "q": "进度和最好成绩存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      },
+      {
+        "q": "老板路过怎么办？",
+        "a": "按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Last One Out is a free lights-out puzzle in your browser. Tap a desk lamp to flip it and its neighbours, switch them all off and go home. Easy on the eyes.",
+    "intro": [
+      "Twenty-five desks, twenty-five lamps, and you are the last one still here. Tap a desk and its lamp flips, along with the ones above, below, left and right. The goal is modest: everything off, then home.",
+      "It is the classic lights-out puzzle in an office coat. Every board is random but always solvable, and a round takes about two minutes. Good for the gap while a file uploads or a meeting refuses to start."
+    ],
+    "rules": [
+      "The board is 5×5. Tapping a desk flips its own lamp and up to four neighbours; desks on an edge or corner have fewer.",
+      "The round ends when all 25 lamps are off. There is no losing and no move limit.",
+      "Each board is made by pressing 6 to 9 different desks on a dark grid. That number is the par for the round.",
+      "Score starts at 1200, minus 35 for every move over par and 3 for every second, with a floor of 100.",
+      "Finishing in par or fewer moves unlocks the achievement Not one move wasted."
+    ],
+    "tips": [
+      "Order does not matter, only whether each desk is pressed an odd or even number of times. Pressing a desk twice undoes it, so never waste the second press.",
+      "Before each tap, count what it lights and what it darkens. A move that kills one lamp and lights three is rarely a good one.",
+      "Work row by row: clear the top row, then use the row below to switch off whatever is left above. It is reliable, though not always the shortest.",
+      "If you get stuck, stop and think. A wasted move costs 35 points; a second only costs 3."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Everything can be done by touch, no keyboard needed."
+      },
+      {
+        "q": "Is every board solvable?",
+        "a": "Yes. Each board is built by pressing desks on a fully dark grid, so there is always a way back."
+      },
+      {
+        "q": "How is par worked out?",
+        "a": "Par is the number of presses used to scramble the board, between 6 and 9. The true best solution can be shorter but never longer, so finishing within par earns the achievement."
+      },
+      {
+        "q": "Where is my progress saved?",
+        "a": "In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."
+      },
+      {
+        "q": "What if the boss walks by?",
+        "a": "Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."
+      }
+    ]
+  }
+}

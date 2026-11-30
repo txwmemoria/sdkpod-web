@@ -1,0 +1,13 @@
+[
+  { "id": "garden", "achievements": ["gardenWin", "gardenFull", "gardenEndless"], "related": ["sweep", "sudoku", "memory"] },
+  { "id": "sudoku", "achievements": ["sudokuClean"], "related": ["lights", "slide", "sweep"] },
+  { "id": "sweep", "achievements": ["sweepWin"], "related": ["sudoku", "lights", "garden"] },
+  { "id": "lights", "achievements": ["lightsPar"], "related": ["cups", "slide", "sudoku"] },
+  { "id": "cups", "achievements": ["cupsClean"], "related": ["lights", "slide", "sweep"] },
+  { "id": "slide", "achievements": ["slide40"], "related": ["lights", "cups", "sudoku"] },
+  { "id": "memory", "achievements": ["memory20"], "related": ["receipt", "golf", "snake"] },
+  { "id": "receipt", "achievements": ["receipt3000"], "related": ["golf", "memory", "snake"] },
+  { "id": "golf", "achievements": ["golf5"], "related": ["receipt", "memory", "tetris"] },
+  { "id": "tetris", "achievements": ["tetris10"], "related": ["snake", "golf", "memory"] },
+  { "id": "snake", "achievements": [], "related": ["tetris", "receipt", "memory"] }
+]

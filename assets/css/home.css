@@ -394,7 +394,7 @@
 :root[data-theme="dark"] .gm svg { filter: brightness(0.82) saturate(0.9); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gm svg { filter: brightness(0.82) saturate(0.9); } }
 .gm-tags { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.gm-tags span { padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(255, 253, 246, 0.9); color: #4d5f45; font-size: 0.72rem; font-weight: 600; box-shadow: 0 2px 6px -3px rgba(60, 50, 40, 0.4); }
+.gm-tags span, .gm-tags a { text-decoration: none;  padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(255, 253, 246, 0.9); color: #4d5f45; font-size: 0.72rem; font-weight: 600; box-shadow: 0 2px 6px -3px rgba(60, 50, 40, 0.4); }
 
 /* Principles */
 .h-habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 1.6rem); }

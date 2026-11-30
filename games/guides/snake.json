@@ -1,0 +1,92 @@
+{
+  "zh": {
+    "metaDesc": "《工位贪吃蛇》是摸鱼司的免费网页贪吃蛇：在菜园里慢慢游，吃苹果、胡萝卜、草莓和茶杯，屏幕边缘是通的，只有撞到自己才结束。键盘或滑动都行，不用下载，不晃眼。",
+    "intro": [
+      "一条小蛇在 24×15 的菜地里游，路上有苹果、胡萝卜、草莓，还有一杯茶。吃了就变长，越长越难转身。",
+      "这里的边缘是通的：从右边出去，从左边回来，上下也一样。墙不会杀死你，唯一的对手是自己的尾巴。吃得越多，蛇越快，但提速很温柔，不会突然让你崩溃。",
+      "没有终点，也没有时间限制，打到哪算哪。适合键盘上随手敲几下，也适合手机上划着玩。"
+    ],
+    "rules": [
+      "场地 24 格宽、15 格高，蛇一开始长 3 格，朝右走。场上始终有一份零食。",
+      "吃到零食蛇变长 1 格。苹果 10 分，胡萝卜 12 分，草莓和茶杯各 15 分。",
+      "越过四条边缘不会死，而是从对面出来。",
+      "撞到自己的身体就结束，成绩按得分和长度记。",
+      "蛇的移动间隔起始 170 毫秒，苹果和胡萝卜让它快 2 毫秒，草莓和茶杯快 4 毫秒，最快降到 105 毫秒。",
+      "不能直接掉头，反向的按键会被忽略。每次转向可以提前输入，最多排两步。"
+    ],
+    "tips": [
+      "别绕着边走。边缘是通的，所以最不容易出问题的是画一个大圈，而不是贴着墙。",
+      "草莓和茶杯分数高，但会让蛇更快。蛇还短的时候放心吃，蛇长了就先看路。",
+      "转弯可以提前按。两步以内的按键会排队，不用等蛇走到格子中间再按。",
+      "蛇长到一定程度，要给自己的尾巴留出通路。尾巴往前走时尾端那一格会腾出来，紧跟着尾巴是安全的。",
+      "穿过边缘时记得看一眼对面是什么，对面可能正好是你自己的身体。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能。在场地上上下左右滑动就能转向，也可以点右下角的方向键。"
+      },
+      {
+        "q": "撞墙会死吗？",
+        "a": "不会。四边相通，蛇会从另一侧出来。只有撞到自己的身体才结束。"
+      },
+      {
+        "q": "我的成绩存在哪里？需要注册吗？",
+        "a": "不需要账号。最好成绩只保存在你当前浏览器的本地存储里，只在这台设备上有效，清除网站数据会丢失。"
+      },
+      {
+        "q": "Esc 或「假装工作」按钮是干什么的？",
+        "a": "按 Esc 或点顶部的「假装工作」，页面会切成一个看起来在办公的假界面，游戏同时暂停。回来按空格继续。"
+      },
+      {
+        "q": "和老式的贪吃蛇有什么不同？",
+        "a": "核心一样：吃东西变长、别咬到自己。区别在于这里没有墙，不同零食分值不同，还会让蛇加速到不同程度。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Cubicle Snake is a free browser snake game from Slack Inc.: wander the garden rows eating apples, carrots, strawberries and tea. Edges wrap around, only your own tail ends the game. No download.",
+    "intro": [
+      "A small snake wanders a 24 by 15 garden. Along the way: apples, carrots, strawberries, and a cup of tea. Eat and you grow. The longer you get, the harder it is to turn around.",
+      "The edges are open. Leave through the right and you come back in on the left, and the same goes for top and bottom. Walls will not get you. Your own tail will. The more you eat, the faster it moves, but the speed-up is gentle.",
+      "No finish line, no time limit, you play until you run into yourself. Easy to tap on a keyboard between emails, or swipe on a phone."
+    ],
+    "rules": [
+      "The field is 24 cells wide and 15 tall. The snake starts at length 3, heading right. There is always one snack on the field.",
+      "Each snack makes the snake one cell longer. Apple 10 points, carrot 12, strawberry 15, tea 15.",
+      "Crossing any edge does not hurt: you come out on the opposite side.",
+      "Running into your own body ends the game. Your result is your score and your length.",
+      "The snake starts at 170 ms per step. Apples and carrots shave off 2 ms, strawberries and tea 4 ms, down to a minimum of 105 ms.",
+      "You cannot reverse straight into yourself, those key presses are ignored. Turns are queued, up to two at a time."
+    ],
+    "tips": [
+      "Do not hug the walls. The edges are open, so wide loops across the field are safer than tracing the border.",
+      "Strawberries and tea are worth more but speed you up more. Grab them freely while short, think twice when long.",
+      "Press your next turn early. Up to two turns queue up, so you do not have to wait until the last cell.",
+      "As you grow, leave a path for your tail. The end cell frees up as you move, so following right behind your tail is safe.",
+      "Before you wrap around an edge, check what is on the other side. It might be your own body."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Swipe on the field to turn, or use the arrow pad at the bottom right."
+      },
+      {
+        "q": "Do I die when I hit a wall?",
+        "a": "No. The edges connect, so you re-enter on the other side. Only hitting your own body ends the game."
+      },
+      {
+        "q": "Where is my best score saved? Do I need an account?",
+        "a": "No account. It is stored in your browser's local storage on this device only. Clear site data and it is gone."
+      },
+      {
+        "q": "What do Esc and the boss-key button do?",
+        "a": "Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume."
+      },
+      {
+        "q": "How is it different from the old-school snake game?",
+        "a": "The core is the same: eat, grow, do not bite yourself. Here there are no deadly walls, and different snacks score differently and speed you up by different amounts."
+      }
+    ]
+  }
+}

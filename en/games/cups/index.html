@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mug Shelf is a free sort puzzle in your browser: put the heap of mugs back on the shelves, one colour per shelf. No download, no account, and easy on the eyes.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Mug Shelf · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/cups/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/cups/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/cups/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/cups/">
+<meta property="og:title" content="Mug Shelf · How to play · Slack Inc.">
+<meta property="og:description" content="Mug Shelf is a free sort puzzle in your browser: put the heap of mugs back on the shelves, one colour per shelf. No download, no account, and easy on the eyes.">
+<meta property="og:url" content="https://sdkpod.com/en/games/cups/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/games/css/style.css?v=28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Mug Shelf","description":"Mug Shelf is a free sort puzzle in your browser: put the heap of mugs back on the shelves, one colour per shelf. No download, no account, and easy on the eyes.","url":"https://sdkpod.com/en/games/cups/","image":"https://sdkpod.com/assets/img/og.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Puzzle","Tap"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Mug Shelf","item":"https://sdkpod.com/en/games/cups/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"I picked up a mug and it will not go anywhere.","acceptedAnswer":{"@type":"Answer","text":"Tap the same shelf again to put it back. If you tap a different shelf that has mugs, the game switches to picking up from that one."}},{"@type":"Question","name":"Are there keyboard shortcuts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keys 1 to 6 pick the six shelves, and U or Ctrl/Cmd+Z undoes a move."}},{"@type":"Question","name":"Is every deal solvable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each deal starts from the sorted state and is shuffled backwards, so every step can be reversed."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Mug Shelf</span></nav>
+  <header class="gp-head"><h1>Mug Shelf</h1><p class="lede">Everyone’s mugs ended up in a heap. Put them back, one colour per shelf · ~2 min · Puzzle, Tap</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<h2>What it is</h2>
+<p>Someone has been through the office kitchen shelf. Four colours of mugs are scattered across six slots, and your job is to put them back, one colour to a shelf.</p>
+<p>It is a quiet sorting puzzle. No clock pressure to speak of, and you can undo a mistake. A round takes about two minutes, a good pace for letting your brain idle in a useful direction.</p>
+<h2>How to play</h2>
+<p>Tap a shelf to pick up its top mug, then tap another to set it down — only on an empty shelf or on a mug of the same colour, four to a shelf. Done when every shelf holds a single colour.</p>
+<h2>Rules and controls</h2>
+<ul>
+<li>There are 6 shelves and 4 colours, four mugs of each colour, and a shelf holds at most four.</li>
+<li>Tap a shelf to pick up its top mug, then tap another shelf to set it down. It can go onto an empty shelf or onto a mug of the same colour, as long as that shelf is not full.</li>
+<li>You are done when every shelf that holds anything has four mugs of a single colour.</li>
+<li>Score starts at 1400, minus 9 per move, 15 per undo and 3 per second, with a floor of 100. Undo has no limit.</li>
+<li>Finish without a single undo to unlock the achievement No take-backs.</li>
+</ul>
+<table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Tap a shelf, then another</kbd></td><td>move one mug</td></tr>
+<tr><td><kbd>1–6</kbd></td><td>pick a shelf</td></tr>
+<tr><td><kbd>U</kbd></td><td>undo</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+</tbody>
+</table>
+<h2>Tips</h2>
+<ul>
+<li>Find a shelf with a colour already at the bottom and treat it as that colour's base. Leave what is under it alone.</li>
+<li>Empty shelves are your most valuable resource. Before you use one, check whether the mug can stack on a matching colour instead.</li>
+<li>To reach a buried mug, move the mugs on top of it to an empty shelf or a matching one first, then take the one below.</li>
+<li>For the achievement, think before you tap. An undo costs 15 points, more than an extra move at 9.</li>
+</ul>
+<h2>Achievements</h2>
+<ul class="ach-list">
+<li><strong>No take-backs</strong> — Finish Mug Shelf without undoing</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+<details><summary>I picked up a mug and it will not go anywhere.</summary><p>Tap the same shelf again to put it back. If you tap a different shelf that has mugs, the game switches to picking up from that one.</p></details>
+<details><summary>Are there keyboard shortcuts?</summary><p>Yes. Keys 1 to 6 pick the six shelves, and U or Ctrl/Cmd+Z undoes a move.</p></details>
+<details><summary>Is every deal solvable?</summary><p>Yes. Each deal starts from the sorted state and is shuffled backwards, so every step can be reversed.</p></details>
+<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+</div>
+<h2>Related games</h2>
+<div class="related">
+<a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
+<a class="gcard" href="/en/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>Filing Shuffle</h3><span class="gcard-time">~2 min</span></div><p>Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8.</p></div></a>
+<a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
+</div>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'cups', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=26"></script>
+<script src="/games/js/i18n.js?v=28"></script>
+<script src="/games/js/art.js?v=26"></script>
+<script src="/games/js/weather.js?v=26"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/cups.js?v=26"></script>
+<script src="/games/js/app.js?v=28"></script>
+</body>
+</html>

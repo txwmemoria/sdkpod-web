@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Filing Shuffle is a free sliding puzzle in your browser: a 3×3 filing cabinet with one gap, slide folders 1 to 8 back into order. No download, easy on the eyes.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Filing Shuffle · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/slide/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/slide/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/slide/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/slide/">
+<meta property="og:title" content="Filing Shuffle · How to play · Slack Inc.">
+<meta property="og:description" content="Filing Shuffle is a free sliding puzzle in your browser: a 3×3 filing cabinet with one gap, slide folders 1 to 8 back into order. No download, easy on the eyes.">
+<meta property="og:url" content="https://sdkpod.com/en/games/slide/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/games/css/style.css?v=28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Filing Shuffle","description":"Filing Shuffle is a free sliding puzzle in your browser: a 3×3 filing cabinet with one gap, slide folders 1 to 8 back into order. No download, easy on the eyes.","url":"https://sdkpod.com/en/games/slide/","image":"https://sdkpod.com/assets/img/og.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Puzzle","Tap"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Filing Shuffle","item":"https://sdkpod.com/en/games/slide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"Can every board be solved?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each board is made by sliding folders around from the solved state for dozens of moves, so it can always be undone."}},{"@type":"Question","name":"How do the arrow keys work?","acceptedAnswer":{"@type":"Answer","text":"The folder on the opposite side of the gap slides into it in the direction you press. Press left and the folder to the right of the gap moves left. If there is no folder there, nothing happens."}},{"@type":"Question","name":"How is this different from the classic sliding puzzle?","acceptedAnswer":{"@type":"Answer","text":"Same idea in the small 3×3, eight-tile size, with moves and time feeding into a score."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}},{"@type":"Question","name":"What if the boss walks by?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Filing Shuffle</span></nav>
+  <header class="gp-head"><h1>Filing Shuffle</h1><p class="lede">Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8 · ~2 min · Puzzle, Tap</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<h2>What it is</h2>
+<p>Someone rummaged through the cabinet. Eight folders are crowded into nine slots, with one gap, and you can only slide a folder that touches the gap. Keep going until 1 to 8 are back where they belong.</p>
+<p>It is the familiar number sliding puzzle in office dress. A round takes about two minutes. The rules take five seconds to read; doing it neatly takes a little more thought.</p>
+<h2>How to play</h2>
+<p>Tap a folder next to the gap and it slides in; arrow keys work too. Put 1–8 in order, left to right, top to bottom.</p>
+<h2>Rules and controls</h2>
+<ul>
+<li>The cabinet is 3×3 with eight folders numbered 1 to 8 and one empty slot.</li>
+<li>Tap a folder next to the gap and it slides in. Arrow keys work too. A folder that does not touch the gap will not move.</li>
+<li>The round ends when 1 to 8 sit in order, left to right and top to bottom, with the gap in the last slot.</li>
+<li>Score starts at 1300, minus 7 per move and 3 per second, with a floor of 100. Folders in the right place light up, and the top bar counts them.</li>
+<li>Finish in 40 moves or fewer to unlock the achievement Archivist.</li>
+</ul>
+<table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Click / tap</kbd></td><td>slide a folder</td></tr>
+<tr><td><kbd>Arrow keys</kbd></td><td>slide toward the gap</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+</tbody>
+</table>
+<h2>Tips</h2>
+<ul>
+<li>Solve the top row first, then deal with the remaining two rows. Once a row is right, try not to disturb it.</li>
+<li>Arrow keys move the folder, not the gap. Pressing the left arrow slides the folder to the right of the gap leftwards.</li>
+<li>Before each slide, ask whether it will knock out a folder you just placed.</li>
+<li>For the 40-move achievement, avoid back-and-forth. Sliding a folder out and straight back is almost always wasted.</li>
+</ul>
+<h2>Achievements</h2>
+<ul class="ach-list">
+<li><strong>Archivist</strong> — Finish Filing Shuffle in 40 moves or fewer</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+<details><summary>Can every board be solved?</summary><p>Yes. Each board is made by sliding folders around from the solved state for dozens of moves, so it can always be undone.</p></details>
+<details><summary>How do the arrow keys work?</summary><p>The folder on the opposite side of the gap slides into it in the direction you press. Press left and the folder to the right of the gap moves left. If there is no folder there, nothing happens.</p></details>
+<details><summary>How is this different from the classic sliding puzzle?</summary><p>Same idea in the small 3×3, eight-tile size, with moves and time feeding into a score.</p></details>
+<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+<details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+</div>
+<h2>Related games</h2>
+<div class="related">
+<a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
+<a class="gcard" href="/en/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>Mug Shelf</h3><span class="gcard-time">~2 min</span></div><p>Everyone’s mugs ended up in a heap. Put them back, one colour per shelf.</p></div></a>
+<a class="gcard" href="/en/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>Afternoon Sudoku</h3><span class="gcard-time">~8 min</span></div><p>Fill the grid over a cup of tea. Every puzzle has exactly one solution.</p></div></a>
+</div>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'slide', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=26"></script>
+<script src="/games/js/i18n.js?v=28"></script>
+<script src="/games/js/art.js?v=26"></script>
+<script src="/games/js/weather.js?v=26"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/slide.js?v=26"></script>
+<script src="/games/js/app.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Lunch Break Golf is a free browser mini-golf game from Slack Inc.: drag back from the ball, release, dodge the desk dividers, sink three holes in as few strokes as you can. No download, easy on the eyes.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Lunch Break Golf · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/golf/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/golf/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/golf/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/golf/">
+<meta property="og:title" content="Lunch Break Golf · How to play · Slack Inc.">
+<meta property="og:description" content="Lunch Break Golf is a free browser mini-golf game from Slack Inc.: drag back from the ball, release, dodge the desk dividers, sink three holes in as few strokes as you can. No download, easy on the eyes.">
+<meta property="og:url" content="https://sdkpod.com/en/games/golf/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/games/css/style.css?v=28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Lunch Break Golf","description":"Lunch Break Golf is a free browser mini-golf game from Slack Inc.: drag back from the ball, release, dodge the desk dividers, sink three holes in as few strokes as you can. No download, easy on the eyes.","url":"https://sdkpod.com/en/games/golf/","image":"https://sdkpod.com/assets/img/og.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Drag","3 holes"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Lunch Break Golf","item":"https://sdkpod.com/en/games/golf/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses touch dragging: press, drag to the far side of the ball, release."}},{"@type":"Question","name":"Why did the ball not drop in sometimes?","acceptedAnswer":{"@type":"Answer","text":"It has to be near the cup and slow enough. A fast ball simply rolls over the hole."}},{"@type":"Question","name":"Where is my best score saved? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No account. Scores are kept in your browser's local storage on this device only. Clear site data and they go."}},{"@type":"Question","name":"What do Esc and the boss-key button do?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume and your strokes and time are kept."}},{"@type":"Question","name":"How is this different from real golf?","acceptedAnswer":{"@type":"Answer","text":"No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Lunch Break Golf</span></nav>
+  <header class="gp-head"><h1>Lunch Break Golf</h1><p class="lede">Half an hour of lunch, three holes of golf, and the fairway is your cubicle · ~1 min · Drag, 3 holes</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<h2>What it is</h2>
+<p>Half an hour for lunch, and you did not leave the building. The course is your cubicle: the carpet is the green, the grey dividers are the hazards, and a little flag sits on the far side.</p>
+<p>It plays like a slingshot. Press, drag back, let go. The further you drag, the harder it goes. Three holes, one total at the end, about a minute. The cup and the dividers are laid out fresh each round, so there is no map to memorise.</p>
+<p>It is slow and nobody is rushing you. It works for a mouse in one hand, or a thumb on a phone.</p>
+<h2>How to play</h2>
+<p>Drag back from the ball like a slingshot and release. Dodge the desk dividers and sink it. Three holes, then the score.</p>
+<h2>Rules and controls</h2>
+<ul>
+<li>A round is three holes. The ball starts at the bottom centre each time, and the cup sits near the top. Its position and the dividers are random every hole.</li>
+<li>Press on the course and drag the pointer to the far side of the ball, then release. The ball flies away from the pointer. Power grows with the distance from the ball and stops growing at about 240 units.</li>
+<li>The ball bounces off the edges and off the dividers. Edge bounces lose some speed, and the ball slows and stops by itself. You cannot hit again while it is still rolling.</li>
+<li>The ball drops in only when it is close to the cup and slow enough. A fast ball just rolls over the hole.</li>
+<li>Each hole is par 2 on screen, but there is no stroke limit. You keep hitting until it goes in, then the next hole starts.</li>
+<li>After the third hole, score = 1500 − total strokes × 120 − seconds × 3, with a floor of 0. Finish in 5 strokes or fewer total to unlock the achievement Lunch athlete.</li>
+</ul>
+<table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Drag</kbd></td><td>aim · power</td></tr>
+<tr><td><kbd>Release</kbd></td><td>putt</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+<tr><td><kbd>P</kbd></td><td>pause</td></tr>
+</tbody>
+</table>
+<h2>Tips</h2>
+<ul>
+<li>Do not always drag to the max. The ball has to be slow near the cup, and a hard hit overshoots. Start with soft pulls to find the feel.</li>
+<li>A stroke costs 120 points. Forty seconds costs 120 points too. Taking a few extra seconds to aim is cheaper than an extra stroke.</li>
+<li>Look at the dividers before you aim. A bank off the edge can beat a straight line around a divider.</li>
+<li>Wait for the ball to stop completely before you pull back again.</li>
+<li>The best possible total is 3 strokes, a hole in one each time. The achievement only needs 5 in total, so you can afford two extra strokes.</li>
+</ul>
+<h2>Achievements</h2>
+<ul class="ach-list">
+<li><strong>Lunch athlete</strong> — Finish Lunch Break Golf in 5 strokes or fewer</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I play on my phone?</summary><p>Yes. It uses touch dragging: press, drag to the far side of the ball, release.</p></details>
+<details><summary>Why did the ball not drop in sometimes?</summary><p>It has to be near the cup and slow enough. A fast ball simply rolls over the hole.</p></details>
+<details><summary>Where is my best score saved? Do I need an account?</summary><p>No account. Scores are kept in your browser's local storage on this device only. Clear site data and they go.</p></details>
+<details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume and your strokes and time are kept.</p></details>
+<details><summary>How is this different from real golf?</summary><p>No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it.</p></details>
+</div>
+<h2>Related games</h2>
+<div class="related">
+<a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
+<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+<a class="gcard" href="/en/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Blocks</h3><span class="gcard-time">Endless</span></div><p>Filing cabinets fall from the ceiling. Fill a row and you’re one step closer to leaving.</p></div></a>
+</div>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'golf', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=26"></script>
+<script src="/games/js/i18n.js?v=28"></script>
+<script src="/games/js/art.js?v=26"></script>
+<script src="/games/js/weather.js?v=26"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/golf.js?v=26"></script>
+<script src="/games/js/app.js?v=28"></script>
+</body>
+</html>

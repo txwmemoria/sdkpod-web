@@ -1,0 +1,90 @@
+{
+  "zh": {
+    "metaDesc": "《报销单消消乐》是摸鱼司的免费网页三消游戏：在 7×7 的票据格里交换相邻票据，三个同款消除，连锁越深得分越高，一局 60 秒。打开即玩，不用下载，不晃眼。",
+    "intro": [
+      "发票、打车票、咖啡、下午茶、奶茶、便当，六种票据铺满七乘七的格子。点一张，再点旁边一张，让三张同样的排成一线，它们就算报销通过，消失，上面的票补下来。",
+      "一局只有 60 秒。节奏比较松，不会逼你狂点，但时间是固定的，所以每一步最好都能多消几张。补下来的票偶尔会自己排成新一行，那就是连锁，也是分数拉开差距的地方。",
+      "适合午休前后凑个整分钟，或者在等一份永远不来的审批时用。熟了以后可以去追「报销达人」。"
+    ],
+    "rules": [
+      "棋盘 7×7，共 6 种票据。一局固定 60 秒，时间到结束，开始后才计时，暂停时不走。",
+      "点一张票选中，再点上下左右相邻的一张，两张交换。交换后如果能连成横向或纵向 3 个以上同款，就消除；连不成就自动换回去，只是白花了一点时间。",
+      "票据消除后，上方的票落下来，空位由新票补满。新落下来的票如果又连成线，会自动继续消除，这就是连锁。",
+      "每消除一张得 40 × 连锁层数 分。第一层每张 40，第二层每张 80，第三层每张 120，依此类推。一次交换里连锁越深，分数涨得越快。",
+      "如果棋盘上已经没有任何一步可走，会提示并自动重新洗牌。单局得分达到 3000 可解锁成就「报销达人」。"
+    ],
+    "tips": [
+      "别看到哪里能消就消哪里。先看底部：消底下的票会让上面整列落下来，更容易碰出自动连锁。",
+      "连锁是一层一层乘上去的，一次 4 连带两层连锁，比两次普通三连值钱得多。",
+      "选错了可以再点一下同一张取消选择。点的不是相邻那张，则会改成选中新的那张。",
+      "落下的动画期间点击不会生效，所以别急着连点，等票落稳再操作。",
+      "最后几秒别试探性地走，选一步稳稳能消的，别把时间花在被换回去的无效交换上。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能。选票和交换都是点击，触屏直接点就行，棋盘会按屏幕大小自动缩放。"
+      },
+      {
+        "q": "一局多长？可以延长吗？",
+        "a": "固定 60 秒，不能延长，也没有加时道具。想拿高分就只能在这 60 秒里多连锁。"
+      },
+      {
+        "q": "我的最好成绩存在哪？",
+        "a": "不需要账号。成绩只存在你当前浏览器的本地存储里，只属于这台设备。清除网站数据后会丢失。"
+      },
+      {
+        "q": "和常见的三消游戏有什么不同？",
+        "a": "核心玩法一样，但这里只有一种模式：60 秒，没有关卡、没有体力、没有道具商店。只能交换相邻两张，并且必须能消除才会成交。"
+      },
+      {
+        "q": "Esc 和「假装工作」按钮有什么用？",
+        "a": "按 Esc 或点顶部的「假装工作」，页面切成一个像在办公的假界面，游戏暂停。回来按空格继续，倒计时接着走。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Expense Match is a free browser match-3 game from Slack Inc.: swap neighbouring receipts on a 7×7 board, line up three, chain for more points. 60-second rounds, no download, easy on the eyes.",
+    "intro": [
+      "Receipts, taxi slips, coffee, donuts, milk tea and bento boxes fill a seven-by-seven board. Click one, click its neighbour, and if three of a kind line up, they get approved and vanish while the ones above drop down.",
+      "A round is 60 seconds. The pace is relaxed, nobody is hammering the mouse, but the clock is fixed, so each swap should clear as much as it can. When the falling receipts line up on their own, that is a chain, and chains are where the score comes from.",
+      "Good for a spare minute around lunch, or while you wait on an approval that is never coming. Once you are comfortable, go for the Expense pro achievement."
+    ],
+    "rules": [
+      "The board is 7×7 with 6 kinds of receipt. A round lasts 60 seconds. The clock starts when you press start and stops while paused.",
+      "Click a receipt to select it, then click an adjacent one (up, down, left or right) to swap. If the swap makes a horizontal or vertical line of 3 or more of a kind, they clear. If it does not, the swap undoes itself.",
+      "After a clear, the receipts above fall and new ones fill the gaps. If the fall makes another line, it clears by itself. That is a chain.",
+      "Each cleared receipt scores 40 × the chain level: 40 each on the first level, 80 on the second, 120 on the third, and so on.",
+      "If no move is left on the board, the game says so and reshuffles. Scoring 3000 in a single round unlocks the achievement Expense pro."
+    ],
+    "tips": [
+      "Do not clear the first thing you see. Look at the bottom first: clearing low pulls whole columns down and sets up free chains.",
+      "Chain levels multiply, so one swap that cascades twice is worth far more than two plain threes.",
+      "Clicked the wrong one? Click it again to deselect. Clicking a non-adjacent receipt just moves the selection there.",
+      "Clicks are ignored while receipts are clearing and falling, so wait for the board to settle before your next swap.",
+      "In the last seconds, skip the experiments. Pick a swap you know will clear."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Selecting and swapping are plain taps, and the board scales to your screen."
+      },
+      {
+        "q": "How long is a round? Can I get more time?",
+        "a": "Fixed at 60 seconds, no bonus time, no power-ups. The only way to a higher score is better chains."
+      },
+      {
+        "q": "Where is my best score saved?",
+        "a": "No account needed. Your result is stored in your browser's local storage on this device only. Clearing site data removes it."
+      },
+      {
+        "q": "How is it different from other match-3 games?",
+        "a": "The core idea is the same, but there is one mode only: 60 seconds, no levels, no lives, no shop. You can only swap neighbours, and only if the swap clears something."
+      },
+      {
+        "q": "What do Esc and the boss-key button do?",
+        "a": "Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to come back and the countdown carries on."
+      }
+    ]
+  }
+}

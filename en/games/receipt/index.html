@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Expense Match is a free browser match-3 game from Slack Inc.: swap neighbouring receipts on a 7×7 board, line up three, chain for more points. 60-second rounds, no download, easy on the eyes.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Expense Match · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/receipt/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/receipt/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/receipt/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/receipt/">
+<meta property="og:title" content="Expense Match · How to play · Slack Inc.">
+<meta property="og:description" content="Expense Match is a free browser match-3 game from Slack Inc.: swap neighbouring receipts on a 7×7 board, line up three, chain for more points. 60-second rounds, no download, easy on the eyes.">
+<meta property="og:url" content="https://sdkpod.com/en/games/receipt/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/games/css/style.css?v=28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Expense Match","description":"Expense Match is a free browser match-3 game from Slack Inc.: swap neighbouring receipts on a 7×7 board, line up three, chain for more points. 60-second rounds, no download, easy on the eyes.","url":"https://sdkpod.com/en/games/receipt/","image":"https://sdkpod.com/assets/img/og.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Match-3","Mouse","60 sec"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Expense Match","item":"https://sdkpod.com/en/games/receipt/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Selecting and swapping are plain taps, and the board scales to your screen."}},{"@type":"Question","name":"How long is a round? Can I get more time?","acceptedAnswer":{"@type":"Answer","text":"Fixed at 60 seconds, no bonus time, no power-ups. The only way to a higher score is better chains."}},{"@type":"Question","name":"Where is my best score saved?","acceptedAnswer":{"@type":"Answer","text":"No account needed. Your result is stored in your browser's local storage on this device only. Clearing site data removes it."}},{"@type":"Question","name":"How is it different from other match-3 games?","acceptedAnswer":{"@type":"Answer","text":"The core idea is the same, but there is one mode only: 60 seconds, no levels, no lives, no shop. You can only swap neighbours, and only if the swap clears something."}},{"@type":"Question","name":"What do Esc and the boss-key button do?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to come back and the countdown carries on."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Expense Match</span></nav>
+  <header class="gp-head"><h1>Expense Match</h1><p class="lede">Lining up receipts three in a row is the last dignity of an office worker · 60 sec · Match-3, Mouse</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<h2>What it is</h2>
+<p>Receipts, taxi slips, coffee, donuts, milk tea and bento boxes fill a seven-by-seven board. Click one, click its neighbour, and if three of a kind line up, they get approved and vanish while the ones above drop down.</p>
+<p>A round is 60 seconds. The pace is relaxed, nobody is hammering the mouse, but the clock is fixed, so each swap should clear as much as it can. When the falling receipts line up on their own, that is a chain, and chains are where the score comes from.</p>
+<p>Good for a spare minute around lunch, or while you wait on an approval that is never coming. Once you are comfortable, go for the Expense pro achievement.</p>
+<h2>How to play</h2>
+<p>Swap adjacent receipts to line up three or more of a kind. Deeper chains clear the books faster.</p>
+<h2>Rules and controls</h2>
+<ul>
+<li>The board is 7×7 with 6 kinds of receipt. A round lasts 60 seconds. The clock starts when you press start and stops while paused.</li>
+<li>Click a receipt to select it, then click an adjacent one (up, down, left or right) to swap. If the swap makes a horizontal or vertical line of 3 or more of a kind, they clear. If it does not, the swap undoes itself.</li>
+<li>After a clear, the receipts above fall and new ones fill the gaps. If the fall makes another line, it clears by itself. That is a chain.</li>
+<li>Each cleared receipt scores 40 × the chain level: 40 each on the first level, 80 on the second, 120 on the third, and so on.</li>
+<li>If no move is left on the board, the game says so and reshuffles. Scoring 3000 in a single round unlocks the achievement Expense pro.</li>
+</ul>
+<table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Click / touch</kbd></td><td>select · swap</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+<tr><td><kbd>P</kbd></td><td>pause</td></tr>
+</tbody>
+</table>
+<h2>Tips</h2>
+<ul>
+<li>Do not clear the first thing you see. Look at the bottom first: clearing low pulls whole columns down and sets up free chains.</li>
+<li>Chain levels multiply, so one swap that cascades twice is worth far more than two plain threes.</li>
+<li>Clicked the wrong one? Click it again to deselect. Clicking a non-adjacent receipt just moves the selection there.</li>
+<li>Clicks are ignored while receipts are clearing and falling, so wait for the board to settle before your next swap.</li>
+<li>In the last seconds, skip the experiments. Pick a swap you know will clear.</li>
+</ul>
+<h2>Achievements</h2>
+<ul class="ach-list">
+<li><strong>Expense pro</strong> — Score 3000 in Expense Match</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I play on my phone?</summary><p>Yes. Selecting and swapping are plain taps, and the board scales to your screen.</p></details>
+<details><summary>How long is a round? Can I get more time?</summary><p>Fixed at 60 seconds, no bonus time, no power-ups. The only way to a higher score is better chains.</p></details>
+<details><summary>Where is my best score saved?</summary><p>No account needed. Your result is stored in your browser's local storage on this device only. Clearing site data removes it.</p></details>
+<details><summary>How is it different from other match-3 games?</summary><p>The core idea is the same, but there is one mode only: 60 seconds, no levels, no lives, no shop. You can only swap neighbours, and only if the swap clears something.</p></details>
+<details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to come back and the countdown carries on.</p></details>
+</div>
+<h2>Related games</h2>
+<div class="related">
+<a class="gcard" href="/en/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>Lunch Break Golf</h3><span class="gcard-time">~1 min</span></div><p>Half an hour of lunch, three holes of golf, and the fairway is your cubicle.</p></div></a>
+<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+<a class="gcard" href="/en/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Snake</h3><span class="gcard-time">Endless</span></div><p>Wander the garden rows eating apples, carrots and strawberries — with a sip of tea.</p></div></a>
+</div>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'receipt', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=26"></script>
+<script src="/games/js/i18n.js?v=28"></script>
+<script src="/games/js/art.js?v=26"></script>
+<script src="/games/js/weather.js?v=26"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/receipt.js?v=26"></script>
+<script src="/games/js/app.js?v=28"></script>
+</body>
+</html>

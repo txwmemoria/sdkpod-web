@@ -1,0 +1,102 @@
+{
+  "zh": {
+    "metaDesc": "《菜园守卫》是一款免费的网页塔防游戏：在小路边摆上瓢虫、稻草人、蜂箱和青蛙，劝走偷白菜的虫子。十块地可选，闯关 12 波或无尽模式，下一波由你决定。无需下载，浏览器里直接玩，界面柔和不刺眼。",
+    "intro": [
+      "虫子们沿着田间小路排队去偷白菜，你的任务是在路边摆好帮手，把它们劝回去。不打不杀，被赶走的虫子晃晃悠悠地飘走。",
+      "这是一款不赶时间的塔防：下一波什么时候来由你决定。有九种帮手、十块地和几只会戴小王冠的 Boss，一局大约 10 分钟。手机竖着拿时整张地图会转 90 度，格子更大好点。"
+    ],
+    "rules": [
+      "开始前选一块地和一种模式。地有 10 块，按难度分三档，从老路到三条路同时来虫的三岔口。模式分两种：闯关守住 12 波，或无尽模式一直撑下去。",
+      "开局有 80 颗种子和 10 棵白菜。种子用来摆帮手、升级和修补。赶走虫子得种子，每清完一波还会奖励种子，向日葵也会结种子。",
+      "虫子走到菜地会咬白菜，10 棵吃光就输了。闯关里守住第 12 波就赢，第 5、10、12 波的最后会来 Boss。",
+      "帮手有血条。有的虫子会咬，有的会远程吐丝、射针，Boss 更凶；血条空了帮手就坏掉。点帮手花 8 颗种子可以修补，每清完一波，留下的帮手回满血。",
+      "帮手最多升到三级，升级和回收（退回花费的 70%）都在点中帮手后操作。下一波由你按 N 或按钮叫出，也可以开自动下一波，或加速。",
+      "无尽模式每 5 波来一只 Boss，四种轮流，越往后越多。得分来自赶走的虫子、清波、胜利时剩下的白菜和无尽里撑过的波数。",
+      "成就：守住 12 波解锁「护菜有功」；12 波一棵白菜都没少是「一棵没少」；无尽撑到第 20 波是「永不收工」。"
+    ],
+    "tips": [
+      "第一块地先选「田埂」热身，熟悉了再去难的。每块地的路线不同，先看路在哪拐弯，在拐角附近摆帮手，一个帮手能顾到两段路。",
+      "前期种子紧，先摆一两棵向日葵，之后每波都会多出种子，再慢慢补输出。",
+      "稻草人减速、薄荷给帮手回血、刺猬血厚。把它们放前面，把输出高的青蛙、麻雀放在后面。",
+      "飞虫要留心：洒水壶和刺猬打不到飞行的虫子，麻雀则只打飞行的，瓢虫小屋和蜂箱两种都能打。后面几波备一两只麻雀。",
+      "每波结束后帮手回满血，所以别急着修补。放心让前排受伤，到下一波再看。",
+      "打算撑长的无尽模式，别把种子都花光，留一些在手里，应急修补。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能，所有操作都可以用触屏完成，不用键盘。"
+      },
+      {
+        "q": "一共有多少波？无尽模式是什么？",
+        "a": "闯关模式守住 12 波就赢。无尽模式没有终点，一波比一波难，直到白菜被吃光；成绩记的是撑到第几波，每块地分别记录。"
+      },
+      {
+        "q": "帮手坏了怎么办？",
+        "a": "点中帮手，花 8 颗种子可以修补。每清完一波，留下的帮手会自己回满血，坏掉的则不会回来，要重新摆。"
+      },
+      {
+        "q": "下一波什么时候来？",
+        "a": "你说了算。准备好了按 N 或点按钮，也可以打开自动下一波，每次间隔几秒；F 可以切换两倍速。"
+      },
+      {
+        "q": "进度和最好成绩存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      },
+      {
+        "q": "老板路过怎么办？",
+        "a": "按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Garden Guard is a free tower defence game in your browser. Line the path with ladybugs, scarecrows and frogs to shoo bugs off the cabbages. Easy on the eyes.",
+    "intro": [
+      "The bugs queue up along the field path to nick your cabbages, and it is your job to line it with helpers and send them home. Nobody gets squashed. The shooed bugs just drift off.",
+      "It is tower defence without a stopwatch: you decide when the next wave comes. There are nine helpers, ten fields and a few bosses in tiny crowns. A run takes around ten minutes. Hold your phone upright and the map turns 90 degrees so the squares are bigger."
+    ],
+    "rules": [
+      "Pick a field and a mode before you start. There are ten fields in three difficulty tiers, from the old winding path to Three Ways, where bugs come down three paths at once. The modes are campaign (hold 12 waves) and endless.",
+      "You start with 80 seeds and 10 cabbages. Seeds pay for placing, upgrading and repairing helpers. Shooing bugs earns seeds, every cleared wave pays a bonus, and sunflowers grow a few more.",
+      "Bugs that reach the patch bite your cabbages. Lose all 10 and the run is over. In the campaign you win by holding wave 12, and bosses arrive at the end of waves 5, 10 and 12.",
+      "Helpers have health bars. Some bugs bite, some spit silk or shoot darts from range, and bosses hit hardest. A helper with no health breaks. Tap one to repair it for 8 seeds. After each cleared wave, surviving helpers heal fully.",
+      "Helpers upgrade up to level 3, and selling one returns 70% of what you spent on it. You call each wave yourself with N or the button, and there is an auto-wave toggle and a speed-up.",
+      "Endless mode sends a boss every 5 waves, rotating between four, with more of them as waves pass. Score comes from shooed bugs, cleared waves, cabbages left on a win, and waves survived in endless.",
+      "Achievements: hold all 12 waves for Patch Protector; do it without losing a cabbage for Not a Leaf Lost; reach wave 20 in endless for Never Off Duty."
+    ],
+    "tips": [
+      "Start on Field Ridge to warm up. Each field has its own route, so check where the path turns and place helpers near corners, where one helper covers two stretches.",
+      "Seeds are tight early. Put down a sunflower or two first. They pay back every wave, then you can build the firepower.",
+      "Scarecrows slow bugs, mint heals helpers and hedgehogs are tough. Put those in front and keep the frogs and sparrows, which hit hard from far, behind them.",
+      "Watch for flyers. Watering cans and hedgehogs cannot hit flying bugs, sparrows hit only flyers, and ladybug houses and beehives hit both. Keep a sparrow or two for later waves.",
+      "Helpers heal after every wave, so do not rush to repair. Let the front line take hits and check again when the wave is cleared.",
+      "In a long endless run, keep some seeds in your pocket for emergency repairs."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Everything can be done by touch, no keyboard needed."
+      },
+      {
+        "q": "How many waves are there? What is endless mode?",
+        "a": "The campaign ends when you hold wave 12. Endless mode has no finish line: waves get harder until the cabbages are gone, and your result is the wave you reached, recorded for each field separately."
+      },
+      {
+        "q": "What happens when a helper breaks?",
+        "a": "Tap a helper and pay 8 seeds to repair it. Surviving helpers heal after every wave, but a broken one is gone and needs to be placed again."
+      },
+      {
+        "q": "When does the next wave come?",
+        "a": "When you say so. Press N or tap the button when ready, switch on auto-waves for a short delay between them, or press F to speed things up."
+      },
+      {
+        "q": "Where is my progress saved?",
+        "a": "In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."
+      },
+      {
+        "q": "What if the boss walks by?",
+        "a": "Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."
+      }
+    ]
+  }
+}

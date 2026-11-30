@@ -1,0 +1,98 @@
+{
+  "zh": {
+    "metaDesc": "《午后数独》是一款免费的网页数独游戏：9×9 九宫格，每道题现场生成且只有唯一解，难度偏轻松，支持铅笔记号，填错会当场标出。无需下载和注册，浏览器里直接玩，界面柔和不刺眼。",
+    "intro": [
+      "一杯茶的工夫，把九宫格填满。每局都是现场生成的新题，不会重复，也不会有两个答案。",
+      "题目偏轻松，大约留 38 个提示数，不用高深技巧也能做下去。一局大约 8 分钟，适合午休或者等茶凉。填错的数字会当场标红，不让你一路错到底。"
+    ],
+    "rules": [
+      "每一行、每一列、每个 3×3 的宫里，1 到 9 各出现一次。",
+      "每道题只有唯一解。生成时逐格挖空，每挖一格都会检查是否仍然只有一个答案，所以不需要猜。",
+      "点格子再点数字，或直接按数字键。填错的数字会标成错误，并计入失误。铅笔模式下填的是候选数，不算失误。",
+      "所有格子都填对，这一局就完成了。",
+      "得分 = 2400，每过一秒扣 2 分，每个失误扣 60 分，最低保底 200 分。",
+      "零失误完成，会解锁成就「一笔不改」。"
+    ],
+    "tips": [
+      "先看哪个数字出现得最多，再找它在各个宫里的位置，排除后常常只剩一个空格。",
+      "点一个格子会高亮同行、同列、同宫，还会高亮盘面上所有相同数字，用它来查重很方便。",
+      "遇到卡住的格子，开铅笔模式把候选数记下来。某个数字填对后，同行同列同宫里它的铅笔记号会自动清掉。",
+      "键盘下方的数字按钮，某个数字填满 9 个后会变淡，提醒你这个数字已经用完。",
+      "要拿「一笔不改」，别靠试错。拿不准就用铅笔，确定了再落笔。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能，所有操作都可以用触屏完成，不用键盘。"
+      },
+      {
+        "q": "题目会重复吗？有没有难度选择？",
+        "a": "每局随机生成，基本不会重复。目前只有一档偏轻松的难度，约 38 个提示数。"
+      },
+      {
+        "q": "填错了会怎样？",
+        "a": "这个数字会被标出来，失误数加一，扣 60 分，但可以继续玩，擦掉重填就行。失误数不会因为改正而减少。"
+      },
+      {
+        "q": "可以不用鼠标吗？",
+        "a": "可以。方向键移动选中的格子，1 到 9 填数，0、Delete 或退格键擦除，N 切换铅笔模式。"
+      },
+      {
+        "q": "进度和最好成绩存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      },
+      {
+        "q": "老板路过怎么办？",
+        "a": "按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Afternoon Sudoku is a free 9×9 sudoku in your browser. Every puzzle has exactly one solution, with pencil marks and a gentle difficulty. Easy on the eyes.",
+    "intro": [
+      "Fill the grid in the time it takes to finish a cup of tea. Each puzzle is generated fresh, and each has exactly one answer, so guessing never has to enter into it.",
+      "They lean easy, with about 38 givens, so you can get through without fancy techniques. A round runs around eight minutes, good for a lunch break. A wrong number is marked on the spot, so you do not carry a mistake all the way to the end."
+    ],
+    "rules": [
+      "Every row, column and 3×3 box holds 1 to 9 exactly once.",
+      "Each puzzle has exactly one solution. Cells are cleared one at a time, and every removal is checked to make sure the answer is still unique.",
+      "Tap a cell, then a number, or just press a number key. A wrong number is marked and counts as a mistake. Notes made in pencil mode never count.",
+      "The round ends when every cell is correct.",
+      "Score starts at 2400, minus 2 per second and 60 per mistake, with a floor of 200.",
+      "Finish with zero mistakes to unlock the achievement Ink, not pencil."
+    ],
+    "tips": [
+      "Pick the digit that appears most often and track where it can still go in each box. Elimination often leaves one cell.",
+      "Selecting a cell highlights its row, column and box, and every matching number on the board. Handy for spotting repeats.",
+      "When you are stuck, switch on pencil mode and jot candidates. Placing a correct number clears it from the notes in its row, column and box automatically.",
+      "A number button on the pad fades once all nine of that digit are on the board.",
+      "For the zero-mistake achievement, do not test guesses. If you are unsure, pencil it and ink it only when you know."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Everything can be done by touch, no keyboard needed."
+      },
+      {
+        "q": "Will puzzles repeat? Can I pick a difficulty?",
+        "a": "Each puzzle is generated at random, so repeats are very unlikely. There is one gentle level for now, with about 38 givens."
+      },
+      {
+        "q": "What happens when I enter a wrong number?",
+        "a": "It is marked, your mistake count goes up by one and you lose 60 points. You can keep playing and erase it. Fixing it does not take the mistake back."
+      },
+      {
+        "q": "Can I play without a mouse?",
+        "a": "Yes. Arrow keys move the selection, 1 to 9 fill in, 0, Delete or Backspace erase, and N toggles pencil mode."
+      },
+      {
+        "q": "Where is my progress saved?",
+        "a": "In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."
+      },
+      {
+        "q": "What if the boss walks by?",
+        "a": "Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."
+      }
+    ]
+  }
+}

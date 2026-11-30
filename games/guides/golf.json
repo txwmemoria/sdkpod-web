@@ -1,0 +1,92 @@
+{
+  "zh": {
+    "metaDesc": "《午休一杆进洞》是摸鱼司的免费网页迷你高尔夫：在办公室地毯上按住球往后拖，松手击球，绕开工位隔断，三洞打完结算。杆数越少分越高，打开即玩，不用下载，不晃眼。",
+    "intro": [
+      "午休半小时，没出门，球场就是你的工位。地毯是果岭，灰绿色的隔断是沙坑，红旗插在对面。球从底部中间出发，你要做的是把它推进洞里。",
+      "操作像弹弓：按住，往后拖，松手。拖得越远，球越快。三洞打完算总账，一局一分钟左右，每次洞的位置和隔断摆法都不一样，不会背图。",
+      "节奏很慢，也没有人催你。适合想用鼠标轻轻点几下就算休息的人，也适合在手机上单手玩。"
+    ],
+    "rules": [
+      "一局三洞。每洞球都从底部中间出发，洞口在上方，位置每次随机。球洞和隔断每次也都重新生成，没有固定地图。",
+      "在场地上按住，把指针拖到球的后方，松手击球。球朝指针的反方向飞，力度取决于指针离球多远，约 240 单位后不再增加。",
+      "球撞到场地边缘或隔断会反弹，边缘反弹会损失一些速度，球会逐渐减速直到停下。球还在滚的时候不能再次击球。",
+      "球靠近洞口、并且速度够慢才算进洞。太快的球会直接滚过洞口。",
+      "每洞的标准杆是 2 杆，进洞后自动进入下一洞，没有杆数上限，进不了就一直打。",
+      "三洞全部进洞后结算，得分 = 1500 − 总杆数 × 120 − 用时（秒）× 3，最低 0 分。三洞总杆数 ≤ 5 可解锁成就「午休选手」。"
+    ],
+    "tips": [
+      "别拖满。进洞需要球在洞口附近速度足够慢，力度大了反而容易滚过去。先轻拖，找手感。",
+      "一杆的代价是 120 分，而 40 秒的代价才 120 分。多花几秒瞄准比多打一杆划算。",
+      "先看隔断位置再瞄。有时候撞边反弹一下，比直线绕过隔断更好使。",
+      "球停下之前不能击球，别急着拖；等它完全停稳再瞄。",
+      "最少是三洞三杆，也就是每洞一杆进。冲「午休选手」不必追求零失误，总共 5 杆以内就行，允许两洞各多打一杆。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能。用的是触摸拖动，手指按住屏幕，拖到球的后方，松手击球。"
+      },
+      {
+        "q": "进洞为什么有时候不算？",
+        "a": "球要在洞口附近、而且速度够慢才会掉进去。球速太快时，会直接从洞口上方滚过去。"
+      },
+      {
+        "q": "我的最好成绩存在哪里？需要注册吗？",
+        "a": "不需要账号。成绩存在你当前浏览器的本地存储里，只在这台设备上有效，清除网站数据会丢失。"
+      },
+      {
+        "q": "Esc 或「假装工作」是干什么的？",
+        "a": "按 Esc 或点顶部的「假装工作」，页面会换成一个看起来在认真办公的假界面，游戏暂停。回来按空格继续，计时和杆数都保留。"
+      },
+      {
+        "q": "和真的高尔夫有什么区别？",
+        "a": "完全没有风、坡度和球杆选择。只有一个球、一个洞、几块隔断，以及你拖动的那一下。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Lunch Break Golf is a free browser mini-golf game from Slack Inc.: drag back from the ball, release, dodge the desk dividers, sink three holes in as few strokes as you can. No download, easy on the eyes.",
+    "intro": [
+      "Half an hour for lunch, and you did not leave the building. The course is your cubicle: the carpet is the green, the grey dividers are the hazards, and a little flag sits on the far side.",
+      "It plays like a slingshot. Press, drag back, let go. The further you drag, the harder it goes. Three holes, one total at the end, about a minute. The cup and the dividers are laid out fresh each round, so there is no map to memorise.",
+      "It is slow and nobody is rushing you. It works for a mouse in one hand, or a thumb on a phone."
+    ],
+    "rules": [
+      "A round is three holes. The ball starts at the bottom centre each time, and the cup sits near the top. Its position and the dividers are random every hole.",
+      "Press on the course and drag the pointer to the far side of the ball, then release. The ball flies away from the pointer. Power grows with the distance from the ball and stops growing at about 240 units.",
+      "The ball bounces off the edges and off the dividers. Edge bounces lose some speed, and the ball slows and stops by itself. You cannot hit again while it is still rolling.",
+      "The ball drops in only when it is close to the cup and slow enough. A fast ball just rolls over the hole.",
+      "Each hole is par 2 on screen, but there is no stroke limit. You keep hitting until it goes in, then the next hole starts.",
+      "After the third hole, score = 1500 − total strokes × 120 − seconds × 3, with a floor of 0. Finish in 5 strokes or fewer total to unlock the achievement Lunch athlete."
+    ],
+    "tips": [
+      "Do not always drag to the max. The ball has to be slow near the cup, and a hard hit overshoots. Start with soft pulls to find the feel.",
+      "A stroke costs 120 points. Forty seconds costs 120 points too. Taking a few extra seconds to aim is cheaper than an extra stroke.",
+      "Look at the dividers before you aim. A bank off the edge can beat a straight line around a divider.",
+      "Wait for the ball to stop completely before you pull back again.",
+      "The best possible total is 3 strokes, a hole in one each time. The achievement only needs 5 in total, so you can afford two extra strokes."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. It uses touch dragging: press, drag to the far side of the ball, release."
+      },
+      {
+        "q": "Why did the ball not drop in sometimes?",
+        "a": "It has to be near the cup and slow enough. A fast ball simply rolls over the hole."
+      },
+      {
+        "q": "Where is my best score saved? Do I need an account?",
+        "a": "No account. Scores are kept in your browser's local storage on this device only. Clear site data and they go."
+      },
+      {
+        "q": "What do Esc and the boss-key button do?",
+        "a": "Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume and your strokes and time are kept."
+      },
+      {
+        "q": "How is this different from real golf?",
+        "a": "No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it."
+      }
+    ]
+  }
+}

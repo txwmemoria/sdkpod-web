@@ -1,0 +1,98 @@
+{
+  "zh": {
+    "metaDesc": "《菜园扫雷》是一款免费的网页扫雷游戏：菜地里藏着 12 窝蜜蜂，看数字推理、翻开安全的土，第一锄一定安全，手机上长按就能插旗。一局约三分钟，无需下载，浏览器里直接玩，界面柔和不刺眼。",
+    "intro": [
+      "菜地里藏着 12 窝蜜蜂，你只带了一把锄头和几面小旗。翻开一格土，数字告诉你周围八格里有几窝蜜蜂，剩下的靠推理。",
+      "这就是扫雷，换成了菜园。没有炸弹的刺激感，翻到蜂窝游戏就结束，不会有人受伤。一局大约三分钟，适合偷空来一把。"
+    ],
+    "rules": [
+      "菜地是 10×8 的网格，藏着 12 窝蜜蜂。手机竖屏时会换成 8×10，格子更大好点。",
+      "点一下翻开一格。数字表示周围八格里有几窝蜜蜂。翻到周围没有蜜蜂的空地，会连片自动展开。",
+      "第一锄一定安全：蜂窝在你第一下之后才布置，而且避开你点的那格和它周围的八格。",
+      "把所有没有蜜蜂的格子都翻开就赢；翻到蜂窝就输。",
+      "右键、触屏长按，或者按 F（也可点按钮）进入插旗模式，可以给格子插旗；插了旗的格子不会被误翻开。点已翻开的数字，如果周围的旗数刚好等于数字，会把其余格子一起翻开。",
+      "赢了得分 = 2000，每过一秒扣 5 分，最低保底 300 分；输了按已翻开的格子数计分，每格 8 分。清完整块菜地，会解锁成就「园丁」。"
+    ],
+    "tips": [
+      "第一下尽量点在中间，开局常常能直接展开一大片空地。",
+      "数字 1 紧挨着一个未翻开的格子，那一格就是蜂窝。从边角的数字入手最容易推理。",
+      "把旗子插准，再点数字用「一起翻开」，比一格一格点快得多。但旗插错了，一起翻开会直接踩到蜂窝。",
+      "顶部的蜂窝数是总数减去你插的旗数，可以用来估算剩下几窝。",
+      "推不出来的时候，别乱点，先换个角落看。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能，所有操作都可以用触屏完成，不用键盘。"
+      },
+      {
+        "q": "手机上怎么插旗？",
+        "a": "长按一格就会插旗，也可以点菜地旁边的插旗模式按钮，之后每次点击都是插旗。"
+      },
+      {
+        "q": "第一下真的不会踩到吗？",
+        "a": "不会。蜂窝是在你点第一下之后才布置的，会避开那一格和它周围一圈。"
+      },
+      {
+        "q": "和经典扫雷有什么不同？",
+        "a": "规则一致。这里的菜地固定是 10×8、12 窝蜜蜂，差不多是初级难度，不能自选大小，也没有计时排行榜。"
+      },
+      {
+        "q": "进度和最好成绩存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      },
+      {
+        "q": "老板路过怎么办？",
+        "a": "按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Garden Sweep is a free minesweeper that runs in your browser: twelve beehives hide in a vegetable patch. Your first dig is always safe. Easy on the eyes.",
+    "intro": [
+      "Twelve beehives are hidden in the vegetable patch, and all you have is a hoe and a few little flags. Dig a square and the number tells you how many hives touch it. The rest is reasoning.",
+      "It is minesweeper in the garden. Nothing explodes; if you dig up a hive the round just ends. A game takes about three minutes, which makes it a good way to use up a gap in the day."
+    ],
+    "rules": [
+      "The patch is a 10×8 grid hiding 12 hives. On a phone held upright it becomes 8×10 so the squares are bigger.",
+      "Tap to dig a square. The number says how many of the eight neighbours hold a hive. Dig an empty square and the empty area opens outwards.",
+      "Your first dig is always safe. Hives are placed after that first tap, and they avoid your square and the eight around it.",
+      "Dig every square that has no hive to win. Dig a hive and the round is lost.",
+      "Right-click, long-press on touch, or turn on flag mode (F or the button) to plant a flag. A flagged square cannot be dug by accident. Tap a number whose flags match it and the other neighbours are dug for you.",
+      "A win scores 2000 minus 5 per second, with a floor of 300. A loss scores 8 per square dug. Clearing the whole patch unlocks the achievement Gardener."
+    ],
+    "tips": [
+      "Start near the middle. The first dig often opens up a large empty area.",
+      "A 1 with only one covered neighbour means that neighbour is a hive. Numbers along edges and corners are the easiest to reason about.",
+      "Flag carefully, then tap numbers to dig the rest in one go. It is much faster, but a wrong flag means the shortcut digs straight into a hive.",
+      "The hive counter at the top is 12 minus your flags, a quick way to estimate how many are left.",
+      "When nothing can be deduced, do not guess. Move to a different corner and look again."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Everything can be done by touch, no keyboard needed."
+      },
+      {
+        "q": "How do I plant a flag on a phone?",
+        "a": "Long-press a square, or tap the flag-mode button by the patch so that every tap plants a flag."
+      },
+      {
+        "q": "Is the first dig really safe?",
+        "a": "Yes. Hives are only placed after your first tap, and they avoid that square and the ring around it."
+      },
+      {
+        "q": "How is this different from classic minesweeper?",
+        "a": "Same rules. The patch is a fixed 10×8 with 12 hives, roughly beginner size. No custom board sizes."
+      },
+      {
+        "q": "Where is my progress saved?",
+        "a": "In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."
+      },
+      {
+        "q": "What if the boss walks by?",
+        "a": "Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."
+      }
+    ]
+  }
+}

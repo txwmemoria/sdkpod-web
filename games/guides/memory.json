@@ -1,0 +1,90 @@
+{
+  "zh": {
+    "metaDesc": "《工位配对》是摸鱼司的免费网页翻牌配对游戏：16 张牌、8 对菜园小物，翻两张凑一对，步数和用时越少分越高。打开即玩，不用下载，一局约一分钟，安静不晃眼。",
+    "intro": [
+      "桌上摆着十六张牌，背面都一样，正面是茶杯、向日葵、胡萝卜、蘑菇、树叶、苹果、蜂蜜和草莓。翻两张，一样就留着，不一样就盖回去。规则简单到不用看说明。",
+      "这是一局很短的游戏，一分钟上下。没有倒计时逼你，但分数会随着时间和步数慢慢往下掉，所以不是越磨越好，记住位置、少翻几次才是正经事。",
+      "适合开会前等人、泡茶的间隙，或者单纯想让脑子歇一会儿又不想完全空转。声音很轻，画面很素，不会有人探头来看你在干嘛。"
+    ],
+    "rules": [
+      "牌桌上共 16 张牌，8 种图案各两张。目标是把 8 对全部翻出来，配齐即结束。",
+      "每次翻开两张算 1 步。两张一样，就留在桌面上；不一样，约 0.6 秒后盖回去，这段时间不能继续翻牌。",
+      "计时从你点开始的那一刻起走，暂停时不计。",
+      "得分 = 1200 − 步数 × 16 − 用时（秒）× 5，最低保底 60 分。右上角的分数会随时间实时下降，那是你「当前还能拿到」的分数。",
+      "理论最少 8 步。20 步以内完成可以解锁成就「过目不忘」。"
+    ],
+    "tips": [
+      "前几步多翻新牌，别急着重复翻已经见过的位置。每翻出一个新图案，就在脑子里记个坐标。",
+      "一步等于 16 分，一秒等于 5 分。想清楚再点，比手快更划算：多想 3 秒，只相当于多翻不到 1 步。",
+      "翻开第一张时，如果你已经知道它的另一半在哪，直接翻那张。不知道就翻一张从没见过的，别去赌见过的牌。",
+      "按行或按列记，比记「左上角附近」靠谱。把 4×4 的牌桌当成坐标表来用。",
+      "想冲 20 步成就，就别在开局凭感觉乱翻，前十步尽量全是没翻过的牌。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能。翻牌就是点一下，鼠标和触屏都行，牌桌会自动缩放成正方形。"
+      },
+      {
+        "q": "我的最高分存在哪里？需要注册吗？",
+        "a": "不需要账号。最好成绩只保存在你当前浏览器的本地存储里，清除网站数据或换一台设备就没了。我们的服务器上没有你的记录。"
+      },
+      {
+        "q": "步数是怎么算的？翻一张算一步吗？",
+        "a": "不是。每翻开两张算一步，不管配没配上。所以一次失误只扣一步的分，外加这段时间的秒数。"
+      },
+      {
+        "q": "Esc 和「假装工作」按钮是干什么的？",
+        "a": "按 Esc 或点顶部的「假装工作」，页面会切成一张看起来像在写东西的工作界面，游戏同时暂停。回来之后按空格继续，计时不会在你不在时偷偷走。"
+      },
+      {
+        "q": "需要下载或安装吗？",
+        "a": "不需要。在浏览器里直接玩，免费，也没有广告弹窗挡牌。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Desk Match is a free browser memory game from Slack Inc.: 16 cards, 8 pairs of garden odds and ends, flip two to find a match. Fewer moves, less time, higher score. No download, easy on the eyes.",
+    "intro": [
+      "Sixteen cards face down: a teacup, a sunflower, a carrot, a mushroom, a leaf, an apple, honey, a strawberry, each twice. Flip two. If they match they stay, if not they go back. You will not need the manual.",
+      "A round takes about a minute. Nothing chases you with a countdown, but your score drops a little with every move and every second. Rushing is not the trick. Remembering where things are is.",
+      "It suits the gap before a meeting starts, or the time it takes a kettle to boil. Quiet sound, soft colours, nothing that makes a colleague lean over to see what you are doing."
+    ],
+    "rules": [
+      "There are 16 cards: 8 pictures, two of each. Reveal all 8 pairs and the round ends.",
+      "Every two cards you flip count as 1 move. A match stays face up. A miss flips back after about 0.6 seconds, and you cannot flip during that moment.",
+      "The clock starts when you press start and stops while the game is paused.",
+      "Score = 1200 − moves × 16 − seconds × 5, with a floor of 60. The score in the corner counts down live: it is what you would get if you finished right now.",
+      "The minimum is 8 moves. Finish in 20 or fewer to unlock the achievement Photographic memory."
+    ],
+    "tips": [
+      "Spend your first moves on cards you have not seen yet. Each new picture is a coordinate worth remembering.",
+      "A move costs 16 points, a second costs 5. Thinking for three seconds costs less than one wasted move.",
+      "If you already know where the partner of the first card is, flip it. If not, flip a card you have never seen rather than gambling on a seen one.",
+      "Remember by row and column, not by vague area. Treat the 4×4 table like a spreadsheet.",
+      "Going for 20 moves? Make the first ten flips all fresh cards, then clean up from memory."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Flipping is a single tap, so mouse and touch both work, and the board resizes into a square to fit."
+      },
+      {
+        "q": "Where is my best score saved? Do I need an account?",
+        "a": "No account. Your best result is kept in your browser's local storage on this device only. Clear site data or switch devices and it is gone. Nothing is stored on our servers."
+      },
+      {
+        "q": "How are moves counted? Is every flip a move?",
+        "a": "No. Each pair of flips is one move, matched or not. A miss costs you one move plus the seconds it took."
+      },
+      {
+        "q": "What do Esc and the boss-key button do?",
+        "a": "Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume. The clock does not run while you are away."
+      },
+      {
+        "q": "Do I need to download anything?",
+        "a": "No. It runs in the browser, it is free, and there are no pop-ups sitting on top of the cards."
+      }
+    ]
+  }
+}

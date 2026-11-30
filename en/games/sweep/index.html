@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Garden Sweep is a free minesweeper that runs in your browser: twelve beehives hide in a vegetable patch. Your first dig is always safe. Easy on the eyes.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Garden Sweep · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/sweep/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sweep/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sweep/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sweep/">
+<meta property="og:title" content="Garden Sweep · How to play · Slack Inc.">
+<meta property="og:description" content="Garden Sweep is a free minesweeper that runs in your browser: twelve beehives hide in a vegetable patch. Your first dig is always safe. Easy on the eyes.">
+<meta property="og:url" content="https://sdkpod.com/en/games/sweep/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/games/css/style.css?v=28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Garden Sweep","description":"Garden Sweep is a free minesweeper that runs in your browser: twelve beehives hide in a vegetable patch. Your first dig is always safe. Easy on the eyes.","url":"https://sdkpod.com/en/games/sweep/","image":"https://sdkpod.com/assets/img/og.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Puzzle","Logic"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Garden Sweep","item":"https://sdkpod.com/en/games/sweep/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"How do I plant a flag on a phone?","acceptedAnswer":{"@type":"Answer","text":"Long-press a square, or tap the flag-mode button by the patch so that every tap plants a flag."}},{"@type":"Question","name":"Is the first dig really safe?","acceptedAnswer":{"@type":"Answer","text":"Yes. Hives are only placed after your first tap, and they avoid that square and the ring around it."}},{"@type":"Question","name":"How is this different from classic minesweeper?","acceptedAnswer":{"@type":"Answer","text":"Same rules. The patch is a fixed 10×8 with 12 hives, roughly beginner size. No custom board sizes."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}},{"@type":"Question","name":"What if the boss walks by?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Garden Sweep</span></nav>
+  <header class="gp-head"><h1>Garden Sweep</h1><p class="lede">A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives · ~3 min · Puzzle, Logic</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<h2>What it is</h2>
+<p>Twelve beehives are hidden in the vegetable patch, and all you have is a hoe and a few little flags. Dig a square and the number tells you how many hives touch it. The rest is reasoning.</p>
+<p>It is minesweeper in the garden. Nothing explodes; if you dig up a hive the round just ends. A game takes about three minutes, which makes it a good way to use up a gap in the day.</p>
+<h2>How to play</h2>
+<p>Tap to dig a square. A number tells you how many hives touch it. Right-click, long-press or turn on flag mode to plant a flag. Tapping a number whose flags are all placed digs the rest around it. Your first dig is always safe.</p>
+<h2>Rules and controls</h2>
+<ul>
+<li>The patch is a 10×8 grid hiding 12 hives. On a phone held upright it becomes 8×10 so the squares are bigger.</li>
+<li>Tap to dig a square. The number says how many of the eight neighbours hold a hive. Dig an empty square and the empty area opens outwards.</li>
+<li>Your first dig is always safe. Hives are placed after that first tap, and they avoid your square and the eight around it.</li>
+<li>Dig every square that has no hive to win. Dig a hive and the round is lost.</li>
+<li>Right-click, long-press on touch, or turn on flag mode (F or the button) to plant a flag. A flagged square cannot be dug by accident. Tap a number whose flags match it and the other neighbours are dug for you.</li>
+<li>A win scores 2000 minus 5 per second, with a floor of 300. A loss scores 8 per square dug. Clearing the whole patch unlocks the achievement Gardener.</li>
+</ul>
+<table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Click</kbd></td><td>dig</td></tr>
+<tr><td><kbd>Right-click / hold</kbd></td><td>flag</td></tr>
+<tr><td><kbd>F</kbd></td><td>flag mode</td></tr>
+<tr><td><kbd>Tap a number</kbd></td><td>dig around it</td></tr>
+</tbody>
+</table>
+<h2>Tips</h2>
+<ul>
+<li>Start near the middle. The first dig often opens up a large empty area.</li>
+<li>A 1 with only one covered neighbour means that neighbour is a hive. Numbers along edges and corners are the easiest to reason about.</li>
+<li>Flag carefully, then tap numbers to dig the rest in one go. It is much faster, but a wrong flag means the shortcut digs straight into a hive.</li>
+<li>The hive counter at the top is 12 minus your flags, a quick way to estimate how many are left.</li>
+<li>When nothing can be deduced, do not guess. Move to a different corner and look again.</li>
+</ul>
+<h2>Achievements</h2>
+<ul class="ach-list">
+<li><strong>Gardener</strong> — Clear the whole patch in Garden Sweep</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+<details><summary>How do I plant a flag on a phone?</summary><p>Long-press a square, or tap the flag-mode button by the patch so that every tap plants a flag.</p></details>
+<details><summary>Is the first dig really safe?</summary><p>Yes. Hives are only placed after your first tap, and they avoid that square and the ring around it.</p></details>
+<details><summary>How is this different from classic minesweeper?</summary><p>Same rules. The patch is a fixed 10×8 with 12 hives, roughly beginner size. No custom board sizes.</p></details>
+<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+<details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+</div>
+<h2>Related games</h2>
+<div class="related">
+<a class="gcard" href="/en/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>Afternoon Sudoku</h3><span class="gcard-time">~8 min</span></div><p>Fill the grid over a cup of tea. Every puzzle has exactly one solution.</p></div></a>
+<a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
+<a class="gcard" href="/en/games/garden/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Guard</h3><span class="gcard-time">~10 min</span></div><p>Bugs are queuing up for your cabbages. Line the path with ladybugs, scarecrows, bees and frogs and send them home. Ten fields, campaign or endless.</p></div></a>
+</div>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'sweep', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=26"></script>
+<script src="/games/js/i18n.js?v=28"></script>
+<script src="/games/js/art.js?v=26"></script>
+<script src="/games/js/weather.js?v=26"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/sweep.js?v=26"></script>
+<script src="/games/js/app.js?v=28"></script>
+</body>
+</html>

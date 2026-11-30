@@ -1,0 +1,86 @@
+{
+  "zh": {
+    "metaDesc": "《茶水间收杯子》是一款免费的网页倒杯排序解谜游戏：把堆成一团的杯子按颜色收回杯架，每格一种颜色，错了可以撤销。一局约两分钟，无需下载和注册，浏览器里直接玩，界面柔和不刺眼。",
+    "intro": [
+      "茶水间的杯架被人翻乱了，四种颜色的杯子混在六个格子里。你要做的是把它们一只一只挪回去，每格只留一种颜色。",
+      "这是排序类的小谜题，不赶时间也不会爆炸，错了还能撤销。一局大约两分钟，节奏平缓，适合想让脑子慢慢转一会儿的人。"
+    ],
+    "rules": [
+      "一共 6 个格子、4 种颜色，每种颜色 4 只杯子，每格最多放 4 只。",
+      "先点一格拿起最上面的一只杯子，再点另一格放下。只能放进空格，或者放在顶上同色的杯子上，而且目标格不能已满。",
+      "每个非空的格子都是满 4 只、同一种颜色，这一局就完成了。",
+      "得分 = 1400，每走一步扣 9 分，每次撤销扣 15 分，每过一秒扣 3 分，最低保底 100 分。撤销次数不限。",
+      "整局一次撤销都没用，会解锁成就「不用撤销」。"
+    ],
+    "tips": [
+      "先找出颜色已经在底部的格子，把它当作那种颜色的基地，别再动它下面的杯子。",
+      "空格是最宝贵的资源。别急着把杯子塞进空格，先看看能不能叠到同色上面。",
+      "需要翻出被压住的杯子时，先把上面的杯子挪到空格或同色格里，再去拿下面的。",
+      "想拿成就就先想后点。撤销要扣 15 分，比多走一步（9 分）还贵。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能，所有操作都可以用触屏完成，不用键盘。"
+      },
+      {
+        "q": "拿起杯子后放不下怎么办？",
+        "a": "再点一次同一格就放回去。如果点的是另一个有杯子的格子，会直接改成拿起那一格。"
+      },
+      {
+        "q": "可以用键盘吗？",
+        "a": "可以。数字键 1 到 6 对应六个格子，U 或 Ctrl/Cmd+Z 撤销一步。"
+      },
+      {
+        "q": "每局一定有解吗？",
+        "a": "一定有。开局是从「收好」的状态反着乱挪得来的，每一步都能走回去。"
+      },
+      {
+        "q": "进度和最好成绩存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Mug Shelf is a free sort puzzle in your browser: put the heap of mugs back on the shelves, one colour per shelf. No download, no account, and easy on the eyes.",
+    "intro": [
+      "Someone has been through the office kitchen shelf. Four colours of mugs are scattered across six slots, and your job is to put them back, one colour to a shelf.",
+      "It is a quiet sorting puzzle. No clock pressure to speak of, and you can undo a mistake. A round takes about two minutes, a good pace for letting your brain idle in a useful direction."
+    ],
+    "rules": [
+      "There are 6 shelves and 4 colours, four mugs of each colour, and a shelf holds at most four.",
+      "Tap a shelf to pick up its top mug, then tap another shelf to set it down. It can go onto an empty shelf or onto a mug of the same colour, as long as that shelf is not full.",
+      "You are done when every shelf that holds anything has four mugs of a single colour.",
+      "Score starts at 1400, minus 9 per move, 15 per undo and 3 per second, with a floor of 100. Undo has no limit.",
+      "Finish without a single undo to unlock the achievement No take-backs."
+    ],
+    "tips": [
+      "Find a shelf with a colour already at the bottom and treat it as that colour's base. Leave what is under it alone.",
+      "Empty shelves are your most valuable resource. Before you use one, check whether the mug can stack on a matching colour instead.",
+      "To reach a buried mug, move the mugs on top of it to an empty shelf or a matching one first, then take the one below.",
+      "For the achievement, think before you tap. An undo costs 15 points, more than an extra move at 9."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Everything can be done by touch, no keyboard needed."
+      },
+      {
+        "q": "I picked up a mug and it will not go anywhere.",
+        "a": "Tap the same shelf again to put it back. If you tap a different shelf that has mugs, the game switches to picking up from that one."
+      },
+      {
+        "q": "Are there keyboard shortcuts?",
+        "a": "Yes. Keys 1 to 6 pick the six shelves, and U or Ctrl/Cmd+Z undoes a move."
+      },
+      {
+        "q": "Is every deal solvable?",
+        "a": "Yes. Each deal starts from the sorted state and is shuffled backwards, so every step can be reversed."
+      },
+      {
+        "q": "Where is my progress saved?",
+        "a": "In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."
+      }
+    ]
+  }
+}

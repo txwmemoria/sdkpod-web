@@ -1,0 +1,92 @@
+{
+  "zh": {
+    "metaDesc": "《工位叠方块》是摸鱼司的免费网页落块游戏：文件柜和显示器从天花板掉下来，横着码满一行就消除，消行升级、越落越快。键盘或手机方向键都能玩，不用下载，不晃眼。",
+    "intro": [
+      "从天花板掉下来的是文件柜、显示器和各种形状的杂物，七种形状，每次一块。你左右挪、转个方向，让它们在底下码成整整齐齐的一行，那一行就会消失。",
+      "没有终点，也没有倒计时。消得越多，等级越高，下落越快，最后总会有一块没地方放。那就是下班时间。",
+      "和你在别处玩过的落块游戏相比，这里更像办公室版：不赶时间、画面柔和、音量不大。适合手熟的人放空，也适合新手慢慢练。"
+    ],
+    "rules": [
+      "场地宽 10 格、高 20 格，七种形状随机出现，右侧会显示下一块是什么。",
+      "一行 10 格全部填满就消除，上面的方块下落。一次最多同时消 4 行。",
+      "消行得分：1 行 100、2 行 300、3 行 500、4 行 800，再乘当前等级。",
+      "加速下落（↓）每格 +1 分，直接落底（空格）每格 +2 分。",
+      "每消 10 行升一级。起始下落间隔 800 毫秒，每升一级快 70 毫秒，最快降到 110 毫秒。",
+      "新方块出生的位置被占住就结束。累计消 10 行可解锁成就「文件柜」。"
+    ],
+    "tips": [
+      "别急着把方块直接砸到底。空格落底每格 2 分没错，但先看清楚落点再按，一个错位会让整面堆出空洞。",
+      "尽量把空隙留在边上，中间保持平整。竖条留一列，等条一落，一口气消 4 行，比分开消 4 次多得多：800 对 400。",
+      "旋转时如果贴着墙，方块会自动往旁边挪一两格让位，所以不用怕被墙卡住。",
+      "看右侧的「下一块」，提前想好现在这块放哪，不要等它到了才想。",
+      "升级后速度会越来越快，别在高等级时慌着用加速下落，那样一失手就多一个空洞。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能。手机上右下角会出现五个触屏按钮：旋转、左移、下移、右移和直接落底。没有键盘也能完整地玩。"
+      },
+      {
+        "q": "有哪些按键？",
+        "a": "← →（或 A D）移动，↑ / X / W 顺时针旋转，Z 逆时针旋转，↓（或 S）加速下落，空格直接落底。"
+      },
+      {
+        "q": "我的最高分和消行数存在哪？",
+        "a": "不需要账号。成绩只保存在你当前浏览器的本地存储里，只属于这台设备，清除网站数据会丢失。"
+      },
+      {
+        "q": "和其他落块游戏有什么不同？",
+        "a": "基本规则一样：七种形状、消行升级、越落越快。这里更安静，不赶时间，打到哪算哪。"
+      },
+      {
+        "q": "Esc 或「假装工作」是干什么的？",
+        "a": "按 Esc 或点顶部的「假装工作」，页面切到一个看起来在办公的假界面，游戏暂停。回来按空格继续，局面不会变。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Cubicle Blocks is a free browser falling-block game from Slack Inc.: filing cabinets and monitors drop from the ceiling, fill a row to clear it, level up as it speeds up. Keyboard or phone pad, no download.",
+    "intro": [
+      "Filing cabinets, monitors and assorted office clutter fall from the ceiling, seven shapes, one at a time. Slide them, turn them, and stack them into a clean row at the bottom. A full row disappears.",
+      "There is no finish line and no countdown. The more rows you clear, the higher the level and the faster they fall, until one eventually has nowhere to go. That is clocking-out time.",
+      "Compared with the falling-block games you may know, this is the office version: soft colours, low volume, no one watching. Easy for a practised hand to zone out, and slow enough for a newcomer to learn."
+    ],
+    "rules": [
+      "The well is 10 cells wide and 20 tall. Seven shapes arrive at random, and the next one is shown on the side.",
+      "Fill a whole row of 10 cells and it clears; everything above drops. Up to 4 rows can clear at once.",
+      "Line score: 1 row 100, 2 rows 300, 3 rows 500, 4 rows 800, all multiplied by your level.",
+      "Soft drop (down) gives +1 per cell, hard drop (Space) gives +2 per cell.",
+      "You level up every 10 lines. The fall interval starts at 800 ms, gets 70 ms faster each level, and bottoms out at 110 ms.",
+      "The game ends when a new piece has no room to appear. Clearing 10 lines in total unlocks the achievement Filing cabinet."
+    ],
+    "tips": [
+      "Do not slam every piece down. Hard drop pays 2 points a cell, but check the landing spot first. One misplaced piece leaves holes in the whole stack.",
+      "Keep one column empty at the edge and the middle flat. A long bar dropped in for 4 rows at once scores 800, versus 400 for four single clears at level 1.",
+      "Rotating against a wall nudges the piece one or two cells sideways to make room, so you will not get stuck.",
+      "Read the Next preview and decide where the current piece goes before it lands.",
+      "At high levels, resist the urge to soft-drop in a panic. A bad drop at speed means one more hole."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. On phones a five-button pad appears at the bottom right: rotate, left, down, right and hard drop. No keyboard needed."
+      },
+      {
+        "q": "What are the controls?",
+        "a": "Left and right arrows (or A and D) move, Up, X or W rotates clockwise, Z rotates counter-clockwise, Down (or S) soft drops, and Space hard drops."
+      },
+      {
+        "q": "Where are my best score and line count saved?",
+        "a": "No account. They live in your browser's local storage on this device only. Clearing site data removes them."
+      },
+      {
+        "q": "How is it different from other falling-block games?",
+        "a": "The basics are the same: seven shapes, clear rows, level up, faster fall. This one is quieter, there is no timer on top of the fall. You play until you run out of room."
+      },
+      {
+        "q": "What do Esc and the boss-key button do?",
+        "a": "Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume. The board stays exactly as you left it."
+      }
+    ]
+  }
+}

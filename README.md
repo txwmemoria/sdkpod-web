@@ -72,3 +72,29 @@ npx wrangler deploy
   `play` uses display unit `8050100466`; `hub` is left empty because the hub already carries the in-feed card. Display slots also fade in only when filled and remove themselves otherwise.
 
   `feed` is an in-feed (fluid) unit, slot `8241672150`, shown as a card after the fourth game in the hub list. It fades in only once AdSense reports `data-ad-status="filled"`; if it comes back unfilled, or nothing happens within 8 seconds (ad blockers), the card is removed so the list has no gap.
+
+## Games pages
+
+Every live game has its own indexable page, playable on the same page with a how-to guide below it:
+
+| page | URL |
+|---|---|
+| Chinese hub | `/games/` |
+| English hub | `/en/games/` |
+| Game (zh / en) | `/games/{id}/` · `/en/games/{id}/` |
+| Aliases | `/zh/games/…` redirect to the Chinese pages (`noindex`) |
+
+These files are **generated** by `tools/build-games.mjs` (no npm dependencies, Node 18+); do not edit them by hand. Inputs:
+
+- `games/js/i18n.js`: names, taglines, how-to text, controls, tags, durations and achievement texts (`game.{id}.*`, `ach.{id}.*`) are read from the dictionaries.
+- `games/guides/{id}.json`: per-game guide content (`zh` / `en`: `metaDesc`, `intro`, `rules`, `tips`, `faq`). A missing file falls back to the i18n texts.
+- `games/catalog.json`: game order, achievement ids and the three related games per game.
+- `tools/templates/page.html`: the shared page shell (head, header, footer, script list with `?v=` versions). Bump versions there.
+
+```bash
+node tools/build-games.mjs
+```
+
+Re-run it after editing game texts in `i18n.js`, any guide, the catalog or the template, and commit the generated pages. It also rewrites the games entries in `sitemap.xml` (other entries are kept).
+
+For local preview use `python3 -m http.server` from the repo root and open `http://localhost:8000/games/`: the pages use root-absolute paths, which do not work over `file://`.

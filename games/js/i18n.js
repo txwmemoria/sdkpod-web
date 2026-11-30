@@ -321,7 +321,7 @@
       'g.sweep.lose': '被蜜蜂蛰了一下 · 翻开了 {n} / {total} 格',
 
       'game.garden.name': '菜园守卫',
-      'game.garden.tagline': '虫子们排着队来偷白菜。在小路边摆上瓢虫、稻草人、蜂箱和青蛙，把它们劝回去。四块地，闯关或无尽。',
+      'game.garden.tagline': '虫子们排着队来偷白菜。在小路边摆上瓢虫、稻草人、蜂箱和青蛙，把它们劝回去。十块地，闯关或无尽。',
       'game.garden.howto': '先挑一块地和模式：闯关守 12 波，无尽模式看你能撑多久。从下方选一样帮手，点路边的草地放下；点已放下的帮手可以升级或收回。赶走虫子得种子，向日葵也会结种子。每个帮手都有血条：有些虫子会咬、会远程吐丝射针，Boss 更凶，血打光帮手就坏掉了。点帮手可以花种子修补；每清完一波，留下的帮手回满血。准备好了再放下一波，不催你。',
       'game.garden.duration': '约 10 分钟',
       'game.garden.tags': ['策略', '塔防', '无尽'],
@@ -810,7 +810,7 @@
       'g.sweep.lose': 'Stung by a bee · dug {n} / {total}',
 
       'game.garden.name': 'Garden Guard',
-      'game.garden.tagline': 'Bugs are queuing up for your cabbages. Line the path with ladybugs, scarecrows, bees and frogs and send them home. Four fields, campaign or endless.',
+      'game.garden.tagline': 'Bugs are queuing up for your cabbages. Line the path with ladybugs, scarecrows, bees and frogs and send them home. Ten fields, campaign or endless.',
       'game.garden.howto': 'Pick a field and a mode: hold 12 waves in the campaign, or see how long you last in endless. Choose a helper below, then tap the grass beside the path to place it. Tap a placed helper to upgrade or remove it. Shooing bugs earns seeds, and sunflowers grow a few more. Every helper has a health bar. Some bugs bite, some spit or shoot from range, and bosses hit hardest; a helper that runs out of health breaks. Tap a helper to repair it for seeds. Surviving helpers heal after each wave. Call the next wave when you are ready.',
       'game.garden.duration': '~10 min',
       'game.garden.tags': ['Strategy', 'Tower defense', 'Endless'],

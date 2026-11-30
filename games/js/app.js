@@ -8,6 +8,65 @@
   var MG = w.MG;
   var store = MG.store;
 
+  /* ------------------------------------------------- 页面模式 / 网址工具 */
+
+  /* window.MG_PAGE（由独立页面设置）：{ view: 'game' | 'hub', id, lang }。缺省则保持旧外壳行为。 */
+  var PAGE = w.MG_PAGE || null;
+  var GAME_PAGE = !!(PAGE && PAGE.view === 'game' && PAGE.id);
+  var CATALOG = w.MG_CATALOG || [];
+
+  function queryLang() {
+    var m = /(^|[?&])lang=(zh|en)(&|$)/.exec(location.search);
+    return m ? m[2] : null;
+  }
+
+  function savedLang() {
+    var l = store.data.lang;
+    if (l !== 'en' && l !== 'zh') { try { l = w.localStorage.getItem('lang'); } catch (err) {} }
+    return l === 'en' ? 'en' : 'zh';
+  }
+
+  function pathLang() { return /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'zh'; }
+
+  /* 去掉某个查询参数，返回 '' 或 '?a=b' */
+  function stripParam(search, name) {
+    var parts = String(search || '').replace(/^\?/, '').split('&').filter(function (p) {
+      return p && p.split('=')[0] !== name;
+    });
+    return parts.length ? '?' + parts.join('&') : '';
+  }
+
+  function hubUrl(lang) { return lang === 'en' ? '/en/games/' : '/games/'; }
+  function gameUrl(id, lang) { return hubUrl(lang) + id + '/'; }
+
+  /* /games/x/ ↔ /en/games/x/（/zh/ 别名按中文处理） */
+  function pathForLang(path, lang) {
+    var base = path.replace(/^\/(en|zh)(?=\/)/, '');
+    return lang === 'en' ? '/en' + base : base;
+  }
+
+  function knownGame(id) {
+    return CATALOG.indexOf(id) >= 0 || !!MG.gameById(id);
+  }
+
+  /* 旧链接 #/g/{id} → 独立页面；大厅/游戏页的 ?lang= 与路径语言不一致 → 跳到对应语言页面。 */
+  function legacyRedirect() {
+    var ql = queryLang();
+    var m = /^#\/g\/([A-Za-z0-9_-]+)$/.exec(location.hash || '');
+    var target = null;
+    if (m && knownGame(m[1])) {
+      var lang = ql || (PAGE ? PAGE.lang : (pathLang() === 'en' ? 'en' : savedLang()));
+      target = gameUrl(m[1], lang === 'en' ? 'en' : 'zh') + stripParam(location.search, 'lang');
+    } else if (ql && ql !== (PAGE ? PAGE.lang : pathLang())) {
+      target = (PAGE ? pathForLang(location.pathname, ql) : hubUrl(ql)) + stripParam(location.search, 'lang');
+    }
+    if (!target) return false;
+    location.replace(target);
+    return true;
+  }
+
+  if (legacyRedirect()) return;
+
   var view = document.getElementById('view');
   var els = {
     workTime: document.getElementById('workTime'),
@@ -73,7 +132,12 @@
 
   if (els.btnLang) {
     els.btnLang.addEventListener('click', function () {
-      MG.i18n.toggle();
+      if (!PAGE) { MG.i18n.toggle(); return; }
+      var next = MG.i18n.lang === 'zh' ? 'en' : 'zh';
+      store.data.lang = next;
+      try { w.localStorage.setItem('lang', next); } catch (err) {}
+      store.save();
+      location.href = pathForLang(location.pathname, next) + stripParam(location.search, 'lang');
     });
   }
 
@@ -130,14 +194,23 @@
   }
 
   /* 假装工作时，连浏览器标签的标题和图标都换成表格 */
+  /* 游戏页的标题：「游戏名 · 摸鱼司」；其他页面沿用 app.title */
+  function pageTitle() {
+    if (GAME_PAGE) {
+      var def = MG.gameById(PAGE.id);
+      if (def) return MG.gtext(def).name + ' · ' + MG.t('app.brand');
+    }
+    return MG.t('app.title');
+  }
+
   var favicon = document.getElementById('favicon');
   var realIcon = favicon ? favicon.getAttribute('href') : '';
   function disguiseTab(on) {
     if (on) {
-      document.title = MG.fake ? MG.fake.tabTitle() : MG.t('app.title');
+      document.title = MG.fake ? MG.fake.tabTitle() : pageTitle();
       if (favicon && MG.fake) favicon.setAttribute('href', MG.fake.tabIcon());
     } else {
-      document.title = MG.t('app.title');
+      document.title = pageTitle();
       if (favicon) favicon.setAttribute('href', realIcon);
     }
   }
@@ -206,12 +279,13 @@
   }
 
   function sync() {
+    if (GAME_PAGE) return;
     var id = routeId();
     if (id && MG.gameById(id)) openGame(id);
     else renderHub();
   }
 
-  w.addEventListener('hashchange', sync);
+  w.addEventListener('hashchange', function () { if (!legacyRedirect()) sync(); });
 
   /* ---------------------------------------------------------------- 大厅 */
 
@@ -219,7 +293,14 @@
     var pool = MG.games.filter(function (g) { return g.id !== store.data.lastGame; });
     if (!pool.length) pool = MG.games;
     var pick = MG.pick(pool);
-    location.hash = '#/g/' + pick.id;
+    if (PAGE || CATALOG.length) location.href = gameUrl(pick.id, MG.i18n.lang);
+    else location.hash = '#/g/' + pick.id;
+  }
+
+  /* 返回大厅：独立页面里整页跳转，旧外壳里清掉 hash */
+  function goHub() {
+    if (PAGE) location.href = hubUrl(MG.i18n.lang);
+    else location.hash = '';
   }
 
   function renderHub() {
@@ -893,9 +974,10 @@
     var T = MG.gtext(def);
     var accent = def.accent || '#4f8a6f';
 
-    var card = document.createElement('button');
-    card.type = 'button';
+    var card = document.createElement('a');
+    card.href = gameUrl(def.id, MG.i18n.lang);
     card.className = 'gcard';
+    card.style.textDecoration = 'none';
     card.dataset.id = def.id;
     card.style.setProperty('--ga', accent);
     card.style.setProperty('--ga-soft', MG.hexToRgba(accent, 0.16));
@@ -915,7 +997,6 @@
       best > 0 ? MG.t('hub.best', { n: MG.fmtScore(best) }) : MG.t('hub.noBest')));
     card.appendChild(body);
 
-    card.addEventListener('click', function () { location.hash = '#/g/' + def.id; });
     return card;
   }
 
@@ -988,6 +1069,7 @@
 
   function startDaily(id) {
     if (!MG.gameById(id)) return;
+    if (!GAME_PAGE) { location.href = gameUrl(id, MG.i18n.lang) + '?daily=1'; return; }
     MG.setSeed(MG.dailySeed());
     dailyRun = { gameId: id };
     if (play && play.def.id === id) {
@@ -997,8 +1079,7 @@
       openGame(id);
       return;
     }
-    if (location.hash === '#/g/' + id) openGame(id);
-    else location.hash = '#/g/' + id;
+    openGame(id);
   }
 
   function evaluateAchievements(run) {
@@ -1006,7 +1087,7 @@
     function grant(id) { if (store.unlockAch(id)) unlocked.push(id); }
 
     if (store.totalPlays() >= 1) grant('first');
-    if (Object.keys(store.data.plays).length >= MG.games.length) grant('six');
+    if (Object.keys(store.data.plays).length >= (CATALOG.length || MG.games.length)) grant('six');
 
     var m = run.meta || {};
     if (run.gameId === 'memory' && m.moves && m.moves <= 20) grant('memory20');
@@ -1105,7 +1186,7 @@
     back.className = 'icon-btn';
     back.textContent = '←';
     back.title = MG.t('play.back');
-    back.addEventListener('click', function () { location.hash = ''; });
+    back.addEventListener('click', goHub);
 
     var title = MG.h('div', 'play-title');
     title.appendChild(artBox('card-icon', MG.art.gameIcon(def), def.icon));
@@ -1319,7 +1400,7 @@
 
     var actions = MG.h('div', 'actions');
     actions.appendChild(button(MG.t('panel.start'), 'primary', startGame));
-    actions.appendChild(button(MG.t('panel.back'), '', function () { location.hash = ''; }));
+    actions.appendChild(button(MG.t('panel.back'), '', goHub));
     panel.appendChild(actions);
 
     showOverlay(panel, 'start');
@@ -1383,7 +1464,7 @@
 
     var actions = MG.h('div', 'actions');
     actions.appendChild(button(MG.t('panel.resume'), 'primary', resumeGame));
-    actions.appendChild(button(MG.t('panel.back'), '', function () { location.hash = ''; }));
+    actions.appendChild(button(MG.t('panel.back'), '', goHub));
     panel.appendChild(actions);
 
     showOverlay(panel, 'paused');
@@ -1411,7 +1492,7 @@
 
     var actions = MG.h('div', 'actions');
     actions.appendChild(button(MG.t('panel.again'), 'primary', restartGame));
-    actions.appendChild(button(MG.t('panel.back'), '', function () { location.hash = ''; }));
+    actions.appendChild(button(MG.t('panel.back'), '', goHub));
     panel.appendChild(actions);
 
     showOverlay(panel, 'over');
@@ -1578,7 +1659,7 @@
   });
 
   document.addEventListener('visibilitychange', function () {
-    if (!fakeOn) document.title = document.hidden ? MG.t('app.awayTitle') : MG.t('app.title');
+    if (!fakeOn) document.title = document.hidden ? MG.t('app.awayTitle') : pageTitle();
     if (document.hidden && play && play.state === 'running') pauseGame();
   });
 
@@ -1590,7 +1671,13 @@
 
   /* 语言初始化：先静默设置，再挂切换回调（避免首屏重复渲染） */
   var LANG_OVERRIDE = /(^|[?&])lang=(zh|en)(&|$)/.exec(location.search);
-  MG.i18n.set(LANG_OVERRIDE ? LANG_OVERRIDE[2] : (store.data.lang === 'en' ? 'en' : 'zh'), true);
+  if (PAGE) {
+    /* 独立页面：网址决定语言，同时记住它 */
+    MG.i18n.set(PAGE.lang === 'en' ? 'en' : 'zh');
+  } else {
+    MG.i18n.set(LANG_OVERRIDE ? LANG_OVERRIDE[2] : (store.data.lang === 'en' ? 'en' : 'zh'), true);
+  }
+  document.title = pageTitle();
   applyLangButton();
 
   MG.i18n.onChange = function () {
@@ -1607,9 +1694,10 @@
       else if (play.overlayKind === 'paused') showPaused();
       else if (play.overlayKind === 'rules') { play.overlayKind = null; showRules(); }
       else if (play.overlayKind === 'over' && play.lastResult) showOver(play.lastResult, true);
-    } else {
+    } else if (!GAME_PAGE) {
       renderHub();
     }
+    document.title = fakeOn && MG.fake ? MG.fake.tabTitle() : pageTitle();
   };
 
   /* ?fps=1：右上角挂一个帧率探针，方便验收性能 */
@@ -1656,7 +1744,17 @@
   }
   applySound();
   refreshWorkTime();
-  sync();
+  if (GAME_PAGE) {
+    if (MG.gameById(PAGE.id)) {
+      if (/(^|[?&])daily=1(&|$)/.test(location.search)) {
+        dailyRun = { gameId: PAGE.id };
+        MG.setSeed(MG.dailySeed());
+      }
+      openGame(PAGE.id);
+    }
+  } else {
+    sync();
+  }
   if (FAKE_FIRST) toggleFake(true);
   if (/(^|[?&])fps=1(&|$)/.test(location.search)) initFps();
 

@@ -3,23 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="摸鱼司 · SDK Pods 的护眼小游戏合集：慢节奏、不晃眼，纯浏览器运行。">
+<meta name="description" content="摸鱼司是 SDK Pods 的护眼小游戏合集：菜园守卫、数独、扫雷、俄罗斯方块、贪吃蛇等 11 款慢节奏小游戏，颜色柔和不晃眼，纯浏览器运行、无需安装。">
 <meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
-<link rel="icon" id="favicon" href="../assets/img/mark.svg" type="image/svg+xml">
-<title>摸鱼司 · 内部效率平台</title>
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
 <script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=27">
+<title>摸鱼司 · 护眼小游戏合集 · SDK Pods</title>
+<link rel="canonical" href="https://sdkpod.com/games/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/">
+<meta property="og:title" content="摸鱼司 · 护眼小游戏合集 · SDK Pods">
+<meta property="og:description" content="摸鱼司是 SDK Pods 的护眼小游戏合集：菜园守卫、数独、扫雷、俄罗斯方块、贪吃蛇等 11 款慢节奏小游戏，颜色柔和不晃眼，纯浏览器运行、无需安装。">
+<meta property="og:url" content="https://sdkpod.com/games/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/games/css/style.css?v=28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/","inLanguage":"zh-CN","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://sdkpod.com/games/garden/","name":"菜园守卫"},{"@type":"ListItem","position":2,"url":"https://sdkpod.com/games/sudoku/","name":"午后数独"},{"@type":"ListItem","position":3,"url":"https://sdkpod.com/games/sweep/","name":"菜园扫雷"},{"@type":"ListItem","position":4,"url":"https://sdkpod.com/games/lights/","name":"关灯下班"},{"@type":"ListItem","position":5,"url":"https://sdkpod.com/games/cups/","name":"茶水间收杯子"},{"@type":"ListItem","position":6,"url":"https://sdkpod.com/games/slide/","name":"整理文件柜"},{"@type":"ListItem","position":7,"url":"https://sdkpod.com/games/memory/","name":"工位配对"},{"@type":"ListItem","position":8,"url":"https://sdkpod.com/games/receipt/","name":"报销单消消乐"},{"@type":"ListItem","position":9,"url":"https://sdkpod.com/games/golf/","name":"午休一杆进洞"},{"@type":"ListItem","position":10,"url":"https://sdkpod.com/games/tetris/","name":"工位叠方块"},{"@type":"ListItem","position":11,"url":"https://sdkpod.com/games/snake/","name":"工位贪吃蛇"}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
 </head>
 <body>
 
-<div class="sdk-strip"><a href="../">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
 
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="./" aria-label="摸鱼司" data-i18n-aria="app.brand">
+    <a class="brand" href="/games/" aria-label="摸鱼司" data-i18n-aria="app.brand">
       <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">摸</span>
       <span data-i18n="app.brand">摸鱼司</span>
     </a>
@@ -44,18 +58,37 @@
       <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
       <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
       <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
-      <a class="home-link" id="homeLink" href="../" data-i18n-title="app.home">
-        <img src="../assets/img/mark.svg" width="18" height="18" alt="">
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
         <span>SDK Pods</span>
       </a>
     </div>
   </header>
 
-  <main class="view" id="view"></main>
+  <main class="view" id="view">
+  <section class="shelf shelf-static">
+    <h1 class="hub-h1">摸鱼司 · 护眼小游戏</h1>
+    <p class="hub-lede">11 款慢节奏、不晃眼的小游戏，打开就能玩。有人走过来，按 Esc。</p>
+    <div class="shelf-head"><h2>全部小游戏</h2></div>
+    <div class="shelf-grid">
+      <a class="gcard" href="/games/garden/"><div class="gcard-body"><div class="gcard-title"><h3>菜园守卫</h3><span class="gcard-time">约 10 分钟</span></div><p>虫子们排着队来偷白菜。在小路边摆上瓢虫、稻草人、蜂箱和青蛙，把它们劝回去。十块地，闯关或无尽。</p></div></a>
+      <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+      <a class="gcard" href="/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>菜园扫雷</h3><span class="gcard-time">约 3 分钟</span></div><p>菜地里藏着几窝蜜蜂。看数字，翻开安全的土，给蜂窝插上小旗。</p></div></a>
+      <a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
+      <a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
+      <a class="gcard" href="/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>整理文件柜</h3><span class="gcard-time">约 2 分钟</span></div><p>文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序。</p></div></a>
+      <a class="gcard" href="/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>工位配对</h3><span class="gcard-time">约 1 分钟</span></div><p>菜园里收来的小东西，翻两张，凑一对。</p></div></a>
+      <a class="gcard" href="/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>报销单消消乐</h3><span class="gcard-time">60 秒</span></div><p>把发票排成三个一排，是打工人最后的体面。</p></div></a>
+      <a class="gcard" href="/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>午休一杆进洞</h3><span class="gcard-time">约 1 分钟</span></div><p>午休半小时，三洞高尔夫，球道是你的工位。</p></div></a>
+      <a class="gcard" href="/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>工位叠方块</h3><span class="gcard-time">无尽</span></div><p>文件柜和显示器从天花板掉下来，横着码满一行就能下班。</p></div></a>
+      <a class="gcard" href="/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>工位贪吃蛇</h3><span class="gcard-time">无尽</span></div><p>在菜地里慢慢游，吃苹果、胡萝卜和草莓，顺便喝口茶。</p></div></a>
+    </div>
+  </section>
+</main>
 
   <footer class="foot">
-    <a href="../" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
-    <span class="foot-privacy">· <a href="../privacy/" data-i18n="app.privacy">隐私说明</a></span>
+    <a href="/" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
+    <span class="foot-privacy">· <a href="/zh/privacy/" data-i18n="app.privacy">隐私说明</a></span>
     <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">音乐 Musopen · 公共领域</a></span>
     <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">天气 Open-Meteo</a></span>
   </footer>
@@ -68,24 +101,26 @@
 
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
-<script src="js/core.js?v=26"></script>
-<script src="js/i18n.js?v=27"></script>
-<script src="js/art.js?v=26"></script>
-<script src="js/weather.js?v=26"></script>
-<script src="js/music.js?v=26"></script>
-<script src="js/ads.js?v=27"></script>
-<script src="js/fake.js?v=26"></script>
-<script src="js/games/memory.js?v=26"></script>
-<script src="js/games/lights.js?v=26"></script>
-<script src="js/games/cups.js?v=26"></script>
-<script src="js/games/slide.js?v=26"></script>
-<script src="js/games/sudoku.js?v=26"></script>
-<script src="js/games/sweep.js?v=26"></script>
-<script src="js/games/garden.js?v=26"></script>
-<script src="js/games/receipt.js?v=26"></script>
-<script src="js/games/golf.js?v=26"></script>
-<script src="js/games/tetris.js?v=26"></script>
-<script src="js/games/snake.js?v=26"></script>
-<script src="js/app.js?v=26"></script>
+<script>window.MG_PAGE = { view: 'hub', id: null, lang: 'zh' };</script>
+<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=26"></script>
+<script src="/games/js/i18n.js?v=28"></script>
+<script src="/games/js/art.js?v=26"></script>
+<script src="/games/js/weather.js?v=26"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/memory.js?v=26"></script>
+<script src="/games/js/games/lights.js?v=26"></script>
+<script src="/games/js/games/cups.js?v=26"></script>
+<script src="/games/js/games/slide.js?v=26"></script>
+<script src="/games/js/games/sudoku.js?v=26"></script>
+<script src="/games/js/games/sweep.js?v=26"></script>
+<script src="/games/js/games/garden.js?v=26"></script>
+<script src="/games/js/games/receipt.js?v=26"></script>
+<script src="/games/js/games/golf.js?v=26"></script>
+<script src="/games/js/games/tetris.js?v=26"></script>
+<script src="/games/js/games/snake.js?v=26"></script>
+<script src="/games/js/app.js?v=28"></script>
 </body>
 </html>

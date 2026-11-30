@@ -1,0 +1,94 @@
+{
+  "zh": {
+    "metaDesc": "《整理文件柜》是一款免费的网页滑块拼图游戏：3×3 的文件柜空出一格，把 1 到 8 号文件夹滑回顺序，支持鼠标、触屏和方向键。一局约两分钟，无需下载，浏览器里直接玩，界面柔和不刺眼。",
+    "intro": [
+      "文件柜被人翻乱了，八个文件夹挤在九个格子里，空着一格。你每次只能把挨着空格的文件夹推进去，直到 1 到 8 回到原位。",
+      "就是人们熟悉的数字华容道，换了个办公室的说法。一局大约两分钟，规则一看就懂，真要排得漂亮得稍微动动脑子。"
+    ],
+    "rules": [
+      "柜子是 3×3，8 个编号 1 到 8 的文件夹，空一格。",
+      "点挨着空格的文件夹，它会滑进空格。也可以用方向键，不挨着空格的文件夹点了没反应。",
+      "按从左到右、从上到下的顺序排成 1 到 8，最后一格留空，这一局就完成了。",
+      "得分 = 1300，每滑一步扣 7 分，每过一秒扣 3 分，最低保底 100 分。已经归位的文件夹会亮起来，顶部也会显示归位个数。",
+      "40 步以内完成，会解锁成就「归档专家」。"
+    ],
+    "tips": [
+      "先把最上面一行排好，再处理剩下的两行。排好的那一行尽量别再动它。",
+      "方向键的方向是文件夹移动的方向。按 ← 是空格右边那个文件夹往左滑，不是空格往左。",
+      "每一步都想一想：这样会不会把刚归位的文件夹顶走？",
+      "想拿 40 步以内的成就，少走来回路。刚滑过去又滑回来，几乎一定是浪费。"
+    ],
+    "faq": [
+      {
+        "q": "手机上能玩吗？",
+        "a": "能，所有操作都可以用触屏完成，不用键盘。"
+      },
+      {
+        "q": "每局一定能排好吗？",
+        "a": "一定能。开局是从排好的状态随机滑几十步得来的，所以必然能还原。"
+      },
+      {
+        "q": "方向键怎么用？",
+        "a": "按哪个方向，空格对面的文件夹就朝那个方向滑进空格。例如按 ←，空格右边的文件夹会向左滑。如果那个方向没有文件夹，什么也不会发生。"
+      },
+      {
+        "q": "与经典的数字华容道有什么不同？",
+        "a": "规则一样，只是做成了 3×3、8 块的小号版本，再加上步数和用时的计分。"
+      },
+      {
+        "q": "进度和最好成绩存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      },
+      {
+        "q": "老板路过怎么办？",
+        "a": "按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Filing Shuffle is a free sliding puzzle in your browser: a 3×3 filing cabinet with one gap, slide folders 1 to 8 back into order. No download, easy on the eyes.",
+    "intro": [
+      "Someone rummaged through the cabinet. Eight folders are crowded into nine slots, with one gap, and you can only slide a folder that touches the gap. Keep going until 1 to 8 are back where they belong.",
+      "It is the familiar number sliding puzzle in office dress. A round takes about two minutes. The rules take five seconds to read; doing it neatly takes a little more thought."
+    ],
+    "rules": [
+      "The cabinet is 3×3 with eight folders numbered 1 to 8 and one empty slot.",
+      "Tap a folder next to the gap and it slides in. Arrow keys work too. A folder that does not touch the gap will not move.",
+      "The round ends when 1 to 8 sit in order, left to right and top to bottom, with the gap in the last slot.",
+      "Score starts at 1300, minus 7 per move and 3 per second, with a floor of 100. Folders in the right place light up, and the top bar counts them.",
+      "Finish in 40 moves or fewer to unlock the achievement Archivist."
+    ],
+    "tips": [
+      "Solve the top row first, then deal with the remaining two rows. Once a row is right, try not to disturb it.",
+      "Arrow keys move the folder, not the gap. Pressing the left arrow slides the folder to the right of the gap leftwards.",
+      "Before each slide, ask whether it will knock out a folder you just placed.",
+      "For the 40-move achievement, avoid back-and-forth. Sliding a folder out and straight back is almost always wasted."
+    ],
+    "faq": [
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Everything can be done by touch, no keyboard needed."
+      },
+      {
+        "q": "Can every board be solved?",
+        "a": "Yes. Each board is made by sliding folders around from the solved state for dozens of moves, so it can always be undone."
+      },
+      {
+        "q": "How do the arrow keys work?",
+        "a": "The folder on the opposite side of the gap slides into it in the direction you press. Press left and the folder to the right of the gap moves left. If there is no folder there, nothing happens."
+      },
+      {
+        "q": "How is this different from the classic sliding puzzle?",
+        "a": "Same idea in the small 3×3, eight-tile size, with moves and time feeding into a score."
+      },
+      {
+        "q": "Where is my progress saved?",
+        "a": "In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."
+      },
+      {
+        "q": "What if the boss walks by?",
+        "a": "Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."
+      }
+    ]
+  }
+}

@@ -11,8 +11,8 @@
       "在场地上按住，把指针拖到球的后方，松手击球。球朝指针的反方向飞，力度取决于指针离球多远，约 240 单位后不再增加。",
       "球撞到场地边缘或隔断会反弹，边缘反弹会损失一些速度，球会逐渐减速直到停下。球还在滚的时候不能再次击球。",
       "球靠近洞口、并且速度够慢才算进洞。太快的球会直接滚过洞口。",
-      "每洞的标准杆是 2 杆，进洞后自动进入下一洞，没有杆数上限，进不了就一直打。",
-      "三洞全部进洞后结算，得分 = 1500 − 总杆数 × 120 − 用时（秒）× 3，最低 0 分。三洞总杆数 ≤ 5 可解锁成就「午休选手」。"
+      "画面左上角每一洞都写着「标准杆 2」。这只是显示：它不是杆数上限，也不会拿来和你的杆数做比较。球进洞才进入下一洞，进不了就一直打。",
+      "三洞全部进洞后结算。得分 = 1500 − 三洞总杆数 × 120 − 用时（秒）× 3，最低 0 分。标准杆不参与这个公式：打得比 2 杆少不会加分，打得比 2 杆多也不会因此额外扣分，多打的杆只是让总杆数变大。三洞总杆数 ≤ 5 可解锁成就「午休选手」。"
     ],
     "tips": [
       "别拖满。进洞需要球在洞口附近速度足够慢，力度大了反而容易滚过去。先轻拖，找手感。",
@@ -41,6 +41,10 @@
       {
         "q": "和真的高尔夫有什么区别？",
         "a": "完全没有风、坡度和球杆选择。只有一个球、一个洞、几块隔断，以及你拖动的那一下。"
+      },
+      {
+        "q": "标准杆 2 会影响得分吗？",
+        "a": "不会。每一洞左上角都写着标准杆 2，只是一个标签。打了 1 杆还是 6 杆，分数都只按三洞的总杆数和用时计算，不会因为低于或超过标准杆再加分或扣分。洞也没有杆数上限，球进洞才进入下一洞。"
       }
     ]
   },
@@ -56,8 +60,8 @@
       "Press on the course and drag the pointer to the far side of the ball, then release. The ball flies away from the pointer. Power grows with the distance from the ball and stops growing at about 240 units.",
       "The ball bounces off the edges and off the dividers. Edge bounces lose some speed, and the ball slows and stops by itself. You cannot hit again while it is still rolling.",
       "The ball drops in only when it is close to the cup and slow enough. A fast ball just rolls over the hole.",
-      "Each hole is par 2 on screen, but there is no stroke limit. You keep hitting until it goes in, then the next hole starts.",
-      "After the third hole, score = 1500 − total strokes × 120 − seconds × 3, with a floor of 0. Finish in 5 strokes or fewer total to unlock the achievement Lunch athlete."
+      "Every hole prints “par 2” in the corner. That number is a label only: it is not a stroke limit, and your strokes are not compared with it. The hole ends when the ball drops in. Until then you keep hitting.",
+      "After the third hole, score = 1500 − total strokes × 120 − seconds × 3, with a floor of 0. Par is not part of that sum. Finishing a hole under 2 does not add points, and going over 2 does not subtract anything extra — an extra stroke only increases the total the formula already uses. Finish in 5 strokes or fewer across all three holes to unlock the achievement Lunch athlete."
     ],
     "tips": [
       "Do not always drag to the max. The ball has to be slow near the cup, and a hard hit overshoots. Start with soft pulls to find the feel.",
@@ -86,6 +90,10 @@
       {
         "q": "How is this different from real golf?",
         "a": "No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it."
+      },
+      {
+        "q": "Does the par 2 on screen change the score?",
+        "a": "No. Every hole shows par 2 in the corner, and it is only a label. One stroke or six, the score uses the total strokes across all three holes and the time taken. Nothing is added for beating par, and nothing extra is taken off for missing it. There is no stroke limit either: the next hole starts only when the ball drops in."
       }
     ]
   }

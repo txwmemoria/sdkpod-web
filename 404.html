@@ -60,7 +60,19 @@
     <nav>
       <a class="btn solid" href="/zh/">中文首页</a>
       <a class="btn" href="/en/" lang="en">English</a>
+      <a class="btn" href="/games/">摸鱼司</a>
+      <a class="btn" href="/en/games/" lang="en">Slack Inc.</a>
     </nav>
+    <script>
+      (function () {
+        if (location.pathname.indexOf('/games') === -1) return;
+        var h = document.querySelector('h1');
+        var msgs = document.querySelectorAll('p.msg');
+        if (h) h.textContent = '没有这个小游戏';
+        if (msgs[0]) msgs[0].textContent = '摸鱼司里没有这个地址。回大厅挑一局吧。';
+        if (msgs[1]) msgs[1].textContent = 'That game is not in the collection.';
+      })();
+    </script>
   </main>
 </body>
 </html>

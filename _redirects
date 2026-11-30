@@ -1,0 +1,15 @@
+# Chinese games aliases → canonical URLs.
+# Cloudflare Workers static assets apply these before the file is served, so a
+# request for /zh/games/… is a real 301 even though zh/games/**/index.html exists.
+# GitHub Pages ignores this file. Those HTML pages stay as the noindex fallback
+# (meta refresh + location.replace, which also keeps ?query and #hash).
+# Static rules first. Both slash forms are listed because html_handling may
+# add a trailing slash before or after this file runs.
+
+/zh/games/index.html   /games/        301
+/zh/games              /games/        301
+/zh/games/             /games/        301
+
+/zh/games/:id/index.html   /games/:id/   301
+/zh/games/:id              /games/:id/   301
+/zh/games/:id/             /games/:id/   301

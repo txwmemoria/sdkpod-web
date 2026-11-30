@@ -56,7 +56,7 @@ With the GitHub repo connected under Workers & Pages, every push to `main` redep
 npx wrangler deploy
 ```
 
-`_headers` sets a few response headers there; GitHub Pages ignores it. `_redirects` is the same kind of file: Workers turn the `/zh/games/…` lines into real 301s, and GitHub Pages ignores it.
+`_headers` sets a few response headers there; GitHub Pages ignores it.
 
 ## Games: music and ads
 
@@ -82,7 +82,7 @@ Every live game has its own indexable page, playable on the same page with a how
 | Chinese hub | `/games/` |
 | English hub | `/en/games/` |
 | Game (zh / en) | `/games/{id}/` · `/en/games/{id}/` |
-| Aliases | `/zh/games/…` → `/games/…`. On Cloudflare this is a 301 from `_redirects` (it wins over the HTML file). The `zh/games/**/index.html` pages stay as a noindex fallback for GitHub Pages, which cannot send a 301 from the repo. |
+| Aliases | `/zh/games/…` are noindex pages with a canonical link to `/games/…`, plus a meta refresh and `location.replace`. GitHub Pages serves those pages; there is no server 301. |
 | Unknown id | `/games/#/g/{nope}` keeps the hub and shows a note. A game page whose id is not registered fills `#view` with a link back. `/games/{unknown}/` is a normal 404 (`404.html` offers the games hub; Workers use `not_found_handling = "404-page"`). |
 | Share image | `games/og/{zh,en}/{id}.png`, 1200×630, one per game and per hub. Wired into `og:image` and `twitter:image`. |
 

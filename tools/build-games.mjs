@@ -2,6 +2,7 @@
 // Static page generator for the 摸鱼司 / Slack Inc. games pages.
 // Run from the repo root:  node tools/build-games.mjs
 // Re-run after editing game texts in games/js/i18n.js, games/guides/*.json or games/catalog.json.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -9,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sdkpod.com';
-const OG_IMAGE = SITE + '/assets/img/og.png';
 const rel = (...p) => path.join(ROOT, ...p);
+const ogImage = (lang, id) => `${SITE}/games/og/${lang}/${id || 'hub'}.png`;
 const read = (f) => fs.readFileSync(f, 'utf8');
 const exists = (f) => fs.existsSync(f);
 
@@ -111,7 +112,7 @@ function headMeta(desc) {
   return `<meta name="description" content="${esc(desc)}">`;
 }
 
-function headSeo({ lang, title, desc, canonical, zhUrl, enUrl }) {
+function headSeo({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt }) {
   return [
     `<title>${esc(title)}</title>`,
     `<link rel="canonical" href="${canonical}">`,
@@ -122,15 +123,20 @@ function headSeo({ lang, title, desc, canonical, zhUrl, enUrl }) {
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${canonical}">`,
     `<meta property="og:type" content="website">`,
-    `<meta property="og:image" content="${OG_IMAGE}">`,
+    `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${esc(imageAlt)}">`,
     `<meta property="og:locale" content="${lang === 'zh' ? 'zh_CN' : 'en_US'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:image" content="${image}">`,
+    `<meta name="twitter:image:alt" content="${esc(imageAlt)}">`,
+    `<meta name="twitter:image:width" content="1200">`,
+    `<meta name="twitter:image:height" content="630">`,
   ].join('\n');
 }
 
-function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, jsonld, main, globals, gameId }) {
+function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt, jsonld, main, globals, gameId }) {
   const l = L[lang];
   let out = page;
   // game scripts: hubs load all, game pages only their own
@@ -148,7 +154,7 @@ function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, jsonld, main, 
     .replace('{{HTML_LANG}}', l.html)
     .replace('{{LANG}}', lang)
     .replace('{{HEAD_META}}', headMeta(desc))
-    .replace('{{HEAD_SEO}}', headSeo({ lang, title, desc, canonical, zhUrl, enUrl }))
+    .replace('{{HEAD_SEO}}', headSeo({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt }))
     .replace('{{JSONLD}}', jsonld.map(jsonLd).join('\n'))
     .replace('{{STRIP}}', strip)
     .replace('{{HUB_URL}}', l.hub)
@@ -206,9 +212,11 @@ function buildHub(lang) {
       })),
     },
   ];
+  const image = ogImage(lang, 'hub');
   return renderPage({
     lang, title: t.title, desc: t.desc, canonical,
     zhUrl: SITE + L.zh.hub, enUrl: SITE + L.en.hub,
+    image, imageAlt: t.h1,
     jsonld, main, globals: globalsFor(lang, 'hub', null),
   });
 }
@@ -238,6 +246,7 @@ function buildGame(id, lang) {
   const gd = g.guide;
   const entry = byId[id];
   const canonical = SITE + l.game(id);
+  const image = ogImage(lang, id);
   const title = g.name + s.titleSuffix;
   const desc = gameDesc(g, lang);
   const sep = lang === 'zh' ? '，' : ', ';
@@ -304,7 +313,7 @@ function buildGame(id, lang) {
       name: g.name,
       description: desc,
       url: canonical,
-      image: OG_IMAGE,
+      image,
       inLanguage: l.html,
       gamePlatform: 'Web browser',
       applicationCategory: 'Game',
@@ -336,6 +345,7 @@ function buildGame(id, lang) {
   return renderPage({
     lang, title, desc, canonical,
     zhUrl: SITE + L.zh.game(id), enUrl: SITE + L.en.game(id),
+    image, imageAlt: g.name + ' · ' + s.brand,
     jsonld, main, globals: globalsFor(lang, 'game', id), gameId: id,
   });
 }
@@ -359,7 +369,10 @@ function redirectPage(target) {
 `;
 }
 
-// ---------- build ----------
+// ---------- share images, then pages ----------
+const ogBuild = spawnSync(process.execPath, [rel('tools/build-og.mjs')], { stdio: 'inherit' });
+if (ogBuild.status !== 0) process.exit(ogBuild.status || 1);
+
 write('games/index.html', buildHub('zh'));
 write('en/games/index.html', buildHub('en'));
 write('zh/games/index.html', redirectPage('/games/'));
@@ -396,3 +409,33 @@ const smCount = (sm.match(/<loc>/g) || []).length;
 console.log(`pages written: ${written.length} (${IDS.length} games x zh/en + 2 hubs + ${IDS.length + 1} redirects)`);
 console.log(`guides found: ${IDS.filter((id) => exists(rel(`games/guides/${id}.json`))).length}/${IDS.length}`);
 console.log(`sitemap.xml: ${smCount} URLs`);
+
+// Share-image meta: each live page names its own 1200×630 image, zh and en differ, nothing falls back to the site OG.
+const ogOf = (html) => {
+  const m = html.match(/<meta property="og:image" content="([^"]+)">/);
+  const tw = html.match(/<meta name="twitter:image" content="([^"]+)">/);
+  const w = html.match(/<meta property="og:image:width" content="(\d+)">/);
+  const h = html.match(/<meta property="og:image:height" content="(\d+)">/);
+  const twW = html.match(/<meta name="twitter:image:width" content="(\d+)">/);
+  const twH = html.match(/<meta name="twitter:image:height" content="(\d+)">/);
+  if (!m || !tw || m[1] !== tw[1]) throw new Error('og:image and twitter:image must match');
+  if (!w || !h || w[1] !== '1200' || h[1] !== '630') throw new Error('og image size must be 1200x630');
+  if (!twW || !twH || twW[1] !== '1200' || twH[1] !== '630') throw new Error('twitter image size must be 1200x630');
+  return m[1];
+};
+const seen = new Map();
+for (const lang of ['zh', 'en']) {
+  const pages = [['hub', lang === 'zh' ? 'games/index.html' : 'en/games/index.html']].concat(
+    IDS.map((id) => [id, lang === 'zh' ? `games/${id}/index.html` : `en/games/${id}/index.html`])
+  );
+  for (const [id, file] of pages) {
+    const url = ogOf(read(rel(file)));
+    const expect = ogImage(lang, id);
+    if (url !== expect) throw new Error(`${file} og:image is ${url}, expected ${expect}`);
+    const png = rel('games/og', lang, `${id}.png`);
+    if (!exists(png)) throw new Error('missing share image ' + png);
+    if (seen.has(url)) throw new Error('duplicate og:image ' + url);
+    seen.set(url, file);
+  }
+}
+console.log(`og images checked: ${seen.size} unique`);

@@ -1720,6 +1720,43 @@ a.gcard { color: inherit; text-decoration: none; }
 .related .gcard { animation: none; }
 
 /* 大厅的静态书架（无 JS 或 JS 加载前） */
+/* 未知游戏：大厅上的提示，或游戏页里 #view 的兜底 */
+.missing-note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.missing-note strong { color: var(--ink); font-weight: 650; }
+.missing-note a { color: var(--accent-2); font-weight: 650; }
+.missing {
+  max-width: 28rem;
+  margin: 36px auto;
+  padding: 32px 26px 28px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.missing-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.missing h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-weight: 600;
+}
+.missing p { margin: 10px 0 0; color: var(--ink-2); line-height: 1.7; }
+.missing .btn { margin-top: 18px; text-decoration: none; }
+
 .shelf-static { margin-top: 18px; }
 .shelf-static .hub-h1 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); font-weight: 600; line-height: 1.25; }
 .shelf-static .hub-lede { margin: 6px 0 4px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }

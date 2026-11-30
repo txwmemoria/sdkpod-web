@@ -7,7 +7,8 @@
       "适合午休前后凑个整分钟，或者在等一份永远不来的审批时用。熟了以后可以去追「报销达人」。"
     ],
     "rules": [
-      "棋盘 7×7，共 6 种票据。一局固定 60 秒，时间到结束，开始后才计时，暂停时不走。",
+      "棋盘 7×7，共 6 种票据。一局 60 秒，从按下开始算起。暂停的时间会补回去，不计入这 60 秒。",
+      "走到 60 秒就立刻结束，不会等票据落完，也没有加时。已经加进分数的消除都保留。正在连锁时，还没结算的下一层不再加分；刚交换、还没判定成不成立的那一步也不计分。",
       "点一张票选中，再点上下左右相邻的一张，两张交换。交换后如果能连成横向或纵向 3 个以上同款，就消除；连不成就自动换回去，只是白花了一点时间。",
       "票据消除后，上方的票落下来，空位由新票补满。新落下来的票如果又连成线，会自动继续消除，这就是连锁。",
       "每消除一张得 40 × 连锁层数 分。第一层每张 40，第二层每张 80，第三层每张 120，依此类推。一次交换里连锁越深，分数涨得越快。",
@@ -26,8 +27,8 @@
         "a": "能。选票和交换都是点击，触屏直接点就行，棋盘会按屏幕大小自动缩放。"
       },
       {
-        "q": "一局多长？可以延长吗？",
-        "a": "固定 60 秒，不能延长，也没有加时道具。想拿高分就只能在这 60 秒里多连锁。"
+        "q": "一局多长？时间到了，正在连的消还算吗？",
+        "a": "固定 60 秒，从按下开始算起，暂停不计时，不能延长，也没有加时道具。满 60 秒立刻停，不等票据落稳。这一下已经消除并加进分数的，分数留下；连锁如果还有下一层没结算，那一层直接取消，不算分。刚点下去、还没判定的交换也不计分。"
       },
       {
         "q": "我的最好成绩存在哪？",
@@ -51,7 +52,8 @@
       "Good for a spare minute around lunch, or while you wait on an approval that is never coming. Once you are comfortable, go for the Expense pro achievement."
     ],
     "rules": [
-      "The board is 7×7 with 6 kinds of receipt. A round lasts 60 seconds. The clock starts when you press start and stops while paused.",
+      "The board is 7×7 with 6 kinds of receipt. A round is 60 seconds from the moment you press start. Time spent paused is added back, so it does not count toward the 60.",
+      "At 60 seconds the round stops immediately. It does not wait for receipts to finish falling, and there is no extra time. Clears that have already been added to the score stay. If a chain still has a later step that has not been scored, that step is dropped. A swap that has not been judged yet does not score either.",
       "Click a receipt to select it, then click an adjacent one (up, down, left or right) to swap. If the swap makes a horizontal or vertical line of 3 or more of a kind, they clear. If it does not, the swap undoes itself.",
       "After a clear, the receipts above fall and new ones fill the gaps. If the fall makes another line, it clears by itself. That is a chain.",
       "Each cleared receipt scores 40 × the chain level: 40 each on the first level, 80 on the second, 120 on the third, and so on.",
@@ -70,8 +72,8 @@
         "a": "Yes. Selecting and swapping are plain taps, and the board scales to your screen."
       },
       {
-        "q": "How long is a round? Can I get more time?",
-        "a": "Fixed at 60 seconds, no bonus time, no power-ups. The only way to a higher score is better chains."
+        "q": "How long is a round? If time runs out mid-chain, does the rest count?",
+        "a": "Fixed at 60 seconds from the moment you press start. Pausing does not use up the clock. There is no bonus time and no power-up. When the 60 seconds are up, play stops at once, even if receipts are still falling. Points already added stay. The next step of a chain that has not been scored yet is cancelled, and a swap that has not been judged yet does not score."
       },
       {
         "q": "Where is my best score saved?",

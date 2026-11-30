@@ -278,14 +278,57 @@
     return m ? m[1] : null;
   }
 
+  /* #/g/{unknown}：大厅上说明一声并仍列出游戏；游戏页上不打断当前这一局，只提示。 */
+  function strayHash() {
+    var m = /^#\/g\/([A-Za-z0-9_-]+)$/.exec(location.hash || '');
+    if (!m || knownGame(m[1])) return null;
+    return m[1];
+  }
+
+  function renderMissing(id) {
+    if (!view) return;
+    view.textContent = '';
+    var box = MG.h('section', 'missing');
+    box.appendChild(MG.h('p', 'missing-kicker', MG.t('app.brand')));
+    box.appendChild(MG.h('h1', null, MG.t('play.missingTitle')));
+    box.appendChild(MG.h('p', null, MG.t('play.missing', { id: id })));
+    var a = document.createElement('a');
+    a.className = 'btn primary';
+    a.href = hubUrl(MG.i18n.lang);
+    a.textContent = MG.t('play.missingBack');
+    box.appendChild(a);
+    view.appendChild(box);
+  }
+
+  function renderUnknownNote(id) {
+    var note = MG.h('p', 'missing-note');
+    note.appendChild(MG.h('strong', null, MG.t('play.missingTitle')));
+    note.appendChild(document.createTextNode(' ' + MG.t('play.missing', { id: id })));
+    var a = document.createElement('a');
+    a.href = hubUrl(MG.i18n.lang);
+    a.textContent = MG.t('play.missingBack');
+    note.appendChild(document.createTextNode(' '));
+    note.appendChild(a);
+    view.insertBefore(note, view.firstChild);
+  }
+
   function sync() {
     if (GAME_PAGE) return;
     var id = routeId();
-    if (id && MG.gameById(id)) openGame(id);
-    else renderHub();
+    if (id && MG.gameById(id)) { openGame(id); return; }
+    renderHub();
+    if (id) renderUnknownNote(id);
   }
 
-  w.addEventListener('hashchange', function () { if (!legacyRedirect()) sync(); });
+  w.addEventListener('hashchange', function () {
+    if (legacyRedirect()) return;
+    var bad = strayHash();
+    if (GAME_PAGE) {
+      if (bad) MG.toast(MG.t('play.missing', { id: bad }), 3600);
+      return;
+    }
+    sync();
+  });
 
   /* ---------------------------------------------------------------- 大厅 */
 
@@ -1123,7 +1166,11 @@
     teardownPlay();
 
     var def = MG.gameById(id);
-    if (!def) { renderHub(); return; }
+    if (!def) {
+      if (PAGE && PAGE.view === 'game') renderMissing(id);
+      else { renderHub(); renderUnknownNote(id); }
+      return;
+    }
 
     if (dailyIntent) MG.setSeed(MG.dailySeed());
 
@@ -1751,6 +1798,10 @@
         MG.setSeed(MG.dailySeed());
       }
       openGame(PAGE.id);
+      var badHash = strayHash();
+      if (badHash) MG.toast(MG.t('play.missing', { id: badHash }), 3600);
+    } else {
+      renderMissing(PAGE.id);
     }
   } else {
     sync();

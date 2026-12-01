@@ -490,3 +490,5 @@
 }
 
 :lang(zh) .h-source { font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif); font-size: 0.9rem; letter-spacing: 0.12em; }
+.h-contact { margin: 1.6rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+.h-contact a { color: var(--ink); }

@@ -33,9 +33,7 @@ Edit the HTML directly. Each page exists once per language; keep `en/` and `zh/`
 
 The games live in `games/`: `js/core.js` (store, effects), `js/i18n.js` (all copy, zh + en), `js/app.js` (hub and game shell), one file per game in `js/games/`. To add a game, create `js/games/<id>.js` that calls `MG.register({...})`, add its `<script>` tag to `games/index.html` before `js/app.js`, and add its copy to `i18n.js`. Keep new games slow-paced and easy on the eyes: no screen shake, no flashing. The games read the site's `theme` and `lang` choices from localStorage.
 
-## Deploy
-
-### GitHub Pages
+## Deploy (GitHub Pages)
 
 1. Push to GitHub.
 2. Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
@@ -45,18 +43,6 @@ The games live in `games/`: `js/core.js` (store, effects), `js/i18n.js` (all cop
 4. Once GitHub has issued the certificate, tick **Enforce HTTPS** under Settings → Pages.
 
 `.nojekyll` tells Pages to serve the files as they are.
-
-### Cloudflare (Workers static assets)
-
-The site is deployed as a Cloudflare Worker named `sdkpod-web` with static assets only — no build step and no Worker script. `wrangler.toml` points the assets directory at the repo root, and `.assetsignore` keeps `.git`, this README and the config files from being uploaded.
-
-With the GitHub repo connected under Workers & Pages, every push to `main` redeploys. Leave the build command empty; the deploy command is `npx wrangler deploy`. To deploy by hand:
-
-```bash
-npx wrangler deploy
-```
-
-`_headers` sets a few response headers there; GitHub Pages ignores it.
 
 ## Games: music and ads
 
@@ -83,7 +69,7 @@ Every live game has its own indexable page, playable on the same page with a how
 | English hub | `/en/games/` |
 | Game (zh / en) | `/games/{id}/` · `/en/games/{id}/` |
 | Aliases | `/zh/games/…` are noindex pages with a canonical link to `/games/…`, plus a meta refresh and `location.replace`. GitHub Pages serves those pages; there is no server 301. |
-| Unknown id | `/games/#/g/{nope}` keeps the hub and shows a note. A game page whose id is not registered fills `#view` with a link back. `/games/{unknown}/` is a normal 404 (`404.html` offers the games hub; Workers use `not_found_handling = "404-page"`). |
+| Unknown id | `/games/#/g/{nope}` keeps the hub and shows a note. A game page whose id is not registered fills `#view` with a link back. `/games/{unknown}/` is a normal 404 (`404.html` offers the games hub). |
 | Share image | `games/og/{zh,en}/{id}.png`, 1200×630, one per game and per hub. Wired into `og:image` and `twitter:image`. |
 
 These files are **generated** by `tools/build-games.mjs` (no npm dependencies, Node 18+); do not edit them by hand. It also runs `tools/build-og.mjs`, which needs `rsvg-convert` (librsvg) to redraw the PNGs from `games/og/svg/`. If the SVG is unchanged the PNG is left as committed. Inputs:

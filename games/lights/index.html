@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="关灯下班 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"关灯下班","description":"《关灯下班》是一款免费的网页关灯解谜游戏：5×5 的工位台灯，点一盏连旁边四盏一起切换，全部关掉就能下班。一局约两分钟，无需下载和注册，浏览器里直接玩，界面柔和不刺眼。","url":"https://sdkpod.com/games/lights/","image":"https://sdkpod.com/games/og/zh/lights.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","点击"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"关灯下班","item":"https://sdkpod.com/games/lights/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能，所有操作都可以用触屏完成，不用键盘。"}},{"@type":"Question","name":"每局一定有解吗？","acceptedAnswer":{"@type":"Answer","text":"一定有。图案是从全关状态倒着按出来的，所以总能按回去。"}},{"@type":"Question","name":"怎么算「最少步数」？","acceptedAnswer":{"@type":"Answer","text":"游戏把开局时随机按下的次数当作标准步数（6 到 9 步）。真正的最优解有可能比它更短，但不会更长，所以做到标准步数以内就能拿成就。"}},{"@type":"Question","name":"进度和最好成绩存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}},{"@type":"Question","name":"老板路过怎么办？","acceptedAnswer":{"@type":"Answer","text":"按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"}}]}</script>
@@ -77,20 +77,17 @@
   <header class="gp-head"><h1>关灯下班</h1><p class="lede">最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换 · 约 2 分钟 · 解谜，点击</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>25 张工位，25 盏台灯，只剩你一个人还没走。点一张桌子，它和上下左右的灯一起翻面。目标很朴素：全部关掉，下班。</p>
-<p>这是经典的关灯谜题，换成了办公室的皮。每局的灯光图案都是随机的，但一定有解。一局大约两分钟，适合等文件、等会议开始的那种空档。</p>
-<h2>怎么玩</h2>
-<p>点一张桌子，它和上下左右的台灯都会切换开关。把灯全部关掉就能下班。步数越接近最少步数，分越高。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>棋盘是 5×5，共 25 盏灯。点一张桌子，会翻转它自己和上、下、左、右最多四盏灯的开关，边角的桌子旁边少一两盏。</li>
-<li>25 盏灯全部熄灭，这一局就结束了。没有失败，也没有步数上限。</li>
-<li>每局开局时，电脑从全关的状态随机按 6 到 9 个不同的位置，得到你看到的图案。这个按键数就是标准步数（par）。</li>
-<li>得分 = 1200，每比标准步数多走一步扣 35 分，每过一秒扣 3 分，最低保底 100 分。</li>
-<li>步数不多于标准步数，会解锁成就「一步不多」。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>25 张工位，25 盏台灯，只剩你一个人还没走。点一张桌子，它和上下左右的灯一起翻面。目标很朴素：全部关掉，下班。</p>
+  <p>这是经典的关灯谜题，换成了办公室的皮。每局的灯光图案都是随机的，但一定有解。一局大约两分钟，适合等文件、等会议开始的那种空档。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>点一张桌子，它和上下左右的台灯都会切换开关。把灯全部关掉就能下班。步数越接近最少步数，分越高。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>鼠标 / 触屏</kbd></td><td>点桌子</td></tr>
@@ -98,31 +95,55 @@
 <tr><td><kbd>P</kbd></td><td>暂停</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>一步不多</strong><span>《关灯下班》用最少步数关完</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>棋盘是 5×5，共 25 盏灯。点一张桌子，会翻转它自己和上、下、左、右最多四盏灯的开关，边角的桌子旁边少一两盏。</li>
+<li>25 盏灯全部熄灭，这一局就结束了。没有失败，也没有步数上限。</li>
+<li>每局开局时，电脑从全关的状态随机按 6 到 9 个不同的位置，得到你看到的图案。这个按键数就是标准步数（par）。</li>
+<li>得分 = 1200，每比标准步数多走一步扣 35 分，每过一秒扣 3 分，最低保底 100 分。</li>
+<li>步数不多于标准步数，会解锁成就「一步不多」。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>顺序不影响结果，只看每张桌子按了奇数次还是偶数次。同一张桌子按两次等于没按，别白费步数。</li>
 <li>每次点击前先想一想：这一下会点亮几盏、熄灭几盏。只熄灭一盏、点亮三盏的步子通常不划算。</li>
 <li>可以一行一行往下推：先清第一行，再用下一行的桌子去消上一行剩下的灯。这招稳，但不一定是最短的。</li>
 <li>走进死胡同就别硬撑，每一步的代价是 35 分，而时间每秒才 3 分，多想几秒往往更划算。</li>
-</ul>
-<h2>本游戏成就</h2>
-<ul class="ach-list">
-<li><strong>一步不多</strong> — 《关灯下班》用最少步数关完</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
-<details><summary>每局一定有解吗？</summary><p>一定有。图案是从全关状态倒着按出来的，所以总能按回去。</p></details>
-<details><summary>怎么算「最少步数」？</summary><p>游戏把开局时随机按下的次数当作标准步数（6 到 9 步）。真正的最优解有可能比它更短，但不会更长，所以做到标准步数以内就能拿成就。</p></details>
-<details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
-<details><summary>老板路过怎么办？</summary><p>按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
-<a class="gcard" href="/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>整理文件柜</h3><span class="gcard-time">约 2 分钟</span></div><p>文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序。</p></div></a>
-<a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
+    <details><summary>每局一定有解吗？</summary><p>一定有。图案是从全关状态倒着按出来的，所以总能按回去。</p></details>
+    <details><summary>怎么算「最少步数」？</summary><p>游戏把开局时随机按下的次数当作标准步数（6 到 9 步）。真正的最优解有可能比它更短，但不会更长，所以做到标准步数以内就能拿成就。</p></details>
+    <details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+    <details><summary>老板路过怎么办？</summary><p>按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
+    <a class="gcard" href="/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>整理文件柜</h3><span class="gcard-time">约 2 分钟</span></div><p>文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序。</p></div></a>
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -144,15 +165,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'lights', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/lights.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

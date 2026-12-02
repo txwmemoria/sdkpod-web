@@ -446,6 +446,30 @@
       'g.garden.lose': '{map}第 {wave} 波时白菜被啃光了 · 劝走 {n} 只虫',
       'g.garden.endlessNote': '{map} · 无尽模式坚持到第 {wave} 波 · 劝走 {n} 只虫',
 
+      'game.ants.name': '蚂蚁搬菜',
+      'game.ants.tagline': '菜园画被蚂蚁一格一格搬回窝。先搬外圈，别把蚁窝堵住。',
+      'game.ants.howto': '点托盘里最前面的颜色盒，同色蚂蚁会出窝搬画上露在外面的同色方块。蚁窝只有 5 个槽位，盒子搬完才离开。',
+      'game.ants.duration': '约 2 分钟',
+      'game.ants.tags': ['解谜', '点击'],
+      'game.ants.controls': [['鼠标 / 触屏', '点最前排的盒子'], ['数字键 1–4', '取对应列'], ['E', '加一个槽位（每局一次）'], ['空格 / 回车', '开始 · 继续'], ['P', '暂停']],
+      'g.ants.picture': '画',
+      'g.ants.left': '剩余',
+      'g.ants.slots': '槽位',
+      'g.ants.extra': '+1',
+      'g.ants.full': '蚁窝满了，等盒子搬完，或点 +1 临时加个槽位',
+      'g.ants.stuck': '蚁窝堵住了，点 +1 临时加个槽位',
+      'g.ants.done': '全搬回窝了',
+      'g.ants.jam': '蚁窝堵死了',
+      'g.ants.note': '{reason} · 搬走 {moved} 格 · {secs} 秒',
+      'g.ants.pic.cabbage': '大白菜',
+      'g.ants.pic.carrot': '胡萝卜',
+      'g.ants.pic.strawberry': '草莓',
+      'g.ants.pic.sunflower': '向日葵',
+      'g.ants.pic.mushroom': '小蘑菇',
+      'g.ants.pic.ladybug': '瓢虫',
+      'g.ants.pic.apple': '红苹果',
+      'g.ants.pic.teacup': '热茶',
+
       'game.printer.name': '打印机排队',
       'game.printer.tagline': '三秒内把单子塞进对的托盘。塞错是卡纸，漏掉是丢单。',
       'game.printer.howto': '单子进入右侧虚线分拣区后，按 1 / 2 / 3 送进对应托盘。卡纸或漏单各扣一条命。',
@@ -496,7 +520,13 @@
       'ach.gardenFull.name': '一棵没少',
       'ach.gardenFull.desc': '《菜园守卫》守住 12 波，白菜一棵不少',
       'ach.gardenEndless.name': '永不收工',
-      'ach.gardenEndless.desc': '《菜园守卫》无尽模式撑到第 20 波'
+      'ach.gardenEndless.desc': '《菜园守卫》无尽模式撑到第 20 波',
+      'ach.antsWin.name': '颗粒归仓',
+      'ach.antsWin.desc': '《蚂蚁搬菜》搬完整幅画',
+      'ach.antsClean.name': '不加槽位',
+      'ach.antsClean.desc': '《蚂蚁搬菜》不加槽位搬完整幅画',
+      'ach.antsCalm.name': '井然有序',
+      'ach.antsCalm.desc': '《蚂蚁搬菜》全程同时占用不超过 3 个槽位搬完'
     },
 
     en: {
@@ -956,6 +986,30 @@
       'g.printer.kind2': 'Contract',
       'g.printer.kind3': 'Minutes',
 
+      'game.ants.name': 'Garden Ants',
+      'game.ants.tagline': 'Ants haul a garden pixel picture home block by block. Peel from the outside in and keep the nest clear.',
+      'game.ants.howto': 'Tap a colour box at the front of any column to send matching ants after exposed blocks of that colour. The nest holds 5 boxes at a time and only clears a box once all its ants finish.',
+      'game.ants.duration': '~2 min',
+      'game.ants.tags': ['Puzzle', 'Click'],
+      'game.ants.controls': [['Click / touch', 'take a front box'], ['1–4', 'take from a column'], ['E', 'add one slot (once per round)'], ['Space / Enter', 'start · resume'], ['P', 'pause']],
+      'g.ants.picture': 'Picture',
+      'g.ants.left': 'Left',
+      'g.ants.slots': 'Slots',
+      'g.ants.extra': '+1',
+      'g.ants.full': 'Nest is full — wait for a box to clear, or tap +1 for an extra slot',
+      'g.ants.stuck': 'Nest is jammed — tap +1 for one extra slot',
+      'g.ants.done': 'All hauled home',
+      'g.ants.jam': 'Nest jammed',
+      'g.ants.note': '{reason} · {moved} blocks · {secs}s',
+      'g.ants.pic.cabbage': 'Cabbage',
+      'g.ants.pic.carrot': 'Carrot',
+      'g.ants.pic.strawberry': 'Strawberry',
+      'g.ants.pic.sunflower': 'Sunflower',
+      'g.ants.pic.mushroom': 'Mushroom',
+      'g.ants.pic.ladybug': 'Ladybug',
+      'g.ants.pic.apple': 'Apple',
+      'g.ants.pic.teacup': 'Teacup',
+
       /* ---------- achievements ---------- */
       'ach.first.name': 'First slack',
       'ach.first.desc': 'Finish any round',
@@ -988,7 +1042,13 @@
       'ach.gardenFull.name': 'Not a Leaf Lost',
       'ach.gardenFull.desc': 'Hold all 12 waves in Garden Guard without losing a cabbage',
       'ach.gardenEndless.name': 'Never Off Duty',
-      'ach.gardenEndless.desc': 'Reach wave 20 in Garden Guard endless mode'
+      'ach.gardenEndless.desc': 'Reach wave 20 in Garden Guard endless mode',
+      'ach.antsWin.name': 'Every Crumb Home',
+      'ach.antsWin.desc': 'Clear a whole picture in Garden Ants',
+      'ach.antsClean.name': 'Five Slots Only',
+      'ach.antsClean.desc': 'Clear a picture in Garden Ants without the extra slot',
+      'ach.antsCalm.name': 'Unhurried Colony',
+      'ach.antsCalm.desc': 'Clear a picture in Garden Ants using at most 3 slots at once'
     }
   };
 

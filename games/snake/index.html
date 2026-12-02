@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="工位贪吃蛇 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"工位贪吃蛇","description":"《工位贪吃蛇》是摸鱼司的免费网页贪吃蛇：在菜园里慢慢游，吃苹果、胡萝卜、草莓和茶杯，屏幕边缘是通的，只有撞到自己才结束。键盘或滑动都行，不用下载，不晃眼。","url":"https://sdkpod.com/games/snake/","image":"https://sdkpod.com/games/og/zh/snake.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["键盘","无尽"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"工位贪吃蛇","item":"https://sdkpod.com/games/snake/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能。在场地上上下左右滑动就能转向，也可以点右下角的方向键。"}},{"@type":"Question","name":"撞墙会死吗？","acceptedAnswer":{"@type":"Answer","text":"不会。四边相通，蛇会从另一侧出来。只有撞到自己的身体才结束。"}},{"@type":"Question","name":"我的成绩存在哪里？需要注册吗？","acceptedAnswer":{"@type":"Answer","text":"不需要账号。最好成绩只保存在你当前浏览器的本地存储里，只在这台设备上有效，清除网站数据会丢失。"}},{"@type":"Question","name":"Esc 或「假装工作」按钮是干什么的？","acceptedAnswer":{"@type":"Answer","text":"按 Esc 或点顶部的「假装工作」，页面会切成一个看起来在办公的假界面，游戏同时暂停。回来按空格继续。"}},{"@type":"Question","name":"和老式的贪吃蛇有什么不同？","acceptedAnswer":{"@type":"Answer","text":"核心一样：吃东西变长、别咬到自己。区别在于这里没有墙，不同零食分值不同，还会让蛇加速到不同程度。"}}]}</script>
@@ -77,22 +77,18 @@
   <header class="gp-head"><h1>工位贪吃蛇</h1><p class="lede">在菜地里慢慢游，吃苹果、胡萝卜和草莓，顺便喝口茶 · 无尽 · 键盘</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>一条小蛇在 24×15 的菜地里游，路上有苹果、胡萝卜、草莓，还有一杯茶。吃了就变长，越长越难转身。</p>
-<p>这里的边缘是通的：从右边出去，从左边回来，上下也一样。墙不会杀死你，唯一的对手是自己的尾巴。吃得越多，蛇越快，但提速很温柔，不会突然让你崩溃。</p>
-<p>没有终点，也没有时间限制，打到哪算哪。适合键盘上随手敲几下，也适合手机上划着玩。</p>
-<h2>怎么玩</h2>
-<p>吃零食变长，撞到自己就下班。屏幕边缘是通的，从另一边钻回来。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>场地 24 格宽、15 格高，蛇一开始长 3 格，朝右走。场上始终有一份零食。</li>
-<li>吃到零食蛇变长 1 格。苹果 10 分，胡萝卜 12 分，草莓和茶杯各 15 分。</li>
-<li>越过四条边缘不会死，而是从对面出来。</li>
-<li>撞到自己的身体就结束，成绩按得分和长度记。</li>
-<li>蛇的移动间隔起始 170 毫秒，苹果和胡萝卜让它快 2 毫秒，草莓和茶杯快 4 毫秒，最快降到 105 毫秒。</li>
-<li>不能直接掉头，反向的按键会被忽略。每次转向可以提前输入，最多排两步。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>一条小蛇在 24×15 的菜地里游，路上有苹果、胡萝卜、草莓，还有一杯茶。吃了就变长，越长越难转身。</p>
+  <p>这里的边缘是通的：从右边出去，从左边回来，上下也一样。墙不会杀死你，唯一的对手是自己的尾巴。吃得越多，蛇越快，但提速很温柔，不会突然让你崩溃。</p>
+  <p>没有终点，也没有时间限制，打到哪算哪。适合键盘上随手敲几下，也适合手机上划着玩。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>吃零食变长，撞到自己就下班。屏幕边缘是通的，从另一边钻回来。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>方向键 / WASD</kbd></td><td>转向</td></tr>
@@ -100,28 +96,51 @@
 <tr><td><kbd>手机</kbd></td><td>滑动或点右下方向键</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>场地 24 格宽、15 格高，蛇一开始长 3 格，朝右走。场上始终有一份零食。</li>
+<li>吃到零食蛇变长 1 格。苹果 10 分，胡萝卜 12 分，草莓和茶杯各 15 分。</li>
+<li>越过四条边缘不会死，而是从对面出来。</li>
+<li>撞到自己的身体就结束，成绩按得分和长度记。</li>
+<li>蛇的移动间隔起始 170 毫秒，苹果和胡萝卜让它快 2 毫秒，草莓和茶杯快 4 毫秒，最快降到 105 毫秒。</li>
+<li>不能直接掉头，反向的按键会被忽略。每次转向可以提前输入，最多排两步。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>别绕着边走。边缘是通的，所以最不容易出问题的是画一个大圈，而不是贴着墙。</li>
 <li>草莓和茶杯分数高，但会让蛇更快。蛇还短的时候放心吃，蛇长了就先看路。</li>
 <li>转弯可以提前按。两步以内的按键会排队，不用等蛇走到格子中间再按。</li>
 <li>蛇长到一定程度，要给自己的尾巴留出通路。尾巴往前走时尾端那一格会腾出来，紧跟着尾巴是安全的。</li>
 <li>穿过边缘时记得看一眼对面是什么，对面可能正好是你自己的身体。</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能。在场地上上下左右滑动就能转向，也可以点右下角的方向键。</p></details>
-<details><summary>撞墙会死吗？</summary><p>不会。四边相通，蛇会从另一侧出来。只有撞到自己的身体才结束。</p></details>
-<details><summary>我的成绩存在哪里？需要注册吗？</summary><p>不需要账号。最好成绩只保存在你当前浏览器的本地存储里，只在这台设备上有效，清除网站数据会丢失。</p></details>
-<details><summary>Esc 或「假装工作」按钮是干什么的？</summary><p>按 Esc 或点顶部的「假装工作」，页面会切成一个看起来在办公的假界面，游戏同时暂停。回来按空格继续。</p></details>
-<details><summary>和老式的贪吃蛇有什么不同？</summary><p>核心一样：吃东西变长、别咬到自己。区别在于这里没有墙，不同零食分值不同，还会让蛇加速到不同程度。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>工位叠方块</h3><span class="gcard-time">无尽</span></div><p>文件柜和显示器从天花板掉下来，横着码满一行就能下班。</p></div></a>
-<a class="gcard" href="/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>报销单消消乐</h3><span class="gcard-time">60 秒</span></div><p>把发票排成三个一排，是打工人最后的体面。</p></div></a>
-<a class="gcard" href="/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>工位配对</h3><span class="gcard-time">约 1 分钟</span></div><p>菜园里收来的小东西，翻两张，凑一对。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能。在场地上上下左右滑动就能转向，也可以点右下角的方向键。</p></details>
+    <details><summary>撞墙会死吗？</summary><p>不会。四边相通，蛇会从另一侧出来。只有撞到自己的身体才结束。</p></details>
+    <details><summary>我的成绩存在哪里？需要注册吗？</summary><p>不需要账号。最好成绩只保存在你当前浏览器的本地存储里，只在这台设备上有效，清除网站数据会丢失。</p></details>
+    <details><summary>Esc 或「假装工作」按钮是干什么的？</summary><p>按 Esc 或点顶部的「假装工作」，页面会切成一个看起来在办公的假界面，游戏同时暂停。回来按空格继续。</p></details>
+    <details><summary>和老式的贪吃蛇有什么不同？</summary><p>核心一样：吃东西变长、别咬到自己。区别在于这里没有墙，不同零食分值不同，还会让蛇加速到不同程度。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>工位叠方块</h3><span class="gcard-time">无尽</span></div><p>文件柜和显示器从天花板掉下来，横着码满一行就能下班。</p></div></a>
+    <a class="gcard" href="/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>报销单消消乐</h3><span class="gcard-time">60 秒</span></div><p>把发票排成三个一排，是打工人最后的体面。</p></div></a>
+    <a class="gcard" href="/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>工位配对</h3><span class="gcard-time">约 1 分钟</span></div><p>菜园里收来的小东西，翻两张，凑一对。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -143,15 +162,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'snake', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/snake.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

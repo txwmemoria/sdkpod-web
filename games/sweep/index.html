@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="菜园扫雷 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"菜园扫雷","description":"《菜园扫雷》是一款免费的网页扫雷游戏：菜地里藏着 12 窝蜜蜂，看数字推理、翻开安全的土，第一锄一定安全，手机上长按就能插旗。一局约三分钟，无需下载，浏览器里直接玩，界面柔和不刺眼。","url":"https://sdkpod.com/games/sweep/","image":"https://sdkpod.com/games/og/zh/sweep.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","推理"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"菜园扫雷","item":"https://sdkpod.com/games/sweep/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能，所有操作都可以用触屏完成，不用键盘。"}},{"@type":"Question","name":"手机上怎么插旗？","acceptedAnswer":{"@type":"Answer","text":"长按一格就会插旗，也可以点菜地旁边的插旗模式按钮，之后每次点击都是插旗。"}},{"@type":"Question","name":"第一下真的不会踩到吗？","acceptedAnswer":{"@type":"Answer","text":"不会。蜂窝是在你点第一下之后才布置的，会避开那一格和它周围一圈。"}},{"@type":"Question","name":"和经典扫雷有什么不同？","acceptedAnswer":{"@type":"Answer","text":"规则一致。这里的菜地固定是 10×8、12 窝蜜蜂，差不多是初级难度，不能自选大小，也没有计时排行榜。"}},{"@type":"Question","name":"进度和最好成绩存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}},{"@type":"Question","name":"老板路过怎么办？","acceptedAnswer":{"@type":"Answer","text":"按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"}}]}</script>
@@ -77,21 +77,17 @@
   <header class="gp-head"><h1>菜园扫雷</h1><p class="lede">菜地里藏着几窝蜜蜂。看数字，翻开安全的土，给蜂窝插上小旗 · 约 3 分钟 · 解谜，推理</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>菜地里藏着 12 窝蜜蜂，你只带了一把锄头和几面小旗。翻开一格土，数字告诉你周围八格里有几窝蜜蜂，剩下的靠推理。</p>
-<p>这就是扫雷，换成了菜园。没有炸弹的刺激感，翻到蜂窝游戏就结束，不会有人受伤。一局大约三分钟，适合偷空来一把。</p>
-<h2>怎么玩</h2>
-<p>点一下翻开一格土，数字表示周围八格里有几窝蜜蜂。右键、长按或打开插旗模式可以插旗；点数字时，如果周围的旗数刚好够，会把其余格子一起翻开。第一锄一定安全。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>菜地是 10×8 的网格，藏着 12 窝蜜蜂。手机竖屏时会换成 8×10，格子更大好点。</li>
-<li>点一下翻开一格。数字表示周围八格里有几窝蜜蜂。翻到周围没有蜜蜂的空地，会连片自动展开。</li>
-<li>第一锄一定安全：蜂窝在你第一下之后才布置，而且避开你点的那格和它周围的八格。</li>
-<li>把所有没有蜜蜂的格子都翻开就赢；翻到蜂窝就输。</li>
-<li>右键、触屏长按，或者按 F（也可点按钮）进入插旗模式，可以给格子插旗；插了旗的格子不会被误翻开。点已翻开的数字，如果周围的旗数刚好等于数字，会把其余格子一起翻开。</li>
-<li>赢了得分 = 2000，每过一秒扣 5 分，最低保底 300 分；输了按已翻开的格子数计分，每格 8 分。清完整块菜地，会解锁成就「园丁」。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>菜地里藏着 12 窝蜜蜂，你只带了一把锄头和几面小旗。翻开一格土，数字告诉你周围八格里有几窝蜜蜂，剩下的靠推理。</p>
+  <p>这就是扫雷，换成了菜园。没有炸弹的刺激感，翻到蜂窝游戏就结束，不会有人受伤。一局大约三分钟，适合偷空来一把。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>点一下翻开一格土，数字表示周围八格里有几窝蜜蜂。右键、长按或打开插旗模式可以插旗；点数字时，如果周围的旗数刚好够，会把其余格子一起翻开。第一锄一定安全。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>点击</kbd></td><td>翻开</td></tr>
@@ -100,33 +96,58 @@
 <tr><td><kbd>点数字</kbd></td><td>一起翻开</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>园丁</strong><span>《菜园扫雷》清理完整块菜地</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>菜地是 10×8 的网格，藏着 12 窝蜜蜂。手机竖屏时会换成 8×10，格子更大好点。</li>
+<li>点一下翻开一格。数字表示周围八格里有几窝蜜蜂。翻到周围没有蜜蜂的空地，会连片自动展开。</li>
+<li>第一锄一定安全：蜂窝在你第一下之后才布置，而且避开你点的那格和它周围的八格。</li>
+<li>把所有没有蜜蜂的格子都翻开就赢；翻到蜂窝就输。</li>
+<li>右键、触屏长按，或者按 F（也可点按钮）进入插旗模式，可以给格子插旗；插了旗的格子不会被误翻开。点已翻开的数字，如果周围的旗数刚好等于数字，会把其余格子一起翻开。</li>
+<li>赢了得分 = 2000，每过一秒扣 5 分，最低保底 300 分；输了按已翻开的格子数计分，每格 8 分。清完整块菜地，会解锁成就「园丁」。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>第一下尽量点在中间，开局常常能直接展开一大片空地。</li>
 <li>数字 1 紧挨着一个未翻开的格子，那一格就是蜂窝。从边角的数字入手最容易推理。</li>
 <li>把旗子插准，再点数字用「一起翻开」，比一格一格点快得多。但旗插错了，一起翻开会直接踩到蜂窝。</li>
 <li>顶部的蜂窝数是总数减去你插的旗数，可以用来估算剩下几窝。</li>
 <li>推不出来的时候，别乱点，先换个角落看。</li>
-</ul>
-<h2>本游戏成就</h2>
-<ul class="ach-list">
-<li><strong>园丁</strong> — 《菜园扫雷》清理完整块菜地</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
-<details><summary>手机上怎么插旗？</summary><p>长按一格就会插旗，也可以点菜地旁边的插旗模式按钮，之后每次点击都是插旗。</p></details>
-<details><summary>第一下真的不会踩到吗？</summary><p>不会。蜂窝是在你点第一下之后才布置的，会避开那一格和它周围一圈。</p></details>
-<details><summary>和经典扫雷有什么不同？</summary><p>规则一致。这里的菜地固定是 10×8、12 窝蜜蜂，差不多是初级难度，不能自选大小，也没有计时排行榜。</p></details>
-<details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
-<details><summary>老板路过怎么办？</summary><p>按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
-<a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
-<a class="gcard" href="/games/garden/"><div class="gcard-body"><div class="gcard-title"><h3>菜园守卫</h3><span class="gcard-time">约 10 分钟</span></div><p>虫子们排着队来偷白菜。在小路边摆上瓢虫、稻草人、蜂箱和青蛙，把它们劝回去。十块地，闯关或无尽。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
+    <details><summary>手机上怎么插旗？</summary><p>长按一格就会插旗，也可以点菜地旁边的插旗模式按钮，之后每次点击都是插旗。</p></details>
+    <details><summary>第一下真的不会踩到吗？</summary><p>不会。蜂窝是在你点第一下之后才布置的，会避开那一格和它周围一圈。</p></details>
+    <details><summary>和经典扫雷有什么不同？</summary><p>规则一致。这里的菜地固定是 10×8、12 窝蜜蜂，差不多是初级难度，不能自选大小，也没有计时排行榜。</p></details>
+    <details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+    <details><summary>老板路过怎么办？</summary><p>按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+    <a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
+    <a class="gcard" href="/games/garden/"><div class="gcard-body"><div class="gcard-title"><h3>菜园守卫</h3><span class="gcard-time">约 10 分钟</span></div><p>虫子们排着队来偷白菜。在小路边摆上瓢虫、稻草人、蜂箱和青蛙，把它们劝回去。十块地，闯关或无尽。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -148,15 +169,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'sweep', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/sweep.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

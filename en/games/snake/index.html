@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Cubicle Snake · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Cubicle Snake","description":"Cubicle Snake is a free browser snake game from Slack Inc.: wander the garden rows eating apples, carrots, strawberries and tea. Edges wrap around, only your own tail ends the game. No download.","url":"https://sdkpod.com/en/games/snake/","image":"https://sdkpod.com/games/og/en/snake.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Keyboard","Endless"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Cubicle Snake","item":"https://sdkpod.com/en/games/snake/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Swipe on the field to turn, or use the arrow pad at the bottom right."}},{"@type":"Question","name":"Do I die when I hit a wall?","acceptedAnswer":{"@type":"Answer","text":"No. The edges connect, so you re-enter on the other side. Only hitting your own body ends the game."}},{"@type":"Question","name":"Where is my best score saved? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No account. It is stored in your browser's local storage on this device only. Clear site data and it is gone."}},{"@type":"Question","name":"What do Esc and the boss-key button do?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume."}},{"@type":"Question","name":"How is it different from the old-school snake game?","acceptedAnswer":{"@type":"Answer","text":"The core is the same: eat, grow, do not bite yourself. Here there are no deadly walls, and different snacks score differently and speed you up by different amounts."}}]}</script>
@@ -77,22 +77,18 @@
   <header class="gp-head"><h1>Cubicle Snake</h1><p class="lede">Wander the garden rows eating apples, carrots and strawberries — with a sip of tea · Endless · Keyboard</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>A small snake wanders a 24 by 15 garden. Along the way: apples, carrots, strawberries, and a cup of tea. Eat and you grow. The longer you get, the harder it is to turn around.</p>
-<p>The edges are open. Leave through the right and you come back in on the left, and the same goes for top and bottom. Walls will not get you. Your own tail will. The more you eat, the faster it moves, but the speed-up is gentle.</p>
-<p>No finish line, no time limit, you play until you run into yourself. Easy to tap on a keyboard between emails, or swipe on a phone.</p>
-<h2>How to play</h2>
-<p>Eat snacks to grow. Hit yourself and you’re done. The screen wraps, so you can slip out one side and back in the other.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>The field is 24 cells wide and 15 tall. The snake starts at length 3, heading right. There is always one snack on the field.</li>
-<li>Each snack makes the snake one cell longer. Apple 10 points, carrot 12, strawberry 15, tea 15.</li>
-<li>Crossing any edge does not hurt: you come out on the opposite side.</li>
-<li>Running into your own body ends the game. Your result is your score and your length.</li>
-<li>The snake starts at 170 ms per step. Apples and carrots shave off 2 ms, strawberries and tea 4 ms, down to a minimum of 105 ms.</li>
-<li>You cannot reverse straight into yourself, those key presses are ignored. Turns are queued, up to two at a time.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>A small snake wanders a 24 by 15 garden. Along the way: apples, carrots, strawberries, and a cup of tea. Eat and you grow. The longer you get, the harder it is to turn around.</p>
+  <p>The edges are open. Leave through the right and you come back in on the left, and the same goes for top and bottom. Walls will not get you. Your own tail will. The more you eat, the faster it moves, but the speed-up is gentle.</p>
+  <p>No finish line, no time limit, you play until you run into yourself. Easy to tap on a keyboard between emails, or swipe on a phone.</p>
+  <p class="guide-howto"><strong>In short: </strong>Eat snacks to grow. Hit yourself and you’re done. The screen wraps, so you can slip out one side and back in the other.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>Arrows / WASD</kbd></td><td>steer</td></tr>
@@ -100,28 +96,51 @@
 <tr><td><kbd>Mobile</kbd></td><td>swipe or use the pad</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>The field is 24 cells wide and 15 tall. The snake starts at length 3, heading right. There is always one snack on the field.</li>
+<li>Each snack makes the snake one cell longer. Apple 10 points, carrot 12, strawberry 15, tea 15.</li>
+<li>Crossing any edge does not hurt: you come out on the opposite side.</li>
+<li>Running into your own body ends the game. Your result is your score and your length.</li>
+<li>The snake starts at 170 ms per step. Apples and carrots shave off 2 ms, strawberries and tea 4 ms, down to a minimum of 105 ms.</li>
+<li>You cannot reverse straight into yourself, those key presses are ignored. Turns are queued, up to two at a time.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Do not hug the walls. The edges are open, so wide loops across the field are safer than tracing the border.</li>
 <li>Strawberries and tea are worth more but speed you up more. Grab them freely while short, think twice when long.</li>
 <li>Press your next turn early. Up to two turns queue up, so you do not have to wait until the last cell.</li>
 <li>As you grow, leave a path for your tail. The end cell frees up as you move, so following right behind your tail is safe.</li>
 <li>Before you wrap around an edge, check what is on the other side. It might be your own body.</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. Swipe on the field to turn, or use the arrow pad at the bottom right.</p></details>
-<details><summary>Do I die when I hit a wall?</summary><p>No. The edges connect, so you re-enter on the other side. Only hitting your own body ends the game.</p></details>
-<details><summary>Where is my best score saved? Do I need an account?</summary><p>No account. It is stored in your browser's local storage on this device only. Clear site data and it is gone.</p></details>
-<details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume.</p></details>
-<details><summary>How is it different from the old-school snake game?</summary><p>The core is the same: eat, grow, do not bite yourself. Here there are no deadly walls, and different snacks score differently and speed you up by different amounts.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Blocks</h3><span class="gcard-time">Endless</span></div><p>Filing cabinets fall from the ceiling. Fill a row and you’re one step closer to leaving.</p></div></a>
-<a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
-<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. Swipe on the field to turn, or use the arrow pad at the bottom right.</p></details>
+    <details><summary>Do I die when I hit a wall?</summary><p>No. The edges connect, so you re-enter on the other side. Only hitting your own body ends the game.</p></details>
+    <details><summary>Where is my best score saved? Do I need an account?</summary><p>No account. It is stored in your browser's local storage on this device only. Clear site data and it is gone.</p></details>
+    <details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume.</p></details>
+    <details><summary>How is it different from the old-school snake game?</summary><p>The core is the same: eat, grow, do not bite yourself. Here there are no deadly walls, and different snacks score differently and speed you up by different amounts.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Blocks</h3><span class="gcard-time">Endless</span></div><p>Filing cabinets fall from the ceiling. Fill a row and you’re one step closer to leaving.</p></div></a>
+    <a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
+    <a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -143,15 +162,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'snake', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/snake.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

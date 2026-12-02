@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="工位配对 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"工位配对","description":"《工位配对》是摸鱼司的免费网页翻牌配对游戏：16 张牌、8 对菜园小物，翻两张凑一对，步数和用时越少分越高。打开即玩，不用下载，一局约一分钟，安静不晃眼。","url":"https://sdkpod.com/games/memory/","image":"https://sdkpod.com/games/og/zh/memory.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["记忆","点击"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"工位配对","item":"https://sdkpod.com/games/memory/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能。翻牌就是点一下，鼠标和触屏都行，牌桌会自动缩放成正方形。"}},{"@type":"Question","name":"我的最高分存在哪里？需要注册吗？","acceptedAnswer":{"@type":"Answer","text":"不需要账号。最好成绩只保存在你当前浏览器的本地存储里，清除网站数据或换一台设备就没了。我们的服务器上没有你的记录。"}},{"@type":"Question","name":"步数是怎么算的？翻一张算一步吗？","acceptedAnswer":{"@type":"Answer","text":"不是。每翻开两张算一步，不管配没配上。所以一次失误只扣一步的分，外加这段时间的秒数。"}},{"@type":"Question","name":"Esc 和「假装工作」按钮是干什么的？","acceptedAnswer":{"@type":"Answer","text":"按 Esc 或点顶部的「假装工作」，页面会切成一张看起来像在写东西的工作界面，游戏同时暂停。回来之后按空格继续，计时不会在你不在时偷偷走。"}},{"@type":"Question","name":"需要下载或安装吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。在浏览器里直接玩，免费，也没有广告弹窗挡牌。"}}]}</script>
@@ -77,21 +77,18 @@
   <header class="gp-head"><h1>工位配对</h1><p class="lede">菜园里收来的小东西，翻两张，凑一对 · 约 1 分钟 · 记忆，点击</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>桌上摆着十六张牌，背面都一样，正面是茶杯、向日葵、胡萝卜、蘑菇、树叶、苹果、蜂蜜和草莓。翻两张，一样就留着，不一样就盖回去。规则简单到不用看说明。</p>
-<p>这是一局很短的游戏，一分钟上下。没有倒计时逼你，但分数会随着时间和步数慢慢往下掉，所以不是越磨越好，记住位置、少翻几次才是正经事。</p>
-<p>适合开会前等人、泡茶的间隙，或者单纯想让脑子歇一会儿又不想完全空转。声音很轻，画面很素，不会有人探头来看你在干嘛。</p>
-<h2>怎么玩</h2>
-<p>翻开两张相同的卡片即可配对。步数和用时越少，得分越高。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>牌桌上共 16 张牌，8 种图案各两张。目标是把 8 对全部翻出来，配齐即结束。</li>
-<li>每次翻开两张算 1 步。两张一样，就留在桌面上；不一样，约 0.6 秒后盖回去，这段时间不能继续翻牌。</li>
-<li>计时从你点开始的那一刻起走，暂停时不计。</li>
-<li>得分 = 1200 − 步数 × 16 − 用时（秒）× 5，最低保底 60 分。右上角的分数会随时间实时下降，那是你「当前还能拿到」的分数。</li>
-<li>理论最少 8 步。20 步以内完成可以解锁成就「过目不忘」。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>桌上摆着十六张牌，背面都一样，正面是茶杯、向日葵、胡萝卜、蘑菇、树叶、苹果、蜂蜜和草莓。翻两张，一样就留着，不一样就盖回去。规则简单到不用看说明。</p>
+  <p>这是一局很短的游戏，一分钟上下。没有倒计时逼你，但分数会随着时间和步数慢慢往下掉，所以不是越磨越好，记住位置、少翻几次才是正经事。</p>
+  <p>适合开会前等人、泡茶的间隙，或者单纯想让脑子歇一会儿又不想完全空转。声音很轻，画面很素，不会有人探头来看你在干嘛。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>翻开两张相同的卡片即可配对。步数和用时越少，得分越高。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>鼠标 / 触屏</kbd></td><td>翻牌</td></tr>
@@ -99,32 +96,56 @@
 <tr><td><kbd>P</kbd></td><td>暂停</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>过目不忘</strong><span>《工位配对》20 步内完成</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>牌桌上共 16 张牌，8 种图案各两张。目标是把 8 对全部翻出来，配齐即结束。</li>
+<li>每次翻开两张算 1 步。两张一样，就留在桌面上；不一样，约 0.6 秒后盖回去，这段时间不能继续翻牌。</li>
+<li>计时从你点开始的那一刻起走，暂停时不计。</li>
+<li>得分 = 1200 − 步数 × 16 − 用时（秒）× 5，最低保底 60 分。右上角的分数会随时间实时下降，那是你「当前还能拿到」的分数。</li>
+<li>理论最少 8 步。20 步以内完成可以解锁成就「过目不忘」。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>前几步多翻新牌，别急着重复翻已经见过的位置。每翻出一个新图案，就在脑子里记个坐标。</li>
 <li>一步等于 16 分，一秒等于 5 分。想清楚再点，比手快更划算：多想 3 秒，只相当于多翻不到 1 步。</li>
 <li>翻开第一张时，如果你已经知道它的另一半在哪，直接翻那张。不知道就翻一张从没见过的，别去赌见过的牌。</li>
 <li>按行或按列记，比记「左上角附近」靠谱。把 4×4 的牌桌当成坐标表来用。</li>
 <li>想冲 20 步成就，就别在开局凭感觉乱翻，前十步尽量全是没翻过的牌。</li>
-</ul>
-<h2>本游戏成就</h2>
-<ul class="ach-list">
-<li><strong>过目不忘</strong> — 《工位配对》20 步内完成</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能。翻牌就是点一下，鼠标和触屏都行，牌桌会自动缩放成正方形。</p></details>
-<details><summary>我的最高分存在哪里？需要注册吗？</summary><p>不需要账号。最好成绩只保存在你当前浏览器的本地存储里，清除网站数据或换一台设备就没了。我们的服务器上没有你的记录。</p></details>
-<details><summary>步数是怎么算的？翻一张算一步吗？</summary><p>不是。每翻开两张算一步，不管配没配上。所以一次失误只扣一步的分，外加这段时间的秒数。</p></details>
-<details><summary>Esc 和「假装工作」按钮是干什么的？</summary><p>按 Esc 或点顶部的「假装工作」，页面会切成一张看起来像在写东西的工作界面，游戏同时暂停。回来之后按空格继续，计时不会在你不在时偷偷走。</p></details>
-<details><summary>需要下载或安装吗？</summary><p>不需要。在浏览器里直接玩，免费，也没有广告弹窗挡牌。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>报销单消消乐</h3><span class="gcard-time">60 秒</span></div><p>把发票排成三个一排，是打工人最后的体面。</p></div></a>
-<a class="gcard" href="/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>午休一杆进洞</h3><span class="gcard-time">约 1 分钟</span></div><p>午休半小时，三洞高尔夫，球道是你的工位。</p></div></a>
-<a class="gcard" href="/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>工位贪吃蛇</h3><span class="gcard-time">无尽</span></div><p>在菜地里慢慢游，吃苹果、胡萝卜和草莓，顺便喝口茶。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能。翻牌就是点一下，鼠标和触屏都行，牌桌会自动缩放成正方形。</p></details>
+    <details><summary>我的最高分存在哪里？需要注册吗？</summary><p>不需要账号。最好成绩只保存在你当前浏览器的本地存储里，清除网站数据或换一台设备就没了。我们的服务器上没有你的记录。</p></details>
+    <details><summary>步数是怎么算的？翻一张算一步吗？</summary><p>不是。每翻开两张算一步，不管配没配上。所以一次失误只扣一步的分，外加这段时间的秒数。</p></details>
+    <details><summary>Esc 和「假装工作」按钮是干什么的？</summary><p>按 Esc 或点顶部的「假装工作」，页面会切成一张看起来像在写东西的工作界面，游戏同时暂停。回来之后按空格继续，计时不会在你不在时偷偷走。</p></details>
+    <details><summary>需要下载或安装吗？</summary><p>不需要。在浏览器里直接玩，免费，也没有广告弹窗挡牌。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>报销单消消乐</h3><span class="gcard-time">60 秒</span></div><p>把发票排成三个一排，是打工人最后的体面。</p></div></a>
+    <a class="gcard" href="/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>午休一杆进洞</h3><span class="gcard-time">约 1 分钟</span></div><p>午休半小时，三洞高尔夫，球道是你的工位。</p></div></a>
+    <a class="gcard" href="/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>工位贪吃蛇</h3><span class="gcard-time">无尽</span></div><p>在菜地里慢慢游，吃苹果、胡萝卜和草莓，顺便喝口茶。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -146,15 +167,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'memory', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/memory.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

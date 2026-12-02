@@ -5,6 +5,7 @@
 // A PNG is rewritten only when its SVG changed, so repeat runs stay quiet in git.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +33,7 @@ const IDS = JSON.parse(read(rel('games/catalog.json'))).map((g) => g.id);
 
 const ACCENT = {
   garden: '#7fae73',
+  ants: '#b98a5e',
   sudoku: '#8a9a6a',
   sweep: '#c4a86a',
   lights: '#e0b56a',
@@ -347,6 +349,47 @@ function artGarden() {
     <path d="M-64 48 q16 4 14 12" fill="none" stroke="${INK}" stroke-width="2"/>`;
 }
 
+function artAnts() {
+  const grid = [
+    '..gg..',
+    '.gGGg.',
+    'gGWWGg',
+    'gGWWGg',
+    '.gGGg.',
+    '..gg..',
+  ];
+  const pal = { g: '#a8d08f', G: '#5f9474', W: PAPER };
+  let out = `<rect x="-106" y="-88" width="138" height="138" rx="16" fill="${PAPER}" opacity=".10"/>`;
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      const ch = grid[r][c];
+      if (ch === '.') continue;
+      const x = -94 + c * 19;
+      const y = -76 + r * 19;
+      if (r === 5 && c >= 3) {
+        out += `<rect x="${x + 1}" y="${y + 1}" width="15" height="15" rx="3" fill="none" stroke="${PAPER}" stroke-opacity=".22" stroke-width="1.5"/>`;
+        continue;
+      }
+      out += `<rect x="${x}" y="${y}" width="16" height="16" rx="3.5" fill="${pal[ch]}"/>`;
+    }
+  }
+  out += `
+    <path d="M44 48 a30 22 0 0 1 60 0 z" fill="#c9a77f"/>
+    <ellipse cx="74" cy="42" rx="7" ry="4.5" fill="${INK}"/>
+    <rect x="-86" y="72" width="32" height="32" rx="7" fill="#a8d08f"/>
+    <rect x="-44" y="72" width="32" height="32" rx="7" fill="${WARM}"/>
+    <rect x="-2" y="72" width="32" height="32" rx="7" fill="${ROSE}"/>
+    <rect x="40" y="72" width="32" height="32" rx="7" fill="#5f9474"/>
+    <g transform="translate(36 -4) rotate(22)">
+      <path d="M-12 0 l-6 -10 M-12 0 l-6 10 M0 0 l-2 -11 M0 0 l-2 11 M10 0 l4 -10 M10 0 l4 10" stroke="#c9a77f" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="-14" cy="0" rx="10" ry="7.5" fill="#8b654a"/>
+      <circle cx="0" cy="0" r="6.5" fill="#73533d"/>
+      <circle cx="12" cy="0" r="7.5" fill="#8b654a"/>
+      <rect x="10" y="-11" width="20" height="20" rx="4" fill="#a8d08f" stroke="${INK}" stroke-width="2"/>
+    </g>`;
+  return out;
+}
+
 const ART = {
   hub: artHub,
   golf: artGolf,
@@ -360,6 +403,7 @@ const ART = {
   sudoku: artSudoku,
   sweep: artSweep,
   garden: artGarden,
+  ants: artAnts,
 };
 
 function card({ lang, id, name, tagline, duration, accent }) {
@@ -437,11 +481,42 @@ function which(cmd) {
   return r.status === 0 ? r.stdout.trim() : '';
 }
 
-function renderPng(svgFile, pngFile) {
-  const r = spawnSync('rsvg-convert', ['-w', '1200', '-h', '630', '-o', pngFile, svgFile], { encoding: 'utf8' });
-  if (r.status !== 0) {
+function findChrome() {
+  const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  if (fs.existsSync(mac)) return mac;
+  return which('google-chrome') || which('chromium') || which('chromium-browser') || '';
+}
+
+function renderPng(svgFile, pngFile, rsvg, chrome) {
+  if (rsvg) {
+    const r = spawnSync('rsvg-convert', ['-w', '1200', '-h', '630', '-o', pngFile, svgFile], { encoding: 'utf8' });
+    if (r.status !== 0) {
+      console.error(r.stderr || r.stdout);
+      throw new Error('rsvg-convert failed for ' + svgFile);
+    }
+    return;
+  }
+  const url = 'file://' + encodeURI(path.resolve(svgFile));
+  const userDataDir = path.join(os.tmpdir(), 'sdkpods-og-chrome');
+  const r = spawnSync(
+    chrome,
+    [
+      '--headless=new',
+      '--disable-gpu',
+      '--no-first-run',
+      '--no-default-browser-check',
+      `--user-data-dir=${userDataDir}`,
+      '--hide-scrollbars',
+      '--force-device-scale-factor=1',
+      '--window-size=1200,630',
+      `--screenshot=${path.resolve(pngFile)}`,
+      url,
+    ],
+    { encoding: 'utf8' }
+  );
+  if (r.status !== 0 || !fs.existsSync(pngFile)) {
     console.error(r.stderr || r.stdout);
-    throw new Error('rsvg-convert failed for ' + svgFile);
+    throw new Error('headless chrome failed for ' + svgFile);
   }
 }
 
@@ -451,7 +526,7 @@ for (const lang of ['zh', 'en']) {
     lang,
     id: 'hub',
     name: lang === 'zh' ? '摸鱼司' : 'Slack Inc.',
-    tagline: lang === 'zh' ? '11 款慢节奏、不晃眼的小游戏。打开就能玩，有人走过来就按 Esc。' : 'Eleven slow mini-games that go easy on your eyes. Open one and play. Someone coming? Hit Esc.',
+    tagline: lang === 'zh' ? '12 款慢节奏、不晃眼的小游戏。打开就能玩，有人走过来就按 Esc。' : 'Twelve slow mini-games that go easy on your eyes. Open one and play. Someone coming? Hit Esc.',
     duration: lang === 'zh' ? '护眼小游戏' : 'Easy on the eyes',
     accent: ACCENT.hub,
   });
@@ -468,6 +543,7 @@ for (const lang of ['zh', 'en']) {
 }
 
 const rsvg = which('rsvg-convert');
+const chrome = rsvg ? '' : findChrome();
 let written = 0;
 let reused = 0;
 const missingPng = [];
@@ -486,12 +562,19 @@ for (const spec of specs) {
     reused++;
     continue;
   }
+  const existed = fs.existsSync(svgFile);
   fs.writeFileSync(svgFile, svg);
-  if (!rsvg) {
+  if (!rsvg && !chrome) {
     missingPng.push(path.relative(ROOT, pngFile));
     continue;
   }
-  renderPng(svgFile, pngFile);
+  try {
+    renderPng(svgFile, pngFile, rsvg, chrome);
+  } catch (err) {
+    if (existed) fs.writeFileSync(svgFile, prev);
+    else fs.rmSync(svgFile, { force: true });
+    throw err;
+  }
   written++;
 }
 

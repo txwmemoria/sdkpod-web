@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101816"/>
+      <stop offset="1" stop-color="#070c0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="46%" r="46%">
+      <stop offset="0" stop-color="#b98a5e" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#b98a5e" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#b98a5e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#d7efe4" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8fff0"/>
+      <stop offset="0.45" stop-color="#8ee0bf"/>
+      <stop offset="1" stop-color="#3eae86"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M28 28 h22 M28 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 28 h-22 M1172 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M28 602 h22 M28 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 602 h-22 M1172 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <text x="76" y="168" fill="#8fd9b4" font-family="WenQuanYi Micro Hei" font-size="18" letter-spacing="1.5">摸鱼司</text>
+  <text x="168" y="168" fill="#93a59c" font-family="WenQuanYi Micro Hei" font-size="18">约 2 分钟</text>
+  <text x="76" y="258" fill="#f4f7f5" font-family="WenQuanYi Micro Hei" font-size="68" font-weight="400" stroke="#f4f7f5" stroke-width="0.7" paint-order="stroke fill" stroke-linejoin="round">蚂蚁搬菜</text>
+  <rect x="78" y="284" width="84" height="6" rx="3" fill="#b98a5e"/>
+  <text x="76" y="336" fill="#c9d7d0" font-family="WenQuanYi Micro Hei" font-size="26">菜园画被蚂蚁一格一格搬回窝。先搬外圈，</text>
+<text x="76" y="374" fill="#c9d7d0" font-family="WenQuanYi Micro Hei" font-size="26">别把蚁窝堵住。</text>
+  <text x="76" y="548" fill="#7f9088" font-family="Inter" font-size="18">摸鱼司 · SDK Pods</text>
+  <text x="76" y="576" fill="#66786f" font-family="Inter" font-size="16">sdkpod.com/games/ants</text>
+
+  <g>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#b9ffdc" stroke-opacity=".16"/>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#8fd9b4" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1.5 8"/>
+    <path d="M820 128 A214 214 0 0 1 1108 188" fill="none" stroke="#b98a5e" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="930" cy="300" r="156" fill="#0e1714" stroke="#1c3330" stroke-width="2"/>
+    <g transform="translate(930 300)"><rect x="-106" y="-88" width="138" height="138" rx="16" fill="#f6f3ec" opacity=".10"/><rect x="-56" y="-76" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-37" y="-76" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-75" y="-57" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-56" y="-57" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="-37" y="-57" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="-18" y="-57" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-94" y="-38" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-75" y="-38" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="-56" y="-38" width="16" height="16" rx="3.5" fill="#f6f3ec"/><rect x="-37" y="-38" width="16" height="16" rx="3.5" fill="#f6f3ec"/><rect x="-18" y="-38" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="1" y="-38" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-94" y="-19" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-75" y="-19" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="-56" y="-19" width="16" height="16" rx="3.5" fill="#f6f3ec"/><rect x="-37" y="-19" width="16" height="16" rx="3.5" fill="#f6f3ec"/><rect x="-18" y="-19" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="1" y="-19" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-75" y="0" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-56" y="0" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="-37" y="0" width="16" height="16" rx="3.5" fill="#5f9474"/><rect x="-18" y="0" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-56" y="19" width="16" height="16" rx="3.5" fill="#a8d08f"/><rect x="-36" y="20" width="15" height="15" rx="3" fill="none" stroke="#f6f3ec" stroke-opacity=".22" stroke-width="1.5"/>
+    <path d="M44 48 a30 22 0 0 1 60 0 z" fill="#c9a77f"/>
+    <ellipse cx="74" cy="42" rx="7" ry="4.5" fill="#24312c"/>
+    <rect x="-86" y="72" width="32" height="32" rx="7" fill="#a8d08f"/>
+    <rect x="-44" y="72" width="32" height="32" rx="7" fill="#e2b06a"/>
+    <rect x="-2" y="72" width="32" height="32" rx="7" fill="#e08b86"/>
+    <rect x="40" y="72" width="32" height="32" rx="7" fill="#5f9474"/>
+    <g transform="translate(36 -4) rotate(22)">
+      <path d="M-12 0 l-6 -10 M-12 0 l-6 10 M0 0 l-2 -11 M0 0 l-2 11 M10 0 l4 -10 M10 0 l4 10" stroke="#c9a77f" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="-14" cy="0" rx="10" ry="7.5" fill="#8b654a"/>
+      <circle cx="0" cy="0" r="6.5" fill="#73533d"/>
+      <circle cx="12" cy="0" r="7.5" fill="#8b654a"/>
+      <rect x="10" y="-11" width="20" height="20" rx="4" fill="#a8d08f" stroke="#24312c" stroke-width="2"/>
+    </g></g>
+    
+  </g>
+</svg>

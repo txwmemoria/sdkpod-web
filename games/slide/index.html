@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="整理文件柜 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"整理文件柜","description":"《整理文件柜》是一款免费的网页滑块拼图游戏：3×3 的文件柜空出一格，把 1 到 8 号文件夹滑回顺序，支持鼠标、触屏和方向键。一局约两分钟，无需下载，浏览器里直接玩，界面柔和不刺眼。","url":"https://sdkpod.com/games/slide/","image":"https://sdkpod.com/games/og/zh/slide.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","点击"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"整理文件柜","item":"https://sdkpod.com/games/slide/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能，所有操作都可以用触屏完成，不用键盘。"}},{"@type":"Question","name":"每局一定能排好吗？","acceptedAnswer":{"@type":"Answer","text":"一定能。开局是从排好的状态随机滑几十步得来的，所以必然能还原。"}},{"@type":"Question","name":"方向键怎么用？","acceptedAnswer":{"@type":"Answer","text":"按哪个方向，空格对面的文件夹就朝那个方向滑进空格。例如按 ←，空格右边的文件夹会向左滑。如果那个方向没有文件夹，什么也不会发生。"}},{"@type":"Question","name":"与经典的数字华容道有什么不同？","acceptedAnswer":{"@type":"Answer","text":"规则一样，只是做成了 3×3、8 块的小号版本，再加上步数和用时的计分。"}},{"@type":"Question","name":"进度和最好成绩存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}},{"@type":"Question","name":"老板路过怎么办？","acceptedAnswer":{"@type":"Answer","text":"按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。"}}]}</script>
@@ -77,20 +77,17 @@
   <header class="gp-head"><h1>整理文件柜</h1><p class="lede">文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序 · 约 2 分钟 · 解谜，点击</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>文件柜被人翻乱了，八个文件夹挤在九个格子里，空着一格。你每次只能把挨着空格的文件夹推进去，直到 1 到 8 回到原位。</p>
-<p>就是人们熟悉的数字华容道，换了个办公室的说法。一局大约两分钟，规则一看就懂，真要排得漂亮得稍微动动脑子。</p>
-<h2>怎么玩</h2>
-<p>点一下挨着空格的文件夹，它就会滑进空格，也可以用方向键。把 1–8 按从左到右、从上到下排好就完成了。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>柜子是 3×3，8 个编号 1 到 8 的文件夹，空一格。</li>
-<li>点挨着空格的文件夹，它会滑进空格。也可以用方向键，不挨着空格的文件夹点了没反应。</li>
-<li>按从左到右、从上到下的顺序排成 1 到 8，最后一格留空，这一局就完成了。</li>
-<li>得分 = 1300，每滑一步扣 7 分，每过一秒扣 3 分，最低保底 100 分。已经归位的文件夹会亮起来，顶部也会显示归位个数。</li>
-<li>40 步以内完成，会解锁成就「归档专家」。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>文件柜被人翻乱了，八个文件夹挤在九个格子里，空着一格。你每次只能把挨着空格的文件夹推进去，直到 1 到 8 回到原位。</p>
+  <p>就是人们熟悉的数字华容道，换了个办公室的说法。一局大约两分钟，规则一看就懂，真要排得漂亮得稍微动动脑子。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>点一下挨着空格的文件夹，它就会滑进空格，也可以用方向键。把 1–8 按从左到右、从上到下排好就完成了。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>鼠标 / 触屏</kbd></td><td>点文件夹</td></tr>
@@ -98,32 +95,56 @@
 <tr><td><kbd>空格 / 回车</kbd></td><td>开始 · 继续</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>归档专家</strong><span>《整理文件柜》40 步内完成</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>柜子是 3×3，8 个编号 1 到 8 的文件夹，空一格。</li>
+<li>点挨着空格的文件夹，它会滑进空格。也可以用方向键，不挨着空格的文件夹点了没反应。</li>
+<li>按从左到右、从上到下的顺序排成 1 到 8，最后一格留空，这一局就完成了。</li>
+<li>得分 = 1300，每滑一步扣 7 分，每过一秒扣 3 分，最低保底 100 分。已经归位的文件夹会亮起来，顶部也会显示归位个数。</li>
+<li>40 步以内完成，会解锁成就「归档专家」。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>先把最上面一行排好，再处理剩下的两行。排好的那一行尽量别再动它。</li>
 <li>方向键的方向是文件夹移动的方向。按 ← 是空格右边那个文件夹往左滑，不是空格往左。</li>
 <li>每一步都想一想：这样会不会把刚归位的文件夹顶走？</li>
 <li>想拿 40 步以内的成就，少走来回路。刚滑过去又滑回来，几乎一定是浪费。</li>
-</ul>
-<h2>本游戏成就</h2>
-<ul class="ach-list">
-<li><strong>归档专家</strong> — 《整理文件柜》40 步内完成</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
-<details><summary>每局一定能排好吗？</summary><p>一定能。开局是从排好的状态随机滑几十步得来的，所以必然能还原。</p></details>
-<details><summary>方向键怎么用？</summary><p>按哪个方向，空格对面的文件夹就朝那个方向滑进空格。例如按 ←，空格右边的文件夹会向左滑。如果那个方向没有文件夹，什么也不会发生。</p></details>
-<details><summary>与经典的数字华容道有什么不同？</summary><p>规则一样，只是做成了 3×3、8 块的小号版本，再加上步数和用时的计分。</p></details>
-<details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
-<details><summary>老板路过怎么办？</summary><p>按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
-<a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
-<a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
+    <details><summary>每局一定能排好吗？</summary><p>一定能。开局是从排好的状态随机滑几十步得来的，所以必然能还原。</p></details>
+    <details><summary>方向键怎么用？</summary><p>按哪个方向，空格对面的文件夹就朝那个方向滑进空格。例如按 ←，空格右边的文件夹会向左滑。如果那个方向没有文件夹，什么也不会发生。</p></details>
+    <details><summary>与经典的数字华容道有什么不同？</summary><p>规则一样，只是做成了 3×3、8 块的小号版本，再加上步数和用时的计分。</p></details>
+    <details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+    <details><summary>老板路过怎么办？</summary><p>按 Esc，或点页面顶部的老板键按钮，画面会切换成一张看起来很忙的假工作界面，游戏同时暂停，浏览器标签的标题和图标也会换掉。再按一次 Esc 回到游戏。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
+    <a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -145,15 +166,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'slide', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/slide.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

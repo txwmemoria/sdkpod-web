@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Mug Shelf · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Mug Shelf","description":"Mug Shelf is a free sort puzzle in your browser: put the heap of mugs back on the shelves, one colour per shelf. No download, no account, and easy on the eyes.","url":"https://sdkpod.com/en/games/cups/","image":"https://sdkpod.com/games/og/en/cups.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Puzzle","Tap"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Mug Shelf","item":"https://sdkpod.com/en/games/cups/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"I picked up a mug and it will not go anywhere.","acceptedAnswer":{"@type":"Answer","text":"Tap the same shelf again to put it back. If you tap a different shelf that has mugs, the game switches to picking up from that one."}},{"@type":"Question","name":"Are there keyboard shortcuts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keys 1 to 6 pick the six shelves, and U or Ctrl/Cmd+Z undoes a move."}},{"@type":"Question","name":"Is every deal solvable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each deal starts from the sorted state and is shuffled backwards, so every step can be reversed."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}}]}</script>
@@ -77,20 +77,17 @@
   <header class="gp-head"><h1>Mug Shelf</h1><p class="lede">Everyone’s mugs ended up in a heap. Put them back, one colour per shelf · ~2 min · Puzzle, Tap</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>Someone has been through the office kitchen shelf. Four colours of mugs are scattered across six slots, and your job is to put them back, one colour to a shelf.</p>
-<p>It is a quiet sorting puzzle. No clock pressure to speak of, and you can undo a mistake. A round takes about two minutes, a good pace for letting your brain idle in a useful direction.</p>
-<h2>How to play</h2>
-<p>Tap a shelf to pick up its top mug, then tap another to set it down — only on an empty shelf or on a mug of the same colour, four to a shelf. Done when every shelf holds a single colour.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>There are 6 shelves and 4 colours, four mugs of each colour, and a shelf holds at most four.</li>
-<li>Tap a shelf to pick up its top mug, then tap another shelf to set it down. It can go onto an empty shelf or onto a mug of the same colour, as long as that shelf is not full.</li>
-<li>You are done when every shelf that holds anything has four mugs of a single colour.</li>
-<li>Score starts at 1400, minus 9 per move, 15 per undo and 3 per second, with a floor of 100. Undo has no limit.</li>
-<li>Finish without a single undo to unlock the achievement No take-backs.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Someone has been through the office kitchen shelf. Four colours of mugs are scattered across six slots, and your job is to put them back, one colour to a shelf.</p>
+  <p>It is a quiet sorting puzzle. No clock pressure to speak of, and you can undo a mistake. A round takes about two minutes, a good pace for letting your brain idle in a useful direction.</p>
+  <p class="guide-howto"><strong>In short: </strong>Tap a shelf to pick up its top mug, then tap another to set it down — only on an empty shelf or on a mug of the same colour, four to a shelf. Done when every shelf holds a single colour.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>Tap a shelf, then another</kbd></td><td>move one mug</td></tr>
@@ -99,31 +96,55 @@
 <tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>No take-backs</strong><span>Finish Mug Shelf without undoing</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>There are 6 shelves and 4 colours, four mugs of each colour, and a shelf holds at most four.</li>
+<li>Tap a shelf to pick up its top mug, then tap another shelf to set it down. It can go onto an empty shelf or onto a mug of the same colour, as long as that shelf is not full.</li>
+<li>You are done when every shelf that holds anything has four mugs of a single colour.</li>
+<li>Score starts at 1400, minus 9 per move, 15 per undo and 3 per second, with a floor of 100. Undo has no limit.</li>
+<li>Finish without a single undo to unlock the achievement No take-backs.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Find a shelf with a colour already at the bottom and treat it as that colour's base. Leave what is under it alone.</li>
 <li>Empty shelves are your most valuable resource. Before you use one, check whether the mug can stack on a matching colour instead.</li>
 <li>To reach a buried mug, move the mugs on top of it to an empty shelf or a matching one first, then take the one below.</li>
 <li>For the achievement, think before you tap. An undo costs 15 points, more than an extra move at 9.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>No take-backs</strong> — Finish Mug Shelf without undoing</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
-<details><summary>I picked up a mug and it will not go anywhere.</summary><p>Tap the same shelf again to put it back. If you tap a different shelf that has mugs, the game switches to picking up from that one.</p></details>
-<details><summary>Are there keyboard shortcuts?</summary><p>Yes. Keys 1 to 6 pick the six shelves, and U or Ctrl/Cmd+Z undoes a move.</p></details>
-<details><summary>Is every deal solvable?</summary><p>Yes. Each deal starts from the sorted state and is shuffled backwards, so every step can be reversed.</p></details>
-<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
-<a class="gcard" href="/en/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>Filing Shuffle</h3><span class="gcard-time">~2 min</span></div><p>Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8.</p></div></a>
-<a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+    <details><summary>I picked up a mug and it will not go anywhere.</summary><p>Tap the same shelf again to put it back. If you tap a different shelf that has mugs, the game switches to picking up from that one.</p></details>
+    <details><summary>Are there keyboard shortcuts?</summary><p>Yes. Keys 1 to 6 pick the six shelves, and U or Ctrl/Cmd+Z undoes a move.</p></details>
+    <details><summary>Is every deal solvable?</summary><p>Yes. Each deal starts from the sorted state and is shuffled backwards, so every step can be reversed.</p></details>
+    <details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
+    <a class="gcard" href="/en/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>Filing Shuffle</h3><span class="gcard-time">~2 min</span></div><p>Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8.</p></div></a>
+    <a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -145,15 +166,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'cups', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/cups.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Lunch Break Golf · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Lunch Break Golf","description":"Lunch Break Golf is a free browser mini-golf game from Slack Inc.: drag back from the ball, release, dodge the desk dividers, sink three holes in as few strokes as you can. No download, easy on the eyes.","url":"https://sdkpod.com/en/games/golf/","image":"https://sdkpod.com/games/og/en/golf.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Drag","3 holes"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Lunch Break Golf","item":"https://sdkpod.com/en/games/golf/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses touch dragging: press, drag to the far side of the ball, release."}},{"@type":"Question","name":"Why did the ball not drop in sometimes?","acceptedAnswer":{"@type":"Answer","text":"It has to be near the cup and slow enough. A fast ball simply rolls over the hole."}},{"@type":"Question","name":"Where is my best score saved? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No account. Scores are kept in your browser's local storage on this device only. Clear site data and they go."}},{"@type":"Question","name":"What do Esc and the boss-key button do?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume and your strokes and time are kept."}},{"@type":"Question","name":"How is this different from real golf?","acceptedAnswer":{"@type":"Answer","text":"No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it."}},{"@type":"Question","name":"Does the par 2 on screen change the score?","acceptedAnswer":{"@type":"Answer","text":"No. Every hole shows par 2 in the corner, and it is only a label. One stroke or six, the score uses the total strokes across all three holes and the time taken. Nothing is added for beating par, and nothing extra is taken off for missing it. There is no stroke limit either: the next hole starts only when the ball drops in."}}]}</script>
@@ -77,22 +77,18 @@
   <header class="gp-head"><h1>Lunch Break Golf</h1><p class="lede">Half an hour of lunch, three holes of golf, and the fairway is your cubicle · ~1 min · Drag, 3 holes</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>Half an hour for lunch, and you did not leave the building. The course is your cubicle: the carpet is the green, the grey dividers are the hazards, and a little flag sits on the far side.</p>
-<p>It plays like a slingshot. Press, drag back, let go. The further you drag, the harder it goes. Three holes, one total at the end, about a minute. The cup and the dividers are laid out fresh each round, so there is no map to memorise.</p>
-<p>It is slow and nobody is rushing you. It works for a mouse in one hand, or a thumb on a phone.</p>
-<h2>How to play</h2>
-<p>Drag back from the ball like a slingshot and release. Dodge the desk dividers and sink it. Three holes, then the score.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>A round is three holes. The ball starts at the bottom centre each time, and the cup sits near the top. Its position and the dividers are random every hole.</li>
-<li>Press on the course and drag the pointer to the far side of the ball, then release. The ball flies away from the pointer. Power grows with the distance from the ball and stops growing at about 240 units.</li>
-<li>The ball bounces off the edges and off the dividers. Edge bounces lose some speed, and the ball slows and stops by itself. You cannot hit again while it is still rolling.</li>
-<li>The ball drops in only when it is close to the cup and slow enough. A fast ball just rolls over the hole.</li>
-<li>Every hole prints “par 2” in the corner. That number is a label only: it is not a stroke limit, and your strokes are not compared with it. The hole ends when the ball drops in. Until then you keep hitting.</li>
-<li>After the third hole, score = 1500 − total strokes × 120 − seconds × 3, with a floor of 0. Par is not part of that sum. Finishing a hole under 2 does not add points, and going over 2 does not subtract anything extra — an extra stroke only increases the total the formula already uses. Finish in 5 strokes or fewer across all three holes to unlock the achievement Lunch athlete.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Half an hour for lunch, and you did not leave the building. The course is your cubicle: the carpet is the green, the grey dividers are the hazards, and a little flag sits on the far side.</p>
+  <p>It plays like a slingshot. Press, drag back, let go. The further you drag, the harder it goes. Three holes, one total at the end, about a minute. The cup and the dividers are laid out fresh each round, so there is no map to memorise.</p>
+  <p>It is slow and nobody is rushing you. It works for a mouse in one hand, or a thumb on a phone.</p>
+  <p class="guide-howto"><strong>In short: </strong>Drag back from the ball like a slingshot and release. Dodge the desk dividers and sink it. Three holes, then the score.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>Drag</kbd></td><td>aim · power</td></tr>
@@ -101,33 +97,58 @@
 <tr><td><kbd>P</kbd></td><td>pause</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Lunch athlete</strong><span>Finish Lunch Break Golf in 5 strokes or fewer</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>A round is three holes. The ball starts at the bottom centre each time, and the cup sits near the top. Its position and the dividers are random every hole.</li>
+<li>Press on the course and drag the pointer to the far side of the ball, then release. The ball flies away from the pointer. Power grows with the distance from the ball and stops growing at about 240 units.</li>
+<li>The ball bounces off the edges and off the dividers. Edge bounces lose some speed, and the ball slows and stops by itself. You cannot hit again while it is still rolling.</li>
+<li>The ball drops in only when it is close to the cup and slow enough. A fast ball just rolls over the hole.</li>
+<li>Every hole prints “par 2” in the corner. That number is a label only: it is not a stroke limit, and your strokes are not compared with it. The hole ends when the ball drops in. Until then you keep hitting.</li>
+<li>After the third hole, score = 1500 − total strokes × 120 − seconds × 3, with a floor of 0. Par is not part of that sum. Finishing a hole under 2 does not add points, and going over 2 does not subtract anything extra — an extra stroke only increases the total the formula already uses. Finish in 5 strokes or fewer across all three holes to unlock the achievement Lunch athlete.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Do not always drag to the max. The ball has to be slow near the cup, and a hard hit overshoots. Start with soft pulls to find the feel.</li>
 <li>A stroke costs 120 points. Forty seconds costs 120 points too. Taking a few extra seconds to aim is cheaper than an extra stroke.</li>
 <li>Look at the dividers before you aim. A bank off the edge can beat a straight line around a divider.</li>
 <li>Wait for the ball to stop completely before you pull back again.</li>
 <li>The best possible total is 3 strokes, a hole in one each time. The achievement only needs 5 in total, so you can afford two extra strokes.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>Lunch athlete</strong> — Finish Lunch Break Golf in 5 strokes or fewer</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. It uses touch dragging: press, drag to the far side of the ball, release.</p></details>
-<details><summary>Why did the ball not drop in sometimes?</summary><p>It has to be near the cup and slow enough. A fast ball simply rolls over the hole.</p></details>
-<details><summary>Where is my best score saved? Do I need an account?</summary><p>No account. Scores are kept in your browser's local storage on this device only. Clear site data and they go.</p></details>
-<details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume and your strokes and time are kept.</p></details>
-<details><summary>How is this different from real golf?</summary><p>No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it.</p></details>
-<details><summary>Does the par 2 on screen change the score?</summary><p>No. Every hole shows par 2 in the corner, and it is only a label. One stroke or six, the score uses the total strokes across all three holes and the time taken. Nothing is added for beating par, and nothing extra is taken off for missing it. There is no stroke limit either: the next hole starts only when the ball drops in.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
-<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
-<a class="gcard" href="/en/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Blocks</h3><span class="gcard-time">Endless</span></div><p>Filing cabinets fall from the ceiling. Fill a row and you’re one step closer to leaving.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. It uses touch dragging: press, drag to the far side of the ball, release.</p></details>
+    <details><summary>Why did the ball not drop in sometimes?</summary><p>It has to be near the cup and slow enough. A fast ball simply rolls over the hole.</p></details>
+    <details><summary>Where is my best score saved? Do I need an account?</summary><p>No account. Scores are kept in your browser's local storage on this device only. Clear site data and they go.</p></details>
+    <details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume and your strokes and time are kept.</p></details>
+    <details><summary>How is this different from real golf?</summary><p>No wind, no slopes, no club choice. One ball, one cup, a few dividers, and the one pull you give it.</p></details>
+    <details><summary>Does the par 2 on screen change the score?</summary><p>No. Every hole shows par 2 in the corner, and it is only a label. One stroke or six, the score uses the total strokes across all three holes and the time taken. Nothing is added for beating par, and nothing extra is taken off for missing it. There is no stroke limit either: the next hole starts only when the ball drops in.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
+    <a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+    <a class="gcard" href="/en/games/tetris/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Blocks</h3><span class="gcard-time">Endless</span></div><p>Filing cabinets fall from the ceiling. Fill a row and you’re one step closer to leaving.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -149,15 +170,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'golf', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/golf.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

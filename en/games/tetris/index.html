@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Cubicle Blocks · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Cubicle Blocks","description":"Cubicle Blocks is a free browser falling-block game from Slack Inc.: filing cabinets and monitors drop from the ceiling, fill a row to clear it, level up as it speeds up. Keyboard or phone pad, no download.","url":"https://sdkpod.com/en/games/tetris/","image":"https://sdkpod.com/games/og/en/tetris.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Keyboard","Endless"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Cubicle Blocks","item":"https://sdkpod.com/en/games/tetris/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. On phones a five-button pad appears at the bottom right: rotate, left, down, right and hard drop. No keyboard needed."}},{"@type":"Question","name":"What are the controls?","acceptedAnswer":{"@type":"Answer","text":"Left and right arrows (or A and D) move, Up, X or W rotates clockwise, Z rotates counter-clockwise, Down (or S) soft drops, and Space hard drops."}},{"@type":"Question","name":"Where are my best score and line count saved?","acceptedAnswer":{"@type":"Answer","text":"No account. They live in your browser's local storage on this device only. Clearing site data removes them."}},{"@type":"Question","name":"How is it different from other falling-block games?","acceptedAnswer":{"@type":"Answer","text":"The basics are the same: seven shapes, clear rows, level up, faster fall. This one is quieter, there is no timer on top of the fall. You play until you run out of room."}},{"@type":"Question","name":"What do Esc and the boss-key button do?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume. The board stays exactly as you left it."}}]}</script>
@@ -77,22 +77,18 @@
   <header class="gp-head"><h1>Cubicle Blocks</h1><p class="lede">Filing cabinets fall from the ceiling. Fill a row and you’re one step closer to leaving · Endless · Keyboard</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>Filing cabinets, monitors and assorted office clutter fall from the ceiling, seven shapes, one at a time. Slide them, turn them, and stack them into a clean row at the bottom. A full row disappears.</p>
-<p>There is no finish line and no countdown. The more rows you clear, the higher the level and the faster they fall, until one eventually has nowhere to go. That is clocking-out time.</p>
-<p>Compared with the falling-block games you may know, this is the office version: soft colours, low volume, no one watching. Easy for a practised hand to zone out, and slow enough for a newcomer to learn.</p>
-<h2>How to play</h2>
-<p>Arrows move, ↑ or X rotates, Space drops it. Clear lines, level up, fall faster.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>The well is 10 cells wide and 20 tall. Seven shapes arrive at random, and the next one is shown on the side.</li>
-<li>Fill a whole row of 10 cells and it clears; everything above drops. Up to 4 rows can clear at once.</li>
-<li>Line score: 1 row 100, 2 rows 300, 3 rows 500, 4 rows 800, all multiplied by your level.</li>
-<li>Soft drop (down) gives +1 per cell, hard drop (Space) gives +2 per cell.</li>
-<li>You level up every 10 lines. The fall interval starts at 800 ms, gets 70 ms faster each level, and bottoms out at 110 ms.</li>
-<li>The game ends when a new piece has no room to appear. Clearing 10 lines in total unlocks the achievement Filing cabinet.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Filing cabinets, monitors and assorted office clutter fall from the ceiling, seven shapes, one at a time. Slide them, turn them, and stack them into a clean row at the bottom. A full row disappears.</p>
+  <p>There is no finish line and no countdown. The more rows you clear, the higher the level and the faster they fall, until one eventually has nowhere to go. That is clocking-out time.</p>
+  <p>Compared with the falling-block games you may know, this is the office version: soft colours, low volume, no one watching. Easy for a practised hand to zone out, and slow enough for a newcomer to learn.</p>
+  <p class="guide-howto"><strong>In short: </strong>Arrows move, ↑ or X rotates, Space drops it. Clear lines, level up, fall faster.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>← →</kbd></td><td>move</td></tr>
@@ -102,32 +98,57 @@
 <tr><td><kbd>Mobile</kbd></td><td>on-screen pad</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Filing cabinet</strong><span>Clear 10 lines in Cubicle Blocks</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>The well is 10 cells wide and 20 tall. Seven shapes arrive at random, and the next one is shown on the side.</li>
+<li>Fill a whole row of 10 cells and it clears; everything above drops. Up to 4 rows can clear at once.</li>
+<li>Line score: 1 row 100, 2 rows 300, 3 rows 500, 4 rows 800, all multiplied by your level.</li>
+<li>Soft drop (down) gives +1 per cell, hard drop (Space) gives +2 per cell.</li>
+<li>You level up every 10 lines. The fall interval starts at 800 ms, gets 70 ms faster each level, and bottoms out at 110 ms.</li>
+<li>The game ends when a new piece has no room to appear. Clearing 10 lines in total unlocks the achievement Filing cabinet.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Do not slam every piece down. Hard drop pays 2 points a cell, but check the landing spot first. One misplaced piece leaves holes in the whole stack.</li>
 <li>Keep one column empty at the edge and the middle flat. A long bar dropped in for 4 rows at once scores 800, versus 400 for four single clears at level 1.</li>
 <li>Rotating against a wall nudges the piece one or two cells sideways to make room, so you will not get stuck.</li>
 <li>Read the Next preview and decide where the current piece goes before it lands.</li>
 <li>At high levels, resist the urge to soft-drop in a panic. A bad drop at speed means one more hole.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>Filing cabinet</strong> — Clear 10 lines in Cubicle Blocks</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. On phones a five-button pad appears at the bottom right: rotate, left, down, right and hard drop. No keyboard needed.</p></details>
-<details><summary>What are the controls?</summary><p>Left and right arrows (or A and D) move, Up, X or W rotates clockwise, Z rotates counter-clockwise, Down (or S) soft drops, and Space hard drops.</p></details>
-<details><summary>Where are my best score and line count saved?</summary><p>No account. They live in your browser's local storage on this device only. Clearing site data removes them.</p></details>
-<details><summary>How is it different from other falling-block games?</summary><p>The basics are the same: seven shapes, clear rows, level up, faster fall. This one is quieter, there is no timer on top of the fall. You play until you run out of room.</p></details>
-<details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume. The board stays exactly as you left it.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Snake</h3><span class="gcard-time">Endless</span></div><p>Wander the garden rows eating apples, carrots and strawberries — with a sip of tea.</p></div></a>
-<a class="gcard" href="/en/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>Lunch Break Golf</h3><span class="gcard-time">~1 min</span></div><p>Half an hour of lunch, three holes of golf, and the fairway is your cubicle.</p></div></a>
-<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. On phones a five-button pad appears at the bottom right: rotate, left, down, right and hard drop. No keyboard needed.</p></details>
+    <details><summary>What are the controls?</summary><p>Left and right arrows (or A and D) move, Up, X or W rotates clockwise, Z rotates counter-clockwise, Down (or S) soft drops, and Space hard drops.</p></details>
+    <details><summary>Where are my best score and line count saved?</summary><p>No account. They live in your browser's local storage on this device only. Clearing site data removes them.</p></details>
+    <details><summary>How is it different from other falling-block games?</summary><p>The basics are the same: seven shapes, clear rows, level up, faster fall. This one is quieter, there is no timer on top of the fall. You play until you run out of room.</p></details>
+    <details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to resume. The board stays exactly as you left it.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Snake</h3><span class="gcard-time">Endless</span></div><p>Wander the garden rows eating apples, carrots and strawberries — with a sip of tea.</p></div></a>
+    <a class="gcard" href="/en/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>Lunch Break Golf</h3><span class="gcard-time">~1 min</span></div><p>Half an hour of lunch, three holes of golf, and the fairway is your cubicle.</p></div></a>
+    <a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -149,15 +170,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'tetris', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/tetris.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

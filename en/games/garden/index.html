@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Garden Guard · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Garden Guard","description":"Garden Guard is a free tower defence game in your browser. Line the path with ladybugs, scarecrows and frogs to shoo bugs off the cabbages. Easy on the eyes.","url":"https://sdkpod.com/en/games/garden/","image":"https://sdkpod.com/games/og/en/garden.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Strategy","Tower defense","Endless"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Garden Guard","item":"https://sdkpod.com/en/games/garden/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"How many waves are there? What is endless mode?","acceptedAnswer":{"@type":"Answer","text":"The campaign ends when you hold wave 12. Endless mode has no finish line: waves get harder until the cabbages are gone, and your result is the wave you reached, recorded for each field separately."}},{"@type":"Question","name":"What happens when a helper breaks?","acceptedAnswer":{"@type":"Answer","text":"Tap a helper and pay 8 seeds to repair it. Surviving helpers heal after every wave, but a broken one is gone and needs to be placed again."}},{"@type":"Question","name":"When does the next wave come?","acceptedAnswer":{"@type":"Answer","text":"When you say so. Press N or tap the button when ready, switch on auto-waves for a short delay between them, or press F to speed things up."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}},{"@type":"Question","name":"What if the boss walks by?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."}}]}</script>
@@ -77,22 +77,17 @@
   <header class="gp-head"><h1>Garden Guard</h1><p class="lede">Bugs are queuing up for your cabbages. Line the path with ladybugs, scarecrows, bees and frogs and send them home. Ten fields, campaign or endless · ~10 min · Strategy, Tower defense, Endless</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>The bugs queue up along the field path to nick your cabbages, and it is your job to line it with helpers and send them home. Nobody gets squashed. The shooed bugs just drift off.</p>
-<p>It is tower defence without a stopwatch: you decide when the next wave comes. There are nine helpers, ten fields and a few bosses in tiny crowns. A run takes around ten minutes. Hold your phone upright and the map turns 90 degrees so the squares are bigger.</p>
-<h2>How to play</h2>
-<p>Pick a field and a mode: hold 12 waves in the campaign, or see how long you last in endless. Choose a helper below, then tap the grass beside the path to place it. Tap a placed helper to upgrade or remove it. Shooing bugs earns seeds, and sunflowers grow a few more. Every helper has a health bar. Some bugs bite, some spit or shoot from range, and bosses hit hardest; a helper that runs out of health breaks. Tap a helper to repair it for seeds. Surviving helpers heal after each wave. Call the next wave when you are ready.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>Pick a field and a mode before you start. There are ten fields in three difficulty tiers, from the old winding path to Three Ways, where bugs come down three paths at once. The modes are campaign (hold 12 waves) and endless.</li>
-<li>You start with 80 seeds and 10 cabbages. Seeds pay for placing, upgrading and repairing helpers. Shooing bugs earns seeds, every cleared wave pays a bonus, and sunflowers grow a few more.</li>
-<li>Bugs that reach the patch bite your cabbages. Lose all 10 and the run is over. In the campaign you win by holding wave 12, and bosses arrive at the end of waves 5, 10 and 12.</li>
-<li>Helpers have health bars. Some bugs bite, some spit silk or shoot darts from range, and bosses hit hardest. A helper with no health breaks. Tap one to repair it for 8 seeds. After each cleared wave, surviving helpers heal fully.</li>
-<li>Helpers upgrade up to level 3, and selling one returns 70% of what you spent on it. You call each wave yourself with N or the button, and there is an auto-wave toggle and a speed-up.</li>
-<li>Endless mode sends a boss every 5 waves, rotating between four, with more of them as waves pass. Score comes from shooed bugs, cleared waves, cabbages left on a win, and waves survived in endless.</li>
-<li>Achievements: hold all 12 waves for Patch Protector; do it without losing a cabbage for Not a Leaf Lost; reach wave 20 in endless for Never Off Duty.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>The bugs queue up along the field path to nick your cabbages, and it is your job to line it with helpers and send them home. Nobody gets squashed. The shooed bugs just drift off.</p>
+  <p>It is tower defence without a stopwatch: you decide when the next wave comes. There are nine helpers, ten fields and a few bosses in tiny crowns. A run takes around ten minutes. Hold your phone upright and the map turns 90 degrees so the squares are bigger.</p>
+  <p class="guide-howto"><strong>In short: </strong>Pick a field and a mode: hold 12 waves in the campaign, or see how long you last in endless. Choose a helper below, then tap the grass beside the path to place it. Tap a placed helper to upgrade or remove it. Shooing bugs earns seeds, and sunflowers grow a few more. Every helper has a health bar. Some bugs bite, some spit or shoot from range, and bosses hit hardest; a helper that runs out of health breaks. Tap a helper to repair it for seeds. Surviving helpers heal after each wave. Call the next wave when you are ready.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>1–9</kbd></td><td>pick a helper</td></tr>
@@ -104,7 +99,32 @@
 <tr><td><kbd>M</kbd></td><td>music</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Patch Protector</strong><span>Hold all 12 waves in Garden Guard</span></li>
+    <li><strong>Not a Leaf Lost</strong><span>Hold all 12 waves in Garden Guard without losing a cabbage</span></li>
+    <li><strong>Never Off Duty</strong><span>Reach wave 20 in Garden Guard endless mode</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>Pick a field and a mode before you start. There are ten fields in three difficulty tiers, from the old winding path to Three Ways, where bugs come down three paths at once. The modes are campaign (hold 12 waves) and endless.</li>
+<li>You start with 80 seeds and 10 cabbages. Seeds pay for placing, upgrading and repairing helpers. Shooing bugs earns seeds, every cleared wave pays a bonus, and sunflowers grow a few more.</li>
+<li>Bugs that reach the patch bite your cabbages. Lose all 10 and the run is over. In the campaign you win by holding wave 12, and bosses arrive at the end of waves 5, 10 and 12.</li>
+<li>Helpers have health bars. Some bugs bite, some spit silk or shoot darts from range, and bosses hit hardest. A helper with no health breaks. Tap one to repair it for 8 seeds. After each cleared wave, surviving helpers heal fully.</li>
+<li>Helpers upgrade up to level 3, and selling one returns 70% of what you spent on it. You call each wave yourself with N or the button, and there is an auto-wave toggle and a speed-up.</li>
+<li>Endless mode sends a boss every 5 waves, rotating between four, with more of them as waves pass. Score comes from shooed bugs, cleared waves, cabbages left on a win, and waves survived in endless.</li>
+<li>Achievements: hold all 12 waves for Patch Protector; do it without losing a cabbage for Not a Leaf Lost; reach wave 20 in endless for Never Off Duty.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Start on Field Ridge to warm up. Each field has its own route, so check where the path turns and place helpers near corners, where one helper covers two stretches.</li>
 <li>Seeds are tight early. Put down a sunflower or two first. They pay back every wave, then you can build the firepower.</li>
@@ -112,28 +132,29 @@
 <li>Watch for flyers. Watering cans and hedgehogs cannot hit flying bugs, sparrows hit only flyers, and ladybug houses and beehives hit both. Keep a sparrow or two for later waves.</li>
 <li>Helpers heal after every wave, so do not rush to repair. Let the front line take hits and check again when the wave is cleared.</li>
 <li>In a long endless run, keep some seeds in your pocket for emergency repairs.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>Patch Protector</strong> — Hold all 12 waves in Garden Guard</li>
-<li><strong>Not a Leaf Lost</strong> — Hold all 12 waves in Garden Guard without losing a cabbage</li>
-<li><strong>Never Off Duty</strong> — Reach wave 20 in Garden Guard endless mode</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
-<details><summary>How many waves are there? What is endless mode?</summary><p>The campaign ends when you hold wave 12. Endless mode has no finish line: waves get harder until the cabbages are gone, and your result is the wave you reached, recorded for each field separately.</p></details>
-<details><summary>What happens when a helper breaks?</summary><p>Tap a helper and pay 8 seeds to repair it. Surviving helpers heal after every wave, but a broken one is gone and needs to be placed again.</p></details>
-<details><summary>When does the next wave come?</summary><p>When you say so. Press N or tap the button when ready, switch on auto-waves for a short delay between them, or press F to speed things up.</p></details>
-<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
-<details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
-<a class="gcard" href="/en/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>Afternoon Sudoku</h3><span class="gcard-time">~8 min</span></div><p>Fill the grid over a cup of tea. Every puzzle has exactly one solution.</p></div></a>
-<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+    <details><summary>How many waves are there? What is endless mode?</summary><p>The campaign ends when you hold wave 12. Endless mode has no finish line: waves get harder until the cabbages are gone, and your result is the wave you reached, recorded for each field separately.</p></details>
+    <details><summary>What happens when a helper breaks?</summary><p>Tap a helper and pay 8 seeds to repair it. Surviving helpers heal after every wave, but a broken one is gone and needs to be placed again.</p></details>
+    <details><summary>When does the next wave come?</summary><p>When you say so. Press N or tap the button when ready, switch on auto-waves for a short delay between them, or press F to speed things up.</p></details>
+    <details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+    <details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/ants/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Ants</h3><span class="gcard-time">~2 min</span></div><p>Ants haul a garden pixel picture home block by block. Peel from the outside in and keep the nest clear.</p></div></a>
+    <a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
+    <a class="gcard" href="/en/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>Afternoon Sudoku</h3><span class="gcard-time">~8 min</span></div><p>Fill the grid over a cup of tea. Every puzzle has exactly one solution.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -155,15 +176,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'garden', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/garden.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

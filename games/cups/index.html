@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="茶水间收杯子 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"茶水间收杯子","description":"《茶水间收杯子》是一款免费的网页倒杯排序解谜游戏：把堆成一团的杯子按颜色收回杯架，每格一种颜色，错了可以撤销。一局约两分钟，无需下载和注册，浏览器里直接玩，界面柔和不刺眼。","url":"https://sdkpod.com/games/cups/","image":"https://sdkpod.com/games/og/zh/cups.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","点击"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"茶水间收杯子","item":"https://sdkpod.com/games/cups/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能，所有操作都可以用触屏完成，不用键盘。"}},{"@type":"Question","name":"拿起杯子后放不下怎么办？","acceptedAnswer":{"@type":"Answer","text":"再点一次同一格就放回去。如果点的是另一个有杯子的格子，会直接改成拿起那一格。"}},{"@type":"Question","name":"可以用键盘吗？","acceptedAnswer":{"@type":"Answer","text":"可以。数字键 1 到 6 对应六个格子，U 或 Ctrl/Cmd+Z 撤销一步。"}},{"@type":"Question","name":"每局一定有解吗？","acceptedAnswer":{"@type":"Answer","text":"一定有。开局是从「收好」的状态反着乱挪得来的，每一步都能走回去。"}},{"@type":"Question","name":"进度和最好成绩存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}}]}</script>
@@ -77,20 +77,17 @@
   <header class="gp-head"><h1>茶水间收杯子</h1><p class="lede">大家的杯子堆成一团。按颜色收回杯架，每格一种颜色 · 约 2 分钟 · 解谜，点击</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>茶水间的杯架被人翻乱了，四种颜色的杯子混在六个格子里。你要做的是把它们一只一只挪回去，每格只留一种颜色。</p>
-<p>这是排序类的小谜题，不赶时间也不会爆炸，错了还能撤销。一局大约两分钟，节奏平缓，适合想让脑子慢慢转一会儿的人。</p>
-<h2>怎么玩</h2>
-<p>先点一格拿起最上面的杯子，再点另一格放下：只能放进空格，或者叠在同色杯子上，每格最多四只。每格都只剩一种颜色就收好了。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>一共 6 个格子、4 种颜色，每种颜色 4 只杯子，每格最多放 4 只。</li>
-<li>先点一格拿起最上面的一只杯子，再点另一格放下。只能放进空格，或者放在顶上同色的杯子上，而且目标格不能已满。</li>
-<li>每个非空的格子都是满 4 只、同一种颜色，这一局就完成了。</li>
-<li>得分 = 1400，每走一步扣 9 分，每次撤销扣 15 分，每过一秒扣 3 分，最低保底 100 分。撤销次数不限。</li>
-<li>整局一次撤销都没用，会解锁成就「不用撤销」。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>茶水间的杯架被人翻乱了，四种颜色的杯子混在六个格子里。你要做的是把它们一只一只挪回去，每格只留一种颜色。</p>
+  <p>这是排序类的小谜题，不赶时间也不会爆炸，错了还能撤销。一局大约两分钟，节奏平缓，适合想让脑子慢慢转一会儿的人。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>先点一格拿起最上面的杯子，再点另一格放下：只能放进空格，或者叠在同色杯子上，每格最多四只。每格都只剩一种颜色就收好了。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>点一格 → 再点一格</kbd></td><td>挪一只杯子</td></tr>
@@ -99,31 +96,55 @@
 <tr><td><kbd>空格 / 回车</kbd></td><td>开始 · 继续</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>不用撤销</strong><span>《茶水间收杯子》一次撤销都没用</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>一共 6 个格子、4 种颜色，每种颜色 4 只杯子，每格最多放 4 只。</li>
+<li>先点一格拿起最上面的一只杯子，再点另一格放下。只能放进空格，或者放在顶上同色的杯子上，而且目标格不能已满。</li>
+<li>每个非空的格子都是满 4 只、同一种颜色，这一局就完成了。</li>
+<li>得分 = 1400，每走一步扣 9 分，每次撤销扣 15 分，每过一秒扣 3 分，最低保底 100 分。撤销次数不限。</li>
+<li>整局一次撤销都没用，会解锁成就「不用撤销」。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>先找出颜色已经在底部的格子，把它当作那种颜色的基地，别再动它下面的杯子。</li>
 <li>空格是最宝贵的资源。别急着把杯子塞进空格，先看看能不能叠到同色上面。</li>
 <li>需要翻出被压住的杯子时，先把上面的杯子挪到空格或同色格里，再去拿下面的。</li>
 <li>想拿成就就先想后点。撤销要扣 15 分，比多走一步（9 分）还贵。</li>
-</ul>
-<h2>本游戏成就</h2>
-<ul class="ach-list">
-<li><strong>不用撤销</strong> — 《茶水间收杯子》一次撤销都没用</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
-<details><summary>拿起杯子后放不下怎么办？</summary><p>再点一次同一格就放回去。如果点的是另一个有杯子的格子，会直接改成拿起那一格。</p></details>
-<details><summary>可以用键盘吗？</summary><p>可以。数字键 1 到 6 对应六个格子，U 或 Ctrl/Cmd+Z 撤销一步。</p></details>
-<details><summary>每局一定有解吗？</summary><p>一定有。开局是从「收好」的状态反着乱挪得来的，每一步都能走回去。</p></details>
-<details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
-<a class="gcard" href="/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>整理文件柜</h3><span class="gcard-time">约 2 分钟</span></div><p>文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序。</p></div></a>
-<a class="gcard" href="/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>菜园扫雷</h3><span class="gcard-time">约 3 分钟</span></div><p>菜地里藏着几窝蜜蜂。看数字，翻开安全的土，给蜂窝插上小旗。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能，所有操作都可以用触屏完成，不用键盘。</p></details>
+    <details><summary>拿起杯子后放不下怎么办？</summary><p>再点一次同一格就放回去。如果点的是另一个有杯子的格子，会直接改成拿起那一格。</p></details>
+    <details><summary>可以用键盘吗？</summary><p>可以。数字键 1 到 6 对应六个格子，U 或 Ctrl/Cmd+Z 撤销一步。</p></details>
+    <details><summary>每局一定有解吗？</summary><p>一定有。开局是从「收好」的状态反着乱挪得来的，每一步都能走回去。</p></details>
+    <details><summary>进度和最好成绩存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
+    <a class="gcard" href="/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>整理文件柜</h3><span class="gcard-time">约 2 分钟</span></div><p>文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序。</p></div></a>
+    <a class="gcard" href="/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>菜园扫雷</h3><span class="gcard-time">约 3 分钟</span></div><p>菜地里藏着几窝蜜蜂。看数字，翻开安全的土，给蜂窝插上小旗。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -145,15 +166,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'cups', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/cups.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

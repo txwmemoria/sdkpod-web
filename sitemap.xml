@@ -74,14 +74,14 @@
   </url>
   <url>
     <loc>https://sdkpod.com/games/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/en/games/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/"/>
@@ -99,6 +99,20 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/garden/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/garden/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/garden/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/games/ants/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/ants/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/ants/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/ants/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/ants/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/ants/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/ants/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/ants/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/games/sudoku/</loc>

@@ -640,6 +640,46 @@
       out += '<circle cx="200" cy="104" r="9" fill="#d9a07f"/><circle cx="182" cy="112" r="3" fill="#d9675c"/>';
       return out;
     })(),
+    ants: (function () {
+      var out = '<rect x="26" y="28" width="114" height="124" rx="14" fill="var(--cv-paper)" opacity=".55"/>';
+      var grid = [
+        '..gg..',
+        '.gGGg.',
+        'gGWWGg',
+        'gGWWGg',
+        '.gGGg.',
+        '..gg..'
+      ];
+      var pal = { g: '#a8d08f', G: '#5f9474', W: '#f6efe2' };
+      for (var r = 0; r < 6; r++) {
+        for (var c = 0; c < 6; c++) {
+          var ch = grid[r].charAt(c);
+          if (ch === '.') continue;
+          if (r === 5 && c >= 3) {
+            out += '<rect x="' + (41 + c * 14) + '" y="' + (48 + r * 14) + '" width="11" height="11" rx="2" fill="none" stroke="var(--cv-ink)" stroke-opacity=".18" stroke-width="1"/>';
+            continue;
+          }
+          out += '<rect x="' + (41 + c * 14) + '" y="' + (48 + r * 14) + '" width="12" height="12" rx="2.5" fill="' + pal[ch] + '"/>';
+        }
+      }
+      /* 蚁窝与槽位 */
+      out += '<path d="M168 62 a16 12 0 0 1 32 0 z" fill="#c9a77f"/><ellipse cx="184" cy="59" rx="4" ry="2.6" fill="#5a4a3e"/>';
+      var slots = ['#a8d08f', '#5f9474', null, null];
+      for (var s = 0; s < slots.length; s++) {
+        var sx = 206 + s * 22;
+        out += '<rect x="' + sx + '" y="44" width="18" height="18" rx="4" fill="' + (slots[s] || 'var(--cv-paper)') + '" opacity="' + (slots[s] ? '1' : '.45') + '"/>';
+      }
+      /* 托盘颜色盒 */
+      var boxes = ['#a8d08f', '#e59a62', '#d9675c', '#5f9474'];
+      for (var b = 0; b < 4; b++) {
+        var bx = 172 + b * 31;
+        out += '<rect x="' + (bx + 2) + '" y="114" width="20" height="20" rx="4" fill="' + boxes[(b + 1) % 4] + '" opacity=".45"/>';
+        out += '<rect x="' + bx + '" y="86" width="24" height="24" rx="5" fill="' + boxes[b] + '"/>';
+      }
+      /* 搬运中的小蚂蚁 */
+      out += '<g transform="translate(152 106) rotate(-25)"><circle cx="-5" cy="0" r="3" fill="#5a4a3e"/><circle cx="0" cy="0" r="2.2" fill="#5a4a3e"/><circle cx="4" cy="0" r="2.4" fill="#5a4a3e"/><rect x="3" y="-4" width="7" height="7" rx="1.5" fill="#a8d08f"/></g>';
+      return out;
+    })(),
     golf: [
       '<rect x="30" y="22" width="260" height="136" rx="22" fill="var(--ga)" opacity=".3"/>',
       '<rect x="120" y="86" width="84" height="16" rx="6" fill="var(--cv-ink)" opacity=".22"/>',
@@ -1073,7 +1113,8 @@
     first: 'sprout', six: 'basket', memory20: 'g_memory', daily: 'calendar', streak3: 'sunflower',
     receipt3000: 'receipt', golf5: 'g_golf', tetris10: 'g_tetris', lightsPar: 'g_lights',
     cupsClean: 'g_cups', slide40: 'g_slide', sudokuClean: 'g_sudoku', sweepWin: 'bee',
-    gardenWin: 'cabbage', gardenFull: 'td_ladybug', gardenEndless: 'td_frog'
+    gardenWin: 'cabbage', gardenFull: 'td_ladybug', gardenEndless: 'td_frog',
+    antsWin: 'g_ants', antsClean: 'honey', antsCalm: 'leaf'
   };
 
   /* 有插画就放插画，没有就退回 emoji */
@@ -1147,6 +1188,9 @@
     if (run.gameId === 'garden' && m.won) grant('gardenWin');
     if (run.gameId === 'garden' && m.won && m.cabbages === 10) grant('gardenFull');
     if (run.gameId === 'garden' && m.endless && m.wave >= 20) grant('gardenEndless');
+    if (run.gameId === 'ants' && m.won) grant('antsWin');
+    if (run.gameId === 'ants' && m.won && !m.extra) grant('antsClean');
+    if (run.gameId === 'ants' && m.won && !m.extra && m.peakSlots && m.peakSlots <= 3) grant('antsCalm');
 
     if (unlocked.length) {
       var last = MG.achById(unlocked[unlocked.length - 1]);
@@ -1288,8 +1332,11 @@
 
     wrap.appendChild(head);
     wrap.appendChild(stage);
-    wrap.appendChild(howto);
-    wrap.appendChild(hint);
+    /* 独立游戏页下方已有排版好的指南卡片与操作表，避免在画布底下再堆一串重复散字 */
+    if (!GAME_PAGE) {
+      wrap.appendChild(howto);
+      wrap.appendChild(hint);
+    }
     var playAd = MG.ads && MG.ads.block('play');
     if (playAd) wrap.appendChild(playAd);
     view.appendChild(wrap);

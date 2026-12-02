@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Afternoon Sudoku · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Afternoon Sudoku","description":"Afternoon Sudoku is a free 9×9 sudoku in your browser. Every puzzle has exactly one solution, with pencil marks and a gentle difficulty. Easy on the eyes.","url":"https://sdkpod.com/en/games/sudoku/","image":"https://sdkpod.com/games/og/en/sudoku.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Puzzle","Numbers"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Afternoon Sudoku","item":"https://sdkpod.com/en/games/sudoku/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"Will puzzles repeat? Can I pick a difficulty?","acceptedAnswer":{"@type":"Answer","text":"Each puzzle is generated at random, so repeats are very unlikely. There is one gentle level for now, with about 38 givens."}},{"@type":"Question","name":"What happens when I enter a wrong number?","acceptedAnswer":{"@type":"Answer","text":"It is marked, your mistake count goes up by one and you lose 60 points. You can keep playing and erase it. Fixing it does not take the mistake back."}},{"@type":"Question","name":"Can I play without a mouse?","acceptedAnswer":{"@type":"Answer","text":"Yes. Arrow keys move the selection, 1 to 9 fill in, 0, Delete or Backspace erase, and N toggles pencil mode."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}},{"@type":"Question","name":"What if the boss walks by?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."}}]}</script>
@@ -77,21 +77,17 @@
   <header class="gp-head"><h1>Afternoon Sudoku</h1><p class="lede">Fill the grid over a cup of tea. Every puzzle has exactly one solution · ~8 min · Puzzle, Numbers</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>Fill the grid in the time it takes to finish a cup of tea. Each puzzle is generated fresh, and each has exactly one answer, so guessing never has to enter into it.</p>
-<p>They lean easy, with about 38 givens, so you can get through without fancy techniques. A round runs around eight minutes, good for a lunch break. A wrong number is marked on the spot, so you do not carry a mistake all the way to the end.</p>
-<h2>How to play</h2>
-<p>Each row, column and 3×3 box holds 1–9 exactly once. Tap a cell, then a number. Pencil mode lets you jot down candidates. Wrong numbers are marked.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>Every row, column and 3×3 box holds 1 to 9 exactly once.</li>
-<li>Each puzzle has exactly one solution. Cells are cleared one at a time, and every removal is checked to make sure the answer is still unique.</li>
-<li>Tap a cell, then a number, or just press a number key. A wrong number is marked and counts as a mistake. Notes made in pencil mode never count.</li>
-<li>The round ends when every cell is correct.</li>
-<li>Score starts at 2400, minus 2 per second and 60 per mistake, with a floor of 200.</li>
-<li>Finish with zero mistakes to unlock the achievement Ink, not pencil.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Fill the grid in the time it takes to finish a cup of tea. Each puzzle is generated fresh, and each has exactly one answer, so guessing never has to enter into it.</p>
+  <p>They lean easy, with about 38 givens, so you can get through without fancy techniques. A round runs around eight minutes, good for a lunch break. A wrong number is marked on the spot, so you do not carry a mistake all the way to the end.</p>
+  <p class="guide-howto"><strong>In short: </strong>Each row, column and 3×3 box holds 1–9 exactly once. Tap a cell, then a number. Pencil mode lets you jot down candidates. Wrong numbers are marked.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>Tap · arrow keys</kbd></td><td>select</td></tr>
@@ -100,33 +96,58 @@
 <tr><td><kbd>Delete / ⌫</kbd></td><td>erase</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Ink, not pencil</strong><span>Finish Afternoon Sudoku with no mistakes</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>Every row, column and 3×3 box holds 1 to 9 exactly once.</li>
+<li>Each puzzle has exactly one solution. Cells are cleared one at a time, and every removal is checked to make sure the answer is still unique.</li>
+<li>Tap a cell, then a number, or just press a number key. A wrong number is marked and counts as a mistake. Notes made in pencil mode never count.</li>
+<li>The round ends when every cell is correct.</li>
+<li>Score starts at 2400, minus 2 per second and 60 per mistake, with a floor of 200.</li>
+<li>Finish with zero mistakes to unlock the achievement Ink, not pencil.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Pick the digit that appears most often and track where it can still go in each box. Elimination often leaves one cell.</li>
 <li>Selecting a cell highlights its row, column and box, and every matching number on the board. Handy for spotting repeats.</li>
 <li>When you are stuck, switch on pencil mode and jot candidates. Placing a correct number clears it from the notes in its row, column and box automatically.</li>
 <li>A number button on the pad fades once all nine of that digit are on the board.</li>
 <li>For the zero-mistake achievement, do not test guesses. If you are unsure, pencil it and ink it only when you know.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>Ink, not pencil</strong> — Finish Afternoon Sudoku with no mistakes</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
-<details><summary>Will puzzles repeat? Can I pick a difficulty?</summary><p>Each puzzle is generated at random, so repeats are very unlikely. There is one gentle level for now, with about 38 givens.</p></details>
-<details><summary>What happens when I enter a wrong number?</summary><p>It is marked, your mistake count goes up by one and you lose 60 points. You can keep playing and erase it. Fixing it does not take the mistake back.</p></details>
-<details><summary>Can I play without a mouse?</summary><p>Yes. Arrow keys move the selection, 1 to 9 fill in, 0, Delete or Backspace erase, and N toggles pencil mode.</p></details>
-<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
-<details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
-<a class="gcard" href="/en/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>Filing Shuffle</h3><span class="gcard-time">~2 min</span></div><p>Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8.</p></div></a>
-<a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+    <details><summary>Will puzzles repeat? Can I pick a difficulty?</summary><p>Each puzzle is generated at random, so repeats are very unlikely. There is one gentle level for now, with about 38 givens.</p></details>
+    <details><summary>What happens when I enter a wrong number?</summary><p>It is marked, your mistake count goes up by one and you lose 60 points. You can keep playing and erase it. Fixing it does not take the mistake back.</p></details>
+    <details><summary>Can I play without a mouse?</summary><p>Yes. Arrow keys move the selection, 1 to 9 fill in, 0, Delete or Backspace erase, and N toggles pencil mode.</p></details>
+    <details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+    <details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
+    <a class="gcard" href="/en/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>Filing Shuffle</h3><span class="gcard-time">~2 min</span></div><p>Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8.</p></div></a>
+    <a class="gcard" href="/en/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>Garden Sweep</h3><span class="gcard-time">~3 min</span></div><p>A few beehives hide in the vegetable patch. Read the numbers, dig the safe soil, flag the hives.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -148,15 +169,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'sudoku', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/sudoku.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

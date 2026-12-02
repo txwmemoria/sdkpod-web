@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="工位叠方块 · 摸鱼司">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"工位叠方块","description":"《工位叠方块》是摸鱼司的免费网页落块游戏：文件柜和显示器从天花板掉下来，横着码满一行就消除，消行升级、越落越快。键盘或手机方向键都能玩，不用下载，不晃眼。","url":"https://sdkpod.com/games/tetris/","image":"https://sdkpod.com/games/og/zh/tetris.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["键盘","无尽"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"工位叠方块","item":"https://sdkpod.com/games/tetris/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能。手机上右下角会出现五个触屏按钮：旋转、左移、下移、右移和直接落底。没有键盘也能完整地玩。"}},{"@type":"Question","name":"有哪些按键？","acceptedAnswer":{"@type":"Answer","text":"← →（或 A D）移动，↑ / X / W 顺时针旋转，Z 逆时针旋转，↓（或 S）加速下落，空格直接落底。"}},{"@type":"Question","name":"我的最高分和消行数存在哪？","acceptedAnswer":{"@type":"Answer","text":"不需要账号。成绩只保存在你当前浏览器的本地存储里，只属于这台设备，清除网站数据会丢失。"}},{"@type":"Question","name":"和其他落块游戏有什么不同？","acceptedAnswer":{"@type":"Answer","text":"基本规则一样：七种形状、消行升级、越落越快。这里更安静，不赶时间，打到哪算哪。"}},{"@type":"Question","name":"Esc 或「假装工作」是干什么的？","acceptedAnswer":{"@type":"Answer","text":"按 Esc 或点顶部的「假装工作」，页面切到一个看起来在办公的假界面，游戏暂停。回来按空格继续，局面不会变。"}}]}</script>
@@ -77,22 +77,18 @@
   <header class="gp-head"><h1>工位叠方块</h1><p class="lede">文件柜和显示器从天花板掉下来，横着码满一行就能下班 · 无尽 · 键盘</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>这是什么</h2>
-<p>从天花板掉下来的是文件柜、显示器和各种形状的杂物，七种形状，每次一块。你左右挪、转个方向，让它们在底下码成整整齐齐的一行，那一行就会消失。</p>
-<p>没有终点，也没有倒计时。消得越多，等级越高，下落越快，最后总会有一块没地方放。那就是下班时间。</p>
-<p>和你在别处玩过的落块游戏相比，这里更像办公室版：不赶时间、画面柔和、音量不大。适合手熟的人放空，也适合新手慢慢练。</p>
-<h2>怎么玩</h2>
-<p>方向键移动，↑ 或 X 旋转，空格直接落底。消行升级，掉落越来越快。</p>
-<h2>规则与操作</h2>
-<ul>
-<li>场地宽 10 格、高 20 格，七种形状随机出现，右侧会显示下一块是什么。</li>
-<li>一行 10 格全部填满就消除，上面的方块下落。一次最多同时消 4 行。</li>
-<li>消行得分：1 行 100、2 行 300、3 行 500、4 行 800，再乘当前等级。</li>
-<li>加速下落（↓）每格 +1 分，直接落底（空格）每格 +2 分。</li>
-<li>每消 10 行升一级。起始下落间隔 800 毫秒，每升一级快 70 毫秒，最快降到 110 毫秒。</li>
-<li>新方块出生的位置被占住就结束。累计消 10 行可解锁成就「文件柜」。</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>从天花板掉下来的是文件柜、显示器和各种形状的杂物，七种形状，每次一块。你左右挪、转个方向，让它们在底下码成整整齐齐的一行，那一行就会消失。</p>
+  <p>没有终点，也没有倒计时。消得越多，等级越高，下落越快，最后总会有一块没地方放。那就是下班时间。</p>
+  <p>和你在别处玩过的落块游戏相比，这里更像办公室版：不赶时间、画面柔和、音量不大。适合手熟的人放空，也适合新手慢慢练。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>方向键移动，↑ 或 X 旋转，空格直接落底。消行升级，掉落越来越快。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
 <thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><kbd>← →</kbd></td><td>左右移动</td></tr>
@@ -102,32 +98,57 @@
 <tr><td><kbd>手机</kbd></td><td>右下方向键</td></tr>
 </tbody>
 </table>
-<h2>技巧</h2>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>文件柜</strong><span>《工位叠方块》消除 10 行</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>场地宽 10 格、高 20 格，七种形状随机出现，右侧会显示下一块是什么。</li>
+<li>一行 10 格全部填满就消除，上面的方块下落。一次最多同时消 4 行。</li>
+<li>消行得分：1 行 100、2 行 300、3 行 500、4 行 800，再乘当前等级。</li>
+<li>加速下落（↓）每格 +1 分，直接落底（空格）每格 +2 分。</li>
+<li>每消 10 行升一级。起始下落间隔 800 毫秒，每升一级快 70 毫秒，最快降到 110 毫秒。</li>
+<li>新方块出生的位置被占住就结束。累计消 10 行可解锁成就「文件柜」。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
 <ul>
 <li>别急着把方块直接砸到底。空格落底每格 2 分没错，但先看清楚落点再按，一个错位会让整面堆出空洞。</li>
 <li>尽量把空隙留在边上，中间保持平整。竖条留一列，等条一落，一口气消 4 行，比分开消 4 次多得多：800 对 400。</li>
 <li>旋转时如果贴着墙，方块会自动往旁边挪一两格让位，所以不用怕被墙卡住。</li>
 <li>看右侧的「下一块」，提前想好现在这块放哪，不要等它到了才想。</li>
 <li>升级后速度会越来越快，别在高等级时慌着用加速下落，那样一失手就多一个空洞。</li>
-</ul>
-<h2>本游戏成就</h2>
-<ul class="ach-list">
-<li><strong>文件柜</strong> — 《工位叠方块》消除 10 行</li>
-</ul>
-<h2>常见问题</h2>
-<div class="faq">
-<details><summary>手机上能玩吗？</summary><p>能。手机上右下角会出现五个触屏按钮：旋转、左移、下移、右移和直接落底。没有键盘也能完整地玩。</p></details>
-<details><summary>有哪些按键？</summary><p>← →（或 A D）移动，↑ / X / W 顺时针旋转，Z 逆时针旋转，↓（或 S）加速下落，空格直接落底。</p></details>
-<details><summary>我的最高分和消行数存在哪？</summary><p>不需要账号。成绩只保存在你当前浏览器的本地存储里，只属于这台设备，清除网站数据会丢失。</p></details>
-<details><summary>和其他落块游戏有什么不同？</summary><p>基本规则一样：七种形状、消行升级、越落越快。这里更安静，不赶时间，打到哪算哪。</p></details>
-<details><summary>Esc 或「假装工作」是干什么的？</summary><p>按 Esc 或点顶部的「假装工作」，页面切到一个看起来在办公的假界面，游戏暂停。回来按空格继续，局面不会变。</p></details>
+</ul></div>
 </div>
-<h2>相关游戏</h2>
-<div class="related">
-<a class="gcard" href="/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>工位贪吃蛇</h3><span class="gcard-time">无尽</span></div><p>在菜地里慢慢游，吃苹果、胡萝卜和草莓，顺便喝口茶。</p></div></a>
-<a class="gcard" href="/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>午休一杆进洞</h3><span class="gcard-time">约 1 分钟</span></div><p>午休半小时，三洞高尔夫，球道是你的工位。</p></div></a>
-<a class="gcard" href="/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>工位配对</h3><span class="gcard-time">约 1 分钟</span></div><p>菜园里收来的小东西，翻两张，凑一对。</p></div></a>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>手机上能玩吗？</summary><p>能。手机上右下角会出现五个触屏按钮：旋转、左移、下移、右移和直接落底。没有键盘也能完整地玩。</p></details>
+    <details><summary>有哪些按键？</summary><p>← →（或 A D）移动，↑ / X / W 顺时针旋转，Z 逆时针旋转，↓（或 S）加速下落，空格直接落底。</p></details>
+    <details><summary>我的最高分和消行数存在哪？</summary><p>不需要账号。成绩只保存在你当前浏览器的本地存储里，只属于这台设备，清除网站数据会丢失。</p></details>
+    <details><summary>和其他落块游戏有什么不同？</summary><p>基本规则一样：七种形状、消行升级、越落越快。这里更安静，不赶时间，打到哪算哪。</p></details>
+    <details><summary>Esc 或「假装工作」是干什么的？</summary><p>按 Esc 或点顶部的「假装工作」，页面切到一个看起来在办公的假界面，游戏暂停。回来按空格继续，局面不会变。</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>工位贪吃蛇</h3><span class="gcard-time">无尽</span></div><p>在菜地里慢慢游，吃苹果、胡萝卜和草莓，顺便喝口茶。</p></div></a>
+    <a class="gcard" href="/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>午休一杆进洞</h3><span class="gcard-time">约 1 分钟</span></div><p>午休半小时，三洞高尔夫，球道是你的工位。</p></div></a>
+    <a class="gcard" href="/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>工位配对</h3><span class="gcard-time">约 1 分钟</span></div><p>菜园里收来的小东西，翻两张，凑一对。</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -149,15 +170,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'tetris', lang: 'zh' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/tetris.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

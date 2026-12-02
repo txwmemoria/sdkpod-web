@@ -484,7 +484,10 @@
     { id: 'sweepWin', icon: '🐝', name: '园丁', desc: '《菜园扫雷》清理完整块菜地' },
     { id: 'gardenWin', icon: '🥬', name: '护菜有功', desc: '《菜园守卫》守住全部 12 波' },
     { id: 'gardenFull', icon: '🐞', name: '一棵没少', desc: '《菜园守卫》守住 12 波，白菜一棵不少' },
-    { id: 'gardenEndless', icon: '🐸', name: '永不收工', desc: '《菜园守卫》无尽模式撑到第 20 波' }
+    { id: 'gardenEndless', icon: '🐸', name: '永不收工', desc: '《菜园守卫》无尽模式撑到第 20 波' },
+    { id: 'antsWin', icon: '🐜', name: '颗粒归仓', desc: '《蚂蚁搬菜》搬完整幅画' },
+    { id: 'antsClean', icon: '🍯', name: '不加槽位', desc: '《蚂蚁搬菜》不加槽位搬完整幅画' },
+    { id: 'antsCalm', icon: '🍃', name: '井然有序', desc: '《蚂蚁搬菜》全程同时占用不超过 3 个槽位搬完' }
   ];
 
   MG.achById = function (id) {

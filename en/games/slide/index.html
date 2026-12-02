@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Filing Shuffle · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Filing Shuffle","description":"Filing Shuffle is a free sliding puzzle in your browser: a 3×3 filing cabinet with one gap, slide folders 1 to 8 back into order. No download, easy on the eyes.","url":"https://sdkpod.com/en/games/slide/","image":"https://sdkpod.com/games/og/en/slide.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Puzzle","Tap"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Filing Shuffle","item":"https://sdkpod.com/en/games/slide/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything can be done by touch, no keyboard needed."}},{"@type":"Question","name":"Can every board be solved?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each board is made by sliding folders around from the solved state for dozens of moves, so it can always be undone."}},{"@type":"Question","name":"How do the arrow keys work?","acceptedAnswer":{"@type":"Answer","text":"The folder on the opposite side of the gap slides into it in the direction you press. Press left and the folder to the right of the gap moves left. If there is no folder there, nothing happens."}},{"@type":"Question","name":"How is this different from the classic sliding puzzle?","acceptedAnswer":{"@type":"Answer","text":"Same idea in the small 3×3, eight-tile size, with moves and time feeding into a score."}},{"@type":"Question","name":"Where is my progress saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it."}},{"@type":"Question","name":"What if the boss walks by?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back."}}]}</script>
@@ -77,20 +77,17 @@
   <header class="gp-head"><h1>Filing Shuffle</h1><p class="lede">Someone rummaged through the cabinet. Slide the folders back into order, 1 to 8 · ~2 min · Puzzle, Tap</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>Someone rummaged through the cabinet. Eight folders are crowded into nine slots, with one gap, and you can only slide a folder that touches the gap. Keep going until 1 to 8 are back where they belong.</p>
-<p>It is the familiar number sliding puzzle in office dress. A round takes about two minutes. The rules take five seconds to read; doing it neatly takes a little more thought.</p>
-<h2>How to play</h2>
-<p>Tap a folder next to the gap and it slides in; arrow keys work too. Put 1–8 in order, left to right, top to bottom.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>The cabinet is 3×3 with eight folders numbered 1 to 8 and one empty slot.</li>
-<li>Tap a folder next to the gap and it slides in. Arrow keys work too. A folder that does not touch the gap will not move.</li>
-<li>The round ends when 1 to 8 sit in order, left to right and top to bottom, with the gap in the last slot.</li>
-<li>Score starts at 1300, minus 7 per move and 3 per second, with a floor of 100. Folders in the right place light up, and the top bar counts them.</li>
-<li>Finish in 40 moves or fewer to unlock the achievement Archivist.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Someone rummaged through the cabinet. Eight folders are crowded into nine slots, with one gap, and you can only slide a folder that touches the gap. Keep going until 1 to 8 are back where they belong.</p>
+  <p>It is the familiar number sliding puzzle in office dress. A round takes about two minutes. The rules take five seconds to read; doing it neatly takes a little more thought.</p>
+  <p class="guide-howto"><strong>In short: </strong>Tap a folder next to the gap and it slides in; arrow keys work too. Put 1–8 in order, left to right, top to bottom.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>Click / tap</kbd></td><td>slide a folder</td></tr>
@@ -98,32 +95,56 @@
 <tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Archivist</strong><span>Finish Filing Shuffle in 40 moves or fewer</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>The cabinet is 3×3 with eight folders numbered 1 to 8 and one empty slot.</li>
+<li>Tap a folder next to the gap and it slides in. Arrow keys work too. A folder that does not touch the gap will not move.</li>
+<li>The round ends when 1 to 8 sit in order, left to right and top to bottom, with the gap in the last slot.</li>
+<li>Score starts at 1300, minus 7 per move and 3 per second, with a floor of 100. Folders in the right place light up, and the top bar counts them.</li>
+<li>Finish in 40 moves or fewer to unlock the achievement Archivist.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Solve the top row first, then deal with the remaining two rows. Once a row is right, try not to disturb it.</li>
 <li>Arrow keys move the folder, not the gap. Pressing the left arrow slides the folder to the right of the gap leftwards.</li>
 <li>Before each slide, ask whether it will knock out a folder you just placed.</li>
 <li>For the 40-move achievement, avoid back-and-forth. Sliding a folder out and straight back is almost always wasted.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>Archivist</strong> — Finish Filing Shuffle in 40 moves or fewer</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
-<details><summary>Can every board be solved?</summary><p>Yes. Each board is made by sliding folders around from the solved state for dozens of moves, so it can always be undone.</p></details>
-<details><summary>How do the arrow keys work?</summary><p>The folder on the opposite side of the gap slides into it in the direction you press. Press left and the folder to the right of the gap moves left. If there is no folder there, nothing happens.</p></details>
-<details><summary>How is this different from the classic sliding puzzle?</summary><p>Same idea in the small 3×3, eight-tile size, with moves and time feeding into a score.</p></details>
-<details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
-<details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
-<a class="gcard" href="/en/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>Mug Shelf</h3><span class="gcard-time">~2 min</span></div><p>Everyone’s mugs ended up in a heap. Put them back, one colour per shelf.</p></div></a>
-<a class="gcard" href="/en/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>Afternoon Sudoku</h3><span class="gcard-time">~8 min</span></div><p>Fill the grid over a cup of tea. Every puzzle has exactly one solution.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. Everything can be done by touch, no keyboard needed.</p></details>
+    <details><summary>Can every board be solved?</summary><p>Yes. Each board is made by sliding folders around from the solved state for dozens of moves, so it can always be undone.</p></details>
+    <details><summary>How do the arrow keys work?</summary><p>The folder on the opposite side of the gap slides into it in the direction you press. Press left and the folder to the right of the gap moves left. If there is no folder there, nothing happens.</p></details>
+    <details><summary>How is this different from the classic sliding puzzle?</summary><p>Same idea in the small 3×3, eight-tile size, with moves and time feeding into a score.</p></details>
+    <details><summary>Where is my progress saved?</summary><p>In your browser's local storage on this device. There is no account and nothing is uploaded. If you switch browsers or devices, or clear site data, the records go with it.</p></details>
+    <details><summary>What if the boss walks by?</summary><p>Press Esc or tap the boss-key button at the top. The page switches to a convincingly busy fake work screen, the game pauses, and the browser tab's title and icon change too. Press Esc again to come back.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>Last One Out</h3><span class="gcard-time">~2 min</span></div><p>Whoever leaves last turns off the lamps. Each tap flips a desk and its four neighbours.</p></div></a>
+    <a class="gcard" href="/en/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>Mug Shelf</h3><span class="gcard-time">~2 min</span></div><p>Everyone’s mugs ended up in a heap. Put them back, one colour per shelf.</p></div></a>
+    <a class="gcard" href="/en/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>Afternoon Sudoku</h3><span class="gcard-time">~8 min</span></div><p>Fill the grid over a cup of tea. Every puzzle has exactly one solution.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -145,15 +166,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'slide', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/slide.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

@@ -433,7 +433,18 @@ kbd {
 }
 .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage[data-game="golf"] > canvas,
-.stage[data-game="snake"] > canvas { touch-action: none; }
+.stage[data-game="snake"] > canvas,
+.stage[data-game="ants"] > canvas { touch-action: none; }
+.stage[data-game="ants"] {
+  aspect-ratio: auto;
+  height: clamp(1020px, 102vh, 1260px);
+  max-height: none;
+}
+@media (max-width: 640px) {
+  .stage[data-game="ants"] {
+    height: clamp(760px, 90svh, 960px);
+  }
+}
 
 .play-hint {
   display: flex; flex-wrap: wrap; gap: 6px 16px;
@@ -1684,39 +1695,189 @@ a.gcard { color: inherit; text-decoration: none; }
 .gp-head .lede { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--ink-2); max-width: 70ch; }
 
 .guide {
-  max-width: 70ch;
-  margin: 36px 0 28px;
-  font-size: 15px;
-  line-height: 1.85;
+  width: 100%;
+  margin: 28px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14.5px;
+  line-height: 1.78;
   color: var(--ink-2);
 }
 .guide h2 {
-  margin: 34px 0 10px;
-  font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.4;
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--ink);
 }
-.guide h2:first-child { margin-top: 0; }
-.guide p { margin: 0 0 12px; }
-.guide ul { margin: 0 0 12px; padding-left: 1.3em; }
-.guide li { margin: 4px 0; }
+.guide p { margin: 0 0 10px; }
+.guide p:last-child { margin-bottom: 0; }
+.guide ul { margin: 0; padding-left: 1.25em; }
+.guide li { margin: 5px 0; }
 .guide li::marker { color: var(--accent); }
 .guide strong { color: var(--ink); font-weight: 600; }
-.guide .controls {
-  width: 100%; margin: 12px 0; border-collapse: collapse;
-  font-size: 14px; line-height: 1.6;
-  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-  background: var(--panel);
+
+/* 顶部双栏概览卡片（左：简介与一句话玩法；右：快捷键与成就） */
+.guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
 }
-.guide .controls th, .guide .controls td { padding: 8px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-.guide .controls th { background: var(--panel-2); color: var(--muted); font-size: 12px; font-weight: 600; }
+.guide-grid.single { grid-template-columns: 1fr; }
+.guide-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+.guide-story { display: flex; flex-direction: column; }
+.guide-howto {
+  margin-top: auto !important;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.guide-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.guide-block + .guide-block {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.guide .controls {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+.guide .controls thead { display: none; }
+.guide .controls td {
+  padding: 7px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
 .guide .controls tr:last-child td { border-bottom: 0; }
 .guide .controls td:first-child { white-space: nowrap; width: 1%; }
-.faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 8px 0; }
-.faq summary { cursor: pointer; padding: 11px 16px; color: var(--ink); font-weight: 600; line-height: 1.6; }
+
+/* 成就胶囊列表 */
+.guide .ach-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.guide .ach-list li {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.guide .ach-list li span { color: var(--muted); font-size: 12.5px; }
+
+/* 默认折叠的进阶说明抽屉（DOM 完整保留，对搜索引擎友好，页面清爽不堆字） */
+.guide-fold {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.guide-fold-bar {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+  transition: background .15s ease;
+}
+.guide-fold-bar::-webkit-details-marker { display: none; }
+.guide-fold-bar:hover { background: var(--hover); }
+.guide-fold-title {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.guide-fold-Toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-2);
+}
+[data-theme="dark"] .guide-fold-Toggle { color: var(--accent); }
+.guide-fold-Toggle::before { content: attr(data-open); }
+.guide-fold-Toggle::after { content: "▾"; font-size: 11px; transition: transform .2s ease; }
+.guide-fold[open] .guide-fold-bar { border-bottom: 1px solid var(--line); }
+.guide-fold[open] .guide-fold-Toggle::before { content: attr(data-close); }
+.guide-fold[open] .guide-fold-Toggle::after { transform: rotate(180deg); }
+
+.guide-fold-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.guide-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+.guide-faq {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.faq { display: grid; gap: 8px; }
+.faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); margin: 0; }
+.faq summary { cursor: pointer; padding: 10px 15px; color: var(--ink); font-weight: 600; font-size: 14px; line-height: 1.55; }
 .faq summary:hover { background: var(--hover); border-radius: 12px; }
 .faq details[open] summary { border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; }
-.faq details p { margin: 0; padding: 11px 16px 13px; }
-.related { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin-top: 12px; }
+.faq details p { margin: 0; padding: 10px 15px 12px; font-size: 13.5px; }
+
+/* 底部等宽三列相关游戏推荐 */
+.guide-related { margin-top: 6px; }
+.guide-rel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.guide-rel-head h2 { margin: 0; font-size: 18px; }
+.guide-rel-head a { font-size: 13px; color: var(--accent-2); text-decoration: none; font-weight: 600; }
+[data-theme="dark"] .guide-rel-head a { color: var(--accent); }
+.guide-rel-head a:hover { text-decoration: underline; }
+.related { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
 .related .gcard { animation: none; }
 
 /* 大厅的静态书架（无 JS 或 JS 加载前） */
@@ -1762,10 +1923,15 @@ a.gcard { color: inherit; text-decoration: none; }
 .shelf-static .hub-lede { margin: 6px 0 4px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
 .shelf-static .gcard { animation: none; }
 
+@media (max-width: 780px) {
+  .guide-grid, .guide-cols { grid-template-columns: 1fr; }
+  .related { grid-template-columns: 1fr; }
+}
 @media (max-width: 480px) {
-  .guide { font-size: 15px; margin-top: 28px; }
-  .guide h2 { font-size: 19px; }
-  .guide .controls th, .guide .controls td { padding: 7px 10px; }
+  .guide { font-size: 14.5px; margin-top: 22px; }
+  .guide-card, .guide-fold-body { padding: 16px; }
+  .guide-fold-bar { padding: 13px 16px; }
+  .guide .controls td { padding: 7px 10px; }
   .guide .controls td:first-child { white-space: normal; }
-  .shelf-static .shelf-grid, .related { grid-template-columns: 1fr; }
+  .shelf-static .shelf-grid { grid-template-columns: 1fr; }
 }

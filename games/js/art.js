@@ -409,7 +409,16 @@
       '<circle cx="35" cy="14" r="8" fill="#d9675c" ' + SW + '/>' +
       '<path d="M35 6v16" stroke="' + O + '" stroke-width="1.8"/>' +
       '<path d="M29 9.5c-1.5-1.5-1.5-3.5 0-5M41 9.5c1.5-1.5 1.5-3.5 0-5" fill="none" ' + SW + '/>' +
-      '<g fill="' + O + '"><circle cx="31.5" cy="13" r="1.4"/><circle cx="38.5" cy="16.5" r="1.4"/><circle cx="32" cy="18" r="1.1"/><circle cx="38.5" cy="11" r="1.1"/></g>'
+      '<g fill="' + O + '"><circle cx="31.5" cy="13" r="1.4"/><circle cx="38.5" cy="16.5" r="1.4"/><circle cx="32" cy="18" r="1.1"/><circle cx="38.5" cy="11" r="1.1"/></g>',
+    g_ants:
+      '<path d="M12 31l-4 7M19 32l-1 7M26 32l3 7M14 27l-5-3M24 26l4-4" fill="none" ' + SW + '/>' +
+      '<ellipse cx="12" cy="31" rx="6" ry="4.5" fill="#8b654a" ' + SW + '/>' +
+      '<circle cx="22" cy="30" r="4" fill="#73533d" ' + SW + '/>' +
+      '<circle cx="30" cy="27" r="4.8" fill="#8b654a" ' + SW + '/>' +
+      '<circle cx="32" cy="26" r="1.2" fill="' + O + '"/>' +
+      '<path d="M33 23l4-4M35 25l5-1" fill="none" ' + SW + '/>' +
+      '<rect x="20" y="9" width="14" height="14" rx="3" fill="#a8d08f" ' + SW + '/>' +
+      '<rect x="23" y="12" width="4" height="4" rx="1" ' + HI + '/>'
   };
 
   /* 一些别名：游戏图标里直接复用的素材 */

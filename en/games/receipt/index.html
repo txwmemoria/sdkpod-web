@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="Expense Match · Slack Inc.">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
-<link rel="stylesheet" href="/games/css/style.css?v=29">
+<link rel="stylesheet" href="/games/css/style.css?v=37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Expense Match","description":"Expense Match is a free browser match-3 game from Slack Inc.: swap neighbouring receipts on a 7×7 board, line up three, chain for more points. 60-second rounds, no download, easy on the eyes.","url":"https://sdkpod.com/en/games/receipt/","image":"https://sdkpod.com/games/og/en/receipt.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Match-3","Mouse","60 sec"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Expense Match","item":"https://sdkpod.com/en/games/receipt/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Selecting and swapping are plain taps, and the board scales to your screen."}},{"@type":"Question","name":"How long is a round? If time runs out mid-chain, does the rest count?","acceptedAnswer":{"@type":"Answer","text":"Fixed at 60 seconds from the moment you press start. Pausing does not use up the clock. There is no bonus time and no power-up. When the 60 seconds are up, play stops at once, even if receipts are still falling. Points already added stay. The next step of a chain that has not been scored yet is cancelled, and a swap that has not been judged yet does not score."}},{"@type":"Question","name":"Where is my best score saved?","acceptedAnswer":{"@type":"Answer","text":"No account needed. Your result is stored in your browser's local storage on this device only. Clearing site data removes it."}},{"@type":"Question","name":"How is it different from other match-3 games?","acceptedAnswer":{"@type":"Answer","text":"The core idea is the same, but there is one mode only: 60 seconds, no levels, no lives, no shop. You can only swap neighbours, and only if the swap clears something."}},{"@type":"Question","name":"What do Esc and the boss-key button do?","acceptedAnswer":{"@type":"Answer","text":"Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to come back and the countdown carries on."}}]}</script>
@@ -77,22 +77,18 @@
   <header class="gp-head"><h1>Expense Match</h1><p class="lede">Lining up receipts three in a row is the last dignity of an office worker · 60 sec · Match-3, Mouse</p></header>
   <div class="view" id="view"></div>
   <article class="guide">
-<h2>What it is</h2>
-<p>Receipts, taxi slips, coffee, donuts, milk tea and bento boxes fill a seven-by-seven board. Click one, click its neighbour, and if three of a kind line up, they get approved and vanish while the ones above drop down.</p>
-<p>A round is 60 seconds. The pace is relaxed, nobody is hammering the mouse, but the clock is fixed, so each swap should clear as much as it can. When the falling receipts line up on their own, that is a chain, and chains are where the score comes from.</p>
-<p>Good for a spare minute around lunch, or while you wait on an approval that is never coming. Once you are comfortable, go for the Expense pro achievement.</p>
-<h2>How to play</h2>
-<p>Swap adjacent receipts to line up three or more of a kind. Deeper chains clear the books faster.</p>
-<h2>Rules and controls</h2>
-<ul>
-<li>The board is 7×7 with 6 kinds of receipt. A round is 60 seconds from the moment you press start. Time spent paused is added back, so it does not count toward the 60.</li>
-<li>At 60 seconds the round stops immediately. It does not wait for receipts to finish falling, and there is no extra time. Clears that have already been added to the score stay. If a chain still has a later step that has not been scored, that step is dropped. A swap that has not been judged yet does not score either.</li>
-<li>Click a receipt to select it, then click an adjacent one (up, down, left or right) to swap. If the swap makes a horizontal or vertical line of 3 or more of a kind, they clear. If it does not, the swap undoes itself.</li>
-<li>After a clear, the receipts above fall and new ones fill the gaps. If the fall makes another line, it clears by itself. That is a chain.</li>
-<li>Each cleared receipt scores 40 × the chain level: 40 each on the first level, 80 on the second, 120 on the third, and so on.</li>
-<li>If no move is left on the board, the game says so and reshuffles. Scoring 3000 in a single round unlocks the achievement Expense pro.</li>
-</ul>
-<table class="controls">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Receipts, taxi slips, coffee, donuts, milk tea and bento boxes fill a seven-by-seven board. Click one, click its neighbour, and if three of a kind line up, they get approved and vanish while the ones above drop down.</p>
+  <p>A round is 60 seconds. The pace is relaxed, nobody is hammering the mouse, but the clock is fixed, so each swap should clear as much as it can. When the falling receipts line up on their own, that is a chain, and chains are where the score comes from.</p>
+  <p>Good for a spare minute around lunch, or while you wait on an approval that is never coming. Once you are comfortable, go for the Expense pro achievement.</p>
+  <p class="guide-howto"><strong>In short: </strong>Swap adjacent receipts to line up three or more of a kind. Deeper chains clear the books faster.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>Click / touch</kbd></td><td>select · swap</td></tr>
@@ -100,32 +96,57 @@
 <tr><td><kbd>P</kbd></td><td>pause</td></tr>
 </tbody>
 </table>
-<h2>Tips</h2>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Expense pro</strong><span>Score 3000 in Expense Match</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>The board is 7×7 with 6 kinds of receipt. A round is 60 seconds from the moment you press start. Time spent paused is added back, so it does not count toward the 60.</li>
+<li>At 60 seconds the round stops immediately. It does not wait for receipts to finish falling, and there is no extra time. Clears that have already been added to the score stay. If a chain still has a later step that has not been scored, that step is dropped. A swap that has not been judged yet does not score either.</li>
+<li>Click a receipt to select it, then click an adjacent one (up, down, left or right) to swap. If the swap makes a horizontal or vertical line of 3 or more of a kind, they clear. If it does not, the swap undoes itself.</li>
+<li>After a clear, the receipts above fall and new ones fill the gaps. If the fall makes another line, it clears by itself. That is a chain.</li>
+<li>Each cleared receipt scores 40 × the chain level: 40 each on the first level, 80 on the second, 120 on the third, and so on.</li>
+<li>If no move is left on the board, the game says so and reshuffles. Scoring 3000 in a single round unlocks the achievement Expense pro.</li>
+</ul></div>
+  <div><h2>Tips</h2>
 <ul>
 <li>Do not clear the first thing you see. Look at the bottom first: clearing low pulls whole columns down and sets up free chains.</li>
 <li>Chain levels multiply, so one swap that cascades twice is worth far more than two plain threes.</li>
 <li>Clicked the wrong one? Click it again to deselect. Clicking a non-adjacent receipt just moves the selection there.</li>
 <li>Clicks are ignored while receipts are clearing and falling, so wait for the board to settle before your next swap.</li>
 <li>In the last seconds, skip the experiments. Pick a swap you know will clear.</li>
-</ul>
-<h2>Achievements</h2>
-<ul class="ach-list">
-<li><strong>Expense pro</strong> — Score 3000 in Expense Match</li>
-</ul>
-<h2>FAQ</h2>
-<div class="faq">
-<details><summary>Can I play on my phone?</summary><p>Yes. Selecting and swapping are plain taps, and the board scales to your screen.</p></details>
-<details><summary>How long is a round? If time runs out mid-chain, does the rest count?</summary><p>Fixed at 60 seconds from the moment you press start. Pausing does not use up the clock. There is no bonus time and no power-up. When the 60 seconds are up, play stops at once, even if receipts are still falling. Points already added stay. The next step of a chain that has not been scored yet is cancelled, and a swap that has not been judged yet does not score.</p></details>
-<details><summary>Where is my best score saved?</summary><p>No account needed. Your result is stored in your browser's local storage on this device only. Clearing site data removes it.</p></details>
-<details><summary>How is it different from other match-3 games?</summary><p>The core idea is the same, but there is one mode only: 60 seconds, no levels, no lives, no shop. You can only swap neighbours, and only if the swap clears something.</p></details>
-<details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to come back and the countdown carries on.</p></details>
+</ul></div>
 </div>
-<h2>Related games</h2>
-<div class="related">
-<a class="gcard" href="/en/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>Lunch Break Golf</h3><span class="gcard-time">~1 min</span></div><p>Half an hour of lunch, three holes of golf, and the fairway is your cubicle.</p></div></a>
-<a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
-<a class="gcard" href="/en/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Snake</h3><span class="gcard-time">Endless</span></div><p>Wander the garden rows eating apples, carrots and strawberries — with a sip of tea.</p></div></a>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I play on my phone?</summary><p>Yes. Selecting and swapping are plain taps, and the board scales to your screen.</p></details>
+    <details><summary>How long is a round? If time runs out mid-chain, does the rest count?</summary><p>Fixed at 60 seconds from the moment you press start. Pausing does not use up the clock. There is no bonus time and no power-up. When the 60 seconds are up, play stops at once, even if receipts are still falling. Points already added stay. The next step of a chain that has not been scored yet is cancelled, and a swap that has not been judged yet does not score.</p></details>
+    <details><summary>Where is my best score saved?</summary><p>No account needed. Your result is stored in your browser's local storage on this device only. Clearing site data removes it.</p></details>
+    <details><summary>How is it different from other match-3 games?</summary><p>The core idea is the same, but there is one mode only: 60 seconds, no levels, no lives, no shop. You can only swap neighbours, and only if the swap clears something.</p></details>
+    <details><summary>What do Esc and the boss-key button do?</summary><p>Press Esc or click the boss-key button at the top and the page switches to a fake work screen while the game pauses. Press Space to come back and the countdown carries on.</p></details>
+  </div>
 </div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>Lunch Break Golf</h3><span class="gcard-time">~1 min</span></div><p>Half an hour of lunch, three holes of golf, and the fairway is your cubicle.</p></div></a>
+    <a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+    <a class="gcard" href="/en/games/snake/"><div class="gcard-body"><div class="gcard-title"><h3>Cubicle Snake</h3><span class="gcard-time">Endless</span></div><p>Wander the garden rows eating apples, carrots and strawberries — with a sip of tea.</p></div></a>
+  </div>
+</section>
   </article>
 </main>
 
@@ -147,15 +168,15 @@
 <!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
 <script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
 <script>window.MG_PAGE = { view: 'game', id: 'receipt', lang: 'en' };</script>
-<script>window.MG_CATALOG = ['garden','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
-<script src="/games/js/core.js?v=26"></script>
-<script src="/games/js/i18n.js?v=29"></script>
-<script src="/games/js/art.js?v=26"></script>
+<script>window.MG_CATALOG = ['garden','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=36"></script>
+<script src="/games/js/i18n.js?v=36"></script>
+<script src="/games/js/art.js?v=30"></script>
 <script src="/games/js/weather.js?v=26"></script>
 <script src="/games/js/music.js?v=26"></script>
 <script src="/games/js/ads.js?v=27"></script>
 <script src="/games/js/fake.js?v=26"></script>
 <script src="/games/js/games/receipt.js?v=26"></script>
-<script src="/games/js/app.js?v=29"></script>
+<script src="/games/js/app.js?v=37"></script>
 </body>
 </html>

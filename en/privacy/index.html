@@ -35,7 +35,7 @@
         <a href="../#works">Works</a>
         <a href="/en/games/">Games</a>
         <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">Ledger</a>
-        <a href="../#about">About</a>
+        <a href="/en/about/">About</a>
         <span class="tools">
           <a class="pill" href="../../zh/privacy/" hreflang="zh-CN" lang="zh-CN" data-lang-switch="zh" aria-label="切换到中文">中</a>
           <button type="button" data-theme-toggle aria-label="Toggle light or dark theme">◐</button>
@@ -49,7 +49,7 @@
       <div class="wrap">
         <a class="back" href="../">← Back to home</a>
         <h1>Privacy</h1>
-        <p class="lede">SDK Pods is a small independent studio. This page explains what data is involved when you use this website, the browser games, LingoDict and the sw command-line tool. Last updated 2026-12-01.</p>
+        <p class="lede">SDK Pods is a small independent studio. This page explains what data is involved when you use this website, the browser games, LingoDict and the sw command-line tool. Last updated 2026-12-02.</p>
       </div>
     </section>
 
@@ -75,14 +75,41 @@
         </ul>
         <p>Those services receive the normal details of any web request, including your IP address, under their own privacy policies.</p>
 
-        <h2>Preferences</h2>
-        <p>Your light or dark theme choice and your language choice are stored in your browser's localStorage. They never leave your device.</p>
+        <h2>Cookies and local storage</h2>
+        <p>SDK Pods sets no cookies of its own. The site uses your browser's localStorage to keep the items below on your device; none of them are sent to SDK Pods. You can delete them all at any time by clearing this site's data in your browser settings.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Name</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>theme</code></td><td>Your light or dark theme choice</td></tr>
+              <tr><td><code>lang</code></td><td>Your language choice, so the home page opens in it next time</td></tr>
+              <tr><td><code>sdk.releases</code></td><td>The release list the home page's "Recent updates" reads from GitHub, cached for 6 hours</td></tr>
+              <tr><td><code>mg.v1</code></td><td>Game scores, settings and achievements</td></tr>
+              <tr><td><code>mg.gd</code></td><td>Garden Guard preferences</td></tr>
+              <tr><td><code>mg.wx</code></td><td>The games' weather cache and chosen city</td></tr>
+              <tr><td><code>mg.music.list</code></td><td>Cached track list for the background music</td></tr>
+              <tr><td><code>mg.fake</code></td><td>Settings for the Boss key screen</td></tr>
+              <tr><td><code>mg.tea</code></td><td>How many tea breaks you've taken in the games hub</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The home page asks GitHub's public API for the release list directly from your browser, so GitHub receives the usual connection details.</p>
+        <p>Google AdSense and its partners may set third-party cookies in your browser to serve, measure and personalise ads, as described under Advertising above. In the EEA, the UK and Switzerland, those cookies are used only according to the choice you make in Google's consent message.</p>
 
         <h2>LingoDict and the sw CLI</h2>
         <p>The desktop app LingoDict and the sw command-line tool contain no analytics and do not report usage to us. LingoDict only goes online when you choose to download the writing-check model, which is fetched from GitHub Releases. Everything else, including look-ups and vocabulary books, runs on your machine.</p>
 
         <h2>Hosting and server logs</h2>
         <p>The site is hosted on GitHub Pages and Cloudflare. As part of normal operation, their servers may log IP addresses and request details. Those logs are governed by GitHub's and Cloudflare's own privacy policies.</p>
+
+        <h2>Your rights (GDPR and similar laws)</h2>
+        <p>If you are in the European Economic Area, the United Kingdom or another region with similar data-protection laws, you have the right to access, correct and erase your data, to restrict or object to its processing and to data portability, and to complain to your local data-protection authority.</p>
+        <ul>
+          <li><strong>Data held by SDK Pods:</strong> the site has no accounts and no visitor database, so SDK Pods keeps no personal data that identifies you. What is stored on your device (see the table above) is under your control; clearing site data removes it.</li>
+          <li><strong>Ads:</strong> in the EEA, the UK and Switzerland, personalised ads rely on the consent you give in Google's consent message. You can change or withdraw it at any time through Google's privacy settings link on the page, or turn off personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>. For ad data held by Google, make your request to Google as described in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+          <li><strong>Hosting logs:</strong> GitHub and Cloudflare handle their server logs under their own privacy policies.</li>
+        </ul>
+        <p>To exercise any of these rights or ask a question, use the contact details below.</p>
 
         <h2>Changes to this page</h2>
         <p>If our practices change, we will update this page and the date at the top of it.</p>
@@ -96,7 +123,7 @@
   <footer class="foot">
     <div class="wrap">
       <a class="brand" href="../"><img src="../../assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
-      <p>© 2026 SDK Pods. Small, refined, efficient. · <a href="./">Privacy</a> · <a href="https://x.com/OutofMemory____" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+      <p>© 2026 SDK Pods. Small, refined, efficient. · <a href="./">Privacy</a> · <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a> · <a href="https://x.com/OutofMemory____" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
     </div>
   </footer>
 

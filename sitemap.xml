@@ -38,15 +38,39 @@
   </url>
   <url>
     <loc>https://sdkpod.com/en/privacy/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/privacy/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/zh/privacy/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/about/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/about/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/about/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/about/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/terms/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/terms/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/terms/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/terms/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/games/</loc>

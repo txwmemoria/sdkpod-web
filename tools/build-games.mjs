@@ -41,8 +41,8 @@ const page = read(rel('tools/templates/page.html'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonLd = (obj) => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
 const L = {
-  zh: { html: 'zh-CN', hub: '/games/', home: '/zh/', privacy: '/zh/privacy/', game: (id) => `/games/${id}/` },
-  en: { html: 'en', hub: '/en/games/', home: '/en/', privacy: '/en/privacy/', game: (id) => `/en/games/${id}/` },
+  zh: { html: 'zh-CN', hub: '/games/', home: '/zh/', privacy: '/zh/privacy/', about: '/zh/about/', terms: '/zh/terms/', aboutLabel: '关于', termsLabel: '使用条款', game: (id) => `/games/${id}/` },
+  en: { html: 'en', hub: '/en/games/', home: '/en/', privacy: '/en/privacy/', about: '/en/about/', terms: '/en/terms/', aboutLabel: 'About', termsLabel: 'Terms', game: (id) => `/en/games/${id}/` },
 };
 const written = [];
 function write(rel_, content) {
@@ -159,6 +159,8 @@ function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAl
     .replace('{{STRIP}}', strip)
     .replace('{{HUB_URL}}', l.hub)
     .replace('{{PRIVACY_URL}}', l.privacy)
+    .replace('{{ABOUT_URL}}', l.about).replace('{{ABOUT_LABEL}}', l.aboutLabel)
+    .replace('{{TERMS_URL}}', l.terms).replace('{{TERMS_LABEL}}', l.termsLabel)
     .replace('{{MAIN}}', () => main)
     .replace('{{GLOBALS}}', globals);
   // static text of data-i18n nodes in the page language

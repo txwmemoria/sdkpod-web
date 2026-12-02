@@ -35,7 +35,7 @@
         <a href="../#works">作品</a>
         <a href="../../games/">小游戏</a>
         <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
-        <a href="../#about">关于</a>
+        <a href="/zh/about/">关于</a>
         <span class="tools">
           <a class="pill" href="../../en/privacy/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
           <button type="button" data-theme-toggle aria-label="切换浅色或深色主题">◐</button>
@@ -49,7 +49,7 @@
       <div class="wrap">
         <a class="back" href="../">← 返回首页</a>
         <h1>隐私说明</h1>
-        <p class="lede">SDK Pods 是一家小型独立工作室。本页说明你使用本网站、网页小游戏、LingoDict 与 sw 命令行工具时，涉及哪些数据。最后更新：2026-12-01。</p>
+        <p class="lede">SDK Pods 是一家小型独立工作室。本页说明你使用本网站、网页小游戏、LingoDict 与 sw 命令行工具时，涉及哪些数据。最后更新：2026-12-02。</p>
       </div>
     </section>
 
@@ -75,14 +75,41 @@
         </ul>
         <p>上述服务与任何网络请求一样，会收到常规的连接信息，包括你的 IP 地址，并受其各自隐私政策约束。</p>
 
-        <h2>偏好设置</h2>
-        <p>你选择的浅色或深色主题，以及语言选择，都保存在浏览器的 localStorage 中，不会离开你的设备。</p>
+        <h2>Cookie 与本地存储</h2>
+        <p>SDK Pods 自己不设置 Cookie。本站用浏览器的 localStorage 在你的设备上保存下面这些内容，它们不会发送给 SDK Pods。你可以随时在浏览器设置里清除本站的网站数据，把它们全部删掉。</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>名称</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>theme</code></td><td>你选择的浅色或深色主题</td></tr>
+              <tr><td><code>lang</code></td><td>你选择的语言，下次打开首页时直接进入该语言</td></tr>
+              <tr><td><code>sdk.releases</code></td><td>首页「最近更新」从 GitHub 读取的版本列表，缓存 6 小时</td></tr>
+              <tr><td><code>mg.v1</code></td><td>小游戏的分数、设置和成就</td></tr>
+              <tr><td><code>mg.gd</code></td><td>《菜园守卫》的偏好设置</td></tr>
+              <tr><td><code>mg.wx</code></td><td>小游戏的天气缓存和所选城市</td></tr>
+              <tr><td><code>mg.music.list</code></td><td>背景音乐的曲目列表缓存</td></tr>
+              <tr><td><code>mg.fake</code></td><td>「假装工作」功能的设置</td></tr>
+              <tr><td><code>mg.tea</code></td><td>小游戏大厅里「喝茶」的次数</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>首页会直接从你的浏览器请求 GitHub 的公开接口来读取版本列表，GitHub 会收到常规的连接信息。</p>
+        <p>Google AdSense 及其合作伙伴可能在你的浏览器中设置第三方 Cookie，用于展示、衡量和个性化广告，具体见上文「广告」一节。在欧洲经济区、英国和瑞士，这些 Cookie 只在你通过 Google 的同意提示作出选择后，按你的选择使用。</p>
 
         <h2>LingoDict 与 sw 命令行工具</h2>
         <p>桌面应用 LingoDict 与 sw 命令行工具不包含任何统计分析代码，也不会向我们回传使用情况。LingoDict 只有在你选择下载写作检查模型时才会联网，模型从 GitHub Releases 获取。查词、词书等其他功能都在你的电脑上运行。</p>
 
         <h2>托管与服务器日志</h2>
         <p>本站托管在 GitHub Pages 和 Cloudflare 上。在正常运行中，它们的服务器可能会记录 IP 地址和请求信息。这些日志受 GitHub 与 Cloudflare 各自的隐私政策约束。</p>
+
+        <h2>你的权利（GDPR 等）</h2>
+        <p>如果你位于欧洲经济区、英国或其他有类似数据保护法律的地区，你享有查阅、更正、删除、限制处理、反对处理和数据可携等权利，也可以向当地的数据保护机构投诉。</p>
+        <ul>
+          <li><strong>SDK Pods 持有的数据：</strong>本站没有账户和访客数据库，SDK Pods 不保存能识别你身份的个人数据。保存在你设备上的内容（见上表）由你自己控制，清除网站数据即可删除。</li>
+          <li><strong>广告：</strong>在欧洲经济区、英国和瑞士，个性化广告以你在 Google 同意提示中的同意为依据。你可以随时通过页面上的 Google 隐私设置入口更改或撤回同意，也可以在 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> 关闭个性化广告。Google 持有的广告数据，请按 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隐私权政策</a>中的方式向 Google 提出请求。</li>
+          <li><strong>托管日志：</strong>GitHub 与 Cloudflare 的服务器日志由它们各自按其隐私政策处理。</li>
+        </ul>
+        <p>想行使上述权利或有任何疑问，可以按下文「联系」中的方式联系我。</p>
 
         <h2>政策变更</h2>
         <p>如果我们的做法有所变化，我们会更新本页，并修改页首的日期。</p>
@@ -96,7 +123,7 @@
   <footer class="foot">
     <div class="wrap">
       <a class="brand" href="../"><img src="../../assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
-      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="./">隐私说明</a> · <a href="https://x.com/OutofMemory____" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="./">隐私说明</a> · <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a> · <a href="https://x.com/OutofMemory____" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
     </div>
   </footer>
 

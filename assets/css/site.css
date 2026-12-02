@@ -158,10 +158,31 @@ img { display: block; max-width: 100%; }
   .nav .hide-s { display: none; }
 }
 
-/* 很窄的手机上，品牌名和导航会挤在一起：先收起「关于」 */
+/* 很窄的手机上，品牌名和导航会挤在一起：先收起「关于」。字标不压缩。 */
 @media (max-width: 420px) {
+  .top .brand { flex-shrink: 0; }
   .nav { gap: 0.85rem; }
   .nav a[href$="#about"] { display: none; }
+}
+
+/* 再窄时收一点间距，避免字标和链接叠在一起。 */
+@media (max-width: 400px) {
+  .top .wrap { gap: 0.55rem; }
+  .nav { gap: 0.55rem; }
+}
+
+/* 一行放不下字标和全部链接时，导航换到下一行，仍靠右。 */
+@media (max-width: 369px) {
+  .top { height: auto; }
+  .top .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--nav-h);
+    align-content: center;
+    row-gap: 0.2rem;
+    padding-block: 0.35rem;
+  }
+  .nav { margin-left: auto; }
 }
 
 /* ── Shared bits ────────────────────────────────────── */

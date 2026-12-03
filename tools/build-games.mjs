@@ -144,7 +144,7 @@ function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAl
     out = out
       .split('\n')
       .filter((line) => {
-        if (line.includes('/games/js/vendor/pixi.min.js')) return gameId === 'ants';
+        if (line.includes('/games/js/vendor/pixi.min.js')) return ['garden', 'ants', 'receipt', 'golf'].includes(gameId);
         const m = line.match(/src="\/games\/js\/games\/([a-z]+)\.js/);
         return !m || m[1] === gameId;
       })

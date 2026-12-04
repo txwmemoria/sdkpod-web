@@ -18,12 +18,14 @@
         all: '全部', empty: '没有找到对应的颜色', fail: '颜色数据加载失败，请刷新重试。',
         copied: '已复制', copyFail: '复制失败，色值是', copy: '复制',
         roles: ['背景色', '文本色', '主色', '强调色', '辅助色'],
+        save: '保存为图片', link: '复制链接', linkDone: '已复制这张卡片的链接', saved: '图片已保存', saveFail: '保存失败，请再试一次',
         count: (n, all) => (n === all ? `共 ${all} 种颜色` : `${n} / ${all} 种颜色`),
       }
     : {
         all: 'All', empty: 'No colours match', fail: 'Could not load the colour data. Please reload.',
         copied: 'Copied', copyFail: 'Copy failed; the value is', copy: 'Copy',
         roles: ['Background', 'Text', 'Main', 'Accent', 'Support'],
+        save: 'Save image', link: 'Copy link', linkDone: 'Link to this card copied', saved: 'Image saved', saveFail: 'Could not save; please try again',
         count: (n, all) => (n === all ? `${all} colours` : `${n} of ${all} colours`),
       };
 
@@ -216,8 +218,9 @@
     const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
     return (hi + 0.05) / (lo + 0.05);
   };
-  const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? (zh ? 'AA 大字' : 'AA large') : (zh ? '偏低' : 'low'));
+  const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? (zh ? 'AA 大字' : 'AA large') : (zh ? '偏低' : 'Low'));
   const pad = (n) => String(n).padStart(2, '0');
+  const SITE = zh ? 'sdkpod.com/zh/colors' : 'sdkpod.com/en/colors';
 
   const card = (p, idx, byName) => {
     const cols = p.picks.map((pick) => byName.get(pick));
@@ -228,42 +231,44 @@
 
     const box = el('article', 'cc-card');
     box.id = `p-${idx + 1}`;
-    box.style.setProperty('--bg', bg);
-    box.style.setProperty('--ink', ink);
-    box.style.setProperty('--main', main);
-    box.style.setProperty('--accent', accent);
-    box.style.setProperty('--support', support);
-    box.style.setProperty('--on-main', inkOn(main));
-    box.style.setProperty('--on-accent', inkOn(accent));
+    const vars = { '--bg': bg, '--ink': ink, '--main': main, '--accent': accent, '--support': support,
+      '--on-main': inkOn(main), '--on-accent': inkOn(accent) };
     // card chrome needs readable text even when a palette's text colour is soft:
     // use the palette colour with the most contrast on the background, or a plain ink.
     const best = hex.slice(1).reduce((a, b) => (contrast(b, bg) > contrast(a, bg) ? b : a));
-    const fg = contrast(best, bg) >= 4.5 ? best : inkOn(bg);
-    box.style.setProperty('--fg', fg);
-    box.style.setProperty('--say', contrast(ink, bg) >= 3 ? ink : fg);
+    vars['--fg'] = contrast(best, bg) >= 4.5 ? best : inkOn(bg);
+    vars['--say'] = contrast(ink, bg) >= 3 ? ink : vars['--fg'];
+    // title colour on the hero: light or dark, whichever reads better on the wash
+    const mid = rgbOf(main).map((v, i) => Math.round((v + rgbOf(accent)[i]) / 2));
+    const midHex = '#' + mid.map((v) => v.toString(16).padStart(2, '0')).join('');
+    vars['--on-hero'] = contrast('#fffdf8', midHex) >= 2.4 ? '#fffdf8' : '#1f1712';
+    Object.entries(vars).forEach(([k, v]) => box.style.setProperty(k, v));
 
-    // top line: 02 / 16 · 风雅色            [温柔]
+    // top line: 02 / 16   风雅色                  温柔
     const top = el('header', 'cc-card-top');
     const num = el('p', 'cc-card-num');
-    num.append(el('b', null, `${pad(idx + 1)} / ${pad(total)}`), document.createTextNode(` · ${src.short}`));
+    num.append(el('b', null, pad(idx + 1)), el('span', 'cc-card-of', `/ ${pad(total)}`), el('span', 'cc-card-book', src.short));
     top.append(num, el('span', 'cc-card-mood', zh ? p.mood[0] : p.mood[1]));
 
-    // hero: the palette as light through a striped screen, title set vertically
+    // hero: the palette as a soft wash with grain; name set vertically beside its English name
     const hero = el('div', 'cc-card-hero');
-    const title = el('h3', 'cc-card-title', p.name);
-    const en = el('p', 'cc-card-en', p.en);
+    const names = el('div', 'cc-card-names');
+    names.append(el('h3', 'cc-card-title', p.name), el('p', 'cc-card-en', p.en));
     const dots = el('div', 'cc-card-dots');
     hex.forEach((h) => {
       const d = el('i');
       d.style.background = h;
       dots.append(d);
     });
-    hero.append(en, title, dots);
+    hero.append(names, dots);
 
     // colour system: proportion bar + one row per colour
     const sys = el('section', 'cc-card-sys');
     const sysHead = el('p', 'cc-card-label');
-    sysHead.append(el('span', null, 'COLOR SYSTEM'), el('span', null, RATIO.join(' · ')));
+    const sysT = el('span', 'cc-card-label-t');
+    sysT.append(el('b', null, zh ? '色彩构成' : 'Colour system'));
+    if (zh) sysT.append(el('span', null, 'COLOR SYSTEM'));
+    sysHead.append(sysT, el('span', 'cc-card-label-n', RATIO.join(' · ')));
     const bar = el('div', 'cc-card-bar');
     hex.forEach((h, i) => {
       const seg = el('i');
@@ -279,9 +284,12 @@
       const sw = el('span', 'cc-card-sw');
       sw.style.background = c.hex;
       const txt = el('span', 'cc-card-txt');
-      const nm = el('span', 'cc-card-cname', c.name);
-      txt.append(nm, el('span', 'cc-card-role', `${T.roles[i]} · ${RATIO[i]}%`), el('span', 'cc-card-py', c.pinyinTone));
-      li.append(sw, txt, el('code', 'cc-card-hex', H));
+      const line1 = el('span', 'cc-card-l1');
+      line1.append(el('span', 'cc-card-cname', c.name), el('span', 'cc-card-role', T.roles[i]));
+      txt.append(line1, el('span', 'cc-card-py', c.pinyinTone));
+      const val = el('span', 'cc-card-val');
+      val.append(el('code', 'cc-card-hex', H), el('span', 'cc-card-pct', `${RATIO[i]}%`));
+      li.append(sw, txt, val);
       pressable(li, () => copy(H, c.name, c.hex, li));
       list.append(li);
     });
@@ -291,31 +299,108 @@
     const spec = el('section', 'cc-card-spec');
     const r = contrast(ink, bg);
     const specHead = el('p', 'cc-card-label');
-    specHead.append(el('span', null, 'UI & TYPE'), el('span', 'cc-card-ratio', `${zh ? '文字/底色' : 'Text/bg'} ${r.toFixed(1)}:1 ${grade(r)}`));
+    const specT = el('span', 'cc-card-label-t');
+    specT.append(el('b', null, zh ? '版式示例' : 'UI & type'));
+    if (zh) specT.append(el('span', null, 'UI & TYPE'));
+    const chip = el('span', 'cc-card-ratio');
+    chip.append(el('span', null, zh ? '文字/底色' : 'Text/bg'), el('code', null, `${r.toFixed(1)}:1`), el('b', null, grade(r)));
+    specHead.append(specT, chip);
+    const body = el('div', 'cc-card-specbody');
+    const words = el('div', 'cc-card-words');
+    const by = (i) => cols[i].name;
+    words.append(
+      el('p', 'cc-card-line', zh ? p.line[0] : p.line[1]),
+      el('p', 'cc-card-body', zh
+        ? `以${by(0)}作底，${by(1)}写字，${by(2)}做主色，${by(3)}点睛。`
+        : `${by(0)} for the page, ${by(1)} for text, ${by(2)} as the main colour and ${by(3)} for emphasis.`)
+    );
     const glyph = el('span', 'cc-card-glyph', zh ? '色' : 'Aa');
     glyph.setAttribute('aria-hidden', 'true');
-    const line = el('p', 'cc-card-line', zh ? p.line[0] : p.line[1]);
-    const by = (i) => cols[i].name;
-    const body = el('p', 'cc-card-body', zh
-      ? `以${by(0)}作底，${by(1)}写字，${by(2)}做主色，${by(3)}点睛。`
-      : `${by(0)} for the page, ${by(1)} for text, ${by(2)} as the main colour and ${by(3)} for emphasis.`);
+    body.append(words, glyph);
     const btns = el('div', 'cc-card-btns');
     [['main', 2], ['accent', 3], ['support', 4]].forEach(([k, i]) => {
-      const b = el('span', `cc-card-btn ${k}`, `${T.roles[i]} · ${cols[i].name}`);
-      btns.append(b);
+      btns.append(el('span', `cc-card-btn ${k}`, `${T.roles[i]} · ${cols[i].name}`));
     });
-    spec.append(specHead, glyph, line, body, btns);
+    spec.append(specHead, body, btns);
 
-    // foot: where it is from
+    // foot: site and source
     const foot = el('footer', 'cc-card-foot');
-    const cite = el('a', null, src.title);
+    const cite = el('a', 'cc-card-cite', src.title);
     cite.href = src.href;
     cite.target = '_blank';
     cite.rel = 'noopener noreferrer';
-    foot.append(cite, el('code', null, `fg ${ink.toUpperCase()} · bg ${bg.toUpperCase()}`));
+    foot.append(el('span', 'cc-card-site', SITE), cite);
 
     box.append(top, hero, sys, spec, foot);
-    return box;
+
+    // actions under the card (not part of the saved image)
+    const wrap = el('div', 'cc-card-wrap');
+    const acts = el('div', 'cc-card-acts');
+    const save = el('button', 'cc-act');
+    save.type = 'button';
+    save.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    save.append(document.createTextNode(T.save));
+    save.addEventListener('click', () => saveCard(box, idx, p, save));
+    const link = el('button', 'cc-act');
+    link.type = 'button';
+    link.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2a2.8 2.8 0 0 0 4 0l2-2a2.8 2.8 0 0 0-4-4l-.7.7M9.2 6.8a2.8 2.8 0 0 0-4 0l-2 2a2.8 2.8 0 0 0 4 4l.7-.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    link.append(document.createTextNode(T.link));
+    link.addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}?view=palettes#p-${idx + 1}`;
+      const ok = await copyText(url);
+      say(ok ? T.linkDone : `${T.copyFail} ${url}`, main);
+    });
+    acts.append(save, link);
+    wrap.append(box, acts);
+    return wrap;
+  };
+
+  // Save a card as a PNG. html-to-image (MIT, vendored) is loaded on first use.
+  let h2i = null;
+  const loadH2I = () => {
+    if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
+    if (!h2i) {
+      h2i = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = root.dataset.h2i;
+        s.onload = () => resolve(window.htmlToImage);
+        s.onerror = () => { h2i = null; reject(new Error('load')); };
+        document.head.append(s);
+      });
+    }
+    return h2i;
+  };
+  const saveCard = async (box, idx, p, btn) => {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.classList.add('busy');
+    // render a copy at a fixed width so every saved card has the same shape
+    const stage = el('div', 'cc-export');
+    const clone = box.cloneNode(true);
+    clone.removeAttribute('id');
+    stage.append(clone);
+    document.body.append(stage);
+    try {
+      const lib = await loadH2I();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const bg = getComputedStyle(clone).getPropertyValue('--bg').trim();
+      const opts = { pixelRatio: 3, backgroundColor: bg, cacheBust: false };
+      await lib.toPng(clone, opts); // first pass warms up Safari's image decoding
+      const url = await lib.toPng(clone, opts);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sdkpods-colors-${pad(idx + 1)}-${p.name}.png`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      say(T.saved, bg);
+    } catch {
+      say(T.saveFail);
+    } finally {
+      stage.remove();
+      btn.disabled = false;
+      btn.classList.remove('busy');
+    }
   };
 
   const renderBoard = () => {

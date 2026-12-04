@@ -785,23 +785,6 @@ img { display: block; max-width: 100%; }
 .foot p { margin: 0; }
 .foot .brand { color: var(--ink); font-size: 0.86rem; }
 
-/* 页脚点阵字：site.js 生成。手指划过时允许纵向滚动。 */
-.foot.has-art { padding-bottom: 0; }
-.foot-art { margin-top: 0.9rem; }
-.foot-art .wrap { position: relative; display: block; padding-top: 1.5rem; }
-.foot-art canvas { display: block; width: 100%; aspect-ratio: 5.4; touch-action: pan-y; cursor: crosshair; }
-.foot-art-hint {
-  position: absolute;
-  right: 0;
-  top: 0;
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-
 /* ── Responsive ─────────────────────────────────────── */
 
 @media (max-width: 860px) {

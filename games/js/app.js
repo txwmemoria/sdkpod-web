@@ -141,6 +141,89 @@
     });
   }
 
+  /* -------------------------------------------------------------- 手机菜单 */
+  /* 窄屏时语言切换、回主页收进菜单，菜单里另有站内链接。 */
+
+  var menu = (function () {
+    var bar = document.querySelector('.topbar');
+    var actions = bar && bar.querySelector('.top-actions');
+    if (!actions) return null;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'icon-btn menu-btn';
+    btn.id = 'btnMenu';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'topMenu');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg>';
+    var panel = document.createElement('nav');
+    panel.className = 'top-menu';
+    panel.id = 'topMenu';
+    panel.hidden = true;
+    actions.appendChild(btn);
+    bar.appendChild(panel);
+
+    function set(open) {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-label', open ? (MG.i18n.lang === 'en' ? 'Close menu' : '关闭菜单') : (MG.i18n.lang === 'en' ? 'Open menu' : '打开菜单'));
+    }
+    function paint() {
+      var en = MG.i18n.lang === 'en';
+      var p = en ? '/en/' : '/zh/';
+      var here = location.pathname;
+      var items = [
+        [hubUrl(en ? 'en' : 'zh'), en ? 'All games' : '游戏大厅'],
+        [p, en ? 'SDK Pods home' : 'SDK Pods 首页'],
+        [p + 'colors/', en ? 'Chinese colours' : '中国传统色'],
+        ['https://ledger.sdkpod.com/', en ? 'Ledger' : '理财工具', true],
+        [p + 'about/', en ? 'About' : '关于']
+      ];
+      panel.setAttribute('aria-label', en ? 'Menu' : '菜单');
+      panel.innerHTML = '';
+      items.forEach(function (it) {
+        var a = document.createElement('a');
+        a.href = it[0];
+        a.textContent = it[1];
+        if (it[2]) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.insertAdjacentHTML('beforeend', ' <span aria-hidden="true">↗</span>');
+        }
+        if (it[0] === here) a.setAttribute('aria-current', 'page');
+        panel.appendChild(a);
+      });
+      var lang = document.createElement('button');
+      lang.type = 'button';
+      lang.className = 'top-menu-lang';
+      lang.setAttribute('lang', en ? 'zh-CN' : 'en');
+      lang.textContent = en ? '切换到中文' : 'Switch to English';
+      lang.addEventListener('click', function () {
+        set(false);
+        if (els.btnLang) els.btnLang.click();
+      });
+      panel.appendChild(lang);
+      set(!panel.hidden);
+    }
+
+    btn.addEventListener('click', function () { set(panel.hidden); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) set(false);
+    });
+    /* 菜单开着时，Esc 只关菜单，不触发「假装工作」 */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        set(false);
+        btn.focus();
+      }
+    }, true);
+    w.matchMedia('(min-width: 621px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+    return { paint: paint, close: function () { set(false); } };
+  })();
+
   /* -------------------------------------------------------------- 音乐 */
 
   var musicEls = {
@@ -1773,9 +1856,11 @@
   }
   document.title = pageTitle();
   applyLangButton();
+  if (menu) menu.paint();
 
   MG.i18n.onChange = function () {
     applyLangButton();
+    if (menu) menu.paint();
     if (MG.music) { MG.music.retitle(); paintMusic(); }
     if (fakeOn && MG.fake) { MG.fake.rerender(); disguiseTab(true); }
     applyTheme();

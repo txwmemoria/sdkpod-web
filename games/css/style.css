@@ -1945,3 +1945,44 @@ a.gcard { color: inherit; text-decoration: none; }
   .guide .controls td:first-child { white-space: normal; }
   .shelf-static .shelf-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- 手机菜单（app.js 生成） ---------- */
+.menu-btn, .top-menu { display: none; }
+@media (max-width: 620px) {
+  .topbar #btnLang, .topbar .home-link { display: none; }
+  .topbar .menu-btn { display: inline-grid; }
+  .menu-btn.on { background: var(--panel); border-color: var(--line); color: var(--ink); }
+  .top-menu:not([hidden]) {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 6px clamp(14px, 3.5vw, 32px) 12px;
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 24px -18px rgba(0, 0, 0, .35);
+  }
+  .top-menu a, .top-menu-lang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .top-menu a span { color: var(--ink-2); font-size: .85em; }
+  .top-menu a[aria-current="page"] { color: var(--accent-2); font-weight: 650; }
+  [data-theme="dark"] .top-menu a[aria-current="page"] { color: var(--accent); }
+  .top-menu-lang { border-bottom: 0; color: var(--ink-2); }
+}

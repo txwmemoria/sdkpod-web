@@ -136,20 +136,25 @@ function headSeo({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt }
   ].join('\n');
 }
 
+// games that draw with PixiJS and need games/js/vendor/pixi.min.js
+const PIXI_GAMES = ['garden', 'ants', 'receipt', 'golf'];
+
 function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt, jsonld, main, globals, gameId }) {
   const l = L[lang];
   let out = page;
-  // game scripts: hubs load all, game pages only their own
-  if (gameId) {
-    out = out
-      .split('\n')
-      .filter((line) => {
-        if (line.includes('/games/js/vendor/pixi.min.js')) return ['garden', 'ants', 'receipt', 'golf'].includes(gameId);
-        const m = line.match(/src="\/games\/js\/games\/([a-z]+)\.js/);
-        return !m || m[1] === gameId;
-      })
-      .join('\n');
-  }
+  // game scripts: hubs load all, game pages only their own.
+  // PixiJS (~490 KB) only goes on the pages of games that draw with it. Hubs never
+  // mount a game (cards, random, daily and old #/g/ links all go to the game's own
+  // page), and the games only touch PIXI inside mount(), so hubs skip it.
+  out = out
+    .split('\n')
+    .filter((line) => {
+      if (line.includes('/games/js/vendor/pixi.min.js')) return PIXI_GAMES.includes(gameId);
+      if (!gameId) return true;
+      const m = line.match(/src="\/games\/js\/games\/([a-z]+)\.js/);
+      return !m || m[1] === gameId;
+    })
+    .join('\n');
   const strip = lang === 'zh' ? HUB_TEXT.zh.strip : HUB_TEXT.en.strip;
   out = out
     .replace('{{HTML_LANG}}', l.html)

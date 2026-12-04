@@ -1,0 +1,158 @@
+/* 中国传统色 page. Uses the site tokens from site.css; the swatches carry their own colour. */
+
+.cc-head { padding: clamp(1.6rem, 4vw, 2.6rem) 0 1.2rem; }
+.cc-head .back { display: inline-block; margin-bottom: 0.9rem; font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+.cc-head .back:hover { color: var(--ink); }
+.cc-kicker { margin: 0; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.cc-head h1 {
+  margin: 0.3rem 0 0.6rem;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+.cc-lede { margin: 0; max-width: 40rem; color: var(--ink-2); }
+.cc-strip { display: flex; height: 6px; margin-top: 1.3rem; border-radius: 3px; overflow: hidden; max-width: 22rem; }
+.cc-strip i { flex: 1; }
+
+/* sticky toolbar under the site header */
+.cc-bar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 5;
+  border-block: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.cc-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; padding: 0.7rem 0; }
+.cc-tabs { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-2); }
+.cc-tab {
+  border: 0; border-radius: 999px; padding: 0.3rem 0.9rem;
+  background: transparent; color: var(--ink-2); font: inherit; font-size: 0.88rem; cursor: pointer;
+}
+.cc-tab:hover { color: var(--ink); }
+.cc-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.cc-find { position: relative; flex: 1 1 14rem; max-width: 20rem; }
+.cc-search {
+  width: 100%; height: 2.1rem; padding: 0 0.8rem;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--paper);
+  color: var(--ink); font: inherit; font-size: 0.9rem;
+}
+.cc-search::placeholder { color: var(--ink-2); }
+.cc-search:focus { outline: none; border-color: var(--ink-2); }
+.cc-count { margin-left: auto; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; }
+.cc-chips {
+  display: flex; gap: 0.4rem; width: 100%;
+  overflow-x: auto; scrollbar-width: none; padding-bottom: 1px;
+}
+.cc-chips::-webkit-scrollbar { display: none; }
+.cc-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
+  height: 1.9rem; padding: 0 0.75rem;
+  border: 1px solid var(--rule); border-radius: 999px; background: transparent;
+  color: var(--ink-2); font: inherit; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+}
+.cc-chip:hover { color: var(--ink); border-color: var(--ink-2); }
+.cc-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.cc-chip-dot { width: 0.62rem; height: 0.62rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.cc-chip-n { font-family: var(--mono); font-size: 0.72rem; opacity: 0.7; }
+
+/* palettes view has no search or hue filter */
+.cc[data-view="palettes"] .cc-find,
+.cc[data-view="palettes"] .cc-chips,
+.cc[data-view="palettes"] .cc-count,
+.cc[data-view="palettes"] .cc-wall { display: none; }
+.cc[data-view="colors"] .cc-board { display: none; }
+
+/* colour wall: full width, edge to edge */
+.cc-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 2px;
+  padding: 2px;
+  min-height: 60vh;
+}
+.cc-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cc-tile:hover, .cc-tile:focus-visible { z-index: 1; transform: scale(1.03); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.45); outline: none; }
+.cc-tile.flash, .cc-sw.flash { animation: cc-flash 0.6s ease; }
+@keyframes cc-flash { 0% { filter: brightness(1.18); } 100% { filter: none; } }
+.cc-py { margin: 0; font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.78; }
+.cc-name {
+  margin: 0.1rem 0 0.15rem;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 1.22rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.25;
+}
+.cc-hex, .cc-rgb { margin: 0; font-family: var(--mono); font-size: 0.72rem; opacity: 0.85; }
+.cc-rgb { opacity: 0; max-height: 0; transition: opacity 0.15s, max-height 0.15s; }
+.cc-tile:hover .cc-rgb, .cc-tile:focus-visible .cc-rgb { opacity: 0.85; max-height: 1.2em; }
+.cc-empty { grid-column: 1 / -1; margin: 3rem auto; color: var(--ink-2); }
+
+/* palettes */
+.cc-board { display: grid; gap: 1.6rem; padding: 1.6rem 0 2rem; }
+.cc-pal-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin-bottom: 0.6rem; }
+.cc-pal-name {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 1.15rem; letter-spacing: 0.06em;
+}
+.cc-pal-src { margin: 0; font-size: 0.8rem; color: var(--ink-2); }
+.cc-pal-src a { color: inherit; }
+.cc-pal-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--rule); }
+.cc-sw {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.1rem;
+  min-height: 7.5rem; padding: 0.7rem;
+  cursor: pointer; transition: flex-grow 0.2s;
+}
+.cc-sw:hover, .cc-sw:focus-visible { outline: none; filter: brightness(1.04); }
+.cc-sw-role { font-size: 0.7rem; opacity: 0.72; }
+.cc-sw-name { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.04em; }
+.cc-sw-hex { font-family: var(--mono); font-size: 0.7rem; opacity: 0.85; }
+
+/* notes below the tool */
+.cc-notes { padding: clamp(2rem, 5vw, 3rem) 0 3rem; border-top: 1px solid var(--rule); }
+
+/* copy toast */
+.cc-toast {
+  position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom));
+  z-index: 30; display: inline-flex; align-items: center; gap: 0.55rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.55rem 0.95rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font-size: 0.88rem; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cc-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.cc-toast-dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+
+@media (max-width: 640px) {
+  .cc-wall { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .cc-tile { aspect-ratio: 1; padding: 0.6rem; }
+  .cc-name { font-size: 1.05rem; }
+  .cc-hex { font-size: 0.66rem; }
+  .cc-find { flex-basis: 100%; max-width: none; order: 3; }
+  .cc-count { order: 2; }
+  .cc-chips { order: 4; }
+  .cc-pal-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cc-sw { min-height: 6.5rem; padding: 0.45rem; }
+  .cc-sw-role { display: none; }
+  .cc-sw-name { font-size: 0.8rem; writing-mode: vertical-rl; letter-spacing: 0.12em; margin-bottom: 0.3rem; }
+  .cc-sw-hex { font-size: 0.58rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-tile, .cc-toast { transition: none; }
+  .cc-tile:hover, .cc-tile:focus-visible { transform: none; }
+  .cc-tile.flash, .cc-sw.flash { animation: none; }
+}

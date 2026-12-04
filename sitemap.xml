@@ -49,6 +49,18 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/privacy/"/>
   </url>
   <url>
+    <loc>https://sdkpod.com/en/colors/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/colors/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/colors/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/colors/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/colors/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/colors/"/>
+  </url>
+  <url>
     <loc>https://sdkpod.com/en/about/</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/about/"/>

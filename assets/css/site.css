@@ -162,7 +162,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 420px) {
   .top .brand { flex-shrink: 0; }
   .nav { gap: 0.85rem; }
-  .nav a[href$="#about"] { display: none; }
+  .nav a[href$="#about"],
+  .nav a[href$="/about/"] { display: none; }
 }
 
 /* 再窄时收一点间距，避免字标和链接叠在一起。 */

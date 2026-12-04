@@ -186,6 +186,40 @@ img { display: block; max-width: 100%; }
   .nav { margin-left: auto; }
 }
 
+/* 手机菜单：640px 以下导航链接收进「菜单」按钮（由 site.js 生成，没有 JS 时仍是一排链接）。 */
+.nav .nav-menu, .nav-panel { display: none; }
+@media (max-width: 640px) {
+  .has-menu .nav > a { display: none; }
+  .has-menu .nav .nav-menu { display: inline-grid; }
+  .has-menu .top .brand { flex-shrink: 0; }
+  .top.menu-open .nav-menu { border-color: var(--ink-2); background: var(--rule); }
+  .nav-panel:not([hidden]) {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.4rem max(1rem, env(safe-area-inset-left)) 0.8rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 14px 24px -18px rgba(0, 0, 0, 0.35);
+  }
+  .nav-panel a {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.9rem;
+    padding: 0 0.25rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .nav-panel a:last-child { border-bottom: 0; }
+  .nav-panel a span { color: var(--ink-2); font-size: 0.85em; }
+  .nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+}
+
 /* ── Shared bits ────────────────────────────────────── */
 
 .eyebrow {

@@ -19,6 +19,52 @@
     });
   }
 
+  // Phone menu: on narrow screens the nav links fold into a menu button.
+  // Built here so pages without JS keep the plain link row.
+  (() => {
+    const top = document.querySelector(".top");
+    const nav = top && top.querySelector(".nav");
+    const tools = nav && nav.querySelector(".tools");
+    const links = nav ? [...nav.querySelectorAll(":scope > a")] : [];
+    if (!tools || !links.length) return;
+    const zh = (root.lang || "").toLowerCase().startsWith("zh");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-menu";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "nav-panel");
+    btn.setAttribute("aria-label", zh ? "打开菜单" : "Open menu");
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    const panel = document.createElement("nav");
+    panel.className = "nav-panel";
+    panel.id = "nav-panel";
+    panel.hidden = true;
+    panel.setAttribute("aria-label", zh ? "菜单" : "Menu");
+    const here = location.pathname;
+    links.forEach((a) => {
+      const c = a.cloneNode(true);
+      c.removeAttribute("class");
+      const u = new URL(a.href, location.href);
+      if (u.origin === location.origin && u.pathname === here && !u.hash) c.setAttribute("aria-current", "page");
+      if (a.target === "_blank") c.insertAdjacentHTML("beforeend", ' <span aria-hidden="true">↗</span>');
+      panel.append(c);
+    });
+    tools.append(btn);
+    top.append(panel);
+    root.classList.add("has-menu");
+    const set = (open) => {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? (zh ? "关闭菜单" : "Close menu") : (zh ? "打开菜单" : "Open menu"));
+      top.classList.toggle("menu-open", open);
+    };
+    btn.addEventListener("click", () => set(panel.hidden));
+    panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("click", (e) => { if (!panel.hidden && !top.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+    matchMedia("(min-width: 641px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+  })();
+
   // Remember the chosen language so the root page redirects there next time.
   document.querySelectorAll("[data-lang-switch]").forEach((a) => {
     a.addEventListener("click", () => store.set("lang", a.dataset.langSwitch));

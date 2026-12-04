@@ -17,16 +17,14 @@
     ? {
         all: '全部', empty: '没有找到对应的颜色', fail: '颜色数据加载失败，请刷新重试。',
         copied: '已复制', copyFail: '复制失败，色值是', copy: '复制',
-        roles: ['背景色', '文本色', '主色', '强调色', '辅助色'], near: '近似',
+        roles: ['背景色', '文本色', '主色', '强调色', '辅助色'],
         count: (n, all) => (n === all ? `共 ${all} 种颜色` : `${n} / ${all} 种颜色`),
-        from: '出自',
       }
     : {
         all: 'All', empty: 'No colours match', fail: 'Could not load the colour data. Please reload.',
         copied: 'Copied', copyFail: 'Copy failed; the value is', copy: 'Copy',
-        roles: ['Background', 'Text', 'Main', 'Accent', 'Support'], near: 'near ',
+        roles: ['Background', 'Text', 'Main', 'Accent', 'Support'],
         count: (n, all) => (n === all ? `${all} colours` : `${n} of ${all} colours`),
-        from: 'From',
       };
 
   const HUES = ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink', 'brown', 'white', 'gray', 'black'];
@@ -36,32 +34,33 @@
   };
 
   const SOURCES = {
-    fengya: { title: '《中国传统配色手册·风雅色》', href: 'https://search.worldcat.org/title/1542925334' },
-    guose: { title: '《国色之美：中国经典传统色配色速查手册》', href: 'https://search.worldcat.org/title/1396087160' },
-    theory: { title: '《中国传统色：配色原理与实践应用》', href: 'https://search.worldcat.org/title/1456528097' },
+    fengya: { short: '风雅色', title: '《中国传统配色手册·风雅色》', href: 'https://search.worldcat.org/title/1542925334' },
+    guose: { short: '国色之美', title: '《国色之美：中国经典传统色配色速查手册》', href: 'https://search.worldcat.org/title/1396087160' },
+    theory: { short: '配色原理', title: '《中国传统色：配色原理与实践应用》', href: 'https://search.worldcat.org/title/1456528097' },
     theme: {
+      short: '主题配色',
       title: '《中国传统色主题配色手册》',
       href: 'https://books.google.com/books/about/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E4%B8%BB%E9%A2%98%E9%85%8D%E8%89%B2%E6%89%8B%E5%86%8C.html?id=UNhn0AEACAAJ',
     },
   };
 
   const PALETTES = [
-    { name: '青出于蓝', source: 'fengya', picks: ['鱼肚白', '青灰', '靛青', '群青', '景泰蓝'] },
-    { name: '落红有情', source: 'fengya', picks: ['荷花白', '雁灰', '桃红', '月季红', '榴花红'] },
-    { name: '水绿相宜', source: 'fengya', picks: ['月白', '绿灰', '蛋白石绿', '竹绿', '海青'] },
-    { name: '白立五色', source: 'fengya', picks: ['银白', '水牛灰', '靛青', '银朱', '金盏黄'] },
-    { name: '宫墙丹黄', source: 'guose', picks: ['鱼肚白', '海报灰', '朱红', '金盏黄', '鹦鹉绿'] },
-    { name: '江山青绿', source: 'guose', picks: ['鱼肚白', '夏云灰', '竹篁绿', '青矾绿', '靛青'] },
-    { name: '烟霞桃绛', source: 'guose', picks: ['芡食白', '雁灰', '桃红', '莲瓣红', '紫荆红'] },
-    { name: '霁雪岚青', source: 'guose', picks: ['云峰白', '鱼尾灰', '景泰蓝', '海青', '鸢尾蓝'] },
-    { name: '春融', source: 'theory', picks: ['月白', '艾绿', '麦苗绿', '淡橘橙', '莲瓣红'] },
-    { name: '秋实', source: 'theory', picks: ['鱼肚白', '麂棕', '橄榄黄绿', '榴花红', '淡松烟'] },
-    { name: '冬夜', source: 'theory', picks: ['银白', '鱼尾灰', '满天星紫', '靛青', '乌梅紫'] },
-    { name: '霜叶丹砂', source: 'theory', picks: ['银白', '雁灰', '淡赭', '朱红', '银朱'] },
-    { name: '国潮金朱', source: 'theme', picks: ['鱼肚白', '水牛灰', '藤黄', '银朱', '酱紫'] },
-    { name: '青瓷雾岚', source: 'theme', picks: ['云峰白', '夏云灰', '浪花绿', '海青', '鱼尾灰'] },
-    { name: '山茶暖棕', source: 'theme', picks: ['荷花白', '松鼠灰', '淡赭', '余烬红', '栗棕'] },
-    { name: '海棠绛紫', source: 'theme', picks: ['芡食白', '暮云灰', '海棠红', '豆蔻紫', '乌梅紫'] },
+    { name: '青出于蓝', en: 'Bluer than Indigo', mood: ['沉静', 'Calm'], line: ['青出于蓝，静水流深', 'Deep blue, still water'], source: 'fengya', picks: ['鱼肚白', '青灰', '靛青', '群青', '景泰蓝'] },
+    { name: '落红有情', en: 'Fallen Petals', mood: ['温柔', 'Tender'], line: ['落红不是无情物', 'Fallen petals still have feeling'], source: 'fengya', picks: ['荷花白', '雁灰', '桃红', '月季红', '榴花红'] },
+    { name: '水绿相宜', en: 'Water and Green', mood: ['清新', 'Fresh'], line: ['一池春水，绿意相宜', 'A spring pool, green to match'], source: 'fengya', picks: ['月白', '绿灰', '蛋白石绿', '竹绿', '海青'] },
+    { name: '白立五色', en: 'Five on White', mood: ['端正', 'Balanced'], line: ['素以为绚', 'Plain ground makes colour bright'], source: 'fengya', picks: ['银白', '水牛灰', '靛青', '银朱', '金盏黄'] },
+    { name: '宫墙丹黄', en: 'Palace Walls', mood: ['庄重', 'Stately'], line: ['红墙黄瓦，日色正长', 'Red walls, golden tiles, long light'], source: 'guose', picks: ['鱼肚白', '海报灰', '朱红', '金盏黄', '鹦鹉绿'] },
+    { name: '江山青绿', en: 'Blue-Green Hills', mood: ['开阔', 'Expansive'], line: ['千里江山，青绿一卷', 'A thousand miles of blue-green hills'], source: 'guose', picks: ['鱼肚白', '夏云灰', '竹篁绿', '青矾绿', '靛青'] },
+    { name: '烟霞桃绛', en: 'Peach Haze', mood: ['明媚', 'Radiant'], line: ['桃花烟霞，一片绛红', 'Peach blossom in the evening haze'], source: 'guose', picks: ['芡食白', '雁灰', '桃红', '莲瓣红', '紫荆红'] },
+    { name: '霁雪岚青', en: 'After the Snow', mood: ['清冷', 'Crisp'], line: ['雪后初晴，山岚尽青', 'Clear sky after snow, blue hills'], source: 'guose', picks: ['云峰白', '鱼尾灰', '景泰蓝', '海青', '鸢尾蓝'] },
+    { name: '春融', en: 'Spring Thaw', mood: ['生发', 'Budding'], line: ['春水初融，草色遥看', 'The thaw, and green seen from afar'], source: 'theory', picks: ['月白', '艾绿', '麦苗绿', '淡橘橙', '莲瓣红'] },
+    { name: '秋实', en: 'Autumn Harvest', mood: ['丰足', 'Ample'], line: ['秋收冬藏，果实满枝', 'Fruit heavy on the branch'], source: 'theory', picks: ['鱼肚白', '麂棕', '橄榄黄绿', '榴花红', '淡松烟'] },
+    { name: '冬夜', en: 'Winter Night', mood: ['静谧', 'Hushed'], line: ['寒夜客来茶当酒', 'A cold night, tea in place of wine'], source: 'theory', picks: ['银白', '鱼尾灰', '满天星紫', '靛青', '乌梅紫'] },
+    { name: '霜叶丹砂', en: 'Frost and Cinnabar', mood: ['热烈', 'Vivid'], line: ['霜叶红于二月花', 'Frosted leaves, redder than spring'], source: 'theory', picks: ['银白', '雁灰', '淡赭', '朱红', '银朱'] },
+    { name: '国潮金朱', en: 'Gold and Vermilion', mood: ['喜庆', 'Festive'], line: ['金朱相映，喜气盈门', 'Gold and vermilion at the door'], source: 'theme', picks: ['鱼肚白', '水牛灰', '藤黄', '银朱', '酱紫'] },
+    { name: '青瓷雾岚', en: 'Celadon Mist', mood: ['温润', 'Mellow'], line: ['雨过天青云破处', 'Sky-blue where the rain clouds break'], source: 'theme', picks: ['云峰白', '夏云灰', '浪花绿', '海青', '鱼尾灰'] },
+    { name: '山茶暖棕', en: 'Camellia and Umber', mood: ['温暖', 'Warm'], line: ['山茶煮雪，暖意一壶', 'Camellia tea, a warm pot'], source: 'theme', picks: ['荷花白', '松鼠灰', '淡赭', '余烬红', '栗棕'] },
+    { name: '海棠绛紫', en: 'Begonia and Plum', mood: ['雅致', 'Elegant'], line: ['却道海棠依旧', 'Yet the begonias are as before'], source: 'theme', picks: ['芡食白', '暮云灰', '海棠红', '豆蔻紫', '乌梅紫'] },
   ];
 
   const $ = (sel) => root.querySelector(sel);
@@ -202,42 +201,131 @@
     );
   };
 
-  // ── palettes ──
+  // ── palettes: one card per palette ──
+  // Five roles in order (background, text, main, accent, support) and how much of
+  // a layout each one usually covers.
+  const RATIO = [45, 16, 20, 13, 6];
+  const lum = (hex) => {
+    const ch = rgbOf(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const contrast = (a, b) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? (zh ? 'AA 大字' : 'AA large') : (zh ? '偏低' : 'low'));
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const card = (p, idx, byName) => {
+    const cols = p.picks.map((pick) => byName.get(pick));
+    const hex = cols.map((c) => c.hex);
+    const [bg, ink, main, accent, support] = hex;
+    const src = SOURCES[p.source];
+    const total = PALETTES.length;
+
+    const box = el('article', 'cc-card');
+    box.id = `p-${idx + 1}`;
+    box.style.setProperty('--bg', bg);
+    box.style.setProperty('--ink', ink);
+    box.style.setProperty('--main', main);
+    box.style.setProperty('--accent', accent);
+    box.style.setProperty('--support', support);
+    box.style.setProperty('--on-main', inkOn(main));
+    box.style.setProperty('--on-accent', inkOn(accent));
+    // card chrome needs readable text even when a palette's text colour is soft:
+    // use the palette colour with the most contrast on the background, or a plain ink.
+    const best = hex.slice(1).reduce((a, b) => (contrast(b, bg) > contrast(a, bg) ? b : a));
+    const fg = contrast(best, bg) >= 4.5 ? best : inkOn(bg);
+    box.style.setProperty('--fg', fg);
+    box.style.setProperty('--say', contrast(ink, bg) >= 3 ? ink : fg);
+
+    // top line: 02 / 16 · 风雅色            [温柔]
+    const top = el('header', 'cc-card-top');
+    const num = el('p', 'cc-card-num');
+    num.append(el('b', null, `${pad(idx + 1)} / ${pad(total)}`), document.createTextNode(` · ${src.short}`));
+    top.append(num, el('span', 'cc-card-mood', zh ? p.mood[0] : p.mood[1]));
+
+    // hero: the palette as light through a striped screen, title set vertically
+    const hero = el('div', 'cc-card-hero');
+    const title = el('h3', 'cc-card-title', p.name);
+    const en = el('p', 'cc-card-en', p.en);
+    const dots = el('div', 'cc-card-dots');
+    hex.forEach((h) => {
+      const d = el('i');
+      d.style.background = h;
+      dots.append(d);
+    });
+    hero.append(en, title, dots);
+
+    // colour system: proportion bar + one row per colour
+    const sys = el('section', 'cc-card-sys');
+    const sysHead = el('p', 'cc-card-label');
+    sysHead.append(el('span', null, 'COLOR SYSTEM'), el('span', null, RATIO.join(' · ')));
+    const bar = el('div', 'cc-card-bar');
+    hex.forEach((h, i) => {
+      const seg = el('i');
+      seg.style.background = h;
+      seg.style.flexGrow = RATIO[i];
+      bar.append(seg);
+    });
+    const list = el('ul', 'cc-card-list');
+    cols.forEach((c, i) => {
+      const H = c.hex.toUpperCase();
+      const li = el('li', 'cc-card-row');
+      li.setAttribute('aria-label', `${T.copy} ${T.roles[i]} ${c.name} ${H}`);
+      const sw = el('span', 'cc-card-sw');
+      sw.style.background = c.hex;
+      const txt = el('span', 'cc-card-txt');
+      const nm = el('span', 'cc-card-cname', c.name);
+      txt.append(nm, el('span', 'cc-card-role', `${T.roles[i]} · ${RATIO[i]}%`), el('span', 'cc-card-py', c.pinyinTone));
+      li.append(sw, txt, el('code', 'cc-card-hex', H));
+      pressable(li, () => copy(H, c.name, c.hex, li));
+      list.append(li);
+    });
+    sys.append(sysHead, bar, list);
+
+    // specimen: the colours used on a small piece of interface
+    const spec = el('section', 'cc-card-spec');
+    const r = contrast(ink, bg);
+    const specHead = el('p', 'cc-card-label');
+    specHead.append(el('span', null, 'UI & TYPE'), el('span', 'cc-card-ratio', `${zh ? '文字/底色' : 'Text/bg'} ${r.toFixed(1)}:1 ${grade(r)}`));
+    const glyph = el('span', 'cc-card-glyph', zh ? '色' : 'Aa');
+    glyph.setAttribute('aria-hidden', 'true');
+    const line = el('p', 'cc-card-line', zh ? p.line[0] : p.line[1]);
+    const by = (i) => cols[i].name;
+    const body = el('p', 'cc-card-body', zh
+      ? `以${by(0)}作底，${by(1)}写字，${by(2)}做主色，${by(3)}点睛。`
+      : `${by(0)} for the page, ${by(1)} for text, ${by(2)} as the main colour and ${by(3)} for emphasis.`);
+    const btns = el('div', 'cc-card-btns');
+    [['main', 2], ['accent', 3], ['support', 4]].forEach(([k, i]) => {
+      const b = el('span', `cc-card-btn ${k}`, `${T.roles[i]} · ${cols[i].name}`);
+      btns.append(b);
+    });
+    spec.append(specHead, glyph, line, body, btns);
+
+    // foot: where it is from
+    const foot = el('footer', 'cc-card-foot');
+    const cite = el('a', null, src.title);
+    cite.href = src.href;
+    cite.target = '_blank';
+    cite.rel = 'noopener noreferrer';
+    foot.append(cite, el('code', null, `fg ${ink.toUpperCase()} · bg ${bg.toUpperCase()}`));
+
+    box.append(top, hero, sys, spec, foot);
+    return box;
+  };
+
   const renderBoard = () => {
     const byName = new Map(state.colors.map((c) => [c.name, c]));
     const frag = document.createDocumentFragment();
-    PALETTES.forEach((p) => {
-      const card = el('article', 'cc-pal');
-      const head = el('header', 'cc-pal-head');
-      head.append(el('h3', 'cc-pal-name', p.name));
-      const src = SOURCES[p.source];
-      if (src) {
-        const cite = el('p', 'cc-pal-src');
-        const a = el('a', null, src.title);
-        a.href = src.href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        cite.append(document.createTextNode(T.from + ' '), a);
-        head.append(cite);
-      }
-      const row = el('div', 'cc-pal-row');
-      p.picks.forEach((pick, i) => {
-        const c = byName.get(pick);
-        const hexRaw = c ? c.hex : '#888888';
-        const hex = hexRaw.toUpperCase();
-        const name = c ? c.name : `${T.near}${pick}`;
-        const sw = el('div', 'cc-sw');
-        sw.style.background = hexRaw;
-        sw.style.color = inkOn(hexRaw);
-        sw.setAttribute('aria-label', `${T.copy} ${T.roles[i]} ${name} ${hex}`);
-        sw.append(el('span', 'cc-sw-role', T.roles[i]), el('span', 'cc-sw-name', name), el('span', 'cc-sw-hex', hex));
-        pressable(sw, () => copy(hex, name, hexRaw, sw));
-        row.append(sw);
-      });
-      card.append(head, row);
-      frag.append(card);
-    });
+    PALETTES.forEach((p, i) => frag.append(card(p, i, byName)));
     board.replaceChildren(frag);
+    // deep link: ?view=palettes#p-2
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && state.view === 'palettes') setTimeout(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }), 60);
   };
 
   // ── views (?view=colors|palettes, as in the original) ──

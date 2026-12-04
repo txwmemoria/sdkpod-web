@@ -85,7 +85,7 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .cc-tile:hover, .cc-tile:focus-visible { z-index: 1; transform: scale(1.03); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.45); outline: none; }
-.cc-tile.flash, .cc-sw.flash { animation: cc-flash 0.6s ease; }
+.cc-tile.flash, .cc-card-row.flash { animation: cc-flash 0.6s ease; }
 @keyframes cc-flash { 0% { filter: brightness(1.18); } 100% { filter: none; } }
 .cc-py { margin: 0; font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.78; }
 .cc-name {
@@ -98,26 +98,111 @@
 .cc-tile:hover .cc-rgb, .cc-tile:focus-visible .cc-rgb { opacity: 0.85; max-height: 1.2em; }
 .cc-empty { grid-column: 1 / -1; margin: 3rem auto; color: var(--ink-2); }
 
-/* palettes */
-.cc-board { display: grid; gap: 1.6rem; padding: 1.6rem 0 2rem; }
-.cc-pal-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin-bottom: 0.6rem; }
-.cc-pal-name {
-  margin: 0;
-  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-  font-size: 1.15rem; letter-spacing: 0.06em;
+/* palettes: one card per palette, coloured by the palette itself (not the site theme) */
+.cc-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+  padding: 1.6rem 0 2.4rem;
+  align-items: start;
 }
-.cc-pal-src { margin: 0; font-size: 0.8rem; color: var(--ink-2); }
-.cc-pal-src a { color: inherit; }
-.cc-pal-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--rule); }
-.cc-sw {
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.1rem;
-  min-height: 7.5rem; padding: 0.7rem;
-  cursor: pointer; transition: flex-grow 0.2s;
+.cc-card {
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  display: flex; flex-direction: column; gap: 1.1rem;
+  padding: 1rem 1rem 0.9rem;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 18px 40px -28px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: calc(var(--nav-h) + 4.5rem);
 }
-.cc-sw:hover, .cc-sw:focus-visible { outline: none; filter: brightness(1.04); }
-.cc-sw-role { font-size: 0.7rem; opacity: 0.72; }
-.cc-sw-name { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.04em; }
-.cc-sw-hex { font-family: var(--mono); font-size: 0.7rem; opacity: 0.85; }
+.cc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.cc-card-num { margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.8; }
+.cc-card-num b { font-weight: 700; opacity: 1; }
+.cc-card-mood {
+  padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.72rem;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.cc-card-hero {
+  position: relative; overflow: hidden;
+  aspect-ratio: 5 / 4; border-radius: 10px;
+  background:
+    linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--bg) 55%, transparent)),
+    linear-gradient(165deg, var(--main) 0%, var(--accent) 58%, var(--support) 100%);
+}
+/* a ribbed-glass screen over the gradient */
+.cc-card-hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg,
+    rgba(255, 255, 255, 0.14) 0 1px, rgba(255, 255, 255, 0) 1px 5px, rgba(0, 0, 0, 0.06) 5px 6px, rgba(0, 0, 0, 0) 6px 8px);
+  mix-blend-mode: soft-light;
+}
+.cc-card-title {
+  position: absolute; top: 0.9rem; right: 0.9rem; margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2.1rem, 4.2vw, 2.7rem); letter-spacing: 0.12em; line-height: 1.05;
+  color: #fffdf8; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.18);
+}
+.cc-card-en {
+  position: absolute; top: 1rem; right: 4.1rem; margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255, 253, 248, 0.82);
+}
+.cc-card-dots { position: absolute; left: 0.85rem; bottom: 0.8rem; display: flex; gap: 0.35rem; }
+.cc-card-dots i { width: 0.8rem; height: 0.8rem; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 253, 248, 0.85); }
+
+.cc-card-label {
+  display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem;
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; opacity: 0.75;
+}
+.cc-card-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); }
+.cc-card-bar i { flex-basis: 0; }
+.cc-card-list { list-style: none; margin: 0.55rem 0 0; padding: 0; }
+.cc-card-row {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.45rem 0.35rem; margin-inline: -0.35rem; border-radius: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+  cursor: pointer;
+}
+.cc-card-row:last-child { border-bottom: 0; }
+.cc-card-row:hover, .cc-card-row:focus-visible { outline: none; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.cc-card-sw { width: 1.7rem; height: 1.7rem; flex-shrink: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent); }
+.cc-card-txt { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 0.5rem; align-items: baseline; }
+.cc-card-cname { font-family: var(--serif); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; }
+.cc-card-role { font-size: 0.66rem; opacity: 0.6; white-space: nowrap; }
+.cc-card-py { grid-column: 1 / -1; font-size: 0.66rem; opacity: 0.6; }
+.cc-card-hex { font-family: var(--mono); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
+
+.cc-card-spec {
+  position: relative; overflow: hidden;
+  padding: 0.85rem 0.9rem 0.95rem; border-radius: 10px;
+  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.cc-card-ratio { padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--fg); color: var(--bg); letter-spacing: 0.02em; opacity: 1; }
+.cc-card-spec .cc-card-label { align-items: center; }
+.cc-card-glyph {
+  position: absolute; right: 0.8rem; top: 2.1rem;
+  font-family: var(--serif); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--accent);
+}
+.cc-card-line { margin: 0.4rem 4rem 0.3rem 0; color: var(--say); font-family: var(--serif); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; line-height: 1.4; }
+.cc-card-body { margin: 0 0 0.8rem; font-size: 0.78rem; line-height: 1.6; opacity: 0.78; }
+.cc-card-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cc-card-btn { padding: 0.32rem 0.7rem; border-radius: 7px; font-size: 0.72rem; font-weight: 600; }
+.cc-card-btn.main { background: var(--main); color: var(--on-main); }
+.cc-card-btn.accent { background: var(--accent); color: var(--on-accent); }
+.cc-card-btn.support { box-shadow: inset 0 0 0 1.5px var(--support); color: var(--say); }
+
+.cc-card-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 0.8rem;
+  padding-top: 0.7rem; border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  font-size: 0.66rem; opacity: 0.72;
+}
+.cc-card-foot a { color: inherit; text-underline-offset: 0.2em; }
+.cc-card-foot code { font-family: var(--mono); }
 
 /* notes below the tool */
 .cc-notes { padding: clamp(2rem, 5vw, 3rem) 0 3rem; border-top: 1px solid var(--rule); }
@@ -144,15 +229,11 @@
   .cc-find { flex-basis: 100%; max-width: none; order: 3; }
   .cc-count { order: 2; }
   .cc-chips { order: 4; }
-  .cc-pal-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .cc-sw { min-height: 6.5rem; padding: 0.45rem; }
-  .cc-sw-role { display: none; }
-  .cc-sw-name { font-size: 0.8rem; writing-mode: vertical-rl; letter-spacing: 0.12em; margin-bottom: 0.3rem; }
-  .cc-sw-hex { font-size: 0.58rem; }
+  .cc-board { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cc-tile, .cc-toast { transition: none; }
   .cc-tile:hover, .cc-tile:focus-visible { transform: none; }
-  .cc-tile.flash, .cc-sw.flash { animation: none; }
+  .cc-tile.flash, .cc-card-row.flash { animation: none; }
 }

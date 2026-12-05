@@ -264,6 +264,7 @@
       if (on) { musicBeforeFake = MG.music.state.playing; MG.music.pause(); }
       else if (musicBeforeFake) { musicBeforeFake = false; MG.music.resume(); }
     }
+    if (on) fs.exit();
     if (on && MG.fake) MG.fake.show(els.fake);
     els.fake.hidden = !on;
     if (!on && MG.fake) MG.fake.hide();
@@ -1342,6 +1343,45 @@
     return span;
   }
 
+  /* ---------- 全屏：整块「标题栏 + 舞台」进全屏，iPhone 不支持元素全屏就不显示按钮 ---------- */
+  var fs = (function () {
+    var d = document;
+    function el() { return d.fullscreenElement || d.webkitFullscreenElement || null; }
+    function can() { return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled); }
+    function on() { return !!(play && play.frame && el() === play.frame); }
+    function enter() {
+      var f = play && play.frame;
+      if (!f) return;
+      var req = f.requestFullscreen || f.webkitRequestFullscreen;
+      if (!req) return;
+      try {
+        var r = req.call(f);
+        if (r && r.catch) r.catch(function () {});
+      } catch (e) {}
+    }
+    function exit() {
+      if (!el()) return;
+      var ex = d.exitFullscreen || d.webkitExitFullscreen;
+      try {
+        var r = ex && ex.call(d);
+        if (r && r.catch) r.catch(function () {});
+      } catch (e) {}
+    }
+    function paint() {
+      var b = play && play.fsBtn;
+      if (!b) return;
+      var o = on();
+      b.querySelector('.ico').innerHTML = o
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+      b.querySelector('.fs-label').textContent = MG.t(o ? 'play.exitFullscreen' : 'play.fullscreen');
+      b.setAttribute('aria-pressed', o ? 'true' : 'false');
+    }
+    d.addEventListener('fullscreenchange', paint);
+    d.addEventListener('webkitfullscreenchange', paint);
+    return { can: can, on: on, toggle: function () { if (on()) exit(); else enter(); }, exit: exit, paint: paint };
+  })();
+
   function buildPlayView(def) {
     view.textContent = '';
 
@@ -1392,6 +1432,13 @@
     actions.appendChild(meta);
     actions.appendChild(rulesBtn);
     actions.appendChild(pauseBtn);
+    var fsBtn = null;
+    if (fs.can()) {
+      fsBtn = button('', 'fs-btn', function () { fs.toggle(); });
+      fsBtn.innerHTML = '<span class="ico" aria-hidden="true"></span><span class="fs-label"></span>';
+      fsBtn.title = MG.t('play.fullscreenTitle');
+      actions.appendChild(fsBtn);
+    }
 
     head.appendChild(back);
     head.appendChild(title);
@@ -1413,8 +1460,11 @@
     hint.appendChild(controlRow('?', MG.t('play.rules')));
     hint.appendChild(controlRow('Esc', MG.t('app.bossKey')));
 
-    wrap.appendChild(head);
-    wrap.appendChild(stage);
+    /* 全屏只放标题栏和舞台：分数、暂停还在手边，下方说明和广告留在页面里 */
+    var frame = MG.h('div', 'play-frame');
+    frame.appendChild(head);
+    frame.appendChild(stage);
+    wrap.appendChild(frame);
     /* 独立游戏页下方已有排版好的指南卡片与操作表，避免在画布底下再堆一串重复散字 */
     if (!GAME_PAGE) {
       wrap.appendChild(howto);
@@ -1425,6 +1475,9 @@
     view.appendChild(wrap);
 
     play.stage = stage;
+    play.frame = frame;
+    play.fsBtn = fsBtn;
+    fs.paint();
     play.els = {
       score: scoreVal,
       best: bestVal,
@@ -1793,6 +1846,8 @@
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
+      /* 全屏时 Esc 先退出全屏（浏览器通常自己吞掉这一下），不触发老板键 */
+      if (fs.on()) { fs.exit(); return; }
       toggleFake();
       return;
     }

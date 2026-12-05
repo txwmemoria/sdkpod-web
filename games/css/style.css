@@ -442,9 +442,10 @@ kbd {
   max-height: none;
 }
 .stage[data-game="golf"] { max-height: 78vh; }
+/* 蚂蚁的布局按画布高度等比排：跟着屏幕高度走，小屏 Mac 也能一屏放下标题栏和整块画布 */
 .stage[data-game="ants"] {
   aspect-ratio: auto;
-  height: clamp(1020px, 102vh, 1260px);
+  height: clamp(600px, calc(100svh - 150px), 1260px);
   max-height: none;
 }
 @media (max-width: 640px) {
@@ -1985,4 +1986,26 @@ a.gcard { color: inherit; text-decoration: none; }
   .top-menu a[aria-current="page"] { color: var(--accent-2); font-weight: 650; }
   [data-theme="dark"] .top-menu a[aria-current="page"] { color: var(--accent); }
   .top-menu-lang { border-bottom: 0; color: var(--ink-2); }
+}
+
+/* ---------- 全屏：标题栏 + 舞台一起进全屏，舞台吃满剩下的高度 ---------- */
+.play-frame { display: flex; flex-direction: column; gap: 12px; }
+.fs-btn { display: inline-flex; align-items: center; gap: 6px; }
+.fs-btn .ico { display: inline-flex; }
+.play-frame:fullscreen {
+  width: 100vw; height: 100vh; box-sizing: border-box;
+  padding: 12px clamp(12px, 2vw, 28px) clamp(12px, 2vh, 24px);
+  background: var(--bg); overflow: hidden;
+}
+.play-frame:-webkit-full-screen {
+  width: 100vw; height: 100vh; box-sizing: border-box;
+  padding: 12px clamp(12px, 2vw, 28px) clamp(12px, 2vh, 24px);
+  background: var(--bg); overflow: hidden;
+}
+.play-frame:fullscreen .stage { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; aspect-ratio: auto; }
+.play-frame:-webkit-full-screen .stage { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; aspect-ratio: auto; }
+.play-frame:fullscreen .stage[data-game] { height: auto; max-height: none; aspect-ratio: auto; }
+.play-frame:-webkit-full-screen .stage[data-game] { height: auto; max-height: none; aspect-ratio: auto; }
+@media (max-width: 620px) {
+  .fs-btn .fs-label { display: none; }
 }

@@ -137,6 +137,9 @@
       'play.missingBack': '回摸鱼司',
       'play.rules': '玩法',
       'play.rulesTitle': '看规则（会先暂停）· 快捷键 ?',
+      'play.fullscreen': '全屏',
+      'play.exitFullscreen': '退出全屏',
+      'play.fullscreenTitle': '全屏玩，按 Esc 退出',
       'panel.rules': '怎么玩',
       'panel.gotIt': '知道了',
 
@@ -659,6 +662,9 @@
       'play.missingBack': 'Back to the games',
       'play.rules': 'How to play',
       'play.rulesTitle': 'Show the rules (pauses the game) · shortcut ?',
+      'play.fullscreen': 'Full screen',
+      'play.exitFullscreen': 'Exit full screen',
+      'play.fullscreenTitle': 'Play full screen; press Esc to leave',
       'panel.rules': 'How to play',
       'panel.gotIt': 'Got it',
 

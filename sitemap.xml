@@ -113,6 +113,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/garden/"/>
   </url>
   <url>
+    <loc>https://sdkpod.com/games/sling/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sling/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/sling/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sling/"/>
+  </url>
+  <url>
     <loc>https://sdkpod.com/games/solitaire/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/solitaire/"/>

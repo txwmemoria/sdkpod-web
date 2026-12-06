@@ -436,6 +436,7 @@ kbd {
 .stage[data-game="snake"] > canvas,
 .stage[data-game="ants"] > canvas,
 .stage[data-game="solitaire"] > canvas,
+.stage[data-game="sling"] > canvas,
 .stage[data-game="receipt"] > canvas { touch-action: none; }
 .stage[data-game="receipt"] {
   aspect-ratio: auto;
@@ -449,6 +450,9 @@ kbd {
   height: clamp(600px, calc(100svh - 150px), 1260px);
   max-height: none;
 }
+/* 弹弓：固定 1200×640 的世界等比缩放，舞台按这个比例给高度 */
+.stage[data-game="sling"] { aspect-ratio: 15 / 8; max-height: calc(100svh - 150px); }
+@media (max-width: 640px) { .stage[data-game="sling"] { aspect-ratio: auto; height: clamp(320px, 56svh, 460px); } }
 /* 接龙：七列牌往下叠，画布跟着屏幕高度走 */
 .stage[data-game="solitaire"] {
   aspect-ratio: auto;

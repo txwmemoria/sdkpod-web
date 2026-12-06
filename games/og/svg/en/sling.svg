@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101816"/>
+      <stop offset="1" stop-color="#070c0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="46%" r="46%">
+      <stop offset="0" stop-color="#c27c5c" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#c27c5c" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#c27c5c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#d7efe4" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8fff0"/>
+      <stop offset="0.45" stop-color="#8ee0bf"/>
+      <stop offset="1" stop-color="#3eae86"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M28 28 h22 M28 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 28 h-22 M1172 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M28 602 h22 M28 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 602 h-22 M1172 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <text x="76" y="168" fill="#8fd9b4" font-family="Inter" font-size="18" letter-spacing="3.2">SLACK INC.</text>
+  <text x="250" y="168" fill="#93a59c" font-family="Inter" font-size="18">~4 min</text>
+  <text x="76" y="258" fill="#f4f7f5" font-family="Inter" font-size="56" font-weight="700">Cup Tower Slingshot</text>
+  <rect x="78" y="284" width="84" height="6" rx="3" fill="#c27c5c"/>
+  <text x="76" y="336" fill="#c9d7d0" font-family="Inter" font-size="24">Flick paper balls with a rubber band and</text>
+<text x="76" y="370" fill="#c9d7d0" font-family="Inter" font-size="24">topple every paper-cup tower on the desk.</text>
+<text x="76" y="404" fill="#c9d7d0" font-family="Inter" font-size="24">Eight levels, limited ammo.</text>
+  <text x="76" y="548" fill="#7f9088" font-family="Inter" font-size="18">Slack Inc. · SDK Pods</text>
+  <text x="76" y="576" fill="#66786f" font-family="Inter" font-size="16">sdkpod.com/en/games/sling</text>
+
+  <g>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#b9ffdc" stroke-opacity=".16"/>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#8fd9b4" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1.5 8"/>
+    <path d="M820 128 A214 214 0 0 1 1108 188" fill="none" stroke="#c27c5c" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="930" cy="300" r="156" fill="#0e1714" stroke="#1c3330" stroke-width="2"/>
+    <g transform="translate(930 300)"><path d="M-118 58 V20 M-118 24 L-134 -18 M-118 24 L-102 -18" stroke="#e2b56f" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M-134 -18 Q-128 6 -110 2 L-102 -18" fill="none" stroke="#c0574d" stroke-width="3"/>
+    <path d="M-96 -40 q70 -70 150 -10" fill="none" stroke="#f6f3ec" stroke-opacity=".35" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+    <circle cx="-110" cy="0" r="11" fill="#f6f3ec"/>
+    <rect x="-160" y="58" width="300" height="6" rx="3" fill="#c9a27a" opacity=".7"/><path d="M18 58 L50 58 L46 20 L22 20z" fill="#f6f3ec"/><path d="M18.6 57 L49.4 57 L48 49 L20 49z" fill="#d98f86"/><path d="M54 58 L86 58 L82 20 L58 20z" fill="#f6f3ec"/><path d="M54.6 57 L85.4 57 L84 49 L56 49z" fill="#86a2cc"/><path d="M90 58 L122 58 L118 20 L94 20z" fill="#f6f3ec"/><path d="M90.6 57 L121.4 57 L120 49 L92 49z" fill="#7fae94"/><path d="M36 20 L68 20 L64 -18 L40 -18z" fill="#f6f3ec"/><path d="M36.6 19 L67.4 19 L66 11 L38 11z" fill="#e2b56f"/><path d="M72 20 L104 20 L100 -18 L76 -18z" fill="#f6f3ec"/><path d="M72.6 19 L103.4 19 L102 11 L74 11z" fill="#9c86c9"/><path d="M54 -18 L86 -18 L82 -56 L58 -56z" fill="#f6f3ec"/><path d="M54.6 -19 L85.4 -19 L84 -27 L56 -27z" fill="#d98f86"/></g>
+    
+  </g>
+</svg>

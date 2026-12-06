@@ -33,6 +33,7 @@ const IDS = JSON.parse(read(rel('games/catalog.json'))).map((g) => g.id);
 
 const ACCENT = {
   garden: '#7fae73',
+  sling: '#c27c5c',
   solitaire: '#b56f68',
   ants: '#b98a5e',
   sudoku: '#8a9a6a',
@@ -350,6 +351,24 @@ function artGarden() {
     <path d="M-64 48 q16 4 14 12" fill="none" stroke="${INK}" stroke-width="2"/>`;
 }
 
+function artSling() {
+  const BANDC = ['#d98f86', '#86a2cc', '#7fae94', '#e2b56f', '#9c86c9', '#d98f86'];
+  let out = `<path d="M-118 58 V20 M-118 24 L-134 -18 M-118 24 L-102 -18" stroke="#e2b56f" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M-134 -18 Q-128 6 -110 2 L-102 -18" fill="none" stroke="#c0574d" stroke-width="3"/>
+    <path d="M-96 -40 q70 -70 150 -10" fill="none" stroke="${PAPER}" stroke-opacity=".35" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+    <circle cx="-110" cy="0" r="11" fill="${PAPER}"/>
+    <rect x="-160" y="58" width="300" height="6" rx="3" fill="#c9a27a" opacity=".7"/>`;
+  let k = 0;
+  [[3, 58], [2, 20], [1, -18]].forEach(([n, y]) => {
+    for (let i = 0; i < n; i++) {
+      const cx = 70 - (n - 1) * 18 + i * 36;
+      out += `<path d="M${cx - 16} ${y} L${cx + 16} ${y} L${cx + 12} ${y - 38} L${cx - 12} ${y - 38}z" fill="${PAPER}"/>`;
+      out += `<path d="M${cx - 15.4} ${y - 1} L${cx + 15.4} ${y - 1} L${cx + 14} ${y - 9} L${cx - 14} ${y - 9}z" fill="${BANDC[k++]}"/>`;
+    }
+  });
+  return out;
+}
+
 function artSolitaire() {
   const heart = (s) => `<path transform="scale(${s})" d="M0 7 C-10 0 -8 -8 0 -4 C8 -8 10 0 0 7z"/>`;
   const spade = (s) => `<path transform="scale(${s})" d="M0 -8 C10 0 8 7 1 3 L3 8 H-3 L-1 3 C-8 7 -10 0 0 -8z"/>`;
@@ -423,6 +442,7 @@ const ART = {
   sudoku: artSudoku,
   sweep: artSweep,
   garden: artGarden,
+  sling: artSling,
   solitaire: artSolitaire,
   ants: artAnts,
 };

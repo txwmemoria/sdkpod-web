@@ -488,6 +488,8 @@
     { id: 'antsWin', icon: '🐜', name: '颗粒归仓', desc: '《蚂蚁搬菜》搬完整幅画' },
     { id: 'antsClean', icon: '🍯', name: '不加槽位', desc: '《蚂蚁搬菜》不加槽位搬完整幅画' },
     { id: 'antsCalm', icon: '🍃', name: '井然有序', desc: '《蚂蚁搬菜》全程同时占用不超过 3 个槽位搬完' },
+    { id: 'slingWin', icon: '🥤', name: '桌面清空', desc: '《弹倒纸杯塔》打通全部八关' },
+    { id: 'slingOne', icon: '🎯', name: '一发入魂', desc: '《弹倒纸杯塔》只用一个纸团清空一关' },
     { id: 'solWin', icon: '🃏', name: '准时收工', desc: '《下班前接龙》收完一整副牌' },
     { id: 'solClean', icon: '🎀', name: '一气呵成', desc: '《下班前接龙》不撤销、不看提示收完一副' },
     { id: 'solFast', icon: '☕', name: '提前下班', desc: '《下班前接龙》4 分钟内收完一副' }

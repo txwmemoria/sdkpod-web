@@ -724,6 +724,24 @@
       out += '<circle cx="200" cy="104" r="9" fill="#d9a07f"/><circle cx="182" cy="112" r="3" fill="#d9675c"/>';
       return out;
     })(),
+    sling: (function () {
+      var out = '<rect x="0" y="146" width="320" height="34" fill="#c9a27a" opacity=".75"/><rect x="0" y="146" width="320" height="4" fill="#dcb88f"/>';
+      out += '<path d="M52 148 V122 M52 124 L42 96 M52 124 L62 96" stroke="#e2b56f" stroke-width="5" stroke-linecap="round" fill="none"/>';
+      out += '<path d="M42 96 Q46 112 58 108 L62 96" fill="none" stroke="#c0574d" stroke-width="2"/>';
+      out += '<path d="M84 64 q50 -46 120 -6" fill="none" stroke="var(--cv-ink)" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>';
+      out += '<circle cx="58" cy="106" r="7" fill="#fdfaf2" stroke="#5a4a3e" stroke-opacity=".4"/>';
+      out += '<circle cx="206" cy="62" r="7" fill="#fdfaf2" stroke="#5a4a3e" stroke-opacity=".4"/>';
+      var cols = ['#d98f86', '#86a2cc', '#7fae94', '#e2b56f', '#9c86c9', '#d98f86'];
+      var k = 0;
+      [[3, 146], [2, 120], [1, 94]].forEach(function (row, r) {
+        for (var i = 0; i < row[0]; i++) {
+          var cx = 250 - (row[0] - 1) * 12 + i * 24, y = row[1];
+          out += '<path d="M' + (cx - 11) + ' ' + y + ' L' + (cx + 11) + ' ' + y + ' L' + (cx + 8) + ' ' + (y - 26) + ' L' + (cx - 8) + ' ' + (y - 26) + 'z" fill="#fdfaf2" stroke="#5a4a3e" stroke-opacity=".3"/>';
+          out += '<path d="M' + (cx - 10.5) + ' ' + (y - 1) + ' L' + (cx + 10.5) + ' ' + (y - 1) + ' L' + (cx + 9.4) + ' ' + (y - 6) + ' L' + (cx - 9.4) + ' ' + (y - 6) + 'z" fill="' + cols[k++] + '"/>';
+        }
+      });
+      return out;
+    })(),
     solitaire: (function () {
       var suits = {
         h: '<path d="M0 7 C-10 0 -8 -8 0 -4 C8 -8 10 0 0 7z"/>',
@@ -1306,6 +1324,7 @@
     cupsClean: 'g_cups', slide40: 'g_slide', sudokuClean: 'g_sudoku', sweepWin: 'bee',
     gardenWin: 'cabbage', gardenFull: 'td_ladybug', gardenEndless: 'td_frog',
     antsWin: 'g_ants', antsClean: 'honey', antsCalm: 'leaf',
+    slingWin: 'g_sling', slingOne: 'apple',
     solWin: 'g_solitaire', solClean: 'ribbon', solFast: 'coffee'
   };
 
@@ -1383,6 +1402,8 @@
     if (run.gameId === 'ants' && m.won) grant('antsWin');
     if (run.gameId === 'ants' && m.won && !m.extra) grant('antsClean');
     if (run.gameId === 'ants' && m.won && !m.extra && m.peakSlots && m.peakSlots <= 3) grant('antsCalm');
+    if (run.gameId === 'sling' && m.won) grant('slingWin');
+    if (run.gameId === 'sling' && m.oneShots > 0) grant('slingOne');
     if (run.gameId === 'solitaire' && m.won) grant('solWin');
     if (run.gameId === 'solitaire' && m.won && !m.undos && !m.hints) grant('solClean');
     if (run.gameId === 'solitaire' && m.won && m.fast) grant('solFast');

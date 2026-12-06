@@ -410,6 +410,12 @@
       '<path d="M35 6v16" stroke="' + O + '" stroke-width="1.8"/>' +
       '<path d="M29 9.5c-1.5-1.5-1.5-3.5 0-5M41 9.5c1.5-1.5 1.5-3.5 0-5" fill="none" ' + SW + '/>' +
       '<g fill="' + O + '"><circle cx="31.5" cy="13" r="1.4"/><circle cx="38.5" cy="16.5" r="1.4"/><circle cx="32" cy="18" r="1.1"/><circle cx="38.5" cy="11" r="1.1"/></g>',
+    g_sling:
+      '<path d="M24 7l-3 30h-7l-3-30z" fill="#fdfaf2" transform="translate(4 2)" ' + SW + '/>' +
+      '<path d="M15 33h12" stroke="#d7807a" stroke-width="3" stroke-linecap="round" transform="translate(4 2)"/>' +
+      '<path d="M9 41l1-28M10 21l-5-9M10 21l6-9" fill="none" stroke="#e2b56f" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M5 12q6 8 11 0" fill="none" stroke="#c0574d" stroke-width="1.6"/>' +
+      '<circle cx="38" cy="14" r="5" fill="#fdfaf2" ' + SW + '/>',
     g_solitaire:
       '<rect x="7" y="11" width="21" height="29" rx="3.5" fill="#86ad97" transform="rotate(-12 17 25)" ' + SW + '/>' +
       '<rect x="19" y="8" width="21" height="29" rx="3.5" fill="#fffcf5" transform="rotate(9 29 22)" ' + SW + '/>' +

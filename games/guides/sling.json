@@ -1,0 +1,80 @@
+{
+  "zh": {
+    "metaDesc": "《弹倒纸杯塔》是一款免费的网页物理弹弓游戏：用铅笔和橡皮筋做的弹弓弹纸团，把桌上纸杯、书本、纸箱和尺子搭的塔全部弹倒。八关，纸团有限，无需下载和注册，电脑和手机浏览器都能直接玩。",
+    "intro": [
+      "午后的办公桌上，有人用纸杯、书、纸箱和尺子搭了一座座小塔。桌子左边插着两支铅笔，绑着一根橡皮筋，正好当弹弓。把废纸揉成团，拉开橡皮筋，把纸杯一只只弹倒。",
+      "纸杯、书本和纸团都按真实的物理来算：会倒、会滑、会互相砸。同一个角度轻轻一弹和用力一弹，塔倒下的样子完全不同。一共八关，每关的纸团数量有限。"
+    ],
+    "rules": [
+      "在画布上按住往后拉，橡皮筋会跟着拉开，前面出现一段虚线，显示纸团大致会往哪飞。拉得越远力气越大，松手就发射。拉得太短松手不会发射，可以重新瞄。",
+      "每关的目标是把所有纸杯弄倒：纸杯歪倒、从原来的位置掉下去，或者掉出桌子，都算倒了。书、纸箱、尺子、墙上的隔板和显示器只是搭塔或挡路用的，不用管它们。",
+      "每关的纸团数量写在上方的「纸团」里。纸杯全倒就过关，进入下一关；纸团用完还有纸杯立着，这局就结束。",
+      "计分：每弄倒一只纸杯得 100 分；每关过关时，每省下一个纸团加 300 分。",
+      "八关全部通关解锁「桌面清空」；任意一关只用一个纸团就清空，解锁「一发入魂」。"
+    ],
+    "tips": [
+      "打塔的底层比打塔尖有效：底下的纸杯一倒，上面的会跟着一起塌。",
+      "藏在显示器后面的塔，要往下多拉一点、打一个高弧线落进去；显示器是固定的，硬砸没用。",
+      "放在尺子上的纸杯，可以先把撑着尺子的纸箱打歪，整排一起掉下来。",
+      "虚线只画出前面一段。记住上一发拉了多远、落在哪里，下一发在这个基础上微调，比每次重新找角度容易。",
+      "纸团落地后要等桌上的东西都停稳才会装下一发，有时候晃一会儿才倒下去的纸杯也会算分。"
+    ],
+    "faq": [
+      {
+        "q": "纸杯怎样才算「倒了」？",
+        "a": "纸杯倾斜超过大约 50 度，或者比原来的位置低了一截（比如从塔上掉到桌面），或者掉出了桌子，都算倒了，会弹出 +100。"
+      },
+      {
+        "q": "手机上能玩吗？",
+        "a": "能。在屏幕上按住往后拉、松手发射，手势和电脑上用鼠标一样。横屏玩画面更大。"
+      },
+      {
+        "q": "为什么一样的拉法，结果不完全一样？",
+        "a": "纸杯塔是真实物理模拟，纸团的落点差一点点，碰撞的先后顺序就会变，塔倒下的方式也会不同。这正是这个游戏好玩的地方。"
+      },
+      {
+        "q": "成绩和进度存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Cup Tower Slingshot is a free physics slingshot game in your browser: fire paper balls from a pencil-and-rubber-band slingshot and topple towers of paper cups, books, boxes and rulers. Eight levels, limited ammo, no download or sign-up, on desktop or phone.",
+    "intro": [
+      "Someone has built little towers on the office desk out of paper cups, books, boxes and rulers. Two pencils and a rubber band on the left make a perfect slingshot. Scrunch up some scrap paper, pull back, and knock the cups over one by one.",
+      "Cups, books and paper balls all follow real physics: they tip, slide and crash into each other. A gentle shot and a hard one at the same angle bring a tower down in completely different ways. There are eight levels, each with a limited number of paper balls."
+    ],
+    "rules": [
+      "Press on the canvas and pull back. The rubber band stretches, and a dotted line shows roughly where the ball will go. The further you pull, the harder the shot; let go to fire. A very short pull doesn't fire, so you can aim again.",
+      "To clear a level, knock over every paper cup. A cup counts as down if it tips over, drops below where it started, or falls off the desk. Books, boxes, rulers, the wall shelf and the monitor are just building material or obstacles.",
+      "Your remaining paper balls are shown at the top. Knock all the cups down to move on to the next level; run out of balls with cups still standing and the round ends.",
+      "Scoring: 100 points for each cup knocked down, plus 300 for every unused ball when you clear a level.",
+      "Clear all eight levels to unlock Clean Desk. Clear any level with a single ball to unlock One and Done."
+    ],
+    "tips": [
+      "Hit the bottom of a tower rather than the top: when the lower cups go, everything above comes down with them.",
+      "For a tower hiding behind the monitor, pull further down to lob the ball over in a high arc. The monitor doesn't move, so hitting it head-on won't help.",
+      "When cups sit on a ruler, knock one of the boxes holding up the ruler and the whole row drops.",
+      "The dotted line only shows the start of the flight. Remember how far you pulled last time and where it landed, then adjust from there.",
+      "The next ball loads once everything on the desk has stopped moving, so a cup that wobbles for a while and then falls still counts."
+    ],
+    "faq": [
+      {
+        "q": "When does a cup count as knocked down?",
+        "a": "When it tilts past about 50 degrees, ends up noticeably lower than it started (for example, falling from a tower to the desk), or leaves the desk. You'll see +100 pop up."
+      },
+      {
+        "q": "Can I play on my phone?",
+        "a": "Yes. Press, pull back and release on the screen, just like with a mouse. Landscape gives you a bigger view."
+      },
+      {
+        "q": "Why doesn't the same shot always give the same result?",
+        "a": "The towers are a real physics simulation. A tiny change in where the ball lands changes the order of collisions, and the tower falls differently. That's half the fun."
+      },
+      {
+        "q": "Where are my scores saved?",
+        "a": "In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."
+      }
+    ]
+  }
+}

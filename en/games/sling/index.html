@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cup Tower Slingshot is a free physics slingshot game in your browser: fire paper balls from a pencil-and-rubber-band slingshot and topple towers of paper cups, books, boxes and rulers. Eight levels, limited ammo, no download or sign-up, on desktop or phone.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Cup Tower Slingshot · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/sling/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/sling/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/sling/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/sling/">
+<meta property="og:title" content="Cup Tower Slingshot · How to play · Slack Inc.">
+<meta property="og:description" content="Cup Tower Slingshot is a free physics slingshot game in your browser: fire paper balls from a pencil-and-rubber-band slingshot and topple towers of paper cups, books, boxes and rulers. Eight levels, limited ammo, no download or sign-up, on desktop or phone.">
+<meta property="og:url" content="https://sdkpod.com/en/games/sling/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/en/sling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cup Tower Slingshot · Slack Inc.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/en/sling.png">
+<meta name="twitter:image:alt" content="Cup Tower Slingshot · Slack Inc.">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=44">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Cup Tower Slingshot","description":"Cup Tower Slingshot is a free physics slingshot game in your browser: fire paper balls from a pencil-and-rubber-band slingshot and topple towers of paper cups, books, boxes and rulers. Eight levels, limited ammo, no download or sign-up, on desktop or phone.","url":"https://sdkpod.com/en/games/sling/","image":"https://sdkpod.com/games/og/en/sling.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Physics","Mouse"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Cup Tower Slingshot","item":"https://sdkpod.com/en/games/sling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does a cup count as knocked down?","acceptedAnswer":{"@type":"Answer","text":"When it tilts past about 50 degrees, ends up noticeably lower than it started (for example, falling from a tower to the desk), or leaves the desk. You'll see +100 pop up."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press, pull back and release on the screen, just like with a mouse. Landscape gives you a bigger view."}},{"@type":"Question","name":"Why doesn't the same shot always give the same result?","acceptedAnswer":{"@type":"Answer","text":"The towers are a real physics simulation. A tiny change in where the ball lands changes the order of collisions, and the tower falls differently. That's half the fun."}},{"@type":"Question","name":"Where are my scores saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Cup Tower Slingshot</span></nav>
+  <header class="gp-head"><h1>Cup Tower Slingshot</h1><p class="lede">Flick paper balls with a rubber band and topple every paper-cup tower on the desk. Eight levels, limited ammo · ~4 min · Physics, Mouse</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Someone has built little towers on the office desk out of paper cups, books, boxes and rulers. Two pencils and a rubber band on the left make a perfect slingshot. Scrunch up some scrap paper, pull back, and knock the cups over one by one.</p>
+  <p>Cups, books and paper balls all follow real physics: they tip, slide and crash into each other. A gentle shot and a hard one at the same angle bring a tower down in completely different ways. There are eight levels, each with a limited number of paper balls.</p>
+  <p class="guide-howto"><strong>In short: </strong>Press and pull back, aim with the dotted line, and let go to fire a paper ball. Knock over every cup to clear the level; leftover balls earn a bonus. Run out of balls with cups still standing and the round ends.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Press, pull back, release</kbd></td><td>aim and fire</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+<tr><td><kbd>P</kbd></td><td>pause</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Clean Desk</strong><span>Clear all eight levels of Cup Tower Slingshot</span></li>
+    <li><strong>One and Done</strong><span>Clear a level of Cup Tower Slingshot with a single paper ball</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>Press on the canvas and pull back. The rubber band stretches, and a dotted line shows roughly where the ball will go. The further you pull, the harder the shot; let go to fire. A very short pull doesn't fire, so you can aim again.</li>
+<li>To clear a level, knock over every paper cup. A cup counts as down if it tips over, drops below where it started, or falls off the desk. Books, boxes, rulers, the wall shelf and the monitor are just building material or obstacles.</li>
+<li>Your remaining paper balls are shown at the top. Knock all the cups down to move on to the next level; run out of balls with cups still standing and the round ends.</li>
+<li>Scoring: 100 points for each cup knocked down, plus 300 for every unused ball when you clear a level.</li>
+<li>Clear all eight levels to unlock Clean Desk. Clear any level with a single ball to unlock One and Done.</li>
+</ul></div>
+  <div><h2>Tips</h2>
+<ul>
+<li>Hit the bottom of a tower rather than the top: when the lower cups go, everything above comes down with them.</li>
+<li>For a tower hiding behind the monitor, pull further down to lob the ball over in a high arc. The monitor doesn't move, so hitting it head-on won't help.</li>
+<li>When cups sit on a ruler, knock one of the boxes holding up the ruler and the whole row drops.</li>
+<li>The dotted line only shows the start of the flight. Remember how far you pulled last time and where it landed, then adjust from there.</li>
+<li>The next ball loads once everything on the desk has stopped moving, so a cup that wobbles for a while and then falls still counts.</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>When does a cup count as knocked down?</summary><p>When it tilts past about 50 degrees, ends up noticeably lower than it started (for example, falling from a tower to the desk), or leaves the desk. You'll see +100 pop up.</p></details>
+    <details><summary>Can I play on my phone?</summary><p>Yes. Press, pull back and release on the screen, just like with a mouse. Landscape gives you a bigger view.</p></details>
+    <details><summary>Why doesn't the same shot always give the same result?</summary><p>The towers are a real physics simulation. A tiny change in where the ball lands changes the order of collisions, and the tower falls differently. That's half the fun.</p></details>
+    <details><summary>Where are my scores saved?</summary><p>In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them.</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/golf/"><div class="gcard-body"><div class="gcard-title"><h3>Lunch Break Golf</h3><span class="gcard-time">~1 min</span></div><p>Half an hour of lunch, three holes of golf, and the fairway is your cubicle.</p></div></a>
+    <a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
+    <a class="gcard" href="/en/games/solitaire/"><div class="gcard-body"><div class="gcard-title"><h3>Clock-Out Solitaire</h3><span class="gcard-time">~5 min</span></div><p>Classic Klondike solitaire: draw one, unlimited passes, and every deal is checked to be solvable.</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-legal">· <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'sling', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=38"></script>
+<script src="/games/js/i18n.js?v=40"></script>
+<script src="/games/js/art.js?v=32"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/vendor/pixi.min.js?v=743"></script>
+<script src="/games/js/vendor/matter.min.js?v=200"></script>
+<script src="/games/js/games/sling.js?v=1"></script>
+<script src="/games/js/app.js?v=42"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

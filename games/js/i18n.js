@@ -479,6 +479,20 @@
       'g.ants.pic.ladybug': '瓢虫',
       'g.ants.pic.apple': '红苹果',
       'g.ants.pic.teacup': '热茶',
+      'game.solitaire.name': '下班前接龙',
+      'game.solitaire.tagline': '经典纸牌接龙：单张翻牌、不限轮数，每一局都验证过能解。',
+      'game.solitaire.howto': '下面七列按红黑交替、从大到小往下接；右上角四个收牌区按花色从 A 收到 K。点一张牌会自动挪到最合适的位置，也可以拖动。四个花色都收到 K 就赢了。',
+      'game.solitaire.duration': '约 5 分钟',
+      'game.solitaire.tags': ['纸牌', '点击'],
+      'game.solitaire.controls': [['点牌 / 拖动', '挪牌'], ['点左上牌堆 / D', '翻一张'], ['U / Ctrl+Z', '撤销'], ['T', '提示'], ['空格 / 回车', '开始 · 继续'], ['P', '暂停']],
+      'g.solitaire.undo': '撤销',
+      'g.solitaire.hint': '提示',
+      'g.solitaire.settle': '结算',
+      'g.solitaire.stuck': '没有能走的牌了，可以撤销几步换条路，或点「结算」',
+      'g.solitaire.auto': '都翻开了，自动收牌',
+      'g.solitaire.won': '收工',
+      'g.solitaire.quit': '提前结算',
+      'g.solitaire.note': '{reason} · {moves} 步 · {secs} 秒',
 
       'game.printer.name': '打印机排队',
       'game.printer.tagline': '三秒内把单子塞进对的托盘。塞错是卡纸，漏掉是丢单。',
@@ -536,7 +550,13 @@
       'ach.antsClean.name': '不加槽位',
       'ach.antsClean.desc': '《蚂蚁搬菜》不加槽位搬完整幅画',
       'ach.antsCalm.name': '井然有序',
-      'ach.antsCalm.desc': '《蚂蚁搬菜》全程同时占用不超过 3 个槽位搬完'
+      'ach.antsCalm.desc': '《蚂蚁搬菜》全程同时占用不超过 3 个槽位搬完',
+      'ach.solWin.name': '准时收工',
+      'ach.solWin.desc': '《下班前接龙》收完一整副牌',
+      'ach.solClean.name': '一气呵成',
+      'ach.solClean.desc': '《下班前接龙》不撤销、不看提示收完一副',
+      'ach.solFast.name': '提前下班',
+      'ach.solFast.desc': '《下班前接龙》4 分钟内收完一副'
     },
 
     en: {
@@ -1029,6 +1049,20 @@
       'g.ants.pic.ladybug': 'Ladybug',
       'g.ants.pic.apple': 'Apple',
       'g.ants.pic.teacup': 'Teacup',
+      'game.solitaire.name': 'Clock-Out Solitaire',
+      'game.solitaire.tagline': 'Classic Klondike solitaire: draw one, unlimited passes, and every deal is checked to be solvable.',
+      'game.solitaire.howto': 'Build the seven columns down in alternating colours. Move cards up to the four foundations by suit, from Ace to King. Tap a card to send it to the best spot, or drag it. Get all four suits to King to win.',
+      'game.solitaire.duration': '~5 min',
+      'game.solitaire.tags': ['Cards', 'Click'],
+      'game.solitaire.controls': [['Click / drag a card', 'move it'], ['Click the stock / D', 'draw one'], ['U / Ctrl+Z', 'undo'], ['T', 'hint'], ['Space / Enter', 'start · resume'], ['P', 'pause']],
+      'g.solitaire.undo': 'Undo',
+      'g.solitaire.hint': 'Hint',
+      'g.solitaire.settle': 'Finish',
+      'g.solitaire.stuck': 'No moves left. Undo a few steps to try another line, or tap Finish.',
+      'g.solitaire.auto': 'All cards are face up. Collecting them for you.',
+      'g.solitaire.won': 'Clocked out',
+      'g.solitaire.quit': 'Finished early',
+      'g.solitaire.note': '{reason} · {moves} moves · {secs}s',
 
       /* ---------- achievements ---------- */
       'ach.first.name': 'First slack',
@@ -1068,7 +1102,13 @@
       'ach.antsClean.name': 'Five Slots Only',
       'ach.antsClean.desc': 'Clear a picture in Garden Ants without the extra slot',
       'ach.antsCalm.name': 'Unhurried Colony',
-      'ach.antsCalm.desc': 'Clear a picture in Garden Ants using at most 3 slots at once'
+      'ach.antsCalm.desc': 'Clear a picture in Garden Ants using at most 3 slots at once',
+      'ach.solWin.name': 'On-Time Exit',
+      'ach.solWin.desc': 'Clear a whole deck in Clock-Out Solitaire',
+      'ach.solClean.name': 'In One Go',
+      'ach.solClean.desc': 'Clear a deck in Clock-Out Solitaire without undo or hints',
+      'ach.solFast.name': 'Early Finish',
+      'ach.solFast.desc': 'Clear a deck in Clock-Out Solitaire within 4 minutes'
     }
   };
 

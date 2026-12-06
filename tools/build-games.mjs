@@ -92,18 +92,18 @@ function gameDesc(g, lang) {
 const HUB_TEXT = {
   zh: {
     title: '摸鱼司 · 护眼小游戏合集 · SDK Pods',
-    desc: '摸鱼司是 SDK Pods 的护眼小游戏合集：菜园守卫、蚂蚁搬菜、数独、扫雷、俄罗斯方块、贪吃蛇等 12 款慢节奏小游戏，颜色柔和不晃眼，纯浏览器运行、无需安装。',
+    desc: '摸鱼司是 SDK Pods 的护眼小游戏合集：菜园守卫、纸牌接龙、蚂蚁搬菜、数独、扫雷、俄罗斯方块、贪吃蛇等 13 款慢节奏小游戏，颜色柔和不晃眼，纯浏览器运行、无需安装。',
     h1: '摸鱼司 · 护眼小游戏',
     h2: '全部小游戏',
-    lede: '12 款慢节奏、不晃眼的小游戏，打开就能玩。有人走过来，按 Esc。',
+    lede: '13 款慢节奏、不晃眼的小游戏，打开就能玩。有人走过来，按 Esc。',
     strip: '摸鱼司 · GAMES',
   },
   en: {
     title: 'Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods',
-    desc: 'Slack Inc. is the SDK Pods collection of easy-on-the-eyes mini-games: Garden Guard, Garden Ants, Sudoku, Minesweeper, Tetris, Snake and more. Slow-paced, soft colors, runs right in your browser.',
+    desc: 'Slack Inc. is the SDK Pods collection of easy-on-the-eyes mini-games: Garden Guard, Solitaire, Garden Ants, Sudoku, Minesweeper, Tetris, Snake and more. Slow-paced, soft colors, runs right in your browser.',
     h1: 'Slack Inc. · Easy-on-the-eyes mini-games',
     h2: 'All games',
-    lede: '12 slow-paced mini-games that go easy on your eyes. Open and play. Someone coming? Hit Esc.',
+    lede: '13 slow-paced mini-games that go easy on your eyes. Open and play. Someone coming? Hit Esc.',
     strip: 'Slack Inc. · GAMES',
   },
 };
@@ -137,7 +137,7 @@ function headSeo({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt }
 }
 
 // games that draw with PixiJS and need games/js/vendor/pixi.min.js
-const PIXI_GAMES = ['garden', 'ants', 'receipt', 'golf'];
+const PIXI_GAMES = ['garden', 'solitaire', 'ants', 'receipt', 'golf'];
 
 function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt, jsonld, main, globals, gameId }) {
   const l = L[lang];

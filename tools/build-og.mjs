@@ -33,6 +33,7 @@ const IDS = JSON.parse(read(rel('games/catalog.json'))).map((g) => g.id);
 
 const ACCENT = {
   garden: '#7fae73',
+  solitaire: '#b56f68',
   ants: '#b98a5e',
   sudoku: '#8a9a6a',
   sweep: '#c4a86a',
@@ -349,6 +350,25 @@ function artGarden() {
     <path d="M-64 48 q16 4 14 12" fill="none" stroke="${INK}" stroke-width="2"/>`;
 }
 
+function artSolitaire() {
+  const heart = (s) => `<path transform="scale(${s})" d="M0 7 C-10 0 -8 -8 0 -4 C8 -8 10 0 0 7z"/>`;
+  const spade = (s) => `<path transform="scale(${s})" d="M0 -8 C10 0 8 7 1 3 L3 8 H-3 L-1 3 C-8 7 -10 0 0 -8z"/>`;
+  const card = (x, y, rot, rank, red) => {
+    const ink = red ? '#c0574d' : INK;
+    return `<g transform="translate(${x} ${y}) rotate(${rot})">
+      <rect x="-40" y="-56" width="80" height="112" rx="10" fill="${PAPER}" stroke="${INK}" stroke-opacity=".25" stroke-width="2"/>
+      <text x="-29" y="-26" font-size="26" font-weight="700" font-family="Helvetica, Arial, sans-serif" fill="${ink}">${rank}</text>
+      <g transform="translate(0 14)" fill="${ink}">${red ? heart(2.6) : spade(2.6)}</g>
+    </g>`;
+  };
+  const back = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">
+      <rect x="-40" y="-56" width="80" height="112" rx="10" fill="#86ad97" stroke="${INK}" stroke-opacity=".25" stroke-width="2"/>
+      <rect x="-31" y="-47" width="62" height="94" rx="7" fill="none" stroke="${PAPER}" stroke-opacity=".55" stroke-width="2"/>
+      <g fill="${PAPER}" opacity=".5">${heart(1.6)}</g>
+    </g>`;
+  return back(-78, -6, -16) + card(-30, -14, -6, 'K', false) + card(20, -18, 4, 'Q', true) + card(70, -10, 14, 'A', true);
+}
+
 function artAnts() {
   const grid = [
     '..gg..',
@@ -403,6 +423,7 @@ const ART = {
   sudoku: artSudoku,
   sweep: artSweep,
   garden: artGarden,
+  solitaire: artSolitaire,
   ants: artAnts,
 };
 

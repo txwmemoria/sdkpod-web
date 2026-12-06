@@ -724,6 +724,36 @@
       out += '<circle cx="200" cy="104" r="9" fill="#d9a07f"/><circle cx="182" cy="112" r="3" fill="#d9675c"/>';
       return out;
     })(),
+    solitaire: (function () {
+      var suits = {
+        h: '<path d="M0 7 C-10 0 -8 -8 0 -4 C8 -8 10 0 0 7z"/>',
+        s: '<path d="M0 -8 C10 0 8 7 1 3 L3 8 H-3 L-1 3 C-8 7 -10 0 0 -8z"/>'
+      };
+      function card(x, y, rank, suit, red, rot) {
+        var ink = red ? '#c0574d' : '#3a4640';
+        return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ')">' +
+          '<rect x="-22" y="-31" width="44" height="62" rx="6" fill="#fffcf5" stroke="#5a4a3e" stroke-opacity=".25"/>' +
+          '<text x="-16" y="-14" font-size="13" font-weight="700" font-family="system-ui,sans-serif" fill="' + ink + '">' + rank + '</text>' +
+          '<g transform="translate(0 8) scale(1.3)" fill="' + ink + '">' + suits[suit] + '</g></g>';
+      }
+      function back(x, y) {
+        return '<rect x="' + (x - 22) + '" y="' + (y - 31) + '" width="44" height="62" rx="6" fill="#86ad97" stroke="#5a4a3e" stroke-opacity=".25"/>' +
+          '<rect x="' + (x - 17) + '" y="' + (y - 26) + '" width="34" height="52" rx="4" fill="none" stroke="#fffaee" stroke-opacity=".55"/>';
+      }
+      var out = '';
+      out += back(52, 54) + back(54, 52);
+      out += card(108, 52, 'A', 'h', true);
+      [0, 1, 2, 3].forEach(function (i) {
+        var x = 170 + i * 30;
+        out += '<rect x="' + (x - 22) + '" y="21" width="44" height="62" rx="6" fill="none" stroke="var(--cv-ink)" stroke-opacity=".18" stroke-dasharray="4 3"/>';
+      });
+      out += card(170, 52, '3', 's', false);
+      out += card(64, 128, 'K', 's', false) + card(64, 148, 'Q', 'h', true);
+      out += back(120, 116) + card(120, 132, '9', 'h', true) + card(120, 152, '8', 's', false);
+      out += back(176, 110) + back(176, 118) + card(176, 136, 'J', 's', false);
+      out += back(232, 106) + back(232, 114) + back(232, 122) + card(232, 140, '5', 'h', true);
+      return out;
+    })(),
     ants: (function () {
       var out = '<rect x="26" y="28" width="114" height="124" rx="14" fill="var(--cv-paper)" opacity=".55"/>';
       var grid = [
@@ -1275,7 +1305,8 @@
     receipt3000: 'receipt', golf5: 'g_golf', tetris10: 'g_tetris', lightsPar: 'g_lights',
     cupsClean: 'g_cups', slide40: 'g_slide', sudokuClean: 'g_sudoku', sweepWin: 'bee',
     gardenWin: 'cabbage', gardenFull: 'td_ladybug', gardenEndless: 'td_frog',
-    antsWin: 'g_ants', antsClean: 'honey', antsCalm: 'leaf'
+    antsWin: 'g_ants', antsClean: 'honey', antsCalm: 'leaf',
+    solWin: 'g_solitaire', solClean: 'ribbon', solFast: 'coffee'
   };
 
   /* 有插画就放插画，没有就退回 emoji */
@@ -1352,6 +1383,9 @@
     if (run.gameId === 'ants' && m.won) grant('antsWin');
     if (run.gameId === 'ants' && m.won && !m.extra) grant('antsClean');
     if (run.gameId === 'ants' && m.won && !m.extra && m.peakSlots && m.peakSlots <= 3) grant('antsCalm');
+    if (run.gameId === 'solitaire' && m.won) grant('solWin');
+    if (run.gameId === 'solitaire' && m.won && !m.undos && !m.hints) grant('solClean');
+    if (run.gameId === 'solitaire' && m.won && m.fast) grant('solFast');
 
     if (unlocked.length) {
       var last = MG.achById(unlocked[unlocked.length - 1]);

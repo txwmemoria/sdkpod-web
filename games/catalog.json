@@ -1,5 +1,6 @@
 [
   { "id": "garden", "achievements": ["gardenWin", "gardenFull", "gardenEndless"], "related": ["ants", "sweep", "sudoku"] },
+  { "id": "solitaire", "achievements": ["solWin", "solClean", "solFast"], "related": ["cups", "sudoku", "ants"] },
   { "id": "ants", "achievements": ["antsWin", "antsClean", "antsCalm"], "related": ["cups", "lights", "garden"] },
   { "id": "sudoku", "achievements": ["sudokuClean"], "related": ["lights", "slide", "sweep"] },
   { "id": "sweep", "achievements": ["sweepWin"], "related": ["sudoku", "lights", "garden"] },

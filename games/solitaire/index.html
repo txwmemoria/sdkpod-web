@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="《下班前接龙》是一款免费的网页纸牌接龙（Klondike）：单张翻牌、不限轮数，每一局发牌前都验证过有解。点牌自动挪位，也能拖动，支持撤销和提示，无需下载和注册，电脑和手机浏览器都能直接玩。">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>下班前接龙 · 玩法与技巧 · 摸鱼司</title>
+<link rel="canonical" href="https://sdkpod.com/games/solitaire/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/solitaire/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/solitaire/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/solitaire/">
+<meta property="og:title" content="下班前接龙 · 玩法与技巧 · 摸鱼司">
+<meta property="og:description" content="《下班前接龙》是一款免费的网页纸牌接龙（Klondike）：单张翻牌、不限轮数，每一局发牌前都验证过有解。点牌自动挪位，也能拖动，支持撤销和提示，无需下载和注册，电脑和手机浏览器都能直接玩。">
+<meta property="og:url" content="https://sdkpod.com/games/solitaire/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/zh/solitaire.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="下班前接龙 · 摸鱼司">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/zh/solitaire.png">
+<meta name="twitter:image:alt" content="下班前接龙 · 摸鱼司">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=43">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"下班前接龙","description":"《下班前接龙》是一款免费的网页纸牌接龙（Klondike）：单张翻牌、不限轮数，每一局发牌前都验证过有解。点牌自动挪位，也能拖动，支持撤销和提示，无需下载和注册，电脑和手机浏览器都能直接玩。","url":"https://sdkpod.com/games/solitaire/","image":"https://sdkpod.com/games/og/zh/solitaire.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["纸牌","点击"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"下班前接龙","item":"https://sdkpod.com/games/solitaire/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"每一局一定能解吗？","acceptedAnswer":{"@type":"Answer","text":"能。每次发牌前，程序都会按单张翻牌、不限轮数的规则自己试着解一遍，只有解得出来的牌局才会发给你。走错了也不要紧，可以撤销回去换条路。"}},{"@type":"Question","name":"点一下牌会去哪里？","acceptedAnswer":{"@type":"Answer","text":"先看能不能收进右上角的收牌区，不能的话就找能接上的那一列，优先接在有牌的列上；只有 K 才会被放进空列。点了没反应、牌轻轻晃一下，说明这张牌现在没地方放。"}},{"@type":"Question","name":"手机上能玩吗？","acceptedAnswer":{"@type":"Answer","text":"能。点牌就能自动挪，也可以按住拖动；七列很长时会自动压缩间距，整副牌都在一屏里。"}},{"@type":"Question","name":"有键盘快捷键吗？","acceptedAnswer":{"@type":"Answer","text":"有：D 翻牌，U 或 Ctrl+Z 撤销，T 提示，H 看玩法，P 暂停，Esc 随时切到假装工作界面。"}},{"@type":"Question","name":"成绩和进度存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/games/" aria-label="摸鱼司" data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">摸</span>
+      <span data-i18n="app.brand">摸鱼司</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">音乐</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">假装工作</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/games/">摸鱼司</a> <span>/</span> <span>下班前接龙</span></nav>
+  <header class="gp-head"><h1>下班前接龙</h1><p class="lede">经典纸牌接龙：单张翻牌、不限轮数，每一局都验证过能解 · 约 5 分钟 · 纸牌，点击</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>这就是电脑里那款经典的纸牌接龙：一副 52 张牌，下面七列，左上角是牌堆，右上角是四个收牌区。目标是把四种花色都从 A 收到 K。</p>
+  <p>这一版规则比较宽松：每次只翻一张，牌堆翻完可以无限次重来。而且每一局发牌前，程序都会先自己解一遍，只把确定能解的牌局发给你，不会遇到「怎么走都是死局」的情况。每日挑战用当天固定的一副牌，大家拿到的都一样。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>下面七列按红黑交替、从大到小往下接；右上角四个收牌区按花色从 A 收到 K。点一张牌会自动挪到最合适的位置，也可以拖动。四个花色都收到 K 就赢了。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
+<thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
+<tbody>
+<tr><td><kbd>点牌 / 拖动</kbd></td><td>挪牌</td></tr>
+<tr><td><kbd>点左上牌堆 / D</kbd></td><td>翻一张</td></tr>
+<tr><td><kbd>U / Ctrl+Z</kbd></td><td>撤销</td></tr>
+<tr><td><kbd>T</kbd></td><td>提示</td></tr>
+<tr><td><kbd>空格 / 回车</kbd></td><td>开始 · 继续</td></tr>
+<tr><td><kbd>P</kbd></td><td>暂停</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>准时收工</strong><span>《下班前接龙》收完一整副牌</span></li>
+    <li><strong>一气呵成</strong><span>《下班前接龙》不撤销、不看提示收完一副</span></li>
+    <li><strong>提前下班</strong><span>《下班前接龙》4 分钟内收完一副</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>下面七列从左到右依次有 1 到 7 张牌，只有最上面一张是翻开的。翻开的牌可以接在另一列的末尾，要求颜色红黑交替、点数正好小 1，比如红 7 接在黑 8 下面。</li>
+<li>一列里连续接好的一串牌可以整串一起挪。某列挪空之后，只有 K（或以 K 开头的一串）能放进这个空列。</li>
+<li>列里的暗牌露到最上面时会自动翻开。翻开暗牌是这局的关键，越早翻开越好。</li>
+<li>点左上角的牌堆翻一张牌到旁边，最上面那张可以拿去用。牌堆翻完后再点一下，会把翻过的牌收回来重新翻，次数不限。</li>
+<li>右上角四个收牌区各收一种花色，从 A 开始按 2、3……K 的顺序往上收。已经收上去的牌必要时也可以拿回到下面的列里。</li>
+<li>计分：每收一张牌得 10 分，每翻开一张暗牌得 5 分，每撤销一次扣 5 分。收完整副牌后还有速度加分，用时越短、步数越少，加分越多。</li>
+<li>所有暗牌都翻开、牌堆也用完以后，剩下的牌会自动一张张收上去。如果真的没有能走的牌了，可以撤销几步换条路，或点「结算」按当前得分结束这局。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
+<ul>
+<li>优先翻开暗牌多的那几列。牌堆里的牌随时都能翻到，但压在列底下的暗牌只能靠一张张挪开才能露出来。</li>
+<li>不要急着清空一列：手里没有 K 可放时，空列用处不大，反而少了一个能接牌的地方。</li>
+<li>A 和 2 可以放心直接收；更大的牌先别急着收，有时还要留在下面给别的牌当「垫子」。</li>
+<li>拿不准时按 T 看提示，会用光晕标出一步有用的走法。不过想拿「一气呵成」成就，就要整局不看提示、不撤销。</li>
+<li>两张牌都能接同一个位置时，想想挪走哪一张能翻开更多暗牌。</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>每一局一定能解吗？</summary><p>能。每次发牌前，程序都会按单张翻牌、不限轮数的规则自己试着解一遍，只有解得出来的牌局才会发给你。走错了也不要紧，可以撤销回去换条路。</p></details>
+    <details><summary>点一下牌会去哪里？</summary><p>先看能不能收进右上角的收牌区，不能的话就找能接上的那一列，优先接在有牌的列上；只有 K 才会被放进空列。点了没反应、牌轻轻晃一下，说明这张牌现在没地方放。</p></details>
+    <details><summary>手机上能玩吗？</summary><p>能。点牌就能自动挪，也可以按住拖动；七列很长时会自动压缩间距，整副牌都在一屏里。</p></details>
+    <details><summary>有键盘快捷键吗？</summary><p>有：D 翻牌，U 或 Ctrl+Z 撤销，T 提示，H 看玩法，P 暂停，Esc 随时切到假装工作界面。</p></details>
+    <details><summary>成绩和进度存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+    <a class="gcard" href="/games/ants/"><div class="gcard-body"><div class="gcard-title"><h3>蚂蚁搬菜</h3><span class="gcard-time">约 2 分钟</span></div><p>菜园画被蚂蚁一格一格搬回窝。先搬外圈，别把蚁窝堵住。</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
+    <span class="foot-privacy">· <a href="/zh/privacy/" data-i18n="app.privacy">隐私说明</a></span>
+    <span class="foot-legal">· <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">音乐 Musopen · 公共领域</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">天气 Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'solitaire', lang: 'zh' };</script>
+<script>window.MG_CATALOG = ['garden','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=37"></script>
+<script src="/games/js/i18n.js?v=39"></script>
+<script src="/games/js/art.js?v=31"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/vendor/pixi.min.js?v=743"></script>
+<script src="/games/js/games/solitaire.js?v=1"></script>
+<script src="/games/js/app.js?v=41"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

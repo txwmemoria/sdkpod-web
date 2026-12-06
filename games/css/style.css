@@ -435,6 +435,7 @@ kbd {
 .stage[data-game="golf"] > canvas,
 .stage[data-game="snake"] > canvas,
 .stage[data-game="ants"] > canvas,
+.stage[data-game="solitaire"] > canvas,
 .stage[data-game="receipt"] > canvas { touch-action: none; }
 .stage[data-game="receipt"] {
   aspect-ratio: auto;
@@ -448,7 +449,21 @@ kbd {
   height: clamp(600px, calc(100svh - 150px), 1260px);
   max-height: none;
 }
+/* 接龙：七列牌往下叠，画布跟着屏幕高度走 */
+.stage[data-game="solitaire"] {
+  aspect-ratio: auto;
+  height: clamp(520px, calc(100svh - 150px), 860px);
+  max-height: none;
+}
+.sol-bar {
+  position: absolute; left: 0; right: 0; bottom: 10px; z-index: 3;
+  display: flex; justify-content: center; gap: 8px;
+  pointer-events: none;
+}
+.sol-btn { pointer-events: auto; height: 32px; padding: 0 14px; font-size: 12.5px; }
+.sol-btn:disabled { opacity: .45; }
 @media (max-width: 640px) {
+  .stage[data-game="solitaire"] { height: clamp(520px, 78svh, 760px); }
   .stage[data-game="receipt"] {
     height: clamp(430px, 64svh, 580px);
   }

@@ -1,17 +1,18 @@
 {
   "zh": {
-    "metaDesc": "《弹倒纸杯塔》是一款免费的网页物理弹弓游戏：用铅笔和橡皮筋做的弹弓弹纸团，把桌上纸杯、书本和纸箱搭的塔全部弹倒。八关，四种道具：大纸团、三连发、弹力球和拉炮。无需下载和注册，电脑和手机都能玩。",
+    "metaDesc": "《弹倒纸杯塔》是一款免费的网页物理弹弓游戏：用铅笔和橡皮筋做的弹弓弹纸团，把桌上纸杯、书本和纸箱搭的塔全部弹倒。二十关，四种道具：大纸团、三连发、弹力球和拉炮。无需下载和注册，电脑和手机都能玩。",
     "intro": [
       "午后的办公桌上，有人用纸杯、书、纸箱和尺子搭了一座座小塔。桌子左边插着两支铅笔，绑着一根橡皮筋，正好当弹弓。把废纸揉成团，拉开橡皮筋，把纸杯一只只弹倒。",
-      "纸杯、书本和纸团都按真实的物理来算：会倒、会滑、会互相砸。同一个角度轻轻一弹和用力一弹，塔倒下的样子完全不同。一共八关，每关的纸团数量有限。"
+      "纸杯、书本和纸团都按真实的物理来算：会倒、会滑、会互相砸。同一个角度轻轻一弹和用力一弹，塔倒下的样子完全不同。一共二十关，每关的纸团数量有限。"
     ],
     "rules": [
-      "在画布上按住往后拉，橡皮筋会跟着拉开，前面出现一段虚线，显示纸团大致会往哪飞。拉得越远力气越大，松手就发射。拉得太短松手不会发射，可以重新瞄。",
-      "每关的目标是把所有纸杯弄倒：纸杯歪倒、从原来的位置掉下去、被推开一截，或者掉出桌子，都算倒了。倒了的纸杯会变淡，还立着的纸杯头上有一个小三角。书、纸箱、尺子、墙上的隔板和显示器只是搭塔或挡路用的，不用管它们。",
+      "在画布上按住往后拉，橡皮筋会跟着拉开，弹弓上方显示当前力度，前面出现一段虚线，显示纸团大致会往哪飞。手要拖得比橡皮筋拉开的距离远一倍，方便细调；每拉开四分之一会轻响一下。松手就发射，拉得太短松手不会发射，可以重新瞄。",
+      "每关的目标是把所有纸杯弄倒：纸杯歪倒、从原来的位置掉下去、被推开一截，或者掉出桌子，都算倒了。倒了的纸杯会变淡，还立着的纸杯有一圈橙色线框，瞄准时会轻轻闪。书、纸箱、尺子、墙上的隔板和显示器只是搭塔或挡路用的，不用管它们。",
       "每关的纸团数量写在上方的「纸团」里。纸杯全倒就过关，进入下一关；纸团用完还有纸杯立着，这局就结束。",
       "左下角是道具栏，开局四种各一个，每过一关再随机送一个。点一下道具（或按 1–4）换上，再点一下换回普通纸团；用道具也算用掉一个纸团。大纸团又大又沉，能砸穿一整排；三连发一次弹出三个小纸团，散开打；弹力球碰到东西会弹来弹去；拉炮一碰到东西就炸开，把周围的东西都掀翻，飞行中点一下画面可以提前引爆。",
+      "二十关分三章：打到第 6、11、16 关之后，开始面板和结束面板上会出现「从第几关开始」，下次可以直接从那里开局；从后面开局时，每种道具会多送几个，补上前面几关本该拿到的。",
       "计分：每弄倒一只纸杯得 100 分；每关过关时，每省下一个纸团加 300 分。",
-      "八关全部通关解锁「桌面清空」；任意一关只用一个纸团就清空，解锁「一发入魂」。"
+      "打通第 20 关解锁「桌面清空」；任意一关只用一个纸团就清空，解锁「一发入魂」。"
     ],
     "tips": [
       "最后剩一两只躲在角落的纸杯最难打，把大纸团和拉炮留到那时候用，比开局就用划算。",
@@ -45,18 +46,19 @@
     ]
   },
   "en": {
-    "metaDesc": "Cup Tower Slingshot is a free physics slingshot game in your browser: fire paper balls from a pencil-and-rubber-band slingshot and topple towers of paper cups, books and boxes. Eight levels and four items: big ball, triple shot, bouncy ball and party popper. No download or sign-up.",
+    "metaDesc": "Cup Tower Slingshot is a free physics slingshot game in your browser: fire paper balls from a pencil-and-rubber-band slingshot and topple towers of paper cups, books and boxes. Twenty levels and four items: big ball, triple shot, bouncy ball and party popper. No download or sign-up.",
     "intro": [
       "Someone has built little towers on the office desk out of paper cups, books, boxes and rulers. Two pencils and a rubber band on the left make a perfect slingshot. Scrunch up some scrap paper, pull back, and knock the cups over one by one.",
-      "Cups, books and paper balls all follow real physics: they tip, slide and crash into each other. A gentle shot and a hard one at the same angle bring a tower down in completely different ways. There are eight levels, each with a limited number of paper balls."
+      "Cups, books and paper balls all follow real physics: they tip, slide and crash into each other. A gentle shot and a hard one at the same angle bring a tower down in completely different ways. There are twenty levels, each with a limited number of paper balls."
     ],
     "rules": [
-      "Press on the canvas and pull back. The rubber band stretches, and a dotted line shows roughly where the ball will go. The further you pull, the harder the shot; let go to fire. A very short pull doesn't fire, so you can aim again.",
-      "To clear a level, knock over every paper cup. A cup counts as down if it tips over, drops below where it started, gets pushed a little way off its spot, or falls off the desk. Downed cups fade out, and a small marker floats above every cup still standing. Books, boxes, rulers, the wall shelf and the monitor are just building material or obstacles.",
+      "Press on the canvas and pull back. The rubber band stretches, the current power shows above the slingshot, and a dotted line shows roughly where the ball will go. Your drag travels twice as far as the band stretches, so you can fine-tune; a soft tick sounds at every quarter of full power. Let go to fire. A very short pull doesn't fire, so you can aim again.",
+      "To clear a level, knock over every paper cup. A cup counts as down if it tips over, drops below where it started, gets pushed a little way off its spot, or falls off the desk. Downed cups fade out, and every cup still standing has an orange outline that glows softly while you aim. Books, boxes, rulers, the wall shelf and the monitor are just building material or obstacles.",
       "Your remaining paper balls are shown at the top. Knock all the cups down to move on to the next level; run out of balls with cups still standing and the round ends.",
       "The item bar sits at the bottom left. You start with one of each of the four items and get a random extra one for every level you clear. Click an item (or press 1–4) to load it, and click again to go back to a plain ball; firing an item still uses up one of your balls. The big ball is large and heavy and ploughs through a whole row; the triple shot fires three small balls that spread out; the bouncy ball ricochets off whatever it hits; the party popper bursts on the first thing it touches and blows everything nearby over, and you can click mid-flight to pop it early.",
+      "The twenty levels come in three stretches. Once you reach level 6, 11 or 16, the start and end panels offer a \"Start from\" choice so you can begin there next time; starting later gives you extra items to make up for the ones earlier levels would have handed out.",
       "Scoring: 100 points for each cup knocked down, plus 300 for every unused ball when you clear a level.",
-      "Clear all eight levels to unlock Clean Desk. Clear any level with a single ball to unlock One and Done."
+      "Clear level 20 to unlock Clean Desk. Clear any level with a single ball to unlock One and Done."
     ],
     "tips": [
       "The last one or two cups hiding in a corner are the hardest. Saving the big ball or the popper for them pays off more than using them on the first shot.",

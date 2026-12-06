@@ -1759,6 +1759,11 @@
       }
     });
     panel.appendChild(keys);
+    /* 游戏可以往开始 / 结束面板里塞一点自己的选项（比如「从第几关开始」） */
+    if (play.inst && typeof play.inst.panelExtra === 'function') {
+      var extra = play.inst.panelExtra();
+      if (extra) panel.appendChild(extra);
+    }
 
     var actions = MG.h('div', 'actions');
     actions.appendChild(button(MG.t('panel.start'), 'primary', startGame));
@@ -1851,6 +1856,11 @@
         : (result.best > 0 ? MG.t('panel.bestAll', { n: MG.fmtScore(result.best) }) : MG.t('panel.bestNone'))));
 
     if (result.note) panel.appendChild(MG.h('p', 'over-note', result.note));
+    /* 游戏可以往开始 / 结束面板里塞一点自己的选项（比如「从第几关开始」） */
+    if (play.inst && typeof play.inst.panelExtra === 'function') {
+      var extra = play.inst.panelExtra();
+      if (extra) panel.appendChild(extra);
+    }
 
     var actions = MG.h('div', 'actions');
     actions.appendChild(button(MG.t('panel.again'), 'primary', restartGame));

@@ -12,6 +12,7 @@
   var DY = 560;                     /* 桌面高度 */
   var REST = { x: 180, y: 462 };    /* 纸团装填位置 */
   var MAXP = 120;                   /* 最大拉距 */
+  var SENS = 0.5;                   /* 手指 / 触控板移动 2 份，橡皮筋拉开 1 份：蓄力行程更长、更好控制 */
   var POWER = 0.23;                 /* 拉距 → 初速度（px/步） */
   var BALL_R = 13;
   var CUP_H = 54, CUP_B = 46, CUP_T = 34;
@@ -28,6 +29,11 @@
     popper: { r: 13, opts: { density: 0.006, friction: 0.5, restitution: 0.2, frictionAir: 0.004 } }
   };
   var BLAST_R = 190;
+  /* 关卡存档点：打到第 6 / 11 / 16 关之后，下次可以直接从那里开局 */
+  var CHECKPOINTS = [0, 5, 10, 15];
+  var CP_KEY = 'mg.sling.reached', START_KEY = 'mg.sling.start';
+  function lsGet(k) { try { return parseInt(w.localStorage.getItem(k) || '0', 10) || 0; } catch (e) { return 0; } }
+  function lsSet(k, v) { try { w.localStorage.setItem(k, String(v)); } catch (e) {} }
   var CONFETTI = [0xd98f86, 0x86a2cc, 0x7fae94, 0xe2b56f, 0x9c86c9];
 
   var BANDS = [0xd98f86, 0x86a2cc, 0x7fae94, 0xe2b56f, 0x9c86c9];
@@ -86,6 +92,88 @@
         { t: 'cup', x: 930, y: DY },
         { t: 'ruler', x: 930, y: DY - 108, w: 330 }];
       return pyramid(o, 930, DY - 118, 3);
+    } },
+    /* ---------- 9–14：第二章 ---------- */
+    { balls: 5, build: function () {
+      var o = pyramid([], 820, DY, 2);
+      return pyramid(o, 1060, DY, 3);
+    } },
+    { balls: 5, build: function () {
+      var o = [{ t: 'book', x: 950, y: DY, w: 180, h: 30 }, { t: 'book', x: 946, y: DY - 30, w: 170, h: 30 },
+        { t: 'book', x: 952, y: DY - 60, w: 176, h: 30 }, { t: 'book', x: 948, y: DY - 90, w: 166, h: 30 }];
+      return pyramid(o, 950, DY - 120, 3);
+    } },
+    { balls: 5, build: function () {
+      var o = [{ t: 'shelf', x: 880, y: 400, w: 200 }, { t: 'shelf', x: 1080, y: 300, w: 170 }];
+      pyramid(o, 880, 400, 2);
+      pyramid(o, 1080, 300, 2);
+      o.push({ t: 'cup', x: 990, y: DY });
+      return o;
+    } },
+    { balls: 5, build: function () {
+      var o = [{ t: 'box', x: 760, y: DY, w: 48, h: 100 }, { t: 'box', x: 810, y: DY, w: 48, h: 100 },
+        { t: 'ruler', x: 785, y: DY - 100, w: 130 }, { t: 'cup', x: 785, y: DY - 110 }];
+      return pyramid(o, 1020, DY, 3);
+    } },
+    { balls: 5, build: function () {
+      var o = [], y = DY;
+      for (var k = 0; k < 4; k++) {
+        o.push({ t: 'cup', x: 976, y: y }, { t: 'cup', x: 1024, y: y });
+        y -= CUP_H;
+        o.push({ t: 'ruler', x: 1000, y: y, w: 120 });
+        y -= 10;
+      }
+      o.push({ t: 'cup', x: 1000, y: y });
+      return o;
+    } },
+    { balls: 5, build: function () {
+      var o = [{ t: 'box', x: 820, y: DY, w: 60, h: 80 }, { t: 'box', x: 1040, y: DY, w: 60, h: 80 },
+        { t: 'ruler', x: 930, y: DY - 80, w: 320 }];
+      var y1 = DY - 90;
+      o.push({ t: 'cup', x: 882, y: y1 }, { t: 'cup', x: 930, y: y1 }, { t: 'cup', x: 978, y: y1 });
+      o.push({ t: 'ruler', x: 930, y: y1 - CUP_H, w: 180 });
+      return pyramid(o, 930, y1 - CUP_H - 10, 2);
+    } },
+    /* ---------- 15–20：第三章 ---------- */
+    { balls: 5, build: function () {
+      var o = [{ t: 'monitor', x: 620, y: DY }], y = DY;
+      for (var k = 0; k < 3; k++) {
+        o.push({ t: 'cup', x: 1006, y: y }, { t: 'cup', x: 1054, y: y });
+        y -= CUP_H;
+        o.push({ t: 'ruler', x: 1030, y: y, w: 120 });
+        y -= 10;
+      }
+      o.push({ t: 'cup', x: 1030, y: y });
+      return o;
+    } },
+    { balls: 6, build: function () {
+      var o = [{ t: 'shelf', x: 980, y: 280, w: 190 }, { t: 'shelf', x: 980, y: 440, w: 250 }];
+      pyramid(o, 980, 280, 2);
+      return pyramid(o, 980, 440, 2);
+    } },
+    { balls: 6, build: function () {
+      var o = [{ t: 'book', x: 960, y: DY, w: 250, h: 30 }];
+      return pyramid(o, 960, DY - 30, 4);
+    } },
+    { balls: 7, build: function () {
+      return [{ t: 'cup', x: 700, y: DY }, { t: 'cup', x: 840, y: DY },
+        { t: 'shelf', x: 920, y: 400, w: 110 }, { t: 'cup', x: 920, y: 400 },
+        { t: 'cup', x: 1010, y: DY },
+        { t: 'box', x: 1110, y: DY, w: 60, h: 120 }, { t: 'cup', x: 1110, y: DY - 120 }];
+    } },
+    { balls: 6, build: function () {
+      var o = [{ t: 'box', x: 780, y: DY, w: 52, h: 120 }, { t: 'box', x: 1100, y: DY, w: 52, h: 120 },
+        { t: 'ruler', x: 940, y: DY - 120, w: 380 },
+        { t: 'cup', x: 780, y: DY - 130 }, { t: 'cup', x: 1100, y: DY - 130 }];
+      pyramid(o, 940, DY, 2);
+      return pyramid(o, 940, DY - 130, 3);
+    } },
+    { balls: 7, build: function () {
+      var o = [{ t: 'monitor', x: 600, y: DY }, { t: 'shelf', x: 1080, y: 330, w: 180 },
+        { t: 'book', x: 880, y: DY, w: 170, h: 32 }, { t: 'book', x: 884, y: DY - 32, w: 160, h: 32 }];
+      pyramid(o, 1080, 330, 2);
+      pyramid(o, 880, DY - 64, 3);
+      return pyramid(o, 1090, DY, 2);
     } }
   ];
 
@@ -96,13 +184,13 @@
       paper: 0xe4ddcf, paperLine: 0xa79f90, ink: 0xd7e1db, box: 0x9b7c5c, boxTape: 0xc4a982,
       ruler: 0xc7a874, rulerTick: 0x6e5a3f, shelf: 0x6b5a48, shelfEdge: 0x4d4034,
       pencil: 0xd9b25a, pencilDark: 0x9c7c3a, eraser: 0xc98a8a, band: 0xc98a7a,
-      dot: 0xd7e1db, text: '#e4ebe6', textSoft: '#b2c0b8', window: 0x22302a, windowLine: 0x2f3e37
+      dot: 0xd7e1db, text: '#e4ebe6', textSoft: '#b2c0b8', window: 0x22302a, windowLine: 0x2f3e37, ring: 0xf0b45c
     } : {
       wall: 0xeef0e8, wall2: 0xe5e9df, trim: 0xd8dfd2, desk: 0xc9a27a, deskTop: 0xdcb88f, deskEdge: 0xa9825d,
       paper: 0xfdfaf2, paperLine: 0xcfc6b4, ink: 0x2a3631, box: 0xcaa57d, boxTape: 0xe8d3ae,
       ruler: 0xe8cc92, rulerTick: 0x8f744c, shelf: 0xb58f6b, shelfEdge: 0x92714f,
       pencil: 0xf0c75a, pencilDark: 0xc79a35, eraser: 0xe39a9a, band: 0xc0574d,
-      dot: 0x5a6a62, text: '#2a3631', textSoft: '#4b5a53', window: 0xdfe9ee, windowLine: 0xc9d6dc
+      dot: 0x5a6a62, text: '#2a3631', textSoft: '#4b5a53', window: 0xdfe9ee, windowLine: 0xc9d6dc, ring: 0xe08a2e
     };
   }
 
@@ -111,10 +199,10 @@
     name: '弹倒纸杯塔',
     icon: '🥤',
     accent: '#c27c5c',
-    tagline: '橡皮筋弹纸团，把桌上纸杯搭的塔全部弹倒。八关，还有大纸团、拉炮等四种道具。',
+    tagline: '橡皮筋弹纸团，把桌上纸杯搭的塔全部弹倒。二十关，还有大纸团、拉炮等四种道具。',
     tags: ['物理', '鼠标'],
     duration: '约 4 分钟',
-    howto: '按住往后拉，看着虚线瞄准，松手把纸团弹出去。每关把所有纸杯弄倒就过关，还立着的纸杯头上有小三角。左下角有四种道具，每过一关再送一个。纸团用完还有纸杯立着，这局就结束。',
+    howto: '按住往后拉，看着虚线瞄准，松手把纸团弹出去。每关把所有纸杯弄倒就过关，还立着的纸杯有橙色线框。左下角有四种道具，每过一关再送一个。纸团用完还有纸杯立着，这局就结束。',
     controls: [['按住往后拉 · 松手', '瞄准 · 发射'], ['1–4 / 点道具', '换道具'], ['拉炮飞行中点画面', '引爆'], ['空格 / 回车', '开始 · 继续'], ['P', '暂停']],
 
     mount: function (stage, host) {
@@ -178,9 +266,13 @@
       var fxLayer = new PIXI.Container();
       world.addChild(bgLayer, backBand, bodyLayer, frontLayer, fxLayer);
       var aimG = new PIXI.Graphics();
+      var powerText = new PIXI.Text('', new PIXI.TextStyle({ fontFamily: FONT, fontSize: 18, fontWeight: '700', fill: '#2a3631' }));
+      powerText.anchor.set(0.5);
+      powerText.resolution = res * 1.5;
+      powerText.visible = false;
       var frontBand = new PIXI.Graphics();
       var slingFront = new PIXI.Graphics();
-      frontLayer.addChild(aimG, frontBand, slingFront);
+      frontLayer.addChild(aimG, frontBand, slingFront, powerText);
       app.stage.addChild(world);
 
       var engine = M.Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 8 });
@@ -200,30 +292,228 @@
         running: false, done: false, level: 0, balls: 0, shots: 0,
         score: 0, downTotal: 0, oneShots: 0,
         phase: 'idle',  /* aim | fly | between | over */
-        aim: null, settle: 0, flyT: 0, acc: 0, timers: [],
-        ammo: 'normal', props: { big: 1, triple: 1, bouncy: 1, popper: 1 }, propsUsed: 0
+        aim: null, settle: 0, flyT: 0, acc: 0, timers: [], chain: 0,
+        ammo: 'normal', props: { big: 1, triple: 1, bouncy: 1, popper: 1 }, propsUsed: 0,
+        reached: lsGet(CP_KEY), startLevel: 0
       };
+
+      /* ---------- 音效：全部现场合成，跟着全站的声音开关走 ---------- */
+      var lastSfx = {}, noiseBuf = null;
+      function sfx(name, vol) {
+        var ctx = MG.audio.ctx && MG.audio.ctx();
+        if (!ctx) return;
+        var now = ctx.currentTime;
+        if (lastSfx[name] && now - lastSfx[name] < (name === 'score' ? 0.06 : 0.035)) return;
+        lastSfx[name] = now;
+        vol = Math.max(0.08, Math.min(1, vol == null ? 1 : vol));
+        if (!noiseBuf || noiseBuf.sampleRate !== ctx.sampleRate) {
+          noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.4), ctx.sampleRate);
+          var d = noiseBuf.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        var t = now + 0.005;
+        function env(node, peak, start, dur) {
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(peak, start + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          node.connect(g); g.connect(ctx.destination);
+        }
+        function tone(type, f0, f1, dur, peak, delay) {
+          var o = ctx.createOscillator(), st = t + (delay || 0);
+          o.type = type;
+          o.frequency.setValueAtTime(f0, st);
+          if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, st + dur);
+          env(o, peak, st, dur);
+          o.start(st); o.stop(st + dur + 0.03);
+        }
+        function noise(dur, peak, ftype, freq, q, delay) {
+          var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), st = t + (delay || 0);
+          src.buffer = noiseBuf;
+          f.type = ftype; f.frequency.value = freq; f.Q.value = q;
+          src.connect(f);
+          env(f, peak, st, dur);
+          src.start(st, Math.random() * 0.2); src.stop(st + dur + 0.03);
+        }
+        if (name === 'twang') {           /* 橡皮筋弹出去 */
+          tone('triangle', 150 + vol * 140, 90, 0.18, 0.12 * vol);
+          noise(0.05, 0.06 * vol, 'highpass', 2600, 0.7);
+        } else if (name === 'tick') {     /* 拉橡皮筋的蓄力提示 */
+          tone('sine', 520 + vol * 520, 520 + vol * 520, 0.04, 0.035);
+        } else if (name === 'cup') {      /* 纸杯：轻、脆、带点空腔声 */
+          noise(0.05, 0.16 * vol, 'bandpass', 2400, 2.2);
+          tone('triangle', 820, 560, 0.06, 0.05 * vol);
+        } else if (name === 'wood') {     /* 尺子、隔板 */
+          tone('triangle', 1250, 950, 0.05, 0.08 * vol);
+          noise(0.03, 0.05 * vol, 'bandpass', 3400, 4);
+        } else if (name === 'thud') {     /* 书、纸箱、桌面：闷一点 */
+          tone('sine', 150, 80, 0.13, 0.16 * vol);
+          noise(0.08, 0.08 * vol, 'lowpass', 700, 0.8);
+        } else if (name === 'bounce') {   /* 弹力球 */
+          tone('sine', 380, 700, 0.09, 0.09 * vol);
+        } else if (name === 'pop') {      /* 拉炮：一声闷响加一串小噼啪 */
+          noise(0.2, 0.24, 'bandpass', 1400, 0.7);
+          tone('sine', 120, 60, 0.18, 0.14);
+          for (var k = 0; k < 7; k++) noise(0.02, 0.07, 'highpass', 4200, 1, 0.06 + k * 0.032 + Math.random() * 0.02);
+        } else if (name === 'score') {    /* 一发里倒得越多，音越往上走 */
+          var semi = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][Math.min(10, vol | 0)];
+          tone('sine', 587 * Math.pow(2, semi / 12), 587 * Math.pow(2, semi / 12), 0.16, 0.06);
+          tone('triangle', 1174 * Math.pow(2, semi / 12), 1174 * Math.pow(2, semi / 12), 0.08, 0.02, 0.01);
+        }
+      }
 
       function later(fn, ms) { var id = setTimeout(fn, ms); S.timers.push(id); return id; }
       function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
 
-      /* ---------- 画背景 ---------- */
+      /* ---------- 画背景：整幅办公室场景先画进一张画布，再当贴图用 ---------- */
+      function bakeScene(dark, k) {
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(WW * k); cv.height = Math.round(WH * k);
+        var c = cv.getContext('2d');
+        c.scale(k, k);
+        var C = dark ? {
+          wallTop: '#1f2925', wallBot: '#19221e', stripe: 'rgba(255,255,255,.025)', panel: '#172019', rail: '#2c3a33', panelLine: 'rgba(255,255,255,.05)',
+          frame: '#3a3128', skyTop: '#101a2c', skyBot: '#24344c', hill: '#16222a', hill2: '#1b2a33', cloud: 'rgba(200,210,230,.08)',
+          note: ['#8a7a4a', '#7a5a5a', '#4f6a5a'], noteLine: 'rgba(0,0,0,.25)', clock: '#d9d2c4', ink: '#2a2f2c',
+          desk: '#4e3d2f', deskTop: '#6a5443', deskEdge: '#3c2f25', grain: 'rgba(0,0,0,.18)', shadow: 'rgba(0,0,0,.35)',
+          mug: '#7a8f86', keys: '#2f3833', key: '#46524b', pot: '#8a5f45', leaf: '#4f7a5a', picSky: '#2a3a52', picHill: '#3c5a48', picSun: '#d9c98a'
+        } : {
+          wallTop: '#f3f4ee', wallBot: '#e9ece3', stripe: 'rgba(90,110,95,.045)', panel: '#e2e7dc', rail: '#d3dbcd', panelLine: 'rgba(90,110,95,.12)',
+          frame: '#b89572', skyTop: '#bfdcee', skyBot: '#e8f2ec', hill: '#a9c7a2', hill2: '#c3d9b8', cloud: 'rgba(255,255,255,.9)',
+          note: ['#f3d77a', '#f2b3a6', '#b9dcc2'], noteLine: 'rgba(80,60,30,.22)', clock: '#fffcf5', ink: '#3b4540',
+          desk: '#c59d74', deskTop: '#dcb88f', deskEdge: '#a47e5a', grain: 'rgba(120,80,40,.13)', shadow: 'rgba(60,45,30,.16)',
+          mug: '#8fb3a5', keys: '#d8d4cb', key: '#f4f1ea', pot: '#c98b6a', leaf: '#6f9e74', picSky: '#cfe3ef', picHill: '#8fb88c', picSun: '#f2c46a'
+        };
+        function rr(x, y, w2, h2, r) {
+          c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w2, y, x + w2, y + h2, r); c.arcTo(x + w2, y + h2, x, y + h2, r);
+          c.arcTo(x, y + h2, x, y, r); c.arcTo(x, y, x + w2, y, r); c.closePath();
+        }
+        var rnd = (function () { var t = 7; return function () { t = (t * 9301 + 49297) % 233280; return t / 233280; }; })();
+        var i, x, y;
+        /* 墙：上浅下深，细竖纹墙纸，下半截护墙板 */
+        var g = c.createLinearGradient(0, 0, 0, DY);
+        g.addColorStop(0, C.wallTop); g.addColorStop(1, C.wallBot);
+        c.fillStyle = g; c.fillRect(0, 0, WW, DY);
+        c.fillStyle = C.stripe;
+        for (x = 8; x < WW; x += 26) c.fillRect(x, 0, 1.4, DY - 134);
+        c.fillStyle = C.panel; c.fillRect(0, DY - 130, WW, 130);
+        c.fillStyle = C.rail; c.fillRect(0, DY - 136, WW, 7);
+        c.strokeStyle = C.panelLine; c.lineWidth = 2;
+        for (x = 18; x < WW; x += 150) { rr(x, DY - 114, 128, 96, 6); c.stroke(); }
+        /* 窗：天空、云或月亮星星、远山、窗框、窗台上一盆小绿植 */
+        c.save();
+        rr(330, 70, 300, 200, 6); c.clip();
+        g = c.createLinearGradient(0, 70, 0, 270);
+        g.addColorStop(0, C.skyTop); g.addColorStop(1, C.skyBot);
+        c.fillStyle = g; c.fillRect(330, 70, 300, 200);
+        if (dark) {
+          c.fillStyle = 'rgba(255,255,240,.85)';
+          for (i = 0; i < 26; i++) { c.beginPath(); c.arc(335 + rnd() * 290, 75 + rnd() * 120, 0.6 + rnd() * 1.1, 0, 6.3); c.fill(); }
+          c.fillStyle = '#efe6c8'; c.beginPath(); c.arc(560, 118, 18, 0, 6.3); c.fill();
+          c.fillStyle = C.skyTop; c.beginPath(); c.arc(568, 112, 16, 0, 6.3); c.fill();
+        } else {
+          c.fillStyle = C.cloud;
+          [[400, 120, 1], [540, 100, 0.8], [600, 150, 0.6]].forEach(function (q) {
+            var s2 = q[2];
+            c.beginPath();
+            c.ellipse(q[0], q[1], 34 * s2, 12 * s2, 0, 0, 6.3);
+            c.ellipse(q[0] - 18 * s2, q[1] + 3, 18 * s2, 9 * s2, 0, 0, 6.3);
+            c.ellipse(q[0] + 20 * s2, q[1] - 4, 22 * s2, 12 * s2, 0, 0, 6.3);
+            c.fill();
+          });
+        }
+        c.fillStyle = C.hill2;
+        c.beginPath(); c.moveTo(330, 240); c.quadraticCurveTo(420, 200, 500, 232); c.quadraticCurveTo(570, 212, 630, 236); c.lineTo(630, 270); c.lineTo(330, 270); c.fill();
+        c.fillStyle = C.hill;
+        c.beginPath(); c.moveTo(330, 258); c.quadraticCurveTo(450, 232, 560, 254); c.quadraticCurveTo(600, 246, 630, 252); c.lineTo(630, 270); c.lineTo(330, 270); c.fill();
+        c.restore();
+        c.strokeStyle = C.frame; c.lineWidth = 10;
+        rr(325, 65, 310, 210, 8); c.stroke();
+        c.lineWidth = 6;
+        c.beginPath(); c.moveTo(480, 70); c.lineTo(480, 270); c.moveTo(330, 170); c.lineTo(630, 170); c.stroke();
+        c.fillStyle = C.frame; rr(312, 272, 336, 12, 3); c.fill();
+        c.fillStyle = C.pot; c.beginPath(); c.moveTo(574, 272); c.lineTo(602, 272); c.lineTo(598, 250); c.lineTo(578, 250); c.closePath(); c.fill();
+        c.fillStyle = C.leaf;
+        [[-0.5, 16], [0, 20], [0.55, 15], [-0.95, 11], [0.95, 12]].forEach(function (lf) {
+          c.save(); c.translate(588, 250); c.rotate(lf[0]); c.beginPath(); c.ellipse(0, -lf[1] / 2, 5, lf[1] / 2, 0, 0, 6.3); c.fill(); c.restore();
+        });
+        /* 便利贴 */
+        [[214, 112, -0.08, 0], [252, 128, 0.06, 1], [222, 158, 0.03, 2]].forEach(function (n) {
+          c.save(); c.translate(n[0], n[1]); c.rotate(n[2]);
+          c.fillStyle = C.shadow; c.fillRect(-15, -13, 32, 32);
+          c.fillStyle = C.note[n[3]]; c.fillRect(-16, -16, 32, 32);
+          c.strokeStyle = C.noteLine; c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(-10, -6); c.lineTo(9, -6); c.moveTo(-10, 0); c.lineTo(6, 0); c.moveTo(-10, 6); c.lineTo(10, 6); c.stroke();
+          c.restore();
+        });
+        /* 挂钟：指针按真实时间 */
+        var now = new Date();
+        c.fillStyle = C.shadow; c.beginPath(); c.arc(783, 124, 40, 0, 6.3); c.fill();
+        c.fillStyle = C.clock; c.beginPath(); c.arc(780, 120, 40, 0, 6.3); c.fill();
+        c.strokeStyle = C.frame; c.lineWidth = 5; c.stroke();
+        c.strokeStyle = C.ink; c.lineWidth = 2;
+        for (i = 0; i < 12; i++) {
+          var a = i / 12 * Math.PI * 2;
+          c.beginPath(); c.moveTo(780 + Math.cos(a) * 30, 120 + Math.sin(a) * 30); c.lineTo(780 + Math.cos(a) * (i % 3 ? 33 : 35), 120 + Math.sin(a) * (i % 3 ? 33 : 35)); c.stroke();
+        }
+        var hA = ((now.getHours() % 12) + now.getMinutes() / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+        var mA = now.getMinutes() / 60 * Math.PI * 2 - Math.PI / 2;
+        c.lineCap = 'round';
+        c.lineWidth = 3.5; c.beginPath(); c.moveTo(780, 120); c.lineTo(780 + Math.cos(hA) * 17, 120 + Math.sin(hA) * 17); c.stroke();
+        c.lineWidth = 2.2; c.beginPath(); c.moveTo(780, 120); c.lineTo(780 + Math.cos(mA) * 26, 120 + Math.sin(mA) * 26); c.stroke();
+        c.fillStyle = '#c0574d'; c.beginPath(); c.arc(780, 120, 3, 0, 6.3); c.fill();
+        /* 挂画 */
+        c.fillStyle = C.shadow; c.fillRect(944, 74, 154, 104);
+        c.fillStyle = C.frame; c.fillRect(940, 70, 154, 104);
+        c.fillStyle = C.picSky; c.fillRect(950, 80, 134, 84);
+        c.fillStyle = C.picSun; c.beginPath(); c.arc(1052, 106, 11, 0, 6.3); c.fill();
+        c.fillStyle = C.picHill;
+        c.beginPath(); c.moveTo(950, 150); c.quadraticCurveTo(990, 118, 1030, 146); c.quadraticCurveTo(1060, 130, 1084, 144); c.lineTo(1084, 164); c.lineTo(950, 164); c.fill();
+        /* 桌面：木纹、前沿、贴墙的一道阴影 */
+        g = c.createLinearGradient(0, DY - 14, 0, DY);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, C.shadow);
+        c.fillStyle = g; c.fillRect(0, DY - 14, WW, 14);
+        c.fillStyle = C.desk; c.fillRect(0, DY, WW, WH - DY);
+        c.strokeStyle = C.grain; c.lineWidth = 1.2;
+        for (i = 0; i < 9; i++) {
+          y = DY + 18 + i * 7 + rnd() * 3;
+          c.beginPath(); c.moveTo(0, y);
+          for (x = 0; x <= WW; x += 60) c.quadraticCurveTo(x + 30, y + (rnd() - 0.5) * 5, x + 60, y + (rnd() - 0.5) * 2);
+          c.stroke();
+        }
+        c.fillStyle = C.deskTop; c.fillRect(0, DY, WW, 10);
+        c.fillStyle = C.deskEdge; c.fillRect(0, DY + 10, WW, 3);
+        /* 桌上的小东西（都在弹道下面，不参与碰撞）：马克杯、键盘、鼠标 */
+        c.fillStyle = C.shadow; c.beginPath(); c.ellipse(74, DY, 22, 4, 0, 0, 6.3); c.fill();
+        c.fillStyle = C.mug; rr(56, DY - 40, 34, 40, 5); c.fill();
+        c.strokeStyle = C.mug; c.lineWidth = 5; c.beginPath(); c.arc(92, DY - 22, 9, -1.3, 1.3); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(62, DY - 32); c.lineTo(62, DY - 10); c.stroke();
+        c.fillStyle = C.shadow; c.fillRect(262, DY - 2, 196, 4);
+        c.fillStyle = C.keys; rr(260, DY - 14, 196, 14, 4); c.fill();
+        c.fillStyle = C.key;
+        for (i = 0; i < 15; i++) c.fillRect(266 + i * 12.4, DY - 11, 9, 3.4);
+        for (i = 0; i < 14; i++) c.fillRect(272 + i * 12.4, DY - 6, 9, 3.4);
+        c.fillStyle = C.keys; c.beginPath(); c.ellipse(492, DY - 6, 13, 7, 0, Math.PI, 0); c.fill();
+        return cv;
+      }
+
+      var bgTex = null, bgK = 0;
       function drawBackground() {
         bgLayer.removeChildren().forEach(function (d) { d.destroy(); });
-        var g = new PIXI.Graphics();
-        /* 墙：左右各多铺一大块，宽屏也不露边 */
-        g.beginFill(P.wall); g.drawRect(-3000, -2000, WW + 6000, DY + 2000); g.endFill();
-        g.beginFill(P.wall2); g.drawRect(-3000, DY - 120, WW + 6000, 120); g.endFill();
-        g.beginFill(P.trim); g.drawRect(-3000, DY - 124, WW + 6000, 4); g.endFill();
-        /* 窗 */
-        g.beginFill(P.window); g.drawRoundedRect(330, 70, 300, 200, 10); g.endFill();
-        g.lineStyle(6, P.windowLine); g.moveTo(480, 70); g.lineTo(480, 270); g.moveTo(330, 170); g.lineTo(630, 170);
-        g.lineStyle(0);
-        /* 桌子 */
-        g.beginFill(P.desk); g.drawRect(-3000, DY, WW + 6000, 2000); g.endFill();
-        g.beginFill(P.deskTop); g.drawRect(-3000, DY, WW + 6000, 10); g.endFill();
-        g.beginFill(P.deskEdge); g.drawRect(-3000, DY + 10, WW + 6000, 3); g.endFill();
-        bgLayer.addChild(g);
+        var k = Math.min(2, Math.max(1, res * view.scale));
+        if (bgTex) bgTex.destroy(true);
+        bgTex = PIXI.Texture.from(bakeScene(curDark, k));
+        bgK = k;
+        /* 世界之外（宽屏两侧、竖屏上下）用纯色补齐 */
+        var fill = new PIXI.Graphics();
+        fill.beginFill(curDark ? 0x1f2925 : 0xf3f4ee); fill.drawRect(-3000, -2000, WW + 6000, 2000); fill.endFill();
+        fill.beginFill(curDark ? 0x1c2521 : 0xeef0e8); fill.drawRect(-3000, 0, 3000, DY); fill.drawRect(WW, 0, 3000, DY); fill.endFill();
+        fill.beginFill(curDark ? 0x4e3d2f : 0xc59d74); fill.drawRect(-3000, WH, WW + 6000, 2000); fill.drawRect(-3000, DY, 3000, WH - DY); fill.drawRect(WW, DY, 3000, WH - DY); fill.endFill();
+        fill.beginFill(curDark ? 0x6a5443 : 0xdcb88f); fill.drawRect(-3000, DY, 3000, 10); fill.drawRect(WW, DY, 3000, 10); fill.endFill();
+        bgLayer.addChild(fill);
+        var sp = new PIXI.Sprite(bgTex);
+        sp.scale.set(1 / k);
+        bgLayer.addChild(sp);
 
         /* 弹弓：一支竖铅笔当柄，两支斜铅笔当叉 */
         var s = new PIXI.Graphics();
@@ -258,6 +548,13 @@
         var g = it.g, v = it.verts, k = it.kind, i;
         g.clear();
         if (k === 'cup') {
+          if (it.ring) {
+            it.ring.clear();
+            it.ring.lineStyle(3, P.ring, 1, 0.5);
+            it.ring.moveTo(v[0].x, v[0].y);
+            for (i = 1; i < v.length; i++) it.ring.lineTo(v[i].x, v[i].y);
+            it.ring.closePath();
+          }
           g.lineStyle(1.5, P.paperLine);
           g.beginFill(P.paper);
           g.moveTo(v[0].x, v[0].y);
@@ -345,6 +642,7 @@
           it.w = spec.w; it.h = 12;
         }
         if (spec.t !== 'monitor') placeBottom(body, spec.x, spec.y);
+        body.plugin = { kind: spec.t };
         it.body = body;
         it.verts = localVerts(body);
         /* 纸杯的质心比几何中心偏下，色带位置按几何中心算 */
@@ -354,6 +652,7 @@
           it.cy = (minY + maxY) / 2;
         }
         it.g = new PIXI.Graphics();
+        if (spec.t === 'cup') { it.ring = new PIXI.Graphics(); it.g.addChild(it.ring); }
         drawPiece(it);
         bodyLayer.addChild(it.g);
         return it;
@@ -362,7 +661,12 @@
       function syncPiece(it) {
         it.g.position.set(it.body.position.x, it.body.position.y);
         it.g.rotation = it.body.angle;
-        if (it.kind === 'cup') it.g.alpha = it.down ? 0.42 : 1;
+        if (it.kind === 'cup') {
+          it.g.alpha = it.down ? 0.42 : 1;
+          /* 还立着的纸杯描一圈暖橙色线框；瞄准时轻轻呼吸，倒了就收起来 */
+          it.ring.visible = !it.down;
+          if (!it.down) it.ring.alpha = S.phase === 'aim' ? 0.55 + 0.4 * Math.sin(performance.now() / 320) : 0.75;
+        }
       }
 
       function clearLevel() {
@@ -373,10 +677,13 @@
         M.Composite.clear(engine.world, false);
       }
 
+      function unlocked() { return CHECKPOINTS.filter(function (c) { return c <= S.reached; }); }
       function buildLevel(n) {
+        if (S.running && n > S.reached) { S.reached = n; lsSet(CP_KEY, n); }
         clearLevel();
         engine.enableSleeping = true;
         var ground = M.Bodies.rectangle(WW / 2, DY + 200, WW + 4000, 400, { isStatic: true, friction: 0.9 });
+        ground.plugin = { kind: 'desk' };
         M.Composite.add(engine.world, ground);
         var specs = LEVELS[n].build();
         specs.forEach(function (sp, i) {
@@ -465,6 +772,7 @@
       function addBall(type, x, y, vx, vy) {
         var a = AMMO[type];
         var body = M.Bodies.circle(x, y, a.r, a.opts);
+        body.plugin = { kind: 'ball', ammo: type };
         M.Composite.add(engine.world, body);
         M.Body.setVelocity(body, { x: vx, y: vy });
         var g = ballGraphic(type);
@@ -494,7 +802,8 @@
         S.phase = 'fly';
         S.settle = 0;
         S.flyT = 0;
-        MG.audio.play('click');
+        S.chain = 0;
+        sfx('twang', Math.sqrt(dx * dx + dy * dy) / MAXP);
         paintProps();
         hud();
       }
@@ -524,11 +833,43 @@
           cg.position.set(c.x, c.y);
           fxLayer.addChild(cg);
           var a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
-          confetti.push({ g: cg, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, vr: (Math.random() - 0.5) * 0.4, life: 0 });
+          confetti.push({ g: cg, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, vr: (Math.random() - 0.5) * 0.4, life: 0, ttl: 1100 });
         }
-        MG.audio.play('perfect');
+        sfx('pop');
       }
+      function kindOf(b) { var q = b.parent || b; return (q.plugin && q.plugin.kind) || ''; }
+      function flecks(x, y, n, heavy) {
+        for (var i = 0; i < n; i++) {
+          var fg = new PIXI.Graphics();
+          fg.beginFill(heavy ? P.deskEdge : P.paper, 0.95);
+          if (i % 2) fg.drawRect(-2.5, -1.5, 5, 3); else fg.drawCircle(0, 0, 2);
+          fg.endFill();
+          fg.position.set(x, y);
+          fxLayer.addChild(fg);
+          var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, sp = 1.5 + Math.random() * 3;
+          confetti.push({ g: fg, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vr: (Math.random() - 0.5) * 0.3, life: 0, ttl: 450 });
+        }
+      }
+      /* 碰撞：按材质出声，音量跟撞击速度走；撞得重的地方飞几片纸屑 */
       M.Events.on(engine, 'collisionStart', function (ev) {
+        ev.pairs.forEach(function (pr) {
+          var a = pr.bodyA, b = pr.bodyB;
+          var qa = a.parent || a, qb = b.parent || b;
+          var rvx = qa.velocity.x - qb.velocity.x, rvy = qa.velocity.y - qb.velocity.y;
+          var rel = Math.sqrt(rvx * rvx + rvy * rvy);
+          if (rel < 1.3) return;
+          var ka = kindOf(a), kb = kindOf(b);
+          var ball = ka === 'ball' ? qa : kb === 'ball' ? qb : null;
+          var snd = (ka === 'cup' || kb === 'cup') ? 'cup'
+            : (ka === 'ruler' || kb === 'ruler' || ka === 'shelf' || kb === 'shelf') ? 'wood'
+            : (ball && ball.plugin.ammo === 'bouncy') ? 'bounce' : 'thud';
+          sfx(snd, rel / 10);
+          if (rel > 4.5 && (ball || ka === 'cup' || kb === 'cup')) {
+            var sp = pr.collision && pr.collision.supports && pr.collision.supports[0];
+            var cx = sp ? sp.x : (qa.position.x + qb.position.x) / 2, cy = sp ? sp.y : (qa.position.y + qb.position.y) / 2;
+            flecks(cx, cy, Math.min(9, Math.round(rel)), ball && ball.plugin.ammo === 'big');
+          }
+        });
         ev.pairs.forEach(function (pr) {
           balls.forEach(function (b) {
             if (b.type !== 'popper' || b.popped || b.t < 120) return;
@@ -549,7 +890,7 @@
             S.downTotal++;
             host.score(S.score);
             pop('+100', b.position.x, Math.min(b.position.y, DY) - 40);
-            MG.audio.play('good');
+            sfx('score', S.chain++);
             hud();
           }
         });
@@ -613,8 +954,8 @@
         if (!won) MG.audio.play('over');
         host.finish({
           score: S.score,
-          note: MG.t(won ? 'g.sling.noteWin' : 'g.sling.note', { level: S.level + 1, cups: S.downTotal }),
-          meta: { won: won, level: S.level + 1, cups: S.downTotal, oneShots: S.oneShots, props: S.propsUsed }
+          note: MG.t(won ? 'g.sling.noteWin' : 'g.sling.note', { level: S.level + 1, cups: S.downTotal, n: LEVELS.length }),
+          meta: { won: won, level: S.level + 1, from: S.startLevel + 1, cups: S.downTotal, oneShots: S.oneShots, props: S.propsUsed }
         });
       }
 
@@ -672,16 +1013,12 @@
           backBand.lineStyle(3, P.band, 0.85);
           backBand.moveTo(REST.x - 22, 448); backBand.lineTo(REST.x + 22, 448);
         }
-        /* 还立着的纸杯头上标一个小三角，瞄准时一眼看出还剩哪几只 */
-        if (S.phase === 'aim') {
-          var pulse = 0.55 + 0.35 * Math.sin(performance.now() / 260);
-          items.forEach(function (it) {
-            if (it.kind !== 'cup' || it.down) return;
-            var tx = it.body.position.x, ty = it.body.bounds.min.y - 10;
-            aimG.beginFill(P.band, pulse);
-            aimG.drawPolygon([tx - 6, ty - 8, tx + 6, ty - 8, tx, ty]);
-            aimG.endFill();
-          });
+        powerText.visible = !!(S.phase === 'aim' && S.aim && S.aim.len > 12);
+        if (powerText.visible) {
+          var pct = Math.round(S.aim.len / MAXP * 100);
+          powerText.text = MG.t('g.sling.power', { n: pct });
+          powerText.position.set(REST.x, 404);
+          powerText.style.fill = pct >= 100 ? '#c0574d' : P.text;
         }
         if (!(S.phase === 'aim' && S.aim && S.aim.len > 12)) return;
         /* 预估轨迹：只画前一段，留一点手感 */
@@ -721,8 +1058,8 @@
           cf.life += dt;
           cf.vy += 0.18; cf.vx *= 0.98;
           cf.g.x += cf.vx; cf.g.y += cf.vy; cf.g.rotation += cf.vr;
-          cf.g.alpha = Math.max(0, 1 - cf.life / 1100);
-          if (cf.life > 1100) { cf.g.destroy(); confetti.splice(ci, 1); }
+          cf.g.alpha = Math.max(0, 1 - cf.life / cf.ttl);
+          if (cf.life > cf.ttl) { cf.g.destroy(); confetti.splice(ci, 1); }
         }
 
         if (S.running) {
@@ -755,14 +1092,16 @@
         return { x: (px - view.ox) / view.scale, y: (py - view.oy) / view.scale };
       }
       function setAim(p) {
-        var dx = p.x - S.aim.sx, dy = p.y - S.aim.sy;
-        /* 按在纸团附近就从纸团算，按在别处就从按下的位置算 */
-        if (S.aim.onBall) { dx = p.x - REST.x; dy = p.y - REST.y; }
+        /* 从按下的位置算拉了多远，再按 SENS 缩小：要拖得更远才拉满，力度更好控制 */
+        var dx = (p.x - S.aim.sx) * SENS, dy = (p.y - S.aim.sy) * SENS;
         var len = Math.sqrt(dx * dx + dy * dy);
         if (len > MAXP) { dx *= MAXP / len; dy *= MAXP / len; len = MAXP; }
         /* 别往桌子里拉 */
         if (REST.y + dy > DY - AMMO[S.ammo].r) dy = DY - AMMO[S.ammo].r - REST.y;
         S.aim.dx = dx; S.aim.dy = dy; S.aim.len = Math.sqrt(dx * dx + dy * dy);
+        /* 每拉开四分之一响一下，拉满再响一下 */
+        var step = Math.floor(S.aim.len / MAXP * 4 + 0.001);
+        if (step !== S.aim.step) { if (step > (S.aim.step || 0)) sfx('tick', step / 4); S.aim.step = step; }
       }
       var offDown = MG.on(viewEl, 'pointerdown', function (e) {
         if (S.running && S.phase === 'fly') {
@@ -811,6 +1150,8 @@
       function resize() {
         app.renderer.resize(Math.max(300, stage.clientWidth || 800), Math.max(300, stage.clientHeight || 520));
         layout();
+        var k = Math.min(2, Math.max(1, res * view.scale));
+        if (Math.abs(k - bgK) > 0.2) drawBackground();
       }
       var offResize;
       if (w.ResizeObserver) {
@@ -821,20 +1162,50 @@
         offResize = MG.on(w, 'resize', resize);
       }
 
+      S.startLevel = lsGet(START_KEY);
+      if (unlocked().indexOf(S.startLevel) < 0) S.startLevel = 0;
       layout();
       drawBackground();
       buildLevel(0);
       S.phase = 'idle';
       host.score(0);
 
+      /* 开始 / 结束面板里的「从第几关开始」 */
+      function panelExtra() {
+        var cps = unlocked();
+        if (cps.length < 2) return null;
+        var box = MG.h('div', 'sling-cp');
+        box.appendChild(MG.h('span', 'sling-cp-label', MG.t('g.sling.cpLabel')));
+        var btns = [];
+        cps.forEach(function (c) {
+          var b = MG.h('button', 'sling-cp-btn', MG.t('g.sling.cpBtn', { n: c + 1 }));
+          b.type = 'button';
+          b.classList.toggle('on', c === S.startLevel);
+          b.setAttribute('aria-pressed', c === S.startLevel ? 'true' : 'false');
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            S.startLevel = c;
+            lsSet(START_KEY, c);
+            btns.forEach(function (x, i) { var on = cps[i] === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          });
+          btns.push(b);
+          box.appendChild(b);
+        });
+        return box;
+      }
+
       return {
+        panelExtra: panelExtra,
         start: function () {
           clearTimers();
           hideBanner();
-          S.level = 0; S.score = 0; S.downTotal = 0; S.oneShots = 0; S.done = false; S.acc = 0;
-          S.props = { big: 1, triple: 1, bouncy: 1, popper: 1 }; S.propsUsed = 0; S.ammo = 'normal';
+          if (unlocked().indexOf(S.startLevel) < 0) S.startLevel = 0;
+          S.level = S.startLevel; S.score = 0; S.downTotal = 0; S.oneShots = 0; S.done = false; S.acc = 0;
+          /* 从后面的存档点开局，少拿了前面几关送的道具，开局补上 */
+          var extra = CHECKPOINTS.indexOf(S.startLevel);
+          S.props = { big: 1 + extra, triple: 1 + extra, bouncy: 1 + extra, popper: 1 + extra }; S.propsUsed = 0; S.ammo = 'normal';
           S.running = true;
-          buildLevel(0);
+          buildLevel(S.level);
           host.score(0);
           app.ticker.start();
         },

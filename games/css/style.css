@@ -469,6 +469,10 @@ kbd {
 .sling-prop.on { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px var(--accent-soft); }
 .sling-prop:disabled { opacity: .45; cursor: default; }
 @media (max-width: 640px) { .sling-prop .sp-name { display: none; } .sling-prop { padding: 0 8px 0 5px; } }
+.sling-cp { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 2px; font-size: 13px; color: var(--ink-2); }
+.sling-cp-label { margin-right: 2px; }
+.sling-cp-btn { height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; }
+.sling-cp-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
 @media (max-width: 640px) { .stage[data-game="sling"] { aspect-ratio: auto; height: clamp(320px, 56svh, 460px); } }
 /* 接龙：七列牌往下叠，画布跟着屏幕高度走 */
 .stage[data-game="solitaire"] {

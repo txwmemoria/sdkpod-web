@@ -18,6 +18,18 @@
   var STEP = 1000 / 60;
   var FONT = 'system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
 
+  /* 弹药：普通纸团 + 四种道具 */
+  var PROPS = ['big', 'triple', 'bouncy', 'popper'];
+  var AMMO = {
+    normal: { r: 13, opts: { density: 0.006, friction: 0.5, restitution: 0.25, frictionAir: 0.004 } },
+    big:    { r: 22, opts: { density: 0.008, friction: 0.6, restitution: 0.1, frictionAir: 0.003 } },
+    triple: { r: 11, opts: { density: 0.006, friction: 0.5, restitution: 0.25, frictionAir: 0.004 } },
+    bouncy: { r: 12, opts: { density: 0.005, friction: 0.05, restitution: 0.92, frictionAir: 0.002 } },
+    popper: { r: 13, opts: { density: 0.006, friction: 0.5, restitution: 0.2, frictionAir: 0.004 } }
+  };
+  var BLAST_R = 190;
+  var CONFETTI = [0xd98f86, 0x86a2cc, 0x7fae94, 0xe2b56f, 0x9c86c9];
+
   var BANDS = [0xd98f86, 0x86a2cc, 0x7fae94, 0xe2b56f, 0x9c86c9];
   var BOOKS = [0x8aa4c8, 0xc98a7a, 0x8fb39a, 0xd8b26e, 0xa395c9];
 
@@ -33,19 +45,19 @@
   }
 
   var LEVELS = [
-    { balls: 4, build: function () { return pyramid([], 900, DY, 3); } },
-    { balls: 4, build: function () {
+    { balls: 5, build: function () { return pyramid([], 900, DY, 3); } },
+    { balls: 5, build: function () {
       var o = [{ t: 'book', x: 860, y: DY, w: 210, h: 36 }, { t: 'book', x: 864, y: DY - 36, w: 190, h: 34 }];
       pyramid(o, 860, DY - 70, 3);
       return pyramid(o, 1070, DY, 2);
     } },
-    { balls: 4, build: function () {
+    { balls: 5, build: function () {
       var o = [{ t: 'box', x: 800, y: DY, w: 64, h: 92 }, { t: 'box', x: 1000, y: DY, w: 64, h: 92 },
-        { t: 'cup', x: 876, y: DY }, { t: 'cup', x: 924, y: DY },
+        { t: 'cup', x: 1090, y: DY }, { t: 'cup', x: 1138, y: DY },
         { t: 'ruler', x: 900, y: DY - 92, w: 300 }];
       return pyramid(o, 900, DY - 102, 3);
     } },
-    { balls: 3, build: function () {
+    { balls: 4, build: function () {
       var o = [], y = DY;
       for (var k = 0; k < 3; k++) {
         o.push({ t: 'cup', x: 926, y: y }, { t: 'cup', x: 974, y: y });
@@ -56,18 +68,18 @@
       o.push({ t: 'cup', x: 950, y: y });
       return o;
     } },
-    { balls: 4, build: function () {
+    { balls: 5, build: function () {
       var o = [{ t: 'monitor', x: 600, y: DY }];
       return pyramid(o, 1000, DY, 3);
     } },
-    { balls: 4, build: function () {
+    { balls: 5, build: function () {
       var o = [{ t: 'shelf', x: 960, y: 340, w: 280 }];
       pyramid(o, 960, 340, 3);
       o.push({ t: 'cup', x: 910, y: DY }, { t: 'cup', x: 1010, y: DY });
       return o;
     } },
-    { balls: 4, build: function () { return pyramid([], 940, DY, 4); } },
-    { balls: 4, build: function () {
+    { balls: 5, build: function () { return pyramid([], 940, DY, 4); } },
+    { balls: 5, build: function () {
       /* 尺子一头搭在两只叠起来的纸杯上，一头搭在纸箱上；尺子上一座塔，尺子下还藏着一只 */
       var o = [{ t: 'cup', x: 800, y: DY }, { t: 'cup', x: 800, y: DY - CUP_H },
         { t: 'box', x: 1060, y: DY, w: 64, h: 108 },
@@ -99,11 +111,11 @@
     name: '弹倒纸杯塔',
     icon: '🥤',
     accent: '#c27c5c',
-    tagline: '橡皮筋弹纸团，把桌上纸杯搭的塔全部弹倒。八关，纸团有限。',
+    tagline: '橡皮筋弹纸团，把桌上纸杯搭的塔全部弹倒。八关，还有大纸团、拉炮等四种道具。',
     tags: ['物理', '鼠标'],
     duration: '约 4 分钟',
-    howto: '按住往后拉，看着虚线瞄准，松手把纸团弹出去。每关把所有纸杯弄倒就过关，剩下的纸团有加分；纸团用完还有纸杯立着，这局就结束。',
-    controls: [['按住往后拉 · 松手', '瞄准 · 发射'], ['空格 / 回车', '开始 · 继续'], ['P', '暂停']],
+    howto: '按住往后拉，看着虚线瞄准，松手把纸团弹出去。每关把所有纸杯弄倒就过关，还立着的纸杯头上有小三角。左下角有四种道具，每过一关再送一个。纸团用完还有纸杯立着，这局就结束。',
+    controls: [['按住往后拉 · 松手', '瞄准 · 发射'], ['1–4 / 点道具', '换道具'], ['拉炮飞行中点画面', '引爆'], ['空格 / 回车', '开始 · 继续'], ['P', '暂停']],
 
     mount: function (stage, host) {
       var PIXI = w.PIXI, M = w.Matter;
@@ -118,6 +130,45 @@
       });
       var viewEl = app.view || app.canvas;
       stage.appendChild(viewEl);
+
+      /* 道具栏（DOM）：点一下选中，再点一下取消；也可以按 1–4 */
+      var PROP_ICON = {
+        big: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fdfaf2" stroke="#8f7c66" stroke-width="1.4"/><path d="M7 10l4 2 4-4M8 16l5-2 4 2" fill="none" stroke="#b5a68f" stroke-width="1.2"/></svg>',
+        triple: '<svg viewBox="0 0 24 24"><g fill="#fdfaf2" stroke="#8f7c66" stroke-width="1.3"><circle cx="7" cy="15" r="4.5"/><circle cx="17" cy="15" r="4.5"/><circle cx="12" cy="7" r="4.5"/></g></svg>',
+        bouncy: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e39a9a" stroke="#a9825d" stroke-width="1.2"/><path d="M6.5 9.5a6 6 0 0 1 8-3" fill="none" stroke="#fdfaf2" stroke-width="2" stroke-linecap="round"/></svg>',
+        popper: '<svg viewBox="0 0 24 24"><path d="M5 20l5-12 6 6z" fill="#e2b56f" stroke="#a9825d" stroke-width="1.2" stroke-linejoin="round"/><circle cx="16" cy="6" r="1.6" fill="#d98f86"/><circle cx="19.5" cy="10" r="1.4" fill="#86a2cc"/><circle cx="13" cy="3.5" r="1.3" fill="#7fae94"/><path d="M18 3.5l1.5-1.5M20.5 6.5l1.8-.4" stroke="#9c86c9" stroke-width="1.4" stroke-linecap="round"/></svg>'
+      };
+      var propBar = MG.h('div', 'sling-props');
+      var propBtns = {};
+      PROPS.forEach(function (k, i) {
+        var b = MG.h('button', 'sling-prop');
+        b.type = 'button';
+        b.innerHTML = PROP_ICON[k] + '<span class="sp-name"></span><span class="sp-n"></span>';
+        b.querySelector('.sp-name').textContent = MG.t('g.sling.prop.' + k);
+        b.title = (i + 1) + ' · ' + MG.t('g.sling.prop.' + k) + '：' + MG.t('g.sling.propDesc.' + k);
+        b.setAttribute('aria-label', b.title);
+        b.addEventListener('click', function (e) { e.stopPropagation(); pickAmmo(k); });
+        propBar.appendChild(b);
+        propBtns[k] = b;
+      });
+      stage.appendChild(propBar);
+
+      function paintProps() {
+        PROPS.forEach(function (k) {
+          var b = propBtns[k], n = S.props[k];
+          b.querySelector('.sp-n').textContent = '×' + n;
+          b.disabled = !n || !S.running || S.phase !== 'aim';
+          b.classList.toggle('on', S.ammo === k);
+          b.setAttribute('aria-pressed', S.ammo === k ? 'true' : 'false');
+        });
+      }
+      function pickAmmo(k) {
+        if (!S.running || S.phase !== 'aim' || !S.props[k]) return;
+        S.ammo = S.ammo === k ? 'normal' : k;
+        if (S.ammo !== 'normal') MG.toast(MG.t('g.sling.prop.' + k) + '：' + MG.t('g.sling.propDesc.' + k), 2600);
+        loadBall();
+        MG.audio.play('click');
+      }
 
       var world = new PIXI.Container();          /* 1200×640 的世界，整体缩放 */
       var bgLayer = new PIXI.Container();
@@ -140,7 +191,7 @@
       var view = { scale: 1, ox: 0, oy: 0, W: 0, H: 0 };
 
       var items = [];      /* { body, g, kind, startY, down } */
-      var ball = null;     /* 飞行中的纸团 { body, g } */
+      var balls = [];      /* 飞行中的纸团 { body, g, type, popped, t } */
       var restBall = null; /* 装填在弹弓上的纸团图形 */
       var pops = [];
       var banner = null;
@@ -149,7 +200,8 @@
         running: false, done: false, level: 0, balls: 0, shots: 0,
         score: 0, downTotal: 0, oneShots: 0,
         phase: 'idle',  /* aim | fly | between | over */
-        aim: null, settle: 0, flyT: 0, acc: 0, timers: []
+        aim: null, settle: 0, flyT: 0, acc: 0, timers: [],
+        ammo: 'normal', props: { big: 1, triple: 1, bouncy: 1, popper: 1 }, propsUsed: 0
       };
 
       function later(fn, ms) { var id = setTimeout(fn, ms); S.timers.push(id); return id; }
@@ -310,17 +362,20 @@
       function syncPiece(it) {
         it.g.position.set(it.body.position.x, it.body.position.y);
         it.g.rotation = it.body.angle;
+        if (it.kind === 'cup') it.g.alpha = it.down ? 0.42 : 1;
       }
 
       function clearLevel() {
         items.forEach(function (it) { M.Composite.remove(engine.world, it.body); it.g.destroy(); });
         items = [];
-        if (ball) { M.Composite.remove(engine.world, ball.body); ball.g.destroy(); ball = null; }
+        balls.forEach(function (b) { M.Composite.remove(engine.world, b.body); if (!b.g.destroyed) b.g.destroy(); });
+        balls = [];
         M.Composite.clear(engine.world, false);
       }
 
       function buildLevel(n) {
         clearLevel();
+        engine.enableSleeping = true;
         var ground = M.Bodies.rectangle(WW / 2, DY + 200, WW + 4000, 400, { isStatic: true, friction: 0.9 });
         M.Composite.add(engine.world, ground);
         var specs = LEVELS[n].build();
@@ -340,7 +395,9 @@
         });
         S.balls = LEVELS[n].balls;
         S.shots = 0;
+        S.ammo = 'normal';
         loadBall();
+        paintProps();
         hud();
       }
 
@@ -356,42 +413,129 @@
       }
 
       /* ---------- 纸团 ---------- */
-      function ballGraphic() {
-        var g = new PIXI.Graphics();
+      function paperBall(g, r) {
         g.lineStyle(1.5, P.paperLine);
-        g.beginFill(P.paper); g.drawCircle(0, 0, BALL_R); g.endFill();
+        g.beginFill(P.paper); g.drawCircle(0, 0, r); g.endFill();
+        var k = r / 13;
         g.lineStyle(1.2, P.paperLine, 0.9);
-        g.moveTo(-8, -3); g.lineTo(-2, 1); g.lineTo(4, -5);
-        g.moveTo(-3, 6); g.lineTo(3, 3); g.lineTo(8, 6);
-        g.moveTo(2, -10); g.lineTo(0, -4);
+        g.moveTo(-8 * k, -3 * k); g.lineTo(-2 * k, 1 * k); g.lineTo(4 * k, -5 * k);
+        g.moveTo(-3 * k, 6 * k); g.lineTo(3 * k, 3 * k); g.lineTo(8 * k, 6 * k);
+        g.moveTo(2 * k, -10 * k); g.lineTo(0, -4 * k);
+      }
+      function ballGraphic(type, cluster) {
+        var g = new PIXI.Graphics();
+        type = type || 'normal';
+        var r = AMMO[type].r;
+        if (type === 'bouncy') {
+          g.lineStyle(1.5, P.deskEdge, 0.6);
+          g.beginFill(0xe39a9a); g.drawCircle(0, 0, r); g.endFill();
+          g.lineStyle(3, 0xfdfaf2, 0.9);
+          g.arc(0, 0, r * 0.62, -2.4, -0.7);
+        } else if (type === 'popper') {
+          g.lineStyle(1.5, P.deskEdge, 0.6);
+          g.beginFill(0xe2b56f); g.drawCircle(0, 0, r); g.endFill();
+          g.lineStyle(0);
+          [[-5, -4, 0xd98f86], [4, -6, 0x86a2cc], [5, 4, 0x7fae94], [-4, 5, 0x9c86c9]].forEach(function (d) {
+            g.beginFill(d[2]); g.drawCircle(d[0], d[1], 2.4); g.endFill();
+          });
+        } else if (type === 'triple' && cluster) {
+          [[-9, 5], [9, 5], [0, -9]].forEach(function (o) {
+            var c = new PIXI.Graphics(); paperBall(c, r * 0.85); c.position.set(o[0], o[1]); g.addChild(c);
+          });
+        } else {
+          paperBall(g, r);
+        }
         return g;
       }
       function loadBall() {
-        if (restBall) { restBall.destroy(); restBall = null; }
+        if (restBall) { restBall.destroy({ children: true }); restBall = null; }
         if (S.balls <= 0) return;
-        restBall = ballGraphic();
+        restBall = ballGraphic(S.ammo, true);
         restBall.position.set(REST.x, REST.y);
         frontLayer.addChildAt(restBall, 1);
         S.phase = 'aim';
         S.aim = null;
+        paintProps();
+      }
+
+      function wakeAll() {
+        items.forEach(function (it) { if (!it.body.isStatic) M.Sleeping.set(it.body, false); });
+      }
+
+      function addBall(type, x, y, vx, vy) {
+        var a = AMMO[type];
+        var body = M.Bodies.circle(x, y, a.r, a.opts);
+        M.Composite.add(engine.world, body);
+        M.Body.setVelocity(body, { x: vx, y: vy });
+        var g = ballGraphic(type);
+        bodyLayer.addChild(g);
+        balls.push({ body: body, g: g, type: type, popped: false, t: 0 });
       }
 
       function launch(dx, dy) {
-        if (restBall) { restBall.destroy(); restBall = null; }
-        var body = M.Bodies.circle(REST.x + dx, REST.y + dy, BALL_R, { density: 0.006, friction: 0.5, restitution: 0.25, frictionAir: 0.004 });
-        M.Composite.add(engine.world, body);
-        M.Body.setVelocity(body, { x: -dx * POWER, y: -dy * POWER });
-        var g = ballGraphic();
-        bodyLayer.addChild(g);
-        ball = { body: body, g: g };
+        if (restBall) { restBall.destroy({ children: true }); restBall = null; }
+        var type = S.ammo;
+        var boost = type === 'bouncy' ? 1.15 : 1;
+        var vx = -dx * POWER * boost, vy = -dy * POWER * boost;
+        if (type === 'triple') {
+          [-0.12, 0, 0.12].forEach(function (a, i) {
+            var c = Math.cos(a), sn = Math.sin(a);
+            addBall('triple', REST.x + dx + (i - 1) * 4, REST.y + dy + (i - 1) * 6, vx * c - vy * sn, vx * sn + vy * c);
+          });
+        } else {
+          addBall(type, REST.x + dx, REST.y + dy, vx, vy);
+        }
+        if (type !== 'normal') { S.props[type]--; S.propsUsed++; S.ammo = 'normal'; }
+        /* 发射后整关都不再让东西「睡着」：不然下面被打掉时，上面睡着的纸杯会悬在半空 */
+        engine.enableSleeping = false;
+        wakeAll();
         S.balls--;
         S.shots++;
         S.phase = 'fly';
         S.settle = 0;
         S.flyT = 0;
         MG.audio.play('click');
+        paintProps();
         hud();
       }
+
+      /* ---------- 拉炮 ---------- */
+      var confetti = [];
+      function blast(b) {
+        if (b.popped) return;
+        b.popped = true;
+        var c = b.body.position;
+        items.forEach(function (it) {
+          if (it.body.isStatic) return;
+          var px = it.body.position.x - c.x, py = it.body.position.y - c.y;
+          var d = Math.sqrt(px * px + py * py);
+          if (d > BLAST_R) return;
+          var f = 1 - d / BLAST_R;
+          var nx = d > 1 ? px / d : 0, ny = d > 1 ? py / d : -1;
+          var v = it.body.velocity;
+          M.Body.setVelocity(it.body, { x: v.x + nx * 11 * f, y: v.y + ny * 11 * f - 4 * f });
+          M.Body.setAngularVelocity(it.body, it.body.angularVelocity + (nx >= 0 ? 0.12 : -0.12) * f);
+        });
+        M.Composite.remove(engine.world, b.body);
+        fade(b.g);
+        for (var i = 0; i < 40; i++) {
+          var cg = new PIXI.Graphics();
+          cg.beginFill(CONFETTI[i % CONFETTI.length]); cg.drawRect(-5, -2.5, 10, 5); cg.endFill();
+          cg.position.set(c.x, c.y);
+          fxLayer.addChild(cg);
+          var a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
+          confetti.push({ g: cg, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, vr: (Math.random() - 0.5) * 0.4, life: 0 });
+        }
+        MG.audio.play('perfect');
+      }
+      M.Events.on(engine, 'collisionStart', function (ev) {
+        ev.pairs.forEach(function (pr) {
+          balls.forEach(function (b) {
+            if (b.type !== 'popper' || b.popped || b.t < 120) return;
+            if (pr.bodyA === b.body || pr.bodyB === b.body) b.pop = true;
+          });
+        });
+      });
 
       /* ---------- 判定 ---------- */
       function checkDown() {
@@ -399,7 +543,7 @@
           if (it.kind !== 'cup' || it.down) return;
           var b = it.body;
           var tilt = Math.abs(Math.atan2(Math.sin(b.angle), Math.cos(b.angle)));
-          if (tilt > 0.9 || b.position.y > it.startY + 30 || Math.abs(b.position.x - it.startX) > 40 || b.position.y > WH + 200 || b.position.x > WW + 300) {
+          if (tilt > 0.7 || b.position.y > it.startY + 24 || Math.abs(b.position.x - it.startX) > 30 || b.position.y > WH + 200 || b.position.x > WW + 300) {
             it.down = true;
             S.score += 100;
             S.downTotal++;
@@ -415,20 +559,22 @@
         var v = 0;
         items.forEach(function (it) {
           if (it.body.isStatic || it.body.isSleeping) return;
-          if (it.body.position.y > WH + 200) return;
+          if (it.body.position.y > WH + 200 || it.body.position.x > WW + 400) return;
           v = Math.max(v, it.body.speed, Math.abs(it.body.angularSpeed) * 20);
         });
-        if (ball && ball.body.position.y < WH + 200 && ball.body.position.x > -300 && ball.body.position.x < WW + 300) v = Math.max(v, ball.body.speed);
+        balls.forEach(function (b) {
+          if (b.popped) return;
+          var q = b.body.position;
+          if (q.y < WH + 200 && q.x > -300 && q.x < WW + 300) v = Math.max(v, b.body.speed);
+        });
         return v;
       }
 
       function endTurn() {
-        if (ball) {
-          var bg = ball.g, bb = ball.body;
-          M.Composite.remove(engine.world, bb);
-          ball = null;
-          fade(bg);
-        }
+        balls.forEach(function (b) {
+          if (!b.popped) { M.Composite.remove(engine.world, b.body); fade(b.g); }
+        });
+        balls = [];
         if (!cupsLeft()) { clearLevelWin(); return; }
         if (S.balls > 0) { loadBall(); return; }
         S.phase = 'over';
@@ -444,7 +590,13 @@
         host.score(S.score);
         MG.audio.play('win');
         var last = S.level === LEVELS.length - 1;
-        showBanner(MG.t('g.sling.clear', { n: S.level + 1 }), bonus ? MG.t('g.sling.bonus', { n: S.balls, pts: bonus }) : MG.t('g.sling.noBonus'));
+        var sub = bonus ? MG.t('g.sling.bonus', { n: S.balls, pts: bonus }) : MG.t('g.sling.noBonus');
+        if (!last) {
+          var gift = PROPS[MG.randInt(0, PROPS.length - 1)];
+          S.props[gift]++;
+          sub += ' · ' + MG.t('g.sling.gift', { name: MG.t('g.sling.prop.' + gift) });
+        }
+        showBanner(MG.t('g.sling.clear', { n: S.level + 1 }), sub);
         later(function () {
           hideBanner();
           if (last) { finish(true); return; }
@@ -462,7 +614,7 @@
         host.finish({
           score: S.score,
           note: MG.t(won ? 'g.sling.noteWin' : 'g.sling.note', { level: S.level + 1, cups: S.downTotal }),
-          meta: { won: won, level: S.level + 1, cups: S.downTotal, oneShots: S.oneShots }
+          meta: { won: won, level: S.level + 1, cups: S.downTotal, oneShots: S.oneShots, props: S.propsUsed }
         });
       }
 
@@ -513,32 +665,43 @@
         var pulled = S.phase === 'aim' && restBall;
         if (pulled) {
           backBand.lineStyle(3.5, P.band, 0.9);
-          backBand.moveTo(REST.x - 22, 448); backBand.lineTo(bx - BALL_R * 0.6, by);
+          backBand.moveTo(REST.x - 22, 448); backBand.lineTo(bx - AMMO[S.ammo].r * 0.6, by);
           frontBand.lineStyle(3.5, P.band, 0.95);
-          frontBand.moveTo(bx + BALL_R * 0.6, by); frontBand.lineTo(REST.x + 22, 448);
+          frontBand.moveTo(bx + AMMO[S.ammo].r * 0.6, by); frontBand.lineTo(REST.x + 22, 448);
         } else {
           backBand.lineStyle(3, P.band, 0.85);
           backBand.moveTo(REST.x - 22, 448); backBand.lineTo(REST.x + 22, 448);
+        }
+        /* 还立着的纸杯头上标一个小三角，瞄准时一眼看出还剩哪几只 */
+        if (S.phase === 'aim') {
+          var pulse = 0.55 + 0.35 * Math.sin(performance.now() / 260);
+          items.forEach(function (it) {
+            if (it.kind !== 'cup' || it.down) return;
+            var tx = it.body.position.x, ty = it.body.bounds.min.y - 10;
+            aimG.beginFill(P.band, pulse);
+            aimG.drawPolygon([tx - 6, ty - 8, tx + 6, ty - 8, tx, ty]);
+            aimG.endFill();
+          });
         }
         if (!(S.phase === 'aim' && S.aim && S.aim.len > 12)) return;
         /* 预估轨迹：只画前一段，留一点手感 */
         var x = bx, y = by, vx = -S.aim.dx * POWER, vy = -S.aim.dy * POWER;
         var g = engine.gravity.y * engine.gravity.scale * STEP * STEP;
-        for (var i = 1; i <= 34; i++) {
+        for (var i = 1; i <= 54; i++) {
           vy += g;
           vx *= 0.996; vy *= 0.996;
           x += vx; y += vy;
           if (i % 3) continue;
           if (y > DY) break;
-          aimG.beginFill(P.dot, 0.75 * (1 - i / 44));
-          aimG.drawCircle(x, y, 4.2 - i * 0.06);
+          aimG.beginFill(P.dot, 0.75 * (1 - i / 64));
+          aimG.drawCircle(x, y, 4.2 - i * 0.04);
           aimG.endFill();
         }
       }
 
       /* ---------- 每帧 ---------- */
       app.ticker.add(function () {
-        if (MG.theme.dark !== curDark) { curDark = MG.theme.dark; P = palette(curDark); drawBackground(); items.forEach(drawPiece); if (restBall) { var p = restBall.position.clone(); restBall.destroy(); restBall = ballGraphic(); restBall.position.copyFrom(p); frontLayer.addChildAt(restBall, 1); } }
+        if (MG.theme.dark !== curDark) { curDark = MG.theme.dark; P = palette(curDark); drawBackground(); items.forEach(drawPiece); if (restBall) { var p = restBall.position.clone(); restBall.destroy({ children: true }); restBall = ballGraphic(S.ammo, true); restBall.position.copyFrom(p); frontLayer.addChildAt(restBall, 1); } }
         var dt = Math.min(50, app.ticker.deltaMS);
         if (S.running && S.phase !== 'idle') {
           S.acc += dt;
@@ -547,7 +710,20 @@
           if (n === 4) S.acc = 0;
         }
         items.forEach(syncPiece);
-        if (ball) { ball.g.position.set(ball.body.position.x, ball.body.position.y); ball.g.rotation = ball.body.angle; }
+        balls.forEach(function (b) {
+          if (b.popped) return;
+          b.t += dt;
+          if (b.pop) blast(b);
+          b.g.position.set(b.body.position.x, b.body.position.y); b.g.rotation = b.body.angle;
+        });
+        for (var ci = confetti.length - 1; ci >= 0; ci--) {
+          var cf = confetti[ci];
+          cf.life += dt;
+          cf.vy += 0.18; cf.vx *= 0.98;
+          cf.g.x += cf.vx; cf.g.y += cf.vy; cf.g.rotation += cf.vr;
+          cf.g.alpha = Math.max(0, 1 - cf.life / 1100);
+          if (cf.life > 1100) { cf.g.destroy(); confetti.splice(ci, 1); }
+        }
 
         if (S.running) {
           checkDown();
@@ -585,10 +761,14 @@
         var len = Math.sqrt(dx * dx + dy * dy);
         if (len > MAXP) { dx *= MAXP / len; dy *= MAXP / len; len = MAXP; }
         /* 别往桌子里拉 */
-        if (REST.y + dy > DY - BALL_R) dy = DY - BALL_R - REST.y;
+        if (REST.y + dy > DY - AMMO[S.ammo].r) dy = DY - AMMO[S.ammo].r - REST.y;
         S.aim.dx = dx; S.aim.dy = dy; S.aim.len = Math.sqrt(dx * dx + dy * dy);
       }
       var offDown = MG.on(viewEl, 'pointerdown', function (e) {
+        if (S.running && S.phase === 'fly') {
+          balls.forEach(function (b) { if (b.type === 'popper' && !b.popped) b.pop = true; });
+          return;
+        }
         if (!S.running || S.phase !== 'aim' || !restBall) return;
         e.preventDefault();
         var p = toWorld(e);
@@ -609,6 +789,11 @@
         if (a.len > 18) launch(a.dx, a.dy);
       });
       var offCancel = MG.on(viewEl, 'pointercancel', function () { S.aim = null; });
+      var offKey = MG.on(w, 'keydown', function (e) {
+        if (!S.running || e.metaKey || e.ctrlKey || e.altKey) return;
+        var n = parseInt(e.key, 10);
+        if (n >= 1 && n <= PROPS.length) { e.preventDefault(); pickAmmo(PROPS[n - 1]); }
+      });
       /* ---------- 尺寸 ---------- */
       function layout() {
         var W = app.renderer.width / app.renderer.resolution;
@@ -647,6 +832,7 @@
           clearTimers();
           hideBanner();
           S.level = 0; S.score = 0; S.downTotal = 0; S.oneShots = 0; S.done = false; S.acc = 0;
+          S.props = { big: 1, triple: 1, bouncy: 1, popper: 1 }; S.propsUsed = 0; S.ammo = 'normal';
           S.running = true;
           buildLevel(0);
           host.score(0);
@@ -656,16 +842,18 @@
           if (!S.running) return;
           S.running = false;
           S.aim = null;
+          paintProps();
         },
         resume: function () {
           if (S.running || S.done) return;
           S.running = true;
           S.acc = 0;
+          paintProps();
         },
         destroy: function () {
           S.running = false;
           clearTimers();
-          offDown(); offMove(); offUp(); offCancel(); offResize();
+          offDown(); offMove(); offUp(); offCancel(); offKey(); offResize();
           app.ticker.stop();
           M.Engine.clear(engine);
           app.destroy(true, { children: true });

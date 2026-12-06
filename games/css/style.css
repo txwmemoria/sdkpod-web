@@ -452,6 +452,23 @@ kbd {
 }
 /* 弹弓：固定 1200×640 的世界等比缩放，舞台按这个比例给高度 */
 .stage[data-game="sling"] { aspect-ratio: 15 / 8; max-height: calc(100svh - 150px); }
+.sling-props {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3;
+  display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 20px);
+}
+.sling-prop {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 34px; padding: 0 10px 0 6px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); color: var(--ink-2);
+  font: inherit; font-size: 12.5px; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.sling-prop svg { width: 22px; height: 22px; flex: none; }
+.sling-prop .sp-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sling-prop.on { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px var(--accent-soft); }
+.sling-prop:disabled { opacity: .45; cursor: default; }
+@media (max-width: 640px) { .sling-prop .sp-name { display: none; } .sling-prop { padding: 0 8px 0 5px; } }
 @media (max-width: 640px) { .stage[data-game="sling"] { aspect-ratio: auto; height: clamp(320px, 56svh, 460px); } }
 /* 接龙：七列牌往下叠，画布跟着屏幕高度走 */
 .stage[data-game="solitaire"] {

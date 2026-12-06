@@ -1245,18 +1245,57 @@ body {
   letter-spacing: .04em;
 }
 [data-theme="dark"] .wx-chip { background: rgba(27, 36, 32, .7); }
-.wx-locate {
-  width: 24px; height: 24px;
-  display: inline-grid; place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-2);
-  cursor: pointer;
+.wx-box { position: relative; display: inline-flex; }
+button.wx-chip { border: 0; font: inherit; cursor: pointer; }
+button.wx-chip::after { content: ""; width: 5px; height: 5px; margin-left: 7px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+button.wx-chip:hover { background: rgba(255, 255, 255, .8); }
+[data-theme="dark"] button.wx-chip:hover { background: rgba(27, 36, 32, .92); }
+.wx-pop {
+  position: absolute; z-index: 5; top: calc(100% + 8px); left: 0;
+  width: min(300px, 78vw);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow-lift);
+  letter-spacing: 0;
+  font-size: 14px;
+  color: var(--ink);
 }
-.wx-locate:hover { background: rgba(255, 255, 255, .55); }
-.wx-locate svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.wx-input {
+  width: 100%; box-sizing: border-box;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.wx-results { list-style: none; margin: 6px 0 0; padding: 0; max-height: 210px; overflow: auto; }
+.wx-results:empty { display: none; }
+.wx-city {
+  display: flex; align-items: baseline; gap: 8px;
+  width: 100%; padding: 7px 8px;
+  border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.wx-city:hover, .wx-city:focus-visible { background: var(--hover); }
+.wx-city-area { color: var(--ink-2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wx-empty { padding: 7px 8px; color: var(--ink-2); font-size: 13px; }
+.wx-pop-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.wx-act {
+  padding: 5px 10px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink-2);
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.wx-act:hover { color: var(--ink); }
+.wx-act:disabled { opacity: .5; cursor: progress; }
+/* 夜景把文字改成了浅色，弹层自己用回主题色 */
+.hub-hero .wx-pop { --ink: #2a3631; --ink-2: #4b5a53; }
+[data-theme="dark"] .hub-hero .wx-pop { --ink: #d7e1db; --ink-2: #b2c0b8; }
 .hub-poem {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
   margin-top: 18px;
@@ -2008,4 +2047,11 @@ a.gcard { color: inherit; text-decoration: none; }
 .play-frame:-webkit-full-screen .stage[data-game] { height: auto; max-height: none; aspect-ratio: auto; }
 @media (max-width: 620px) {
   .fs-btn .fs-label { display: none; }
+}
+/* 城市弹层不能跟着 kicker 一起半透明，也要盖在标题上面 */
+.hub-hero .hub-kicker { opacity: 1; position: relative; z-index: 3; }
+.hub-hero .hub-kicker > :not(.wx-box) { opacity: .85; }
+@media (max-width: 620px) {
+  .hub-hero .wx-box { position: static; }
+  .hub-hero .wx-pop { width: auto; right: 0; }
 }

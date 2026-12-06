@@ -983,16 +983,15 @@
     var copy = MG.h('div', 'hub-copy');
     var kicker = MG.h('p', 'hub-kicker');
     kicker.appendChild(MG.h('span', 'hub-greet', MG.t('hub.greet.' + daypart())));
-    var chip = MG.h('span', 'wx-chip');
+    var wxBox = MG.h('span', 'wx-box');
+    var chip = MG.h('button', 'wx-chip', '');
+    chip.type = 'button';
     chip.hidden = true;
-    kicker.appendChild(chip);
-    var locate = MG.h('button', 'wx-locate', '');
-    locate.type = 'button';
-    locate.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
-    locate.title = MG.t('hub.locate');
-    locate.setAttribute('aria-label', MG.t('hub.locate'));
-    locate.hidden = true;
-    kicker.appendChild(locate);
+    chip.title = MG.t('hub.cityPick');
+    chip.setAttribute('aria-haspopup', 'dialog');
+    chip.setAttribute('aria-expanded', 'false');
+    wxBox.appendChild(chip);
+    kicker.appendChild(wxBox);
     var term = nearTerm();
     if (term) {
       var en = MG.i18n.lang === 'en';
@@ -1073,7 +1072,6 @@
       season = wx.season;
       chip.hidden = false;
       chip.textContent = wx.city + ' · ' + MG.t('hub.wx.' + wx.kind) + ' ' + wx.temp + '°';
-      locate.hidden = wx.mine;
       var night = !wx.isDay;
       sec.dataset.night = night ? '1' : '0';
       var line = MG.t('hub.wxLine.' + (wx.kind === 'clear' ? (night ? 'night' : 'clear') : wx.kind));
@@ -1089,14 +1087,93 @@
     /* 缓存命中时回调是同步的，等这一段挂进页面之后再取 */
     if (MG.weather) setTimeout(function () { MG.weather.get(applyWx); }, 0);
 
-    locate.addEventListener('click', function () {
-      locate.disabled = true;
-      MG.weather.locate(function (ok) {
-        locate.disabled = false;
-        MG.toast(MG.t(ok ? 'hub.located' : 'hub.locateFail'));
-        if (ok) MG.weather.get(applyWx);
+    /* 点城市名：搜索换城市 / 用我的位置 / 回到自动 */
+    var pop = null;
+    function closePop(focusChip) {
+      if (!pop) return;
+      pop.remove();
+      pop = null;
+      chip.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('keydown', popKey, true);
+      document.removeEventListener('click', popOut, true);
+      if (focusChip) chip.focus();
+    }
+    function popKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closePop(true); }
+    }
+    function popOut(e) { if (pop && !wxBox.contains(e.target)) closePop(false); }
+    function chosen(msg) {
+      closePop(true);
+      if (msg) MG.toast(msg);
+      MG.weather.get(applyWx);
+    }
+    function openPop() {
+      pop = MG.h('div', 'wx-pop');
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', MG.t('hub.cityPick'));
+      var form = MG.h('form', 'wx-form');
+      var input = MG.h('input', 'wx-input');
+      input.type = 'search';
+      input.placeholder = MG.t('hub.cityPlaceholder');
+      input.setAttribute('aria-label', MG.t('hub.cityPlaceholder'));
+      input.autocomplete = 'off';
+      form.appendChild(input);
+      pop.appendChild(form);
+      var list = MG.h('ul', 'wx-results');
+      pop.appendChild(list);
+      var foot = MG.h('div', 'wx-pop-foot');
+      var gps = MG.h('button', 'wx-act', MG.t('hub.locate'));
+      gps.type = 'button';
+      foot.appendChild(gps);
+      if (current && current.mine) {
+        var autoBtn = MG.h('button', 'wx-act', MG.t('hub.cityAuto'));
+        autoBtn.type = 'button';
+        autoBtn.addEventListener('click', function () { MG.weather.auto(); chosen(MG.t('hub.cityAutoDone')); });
+        foot.appendChild(autoBtn);
+      }
+      pop.appendChild(foot);
+      wxBox.appendChild(pop);
+      chip.setAttribute('aria-expanded', 'true');
+      document.addEventListener('keydown', popKey, true);
+      document.addEventListener('click', popOut, true);
+      input.focus();
+
+      var seq = 0, timer = 0;
+      function show(items) {
+        list.textContent = '';
+        if (items === null) { list.appendChild(MG.h('li', 'wx-empty', MG.t('hub.cityError'))); return; }
+        if (!items.length) { if (input.value.trim()) list.appendChild(MG.h('li', 'wx-empty', MG.t('hub.cityNone'))); return; }
+        items.forEach(function (c) {
+          var li = MG.h('li');
+          var b = MG.h('button', 'wx-city');
+          b.type = 'button';
+          b.appendChild(MG.h('span', 'wx-city-name', c.name));
+          if (c.area) b.appendChild(MG.h('span', 'wx-city-area', c.area));
+          b.addEventListener('click', function () { MG.weather.pick(c); chosen(MG.t('hub.cityDone', { name: c.name })); });
+          li.appendChild(b);
+          list.appendChild(li);
+        });
+      }
+      function run() {
+        var my = ++seq;
+        MG.weather.search(input.value, function (items) { if (my === seq && pop) show(items); });
+      }
+      input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 300); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(timer);
+        var first = list.querySelector('.wx-city');
+        if (first) first.click(); else run();
       });
-    });
+      gps.addEventListener('click', function () {
+        gps.disabled = true;
+        MG.weather.locate(function (ok) {
+          if (ok) chosen(MG.t('hub.located'));
+          else { gps.disabled = false; MG.toast(MG.t('hub.locateFail'), 3200); }
+        });
+      });
+    }
+    chip.addEventListener('click', function () { if (pop) closePop(false); else openPop(); });
 
     amb.addEventListener('click', function () {
       if (ambient.on) ambientStop();

@@ -50,7 +50,7 @@
       <div class="wrap">
         <a class="back" href="../">← Back to home</a>
         <h1>Privacy</h1>
-        <p class="lede">SDK Pods is a small independent studio. This page explains what data is involved when you use this website, the browser games, LingoDict and the sw command-line tool. Last updated 2026-12-02.</p>
+        <p class="lede">SDK Pods is a small independent studio. This page explains what data is involved when you use this website, the browser games, LingoDict and the sw command-line tool. Last updated 2026-12-06.</p>
       </div>
     </section>
 
@@ -71,7 +71,7 @@
         <p>The mini-games at <a href="/en/games/">/games/</a> store scores, settings and achievements only in your browser's localStorage, on your own device. Nothing from the games is sent to SDK Pods. Clearing your browser's site data removes them.</p>
         <p>The games also use two outside services:</p>
         <ul>
-          <li><strong>Weather</strong> uses the free Open-Meteo API with an approximate location. By default this is a city chosen from your browser's time zone. Only if you click "use my location" does the game request your position, and then only coordinates rounded to two decimal places are sent.</li>
+          <li><strong>Weather</strong> uses the free Open-Meteo API with an approximate location. By default the page asks GeoJS for a rough city based on your IP address, and uses it only if it matches your browser's time zone; otherwise it picks a city from the time zone. You can also search for and choose a city (the search text goes to Open-Meteo's place-name service), or click "use my location"; only then does the game request your position, and only coordinates rounded to two decimal places are sent.</li>
           <li><strong>Music</strong> is streamed from archive.org when you turn it on.</li>
         </ul>
         <p>Those services receive the normal details of any web request, including your IP address, under their own privacy policies.</p>

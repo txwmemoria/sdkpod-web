@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Every deal is winnable: running a solver before dealing · SDK Pods</title>
+  <meta name="description" content="A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do." />
+  <meta property="og:title" content="Every deal is winnable: running a solver before dealing" />
+  <meta property="og:description" content="A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do." />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sdkpod.com/en/notes/solitaire-solvable/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/en/notes/solitaire-solvable/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/solitaire-solvable/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/solitaire-solvable/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Every deal is winnable: running a solver before dealing","description":"A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/solitaire-solvable/"}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/" aria-label="SDK Pods home">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/en/#works">Works</a>
+        <a href="/en/games/">Games</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">Ledger</a>
+        <a href="/en/notes/">Notes</a>        <a class="hide-s" href="/en/colors/">Colours</a>
+        <a href="/en/about/">About</a>
+        <span class="tools">
+          <a class="pill" href="/zh/notes/solitaire-solvable/" hreflang="zh-CN" lang="zh-CN" data-lang-switch="zh" aria-label="切换到中文">中</a>
+          <button type="button" data-theme-toggle aria-label="Toggle light or dark theme">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/en/notes/">← All notes</a>
+        <p class="spec">NOTE-02 · Game development</p>
+        <h1>Every deal is winnable: running a solver before dealing</h1>
+        <p class="tagline">How the deals in Clock-Out Solitaire are made</p>
+        <p class="lede">A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.</p>
+        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+      </div>
+    </section>
+
+    <div class="wrap app-layout">
+      <article class="prose">
+        <h2 id="problem">The problem: dead deals make you doubt yourself</h2>
+        <p>A randomly shuffled Klondike deal is not guaranteed to be winnable. A common estimate is that with draw-one and unlimited passes about eight in ten deals can be won in theory, many of them only by a precise line of play; the rest cannot be won whatever you do.</p>
+        <p>For a game you play for a few minutes at lunch, that is a bad experience. You get stuck at the end and don't know whether you went wrong or the deal was hopeless. So Clock-Out Solitaire has one rule: <strong>every deal it shows you has already been solved once by the program</strong>.</p>
+
+        <h2 id="model">Reducing the rules to a searchable state</h2>
+        <p>The solver is a depth-first search with pruning. A state has three parts: the seven columns (cards, and how many are still face down), how far each foundation has been built, and which cards remain in the stock.</p>
+        <p>The key simplification is the stock. With draw-one and unlimited passes, <strong>any</strong> card in the stock can be brought to the top if you are willing to cycle through it. So the solver doesn't simulate which card is showing: it treats the stock as an unordered set from which any card can be taken. That cuts the number of states by an order of magnitude and makes repeated states easy to spot.</p>
+<pre><code>function key() {
+  var s = found.join('') + '|';
+  for (var i = 0; i &lt; 7; i++) s += cols[i].down + ':' + cols[i].cards.join(',') + ';';
+  return s + '|' + tl.slice().sort(function (a, b) { return a - b; }).join(',');
+}</code></pre>
+        <p>The stock is sorted before it goes into the state key, so stocks with the same cards in a different order count as the same state and are never searched twice.</p>
+
+        <h2 id="order">Which move to try first</h2>
+        <p>Move order decides the speed. At each level the solver tries, in order:</p>
+        <ol>
+          <li><strong>Safe foundation moves, done automatically.</strong> A card whose rank is at most two above the lower of the two opposite-colour foundations can never block a later move, so it goes up without backtracking. Aces and twos are always safe.</li>
+          <li><strong>Column tops to the foundations.</strong></li>
+          <li><strong>Column to column.</strong> Only whole face-up runs are moved, and only when that turns over a face-down card or empties a column. Moving a king from one empty column to another is skipped, and with several empty columns only one is tried, since they are interchangeable.</li>
+          <li><strong>Stock to a column.</strong></li>
+          <li><strong>Stock straight to a foundation</strong> (the unsafe kind), last.</li>
+        </ol>
+        <p>Each move edits the arrays in place and is undone from a log on failure; the position is never copied. In JavaScript that matters a lot for speed.</p>
+
+        <h2 id="budget">A budget for predictable timing</h2>
+        <p>A depth-first search can run for a long time on a hard deal, and the deal has to be ready the moment the player presses Start. So each search has a node budget of 9,000 states. If it runs out without a win, the deal counts as unwinnable and the next one is tried.</p>
+<pre><code>for (var attempt = 0; attempt &lt; 60; attempt++) {
+  var deck = shuffledDeck();
+  /* …deal seven columns… */
+  if (solvable(tab, stock, 9000)) { deal.checked = true; return deal; }
+  if (Date.now() - t0 &gt; 900) break;
+}</code></pre>
+        <p>This throws away some deals that are winnable but very hard, which is what we want anyway: if the program can find a win within 9,000 steps, a person has a fair chance too.</p>
+        <p>On an ordinary laptop one check takes about 6 ms on average, and about 57% of random deals are solved within the budget, so a deal is usually found on the first or second try. Two more limits sit outside: at most 60 shuffles, and a stop after 0.9 seconds. If it ever stops (it practically never has), the last deal is used rather than making the player wait.</p>
+
+        <h2 id="daily">Daily challenge: everyone gets the same deal</h2>
+        <p>Shuffling goes through the arcade's shared random-number helper. In normal play it is ordinary randomness; in the daily challenge it becomes a pseudo-random generator seeded with the date. The solver is deterministic, so the same seed produces the same sequence of shuffles and the same deal passes the check. Everyone gets the same winnable deal that day, which makes scores comparable.</p>
+
+        <h2 id="limits">What it doesn't do</h2>
+        <ul>
+          <li>Winnable means a path exists, not that it is easy. Some deals have only one narrow path.</li>
+          <li>The solver doesn't find the best line, so the in-game hint uses a simpler set of rules (build foundations when you can, then moves that turn over a face-down card, then draw from the stock) instead of reading out the solver's route.</li>
+          <li>One bad move can still turn a deal into a dead end. When no useful move is left the game tells you, and a Settle button appears in the bottom bar so you aren't left cycling the stock.</li>
+        </ul>
+        <p><a href="/en/games/solitaire/">Clock-Out Solitaire</a> is in the arcade if you'd like to try it. There's no sign-up, and progress stays in your own browser.</p>
+      </article>
+
+      <aside class="side" aria-label="Details">
+        <dl class="facts">
+          <div><dt>Published</dt><dd class="mono">2026-12-07</dd></div>
+          <div><dt>Topic</dt><dd>Game development</dd></div>
+          <div><dt>Related</dt><dd><a href="/en/games/solitaire/">Clock-Out Solitaire</a></dd></div>
+        </dl>
+        <p class="side-label">On this page</p>
+        <ul class="toc">
+          <li><a href="#problem">The problem: dead deals make you doubt yourself</a></li>
+          <li><a href="#model">Reducing the rules to a searchable state</a></li>
+          <li><a href="#order">Which move to try first</a></li>
+          <li><a href="#budget">A budget for predictable timing</a></li>
+          <li><a href="#daily">Daily challenge: everyone gets the same deal</a></li>
+          <li><a href="#limits">What it doesn't do</a></li>
+        </ul>
+        <p class="side-label">More notes</p>
+        <ul class="more-notes">
+          <li><a href="/en/notes/native-aot-desktop/">Compiling an Avalonia desktop app into one native exe: notes on Native AOT</a></li>
+          <li><a href="/en/notes/sling-physics/">Cups hanging in mid-air: Matter.js sleeping and level verification</a></li>
+          <li><a href="/en/notes/weather-location/">Why the web weather always said Shanghai: time zones, IP and city search</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. Small, refined, efficient. · <a href="/en/privacy/">Privacy</a> · <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

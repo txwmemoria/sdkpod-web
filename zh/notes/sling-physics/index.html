@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>悬在半空的纸杯：Matter.js 的休眠和关卡验证 · SDK Pods</title>
+  <meta name="description" content="《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。" />
+  <meta property="og:title" content="悬在半空的纸杯：Matter.js 的休眠和关卡验证" />
+  <meta property="og:description" content="《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。" />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sdkpod.com/zh/notes/sling-physics/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/zh/notes/sling-physics/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/sling-physics/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/sling-physics/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"悬在半空的纸杯：Matter.js 的休眠和关卡验证","description":"《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/sling-physics/"}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="SDK Pods 首页">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#works">作品</a>
+        <a href="/games/">小游戏</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
+        <a href="/zh/notes/">笔记</a>        <a class="hide-s" href="/zh/colors/">传统色</a>
+        <a href="/zh/about/">关于</a>
+        <span class="tools">
+          <a class="pill" href="/en/notes/sling-physics/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
+          <button type="button" data-theme-toggle aria-label="切换浅色或深色主题">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/zh/notes/">← 全部笔记</a>
+        <p class="spec">NOTE-03 · 游戏开发</p>
+        <h1>悬在半空的纸杯：Matter.js 的休眠和关卡验证</h1>
+        <p class="tagline">《弹倒纸杯塔》上线后修的第一个物理 bug</p>
+        <p class="lede">《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。</p>
+        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+      </div>
+    </section>
+
+    <div class="wrap app-layout">
+      <article class="prose">
+        <h2 id="bug">现象：下面空了，上面还停着</h2>
+        <p>《弹倒纸杯塔》用 <a href="https://brm.io/matter-js/" target="_blank" rel="noopener noreferrer">Matter.js</a>（0.20）做二维刚体物理：纸杯、书、纸箱、尺子都是刚体，纸团打过去，塔按真实的碰撞倒下。</p>
+        <p>上线后收到的反馈是：第四关把底层的杯子打飞以后，顶上的杯子没有跟着掉，就那样悬在空中。这不只是难看，还会让关卡打不完，因为悬着的杯子不算倒。</p>
+
+        <h2 id="cause">原因：休眠的刚体不会因为「支撑消失」而醒来</h2>
+        <p>Matter.js 有一个叫休眠（sleeping）的优化：一个刚体如果连续若干帧几乎不动，引擎就把它标记为睡着，不再计算它，省下大量运算。睡着的刚体被别的东西<strong>撞到</strong>时会醒。</p>
+        <p>问题在于，它只会被碰撞叫醒。底层的杯子被打飞，顶层的杯子并没有被任何东西撞到，它只是失去了下面的支撑。对引擎来说，它依然是「一直没动、也没被碰」的状态，于是继续睡着，停在原地。</p>
+        <p>我们当初开休眠，是想让刚搭好的塔先稳住：关卡开始时，所有物体从各自的位置落下、互相挤压，会有轻微的抖动；一开休眠，抖动很快停止，塔看起来很稳。但同一个开关在开打之后就成了 bug。</p>
+
+        <h2 id="fix">修法：只在搭塔时休眠</h2>
+        <p>改法很小：关卡开始时打开休眠，用固定步长先跑 90 步（1.5 秒的模拟时间）让塔落稳，记下每只杯子的初始位置；玩家松手发射的那一刻，关掉休眠并叫醒所有物体。</p>
+<pre><code>/* 发射后整关都不再让东西「睡着」：不然下面被打掉时，上面睡着的纸杯会悬在半空 */
+engine.enableSleeping = false;
+wakeAll();</code></pre>
+        <p>代价是飞行过程中每帧都要计算全部物体。一关最多二三十个刚体，对现在的手机和电脑不是负担。物理按 1/60 秒的固定步长推进，一帧最多补四步，掉帧时不会越补越慢。</p>
+        <p>关掉休眠之后，「这一发打完了没有」就不能再靠「大家都睡着了」来判断。现在的判断是：所有还在场上的物体的最大速度（转动也折算进去）连续一段时间低于阈值，场上还有杯子时等 0.9 秒，杯子已经全倒时等 0.5 秒；最长 10 秒强制结束。</p>
+
+        <h2 id="down">怎样才算「倒了」</h2>
+        <p>修完悬空后，又碰到了相反的问题：有的杯子被推到尺子边缘、明显挪了位置，却还端正地站着，按「歪了才算倒」的规则不计分。最后的规则是四条满足任意一条就算倒：</p>
+        <ul>
+          <li>倾斜超过 0.7 弧度（约 40°）；</li>
+          <li>比初始位置低了 24 像素以上（从上层掉下来了）；</li>
+          <li>水平方向被推开 30 像素以上（被推下了原来的台子）；</li>
+          <li>掉出了画面。</li>
+        </ul>
+        <p>倒了的杯子会变淡，外面那圈橙色的框也会消失，所以玩家一眼就能看出还剩哪几只。</p>
+
+        <h2 id="verify">二十关是怎么验证的</h2>
+        <p>悬空 bug 让我们意识到，靠手玩测关卡不可靠：物理是连续的，同一个角度差一点力度，结果完全不同。所以后来把关卡从 8 个加到 20 个时，每一关都用程序验证了两件事。</p>
+        <p><strong>一、塔不会自己塌。</strong>在浏览器里把游戏挂到屏幕外，关掉休眠，什么都不打，让每关空跑一段模拟时间（前 8 关 30 秒、后 12 关 20 秒），检查没有任何杯子被判定为倒。凡是会自己慢慢滑倒的结构，都改到稳为止。</p>
+        <p><strong>二、只用普通纸团也能在规定数量内打完。</strong>对每一关做贪心搜索：在一组发射角度和力度里，挑这一发能打倒最多杯子的那个，打完再从新局面继续，直到清空或纸团用完。道具不参与，所以关卡的纸团数是按「不用道具也能过」定的，道具只是让它更容易。</p>
+        <p>这套验证当场抓出了几个问题：第三关尺子下面的两只杯子，从弹弓的位置根本打不到，挪了位置；第五关原本用书堆成的墙会被第一发整面推倒，换成了固定的显示器；第八关整关重新设计。同时也量了一下道具的作用：在最难打的那几发上，能打成的发射组合，大纸团约是普通纸团的 8 倍，拉炮约 4 倍，三连发约 3 倍。</p>
+
+        <h2 id="lesson">经验</h2>
+        <ul>
+          <li>物理引擎的性能开关（休眠、迭代次数、步长）会直接改变玩法，开之前要想清楚它在游戏的每个阶段意味着什么。</li>
+          <li>能被模拟的东西就别只靠手测。有了离屏跑关卡的工具，之后每改一次关卡，几秒内就知道它还能不能打。</li>
+          <li>判定规则要从玩家的眼睛出发。「被推下台子但还站着」在玩家看来就是打掉了。</li>
+        </ul>
+        <p><a href="/games/sling/">《弹倒纸杯塔》</a>现在有二十关、四种道具，打到第 6、11、16 关后可以从那里开始。</p>
+      </article>
+
+      <aside class="side" aria-label="详情">
+        <dl class="facts">
+          <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
+          <div><dt>分类</dt><dd>游戏开发</dd></div>
+          <div><dt>相关作品</dt><dd><a href="/games/sling/">弹倒纸杯塔</a></dd></div>
+        </dl>
+        <p class="side-label">本页目录</p>
+        <ul class="toc">
+          <li><a href="#bug">现象：下面空了，上面还停着</a></li>
+          <li><a href="#cause">原因：休眠的刚体不会因为「支撑消失」而醒来</a></li>
+          <li><a href="#fix">修法：只在搭塔时休眠</a></li>
+          <li><a href="#down">怎样才算「倒了」</a></li>
+          <li><a href="#verify">二十关是怎么验证的</a></li>
+          <li><a href="#lesson">经验</a></li>
+        </ul>
+        <p class="side-label">其他笔记</p>
+        <ul class="more-notes">
+          <li><a href="/zh/notes/native-aot-desktop/">把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</a></li>
+          <li><a href="/zh/notes/solitaire-solvable/">每一局都能解：发牌之前先跑一遍求解器</a></li>
+          <li><a href="/zh/notes/weather-location/">网页天气为什么总定位到上海：时区、IP 和城市搜索</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="/zh/privacy/">隐私说明</a> · <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

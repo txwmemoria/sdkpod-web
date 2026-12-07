@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>开发笔记 · SDK Pods</title>
+  <meta name="description" content="SDK Pods 的开发笔记：纸牌接龙求解器、Matter.js 物理 bug、网页天气定位、.NET Native AOT 发布等，每篇都基于真实代码。" />
+  <meta property="og:title" content="开发笔记" />
+  <meta property="og:description" content="SDK Pods 的开发笔记：纸牌接龙求解器、Matter.js 物理 bug、网页天气定位、.NET Native AOT 发布等，每篇都基于真实代码。" />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sdkpod.com/zh/notes/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/zh/notes/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="SDK Pods 首页">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#works">作品</a>
+        <a href="/games/">小游戏</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
+        <a href="/zh/notes/">笔记</a>        <a class="hide-s" href="/zh/colors/">传统色</a>
+        <a href="/zh/about/">关于</a>
+        <span class="tools">
+          <a class="pill" href="/en/notes/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
+          <button type="button" data-theme-toggle aria-label="切换浅色或深色主题">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/zh/">← 返回首页</a>
+        <p class="spec">NOTES · 开发笔记</p>
+        <h1>开发笔记</h1>
+        <p class="tagline">做这些小软件和小游戏时碰到的问题，以及怎么解决的</p>
+        <p class="lede">这里记录 SDK Pods 的作品在开发过程中遇到的具体问题：一个 bug 的来龙去脉、一个算法为什么这样写、一个工具链的坑。每篇都对应仓库里真实的代码，写的是我们实际做了什么、量到了什么，也写没解决的地方。</p>
+      </div>
+    </section>
+
+    <div class="wrap" style="padding-block: 2.5rem 4rem; max-width: 52rem;">
+      <ul class="note-list">
+        <li><a class="note-card" href="/zh/notes/native-aot-desktop/"><span class="note-tag">桌面开发</span><time datetime="2026-12-07">2026-12-07</time><h2>把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</h2><p>截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。</p></a></li>
+        <li><a class="note-card" href="/zh/notes/sling-physics/"><span class="note-tag">游戏开发</span><time datetime="2026-12-07">2026-12-07</time><h2>悬在半空的纸杯：Matter.js 的休眠和关卡验证</h2><p>《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。</p></a></li>
+        <li><a class="note-card" href="/zh/notes/solitaire-solvable/"><span class="note-tag">游戏开发</span><time datetime="2026-12-07">2026-12-07</time><h2>每一局都能解：发牌之前先跑一遍求解器</h2><p>随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p></a></li>
+        <li><a class="note-card" href="/zh/notes/weather-location/"><span class="note-tag">前端</span><time datetime="2026-12-07">2026-12-07</time><h2>网页天气为什么总定位到上海：时区、IP 和城市搜索</h2><p>摸鱼司大厅的窗外会随真实天气下雨、下雪。上线后有人反馈「天气定位不准」：明明在北京，显示的却是上海。这篇讲一个不要定位权限的网页，能用哪些办法猜出用户的城市，各自的问题，以及我们最后的优先级。</p></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="/zh/privacy/">隐私说明</a> · <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

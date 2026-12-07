@@ -49,6 +49,66 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/apps/lumishot/"/>
   </url>
   <url>
+    <loc>https://sdkpod.com/zh/notes/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/native-aot-desktop/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/native-aot-desktop/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/native-aot-desktop/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/native-aot-desktop/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/native-aot-desktop/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/native-aot-desktop/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/sling-physics/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/sling-physics/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/sling-physics/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/sling-physics/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/sling-physics/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/sling-physics/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/solitaire-solvable/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/solitaire-solvable/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/solitaire-solvable/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/solitaire-solvable/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/solitaire-solvable/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/solitaire-solvable/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/weather-location/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/weather-location/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/weather-location/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/weather-location/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/weather-location/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/weather-location/"/>
+  </url>
+  <url>
     <loc>https://sdkpod.com/en/privacy/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/privacy/"/>

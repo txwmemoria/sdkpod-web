@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>每一局都能解：发牌之前先跑一遍求解器 · SDK Pods</title>
+  <meta name="description" content="随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。" />
+  <meta property="og:title" content="每一局都能解：发牌之前先跑一遍求解器" />
+  <meta property="og:description" content="随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。" />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sdkpod.com/zh/notes/solitaire-solvable/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/zh/notes/solitaire-solvable/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/solitaire-solvable/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/solitaire-solvable/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"每一局都能解：发牌之前先跑一遍求解器","description":"随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/solitaire-solvable/"}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="SDK Pods 首页">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#works">作品</a>
+        <a href="/games/">小游戏</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
+        <a href="/zh/notes/">笔记</a>        <a class="hide-s" href="/zh/colors/">传统色</a>
+        <a href="/zh/about/">关于</a>
+        <span class="tools">
+          <a class="pill" href="/en/notes/solitaire-solvable/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
+          <button type="button" data-theme-toggle aria-label="切换浅色或深色主题">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/zh/notes/">← 全部笔记</a>
+        <p class="spec">NOTE-02 · 游戏开发</p>
+        <h1>每一局都能解：发牌之前先跑一遍求解器</h1>
+        <p class="tagline">《下班前接龙》的发牌是怎么做的</p>
+        <p class="lede">随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p>
+        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+      </div>
+    </section>
+
+    <div class="wrap app-layout">
+      <article class="prose">
+        <h2 id="problem">问题：死局让人怀疑自己</h2>
+        <p>经典的 Klondike 接龙，一副随机洗好的牌并不保证能解。常见的估计是，单张翻牌、不限轮数的规则下，大约八成的牌局理论上可解，但其中不少需要非常精确的走法；剩下的那部分，无论怎么走都解不开。</p>
+        <p>对一个午休时玩几分钟的游戏来说，死局的体验很差。玩家走到最后卡住，不知道是哪一步走错了，还是这副牌根本没救。所以《下班前接龙》定了一条规则：<strong>发出来的每一局，都要先被程序解开过一次</strong>。</p>
+
+        <h2 id="model">把规则化简成可以搜索的状态</h2>
+        <p>求解器是一个带剪枝的深度优先搜索。状态包括三部分：七列牌（每列记录牌和其中几张还扣着）、四个收牌区各收到了第几张、牌堆里剩下哪些牌。</p>
+        <p>最关键的化简在牌堆。规则是单张翻牌、不限轮数，也就是说，只要愿意多翻几轮，牌堆里的<strong>任何一张</strong>都能翻到面上。于是求解器不必模拟「翻到第几张」，可以把牌堆当成一个无序集合：任何一张都可以直接拿出来用。这让状态数少了一个量级，也让重复状态更容易识别。</p>
+<pre><code>function key() {
+  var s = found.join('') + '|';
+  for (var i = 0; i &lt; 7; i++) s += cols[i].down + ':' + cols[i].cards.join(',') + ';';
+  return s + '|' + tl.slice().sort(function (a, b) { return a - b; }).join(',');
+}</code></pre>
+        <p>牌堆在拼状态键之前先排序，所以不同顺序、同样内容的牌堆被看作同一个状态，搜索过的就不再搜。</p>
+
+        <h2 id="order">先试哪一步</h2>
+        <p>搜索顺序决定了速度。求解器每一层按这个顺序尝试：</p>
+        <ol>
+          <li><strong>「安全」的收牌先自动做掉。</strong>一张牌如果点数不超过对面颜色两个收牌区里较小的那个加二，收上去就不会挡住任何以后的走法，可以不回溯、直接收。A 和 2 永远安全。</li>
+          <li><strong>列顶收牌。</strong></li>
+          <li><strong>列到列。</strong>只挪整段翻开的牌，并且只在能翻开下面的暗牌或者腾出空列时才有意义。挪一张 K 到另一个空列这种原地打转的走法直接跳过；有好几个空列时也只试一个，因为空列之间没有区别。</li>
+          <li><strong>牌堆到列。</strong></li>
+          <li><strong>牌堆直接收牌</strong>（不安全的那种），放在最后。</li>
+        </ol>
+        <p>每一步都在原数组上改，失败了按日志原样改回去，不复制整个局面。JavaScript 里这一点对速度影响很大。</p>
+
+        <h2 id="budget">用预算换确定的耗时</h2>
+        <p>深度优先搜索遇到难解的牌局可能跑很久，而发牌必须在玩家点「开始」之后立刻完成。所以每次搜索都带一个节点预算：最多展开 9000 个状态。预算用完还没解开，就当作「解不开」，换下一副。</p>
+<pre><code>for (var attempt = 0; attempt &lt; 60; attempt++) {
+  var deck = shuffledDeck();
+  /* …按七列发牌… */
+  if (solvable(tab, stock, 9000)) { deal.checked = true; return deal; }
+  if (Date.now() - t0 &gt; 900) break;
+}</code></pre>
+        <p>这样做会误杀一部分其实能解、只是太难的牌局，但这正好也是我们想要的：在 9000 步内能被程序找到解的牌，人也有合理的机会找到。</p>
+        <p>实测在普通笔记本上，单次判断平均约 6 毫秒，随机牌局里约 57% 能在预算内被解开，所以通常一两副就能发出来。外层还有两道保险：最多试 60 副，总耗时超过 0.9 秒就停。真的停下来（几乎没发生过），会用最后一副牌，不会让玩家等。</p>
+
+        <h2 id="daily">每日挑战：所有人拿到同一副牌</h2>
+        <p>洗牌用的是摸鱼司统一的随机数接口。普通模式下它就是普通随机；每日挑战时，它换成以日期为种子的伪随机数生成器。因为求解器本身是确定的，同一个种子洗出的同一串牌，会在同一副上通过检查，所以那天所有人拿到的都是同一副可解的牌，成绩才能互相比较。</p>
+
+        <h2 id="limits">没做到的地方</h2>
+        <ul>
+          <li>「可解」只保证存在一条路，不代表容易。有的牌局只有一条很窄的路。</li>
+          <li>求解器不给出最优解，所以游戏里的「提示」用的是另一套更简单的规则：能收牌先收，其次是能翻开暗牌的挪动，再其次才去翻牌堆，而不是把求解器的路线念给你听。</li>
+          <li>如果你在中途走了一步坏棋，局面可能变成死局。找不到任何有用的走法时，游戏会提示你，底栏也会出现「结算」按钮，不用一直空翻牌堆。</li>
+        </ul>
+        <p>想试试的话，<a href="/games/solitaire/">《下班前接龙》</a>就在摸鱼司里，不用注册，进度只存在你自己的浏览器。</p>
+      </article>
+
+      <aside class="side" aria-label="详情">
+        <dl class="facts">
+          <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
+          <div><dt>分类</dt><dd>游戏开发</dd></div>
+          <div><dt>相关作品</dt><dd><a href="/games/solitaire/">下班前接龙</a></dd></div>
+        </dl>
+        <p class="side-label">本页目录</p>
+        <ul class="toc">
+          <li><a href="#problem">问题：死局让人怀疑自己</a></li>
+          <li><a href="#model">把规则化简成可以搜索的状态</a></li>
+          <li><a href="#order">先试哪一步</a></li>
+          <li><a href="#budget">用预算换确定的耗时</a></li>
+          <li><a href="#daily">每日挑战：所有人拿到同一副牌</a></li>
+          <li><a href="#limits">没做到的地方</a></li>
+        </ul>
+        <p class="side-label">其他笔记</p>
+        <ul class="more-notes">
+          <li><a href="/zh/notes/native-aot-desktop/">把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</a></li>
+          <li><a href="/zh/notes/sling-physics/">悬在半空的纸杯：Matter.js 的休眠和关卡验证</a></li>
+          <li><a href="/zh/notes/weather-location/">网页天气为什么总定位到上海：时区、IP 和城市搜索</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="/zh/privacy/">隐私说明</a> · <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

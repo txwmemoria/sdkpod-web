@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dev notes · SDK Pods</title>
+  <meta name="description" content="Dev notes from SDK Pods: a solitaire solver, a Matter.js physics bug, web weather geolocation, .NET Native AOT publishing and more, each based on real code." />
+  <meta property="og:title" content="Dev notes" />
+  <meta property="og:description" content="Dev notes from SDK Pods: a solitaire solver, a Matter.js physics bug, web weather geolocation, .NET Native AOT publishing and more, each based on real code." />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sdkpod.com/en/notes/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/en/notes/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/" aria-label="SDK Pods home">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/en/#works">Works</a>
+        <a href="/en/games/">Games</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">Ledger</a>
+        <a href="/en/notes/">Notes</a>        <a class="hide-s" href="/en/colors/">Colours</a>
+        <a href="/en/about/">About</a>
+        <span class="tools">
+          <a class="pill" href="/zh/notes/" hreflang="zh-CN" lang="zh-CN" data-lang-switch="zh" aria-label="切换到中文">中</a>
+          <button type="button" data-theme-toggle aria-label="Toggle light or dark theme">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/en/">← Home</a>
+        <p class="spec">NOTES · Dev notes</p>
+        <h1>Dev notes</h1>
+        <p class="tagline">Problems we ran into building these small apps and games, and how we solved them</p>
+        <p class="lede">Write-ups of specific problems from building SDK Pods projects: where a bug came from, why an algorithm is written the way it is, a toolchain pitfall. Each one is tied to real code in the repository and says what we actually did and measured, including what is still unsolved.</p>
+      </div>
+    </section>
+
+    <div class="wrap" style="padding-block: 2.5rem 4rem; max-width: 52rem;">
+      <ul class="note-list">
+        <li><a class="note-card" href="/en/notes/native-aot-desktop/"><span class="note-tag">Desktop</span><time datetime="2026-12-07">2026-12-07</time><h2>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h2><p>A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.</p></a></li>
+        <li><a class="note-card" href="/en/notes/sling-physics/"><span class="note-tag">Game development</span><time datetime="2026-12-07">2026-12-07</time><h2>Cups hanging in mid-air: Matter.js sleeping and level verification</h2><p>Soon after Cup Tower Slingshot launched, a player reported that on level 4 the top cups stayed floating after the cups under them were knocked away. The cause was the physics engine's sleeping optimisation. This note covers where the bug came from, how it was fixed, and how all twenty levels were later checked by simulation.</p></a></li>
+        <li><a class="note-card" href="/en/notes/solitaire-solvable/"><span class="note-tag">Game development</span><time datetime="2026-12-07">2026-12-07</time><h2>Every deal is winnable: running a solver before dealing</h2><p>A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.</p></a></li>
+        <li><a class="note-card" href="/en/notes/weather-location/"><span class="note-tag">Front end</span><time datetime="2026-12-07">2026-12-07</time><h2>Why the web weather always said Shanghai: time zones, IP and city search</h2><p>The window in the Slack Inc. arcade lobby rains and snows with the real weather. After launch, someone reported the location was wrong: they were in Beijing and it showed Shanghai. This note looks at the ways a web page can guess a visitor's city without asking for location permission, what goes wrong with each, and the order we settled on.</p></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. Small, refined, efficient. · <a href="/en/privacy/">Privacy</a> · <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

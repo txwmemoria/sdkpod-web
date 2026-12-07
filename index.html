@@ -3,27 +3,485 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SDK Pods</title>
-  <meta name="description" content="SDK Pods — independent software studio. 独立软件工作室。" />
-  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml" />
-  <link rel="alternate" hreflang="zh-CN" href="zh/" />
-  <link rel="alternate" hreflang="en" href="en/" />
   <script>
-    // Send visitors to their language: saved choice first, then browser language.
+    // Chinese readers go to /zh/: a saved choice first, then the browser language.
     (function () {
       var lang = null;
       try { lang = localStorage.getItem("lang"); } catch (e) {}
-      if (lang !== "zh" && lang !== "en") {
-        lang = (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
-      }
-      location.replace(lang + "/");
+      if (lang === "zh" || (lang !== "en" && (navigator.language || "").toLowerCase().indexOf("zh") === 0)) location.replace("/zh/");
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0;url=en/" /></noscript>
+  <link rel="alternate" hreflang="x-default" href="https://sdkpod.com/" />
+  <title>SDK Pods — Independent software studio</title>
+  <meta name="description" content="SDK Pods makes small, carefully built software: developer tools, desktop apps and browser games. Data stays local wherever possible." />
+  <meta property="og:title" content="SDK Pods — Independent software studio" />
+  <meta property="og:description" content="Developer tools, desktop apps and browser games, with data kept local wherever possible." />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sdkpod.com/en/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/en/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/" />
+  <link rel="alternate" hreflang="en" href="/en/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=2026120701" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/","logo":"https://sdkpod.com/assets/img/mark.svg","sameAs":["https://x.com/oom_dev","https://github.com/txwmemoria"]}</script>
 </head>
 <body>
-  <p><a href="en/">SDK Pods — English</a> · <a href="zh/">中文</a></p>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/" aria-label="SDK Pods home">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#works">Works</a>
+        <a href="/en/games/">Games</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">Ledger</a>
+        <a href="/en/notes/">Notes</a>        <a class="hide-s" href="/en/colors/">Colours</a>
+        <a href="/en/about/">About</a>
+        <span class="tools">
+          <a class="pill" href="/zh/" hreflang="zh-CN" lang="zh-CN" data-lang-switch="zh" aria-label="切换到中文">中</a>
+          <button type="button" data-theme-toggle aria-label="Toggle light or dark theme">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="h-hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">SDK Pods · Independent software studio</p>
+          <h1>As cut, as filed;<br />as <em>carved</em>, as polished.</h1>
+          <p class="h-source"><span lang="zh-CN">如切如磋，如琢如磨</span> — Book of Songs, Odes of Wei</p>
+          <p class="h-lede">SDK Pods makes small, carefully built software: <b>developer tools</b>, <b>desktop apps</b> and <b>browser games</b>. Data stays local wherever possible, features get polished until they feel right, and every release is a little better than the last.</p>
+          <div class="btn-row">
+            <a class="btn solid" href="#works">Browse works <span aria-hidden="true">↓</span></a>
+            <a class="btn line" href="https://github.com/txwmemoria" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="h-specs"><li>Formats<b>CLI · Desktop · Web</b></li><li>Platforms<b>macOS · Windows · Linux</b></li><li>Source<b>Hosted on GitHub</b></li></ul>
+        </div>
+        <figure class="h-stage" aria-hidden="true" data-pass="4">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <span class="tag t1">PASS 04/04 · <b>POLISH</b></span>
+          <span class="tag t2">TOL · <b>±0.01</b> mm</span>
+          <span class="tag t3">SURFACE · <b>POLISHED</b></span>
+          <span class="tag t4">██████████ 100%</span>
+          <svg viewBox="0 0 460 520" role="presentation">
+            <defs>
+              <radialGradient id="sg-glow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#4fe3a8" stop-opacity="0.55" />
+                <stop offset="0.55" stop-color="#4fe3a8" stop-opacity="0.16" />
+                <stop offset="1" stop-color="#4fe3a8" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="sg-a" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0" stop-color="#6a7a72" /><stop offset="1" stop-color="#2f3b36" />
+              </linearGradient>
+              <linearGradient id="sg-b" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0" stop-color="#70867a" /><stop offset="1" stop-color="#34453d" />
+              </linearGradient>
+              <radialGradient id="sg-c" cx="0.38" cy="0.3" r="0.85">
+                <stop offset="0" stop-color="#85a393" /><stop offset="1" stop-color="#3b5147" />
+              </radialGradient>
+              <radialGradient id="sg-jade" cx="0.36" cy="0.28" r="0.9">
+                <stop offset="0" stop-color="#d8fbe9" /><stop offset="0.3" stop-color="#8fe0b8" />
+                <stop offset="0.65" stop-color="#43b383" /><stop offset="1" stop-color="#1c6a4b" />
+              </radialGradient>
+              <radialGradient id="sg-gloss" cx="0.42" cy="0.36" r="0.7">
+                <stop offset="0" stop-color="#eafff4" stop-opacity="0.5" />
+                <stop offset="0.55" stop-color="#9ff0c9" stop-opacity="0.12" />
+                <stop offset="1" stop-color="#021a10" stop-opacity="0.38" />
+              </radialGradient>
+              <radialGradient id="sg-spec" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.85" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="sg-sweep" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="0.5" stop-color="#fff" stop-opacity="0.6" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="sg-laser" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4fe3a8" stop-opacity="0" /><stop offset="0.85" stop-color="#4fe3a8" stop-opacity="0.22" /><stop offset="1" stop-color="#d4ffeb" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="sg-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#16231e" /><stop offset="1" stop-color="#0b1411" />
+              </linearGradient>
+              <linearGradient id="sg-side" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0a110e" /><stop offset="0.35" stop-color="#1b2a24" /><stop offset="1" stop-color="#070c0a" />
+              </linearGradient>
+              <linearGradient id="sg-rim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.7" /><stop offset="0.5" stop-color="#fff" stop-opacity="0.04" /><stop offset="1" stop-color="#04241a" stop-opacity="0.5" />
+              </linearGradient>
+              <radialGradient id="sg-shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000" stop-opacity="0.85" /><stop offset="0.6" stop-color="#000" stop-opacity="0.45" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialGradient>
+              <clipPath id="sg-clip"><path d="M343 268 C343 276.9 342.5 287.3 341.4 294.7 C340.3 302.2 338.7 307.4 336.6 312.9 C334.5 318.4 331.9 323.3 328.7 327.8 C325.6 332.3 321.9 336.4 317.7 340 C313.6 343.6 308.9 346.8 303.7 349.6 C298.5 352.3 292.9 354.6 286.6 356.4 C280.3 358.3 274.3 359.7 265.7 360.6 C257.1 361.5 245.2 362 235 362 C224.8 362 212.9 361.5 204.3 360.6 C195.7 359.7 189.7 358.3 183.4 356.4 C177.1 354.6 171.5 352.3 166.3 349.6 C161.1 346.8 156.4 343.6 152.3 340 C148.1 336.4 144.4 332.3 141.3 327.8 C138.1 323.3 135.5 318.4 133.4 312.9 C131.3 307.4 129.7 302.2 128.6 294.7 C127.5 287.3 127 276.9 127 268 C127 259.1 127.5 248.7 128.6 241.3 C129.7 233.8 131.3 228.6 133.4 223.1 C135.5 217.6 138.1 212.7 141.3 208.2 C144.4 203.7 148.1 199.6 152.3 196 C156.4 192.4 161.1 189.2 166.3 186.4 C171.5 183.7 177.1 181.4 183.4 179.6 C189.7 177.7 195.7 176.3 204.3 175.4 C212.9 174.5 224.8 174 235 174 C245.2 174 257.1 174.5 265.7 175.4 C274.3 176.3 280.3 177.7 286.6 179.6 C292.9 181.4 298.5 183.7 303.7 186.4 C308.9 189.2 313.6 192.4 317.7 196 C321.9 199.6 325.6 203.7 328.7 208.2 C331.9 212.7 334.5 217.6 336.6 223.1 C338.7 228.6 340.3 233.8 341.4 241.3 C342.5 248.7 343 259.1 343 268Z" /></clipPath>
+            </defs>
+
+            <path d="M230 70 V510 M10 290 H450" stroke="rgba(185,255,220,.14)" stroke-dasharray="3 7" />
+            <circle class="ring" cx="230" cy="290" r="200" fill="none" stroke="rgba(185,255,220,.22)" stroke-dasharray="2 6" />
+            <circle class="ring rev" cx="230" cy="290" r="212" fill="none" stroke="rgba(185,255,220,.28)" stroke-width="7" stroke-dasharray="1 10.1" />
+            <g class="ring">
+              <path d="M230 78 A212 212 0 0 1 380 140" fill="none" stroke="#4fe3a8" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="380" cy="140" r="3" fill="#4fe3a8" />
+            </g>
+
+            <circle class="glow" cx="232" cy="300" r="190" fill="url(#sg-glow)" />
+
+            <g class="stand">
+              <rect x="208" y="428" width="44" height="46" fill="url(#sg-side)" />
+              <ellipse cx="230" cy="474" rx="84" ry="12" fill="#0a110e" stroke="rgba(185,255,220,.22)" />
+              <path d="M70 392 V408 A160 36 0 0 0 390 408 V392 Z" fill="url(#sg-side)" stroke="rgba(185,255,220,.2)" />
+              <ellipse cx="230" cy="392" rx="160" ry="36" fill="url(#sg-top)" stroke="rgba(185,255,220,.4)" />
+              <ellipse class="turn" cx="230" cy="392" rx="146" ry="31" fill="none" stroke="rgba(185,255,220,.4)" stroke-width="5" stroke-dasharray="1 9" />
+              <ellipse cx="230" cy="392" rx="120" ry="24" fill="none" stroke="rgba(185,255,220,.16)" />
+              <circle cx="230" cy="424" r="2.4" fill="#4fe3a8" />
+              <ellipse cx="238" cy="388" rx="108" ry="15" fill="url(#sg-shadow)" />
+            </g>
+
+            <g class="stone" transform="translate(0 14)">
+              <g class="l-a">
+                <polygon points="112,296 118,250 146,222 160,184 204,176 234,150 266,172 308,164 336,204 356,240 346,284 362,320 326,352 290,344 254,372 212,354 172,368 134,344" fill="url(#sg-a)" />
+                <polygon points="236,266 112,296 118,250" fill="#e9fff3" opacity="0.11" />
+<polygon points="236,266 118,250 146,222" fill="#e9fff3" opacity="0.29" />
+<polygon points="236,266 146,222 160,184" fill="#e9fff3" opacity="0.33" />
+<polygon points="236,266 160,184 204,176" fill="#e9fff3" opacity="0.26" />
+<polygon points="236,266 204,176 234,150" fill="#e9fff3" opacity="0.27" />
+<polygon points="236,266 234,150 266,172" fill="#e9fff3" opacity="0.21" />
+<polygon points="236,266 266,172 308,164" fill="#e9fff3" opacity="0.15" />
+<polygon points="236,266 308,164 336,204" fill="#e9fff3" opacity="0.08" />
+<polygon points="236,266 336,204 356,240" fill="#03100a" opacity="0.19" />
+<polygon points="236,266 356,240 346,284" fill="#03100a" opacity="0.34" />
+<polygon points="236,266 346,284 362,320" fill="#03100a" opacity="0.27" />
+<polygon points="236,266 362,320 326,352" fill="#03100a" opacity="0.41" />
+<polygon points="236,266 326,352 290,344" fill="#03100a" opacity="0.36" />
+<polygon points="236,266 290,344 254,372" fill="#03100a" opacity="0.51" />
+<polygon points="236,266 254,372 212,354" fill="#03100a" opacity="0.34" />
+<polygon points="236,266 212,354 172,368" fill="#03100a" opacity="0.15" />
+<polygon points="236,266 172,368 134,344" fill="#03100a" opacity="0.13" />
+<polygon points="236,266 134,344 112,296" fill="#e9fff3" opacity="0.13" />
+                <g fill="#c8e0d4" opacity=".28"><circle cx="186.4" cy="277.1" r="1.2" /><circle cx="257.8" cy="290.1" r="0.9" /><circle cx="142.6" cy="324" r="1.1" /><circle cx="185.7" cy="349.3" r="1.3" /><circle cx="303.1" cy="266.2" r="1.4" /><circle cx="169.4" cy="291.6" r="1.7" /><circle cx="242" cy="308.6" r="1.5" /><circle cx="152.5" cy="311.3" r="1.4" /><circle cx="198.7" cy="195" r="1.7" /><circle cx="232.2" cy="305" r="1.7" /><circle cx="279.3" cy="337.4" r="1.2" /><circle cx="296.2" cy="261.1" r="1.7" /><circle cx="311.4" cy="205.6" r="0.9" /><circle cx="182.3" cy="344.5" r="1.2" /><circle cx="262.2" cy="238.2" r="1.3" /><circle cx="215.2" cy="246.1" r="1.4" /></g>
+                <polygon points="112,296 118,250 146,222 160,184 204,176 234,150 266,172 308,164 336,204 356,240 346,284 362,320 326,352 290,344 254,372 212,354 172,368 134,344" fill="none" stroke="rgba(190,225,208,.6)" stroke-width="1.2" stroke-linejoin="miter" />
+              </g>
+              <g class="l-b">
+                <polygon points="126,288 140,232 188,186 268,178 326,214 346,272 332,330 272,360 190,358 142,334" fill="url(#sg-b)" />
+                <polygon points="238,270 126,288 140,232" fill="#e9fff3" opacity="0.34" />
+<polygon points="238,270 140,232 188,186" fill="#e9fff3" opacity="0.45" />
+<polygon points="238,270 188,186 268,178" fill="#e9fff3" opacity="0.24" />
+<polygon points="238,270 268,178 326,214" fill="#e9fff3" opacity="0.02" />
+<polygon points="238,270 326,214 346,272" fill="#03100a" opacity="0.10" />
+<polygon points="238,270 346,272 332,330" fill="#03100a" opacity="0.36" />
+<polygon points="238,270 332,330 272,360" fill="#03100a" opacity="0.48" />
+<polygon points="238,270 272,360 190,358" fill="#03100a" opacity="0.44" />
+<polygon points="238,270 190,358 142,334" fill="#03100a" opacity="0.06" />
+<polygon points="238,270 142,334 126,288" fill="#e9fff3" opacity="0.12" />
+                <polygon points="126,288 140,232 188,186 268,178 326,214 346,272 332,330 272,360 190,358 142,334" fill="none" stroke="rgba(205,240,222,.75)" stroke-width="1.3" stroke-linejoin="miter" />
+              </g>
+              <g class="l-c">
+                <polygon points="348,268 341.1,313.4 320.6,342.3 287.4,360 235,366 182.6,360 149.4,342.3 128.9,313.4 122,268 128.9,222.6 149.4,193.7 182.6,176 235,170 287.4,176 320.6,193.7 341.1,222.6" fill="url(#sg-c)" />
+                <polygon points="236,268 348,268 341.1,313.4" fill="#03100a" opacity="0.20" />
+<polygon points="236,268 341.1,313.4 320.6,342.3" fill="#03100a" opacity="0.21" />
+<polygon points="236,268 320.6,342.3 287.4,360" fill="#03100a" opacity="0.25" />
+<polygon points="236,268 287.4,360 235,366" fill="#03100a" opacity="0.20" />
+<polygon points="236,268 235,366 182.6,360" fill="#03100a" opacity="0.12" />
+<polygon points="236,268 182.6,360 149.4,342.3" fill="#03100a" opacity="0.10" />
+<polygon points="236,268 149.4,342.3 128.9,313.4" fill="#03100a" opacity="0.04" />
+<polygon points="236,268 128.9,313.4 122,268" fill="#e9fff3" opacity="0.10" />
+<polygon points="236,268 122,268 128.9,222.6" fill="#e9fff3" opacity="0.10" />
+<polygon points="236,268 128.9,222.6 149.4,193.7" fill="#e9fff3" opacity="0.13" />
+<polygon points="236,268 149.4,193.7 182.6,176" fill="#e9fff3" opacity="0.21" />
+<polygon points="236,268 182.6,176 235,170" fill="#e9fff3" opacity="0.15" />
+<polygon points="236,268 235,170 287.4,176" fill="#e9fff3" opacity="0.13" />
+<polygon points="236,268 287.4,176 320.6,193.7" fill="#e9fff3" opacity="0.04" />
+<polygon points="236,268 320.6,193.7 341.1,222.6" fill="#03100a" opacity="0.00" />
+<polygon points="236,268 341.1,222.6 348,268" fill="#03100a" opacity="0.14" />
+                <polygon points="348,268 341.1,313.4 320.6,342.3 287.4,360 235,366 182.6,360 149.4,342.3 128.9,313.4 122,268 128.9,222.6 149.4,193.7 182.6,176 235,170 287.4,176 320.6,193.7 341.1,222.6" fill="none" stroke="rgba(205,240,222,.55)" stroke-width="1.1" stroke-linejoin="round" />
+              </g>
+              <g class="l-d">
+                <path d="M343 268 C343 276.9 342.5 287.3 341.4 294.7 C340.3 302.2 338.7 307.4 336.6 312.9 C334.5 318.4 331.9 323.3 328.7 327.8 C325.6 332.3 321.9 336.4 317.7 340 C313.6 343.6 308.9 346.8 303.7 349.6 C298.5 352.3 292.9 354.6 286.6 356.4 C280.3 358.3 274.3 359.7 265.7 360.6 C257.1 361.5 245.2 362 235 362 C224.8 362 212.9 361.5 204.3 360.6 C195.7 359.7 189.7 358.3 183.4 356.4 C177.1 354.6 171.5 352.3 166.3 349.6 C161.1 346.8 156.4 343.6 152.3 340 C148.1 336.4 144.4 332.3 141.3 327.8 C138.1 323.3 135.5 318.4 133.4 312.9 C131.3 307.4 129.7 302.2 128.6 294.7 C127.5 287.3 127 276.9 127 268 C127 259.1 127.5 248.7 128.6 241.3 C129.7 233.8 131.3 228.6 133.4 223.1 C135.5 217.6 138.1 212.7 141.3 208.2 C144.4 203.7 148.1 199.6 152.3 196 C156.4 192.4 161.1 189.2 166.3 186.4 C171.5 183.7 177.1 181.4 183.4 179.6 C189.7 177.7 195.7 176.3 204.3 175.4 C212.9 174.5 224.8 174 235 174 C245.2 174 257.1 174.5 265.7 175.4 C274.3 176.3 280.3 177.7 286.6 179.6 C292.9 181.4 298.5 183.7 303.7 186.4 C308.9 189.2 313.6 192.4 317.7 196 C321.9 199.6 325.6 203.7 328.7 208.2 C331.9 212.7 334.5 217.6 336.6 223.1 C338.7 228.6 340.3 233.8 341.4 241.3 C342.5 248.7 343 259.1 343 268Z" fill="url(#sg-c)" />
+                <path class="jade" d="M343 268 C343 276.9 342.5 287.3 341.4 294.7 C340.3 302.2 338.7 307.4 336.6 312.9 C334.5 318.4 331.9 323.3 328.7 327.8 C325.6 332.3 321.9 336.4 317.7 340 C313.6 343.6 308.9 346.8 303.7 349.6 C298.5 352.3 292.9 354.6 286.6 356.4 C280.3 358.3 274.3 359.7 265.7 360.6 C257.1 361.5 245.2 362 235 362 C224.8 362 212.9 361.5 204.3 360.6 C195.7 359.7 189.7 358.3 183.4 356.4 C177.1 354.6 171.5 352.3 166.3 349.6 C161.1 346.8 156.4 343.6 152.3 340 C148.1 336.4 144.4 332.3 141.3 327.8 C138.1 323.3 135.5 318.4 133.4 312.9 C131.3 307.4 129.7 302.2 128.6 294.7 C127.5 287.3 127 276.9 127 268 C127 259.1 127.5 248.7 128.6 241.3 C129.7 233.8 131.3 228.6 133.4 223.1 C135.5 217.6 138.1 212.7 141.3 208.2 C144.4 203.7 148.1 199.6 152.3 196 C156.4 192.4 161.1 189.2 166.3 186.4 C171.5 183.7 177.1 181.4 183.4 179.6 C189.7 177.7 195.7 176.3 204.3 175.4 C212.9 174.5 224.8 174 235 174 C245.2 174 257.1 174.5 265.7 175.4 C274.3 176.3 280.3 177.7 286.6 179.6 C292.9 181.4 298.5 183.7 303.7 186.4 C308.9 189.2 313.6 192.4 317.7 196 C321.9 199.6 325.6 203.7 328.7 208.2 C331.9 212.7 334.5 217.6 336.6 223.1 C338.7 228.6 340.3 233.8 341.4 241.3 C342.5 248.7 343 259.1 343 268Z" fill="url(#sg-jade)" />
+                <path class="gloss" d="M343 268 C343 276.9 342.5 287.3 341.4 294.7 C340.3 302.2 338.7 307.4 336.6 312.9 C334.5 318.4 331.9 323.3 328.7 327.8 C325.6 332.3 321.9 336.4 317.7 340 C313.6 343.6 308.9 346.8 303.7 349.6 C298.5 352.3 292.9 354.6 286.6 356.4 C280.3 358.3 274.3 359.7 265.7 360.6 C257.1 361.5 245.2 362 235 362 C224.8 362 212.9 361.5 204.3 360.6 C195.7 359.7 189.7 358.3 183.4 356.4 C177.1 354.6 171.5 352.3 166.3 349.6 C161.1 346.8 156.4 343.6 152.3 340 C148.1 336.4 144.4 332.3 141.3 327.8 C138.1 323.3 135.5 318.4 133.4 312.9 C131.3 307.4 129.7 302.2 128.6 294.7 C127.5 287.3 127 276.9 127 268 C127 259.1 127.5 248.7 128.6 241.3 C129.7 233.8 131.3 228.6 133.4 223.1 C135.5 217.6 138.1 212.7 141.3 208.2 C144.4 203.7 148.1 199.6 152.3 196 C156.4 192.4 161.1 189.2 166.3 186.4 C171.5 183.7 177.1 181.4 183.4 179.6 C189.7 177.7 195.7 176.3 204.3 175.4 C212.9 174.5 224.8 174 235 174 C245.2 174 257.1 174.5 265.7 175.4 C274.3 176.3 280.3 177.7 286.6 179.6 C292.9 181.4 298.5 183.7 303.7 186.4 C308.9 189.2 313.6 192.4 317.7 196 C321.9 199.6 325.6 203.7 328.7 208.2 C331.9 212.7 334.5 217.6 336.6 223.1 C338.7 228.6 340.3 233.8 341.4 241.3 C342.5 248.7 343 259.1 343 268Z" fill="url(#sg-gloss)" />
+                <g class="grooves" fill="none" stroke-linecap="butt">
+                  <path pathLength="1" style="--i:0" d="M323.6 268 C323.6 275.3 323.1 283.8 322.2 289.9 C321.4 296.1 320.1 300.3 318.3 304.8 C316.6 309.3 314.4 313.3 311.8 317 C309.3 320.7 306.3 324.1 302.8 327 C299.4 330 295.6 332.6 291.3 334.9 C287.1 337.1 282.5 339 277.3 340.5 C272.1 342 267.2 343.2 260.2 343.9 C253.1 344.7 243.4 345.1 235 345.1 C226.6 345.1 216.9 344.7 209.8 343.9 C202.8 343.2 197.9 342 192.7 340.5 C187.5 339 182.9 337.1 178.7 334.9 C174.4 332.6 170.6 330 167.2 327 C163.7 324.1 160.7 320.7 158.2 317 C155.6 313.3 153.4 309.3 151.7 304.8 C149.9 300.3 148.6 296.1 147.8 289.9 C146.9 283.8 146.4 275.3 146.4 268 C146.4 260.7 146.9 252.2 147.8 246.1 C148.6 239.9 149.9 235.7 151.7 231.2 C153.4 226.7 155.6 222.7 158.2 219 C160.7 215.3 163.7 211.9 167.2 209 C170.6 206 174.4 203.4 178.7 201.1 C182.9 198.9 187.5 197 192.7 195.5 C197.9 194 202.8 192.8 209.8 192.1 C216.9 191.3 226.6 190.9 235 190.9 C243.4 190.9 253.1 191.3 260.2 192.1 C267.2 192.8 272.1 194 277.3 195.5 C282.5 197 287.1 198.9 291.3 201.1 C295.6 203.4 299.4 206 302.8 209 C306.3 211.9 309.3 215.3 311.8 219 C314.4 222.7 316.6 226.7 318.3 231.2 C320.1 235.7 321.4 239.9 322.2 246.1 C323.1 252.2 323.6 260.7 323.6 268Z" stroke="rgba(8,50,34,.62)" stroke-width="1.6" /><path pathLength="1" style="--i:0" transform="translate(1.2 1.4)" d="M323.6 268 C323.6 275.3 323.1 283.8 322.2 289.9 C321.4 296.1 320.1 300.3 318.3 304.8 C316.6 309.3 314.4 313.3 311.8 317 C309.3 320.7 306.3 324.1 302.8 327 C299.4 330 295.6 332.6 291.3 334.9 C287.1 337.1 282.5 339 277.3 340.5 C272.1 342 267.2 343.2 260.2 343.9 C253.1 344.7 243.4 345.1 235 345.1 C226.6 345.1 216.9 344.7 209.8 343.9 C202.8 343.2 197.9 342 192.7 340.5 C187.5 339 182.9 337.1 178.7 334.9 C174.4 332.6 170.6 330 167.2 327 C163.7 324.1 160.7 320.7 158.2 317 C155.6 313.3 153.4 309.3 151.7 304.8 C149.9 300.3 148.6 296.1 147.8 289.9 C146.9 283.8 146.4 275.3 146.4 268 C146.4 260.7 146.9 252.2 147.8 246.1 C148.6 239.9 149.9 235.7 151.7 231.2 C153.4 226.7 155.6 222.7 158.2 219 C160.7 215.3 163.7 211.9 167.2 209 C170.6 206 174.4 203.4 178.7 201.1 C182.9 198.9 187.5 197 192.7 195.5 C197.9 194 202.8 192.8 209.8 192.1 C216.9 191.3 226.6 190.9 235 190.9 C243.4 190.9 253.1 191.3 260.2 192.1 C267.2 192.8 272.1 194 277.3 195.5 C282.5 197 287.1 198.9 291.3 201.1 C295.6 203.4 299.4 206 302.8 209 C306.3 211.9 309.3 215.3 311.8 219 C314.4 222.7 316.6 226.7 318.3 231.2 C320.1 235.7 321.4 239.9 322.2 246.1 C323.1 252.2 323.6 260.7 323.6 268Z" stroke="rgba(230,255,242,.38)" stroke-width="1" /><path pathLength="1" style="--i:1" d="M304.1 268 C304.1 273.7 303.8 280.3 303.1 285.1 C302.4 289.9 301.4 293.2 300 296.7 C298.7 300.3 297 303.4 295 306.3 C293 309.2 290.6 311.8 287.9 314.1 C285.3 316.4 282.3 318.4 279 320.2 C275.7 322 272.1 323.4 268 324.6 C264 325.8 260.2 326.7 254.7 327.3 C249.2 327.9 241.6 328.2 235 328.2 C228.4 328.2 220.8 327.9 215.3 327.3 C209.8 326.7 206 325.8 202 324.6 C197.9 323.4 194.3 322 191 320.2 C187.7 318.4 184.7 316.4 182.1 314.1 C179.4 311.8 177 309.2 175 306.3 C173 303.4 171.3 300.3 170 296.7 C168.6 293.2 167.6 289.9 166.9 285.1 C166.2 280.3 165.9 273.7 165.9 268 C165.9 262.3 166.2 255.7 166.9 250.9 C167.6 246.1 168.6 242.8 170 239.3 C171.3 235.7 173 232.6 175 229.7 C177 226.8 179.4 224.2 182.1 221.9 C184.7 219.6 187.7 217.6 191 215.8 C194.3 214 197.9 212.6 202 211.4 C206 210.2 209.8 209.3 215.3 208.7 C220.8 208.1 228.4 207.8 235 207.8 C241.6 207.8 249.2 208.1 254.7 208.7 C260.2 209.3 264 210.2 268 211.4 C272.1 212.6 275.7 214 279 215.8 C282.3 217.6 285.3 219.6 287.9 221.9 C290.6 224.2 293 226.8 295 229.7 C297 232.6 298.7 235.7 300 239.3 C301.4 242.8 302.4 246.1 303.1 250.9 C303.8 255.7 304.1 262.3 304.1 268Z" stroke="rgba(8,50,34,.62)" stroke-width="1.6" /><path pathLength="1" style="--i:1" transform="translate(1.2 1.4)" d="M304.1 268 C304.1 273.7 303.8 280.3 303.1 285.1 C302.4 289.9 301.4 293.2 300 296.7 C298.7 300.3 297 303.4 295 306.3 C293 309.2 290.6 311.8 287.9 314.1 C285.3 316.4 282.3 318.4 279 320.2 C275.7 322 272.1 323.4 268 324.6 C264 325.8 260.2 326.7 254.7 327.3 C249.2 327.9 241.6 328.2 235 328.2 C228.4 328.2 220.8 327.9 215.3 327.3 C209.8 326.7 206 325.8 202 324.6 C197.9 323.4 194.3 322 191 320.2 C187.7 318.4 184.7 316.4 182.1 314.1 C179.4 311.8 177 309.2 175 306.3 C173 303.4 171.3 300.3 170 296.7 C168.6 293.2 167.6 289.9 166.9 285.1 C166.2 280.3 165.9 273.7 165.9 268 C165.9 262.3 166.2 255.7 166.9 250.9 C167.6 246.1 168.6 242.8 170 239.3 C171.3 235.7 173 232.6 175 229.7 C177 226.8 179.4 224.2 182.1 221.9 C184.7 219.6 187.7 217.6 191 215.8 C194.3 214 197.9 212.6 202 211.4 C206 210.2 209.8 209.3 215.3 208.7 C220.8 208.1 228.4 207.8 235 207.8 C241.6 207.8 249.2 208.1 254.7 208.7 C260.2 209.3 264 210.2 268 211.4 C272.1 212.6 275.7 214 279 215.8 C282.3 217.6 285.3 219.6 287.9 221.9 C290.6 224.2 293 226.8 295 229.7 C297 232.6 298.7 235.7 300 239.3 C301.4 242.8 302.4 246.1 303.1 250.9 C303.8 255.7 304.1 262.3 304.1 268Z" stroke="rgba(230,255,242,.38)" stroke-width="1" /><path pathLength="1" style="--i:2" d="M284.7 268 C284.7 272.1 284.4 276.9 283.9 280.3 C283.5 283.7 282.7 286.1 281.7 288.7 C280.8 291.2 279.6 293.4 278.1 295.5 C276.7 297.6 275 299.5 273.1 301.1 C271.1 302.8 269 304.3 266.6 305.5 C264.2 306.8 261.6 307.8 258.7 308.7 C255.8 309.5 253.1 310.2 249.1 310.6 C245.2 311 239.7 311.2 235 311.2 C230.3 311.2 224.8 311 220.9 310.6 C216.9 310.2 214.2 309.5 211.3 308.7 C208.4 307.8 205.8 306.8 203.4 305.5 C201 304.3 198.9 302.8 196.9 301.1 C195 299.5 193.3 297.6 191.9 295.5 C190.4 293.4 189.2 291.2 188.3 288.7 C187.3 286.1 186.5 283.7 186.1 280.3 C185.6 276.9 185.3 272.1 185.3 268 C185.3 263.9 185.6 259.1 186.1 255.7 C186.5 252.3 187.3 249.9 188.3 247.3 C189.2 244.8 190.4 242.6 191.9 240.5 C193.3 238.4 195 236.5 196.9 234.9 C198.9 233.2 201 231.7 203.4 230.5 C205.8 229.2 208.4 228.2 211.3 227.3 C214.2 226.5 216.9 225.8 220.9 225.4 C224.8 225 230.3 224.8 235 224.8 C239.7 224.8 245.2 225 249.1 225.4 C253.1 225.8 255.8 226.5 258.7 227.3 C261.6 228.2 264.2 229.2 266.6 230.5 C269 231.7 271.1 233.2 273.1 234.9 C275 236.5 276.7 238.4 278.1 240.5 C279.6 242.6 280.8 244.8 281.7 247.3 C282.7 249.9 283.5 252.3 283.9 255.7 C284.4 259.1 284.7 263.9 284.7 268Z" stroke="rgba(8,50,34,.62)" stroke-width="1.6" /><path pathLength="1" style="--i:2" transform="translate(1.2 1.4)" d="M284.7 268 C284.7 272.1 284.4 276.9 283.9 280.3 C283.5 283.7 282.7 286.1 281.7 288.7 C280.8 291.2 279.6 293.4 278.1 295.5 C276.7 297.6 275 299.5 273.1 301.1 C271.1 302.8 269 304.3 266.6 305.5 C264.2 306.8 261.6 307.8 258.7 308.7 C255.8 309.5 253.1 310.2 249.1 310.6 C245.2 311 239.7 311.2 235 311.2 C230.3 311.2 224.8 311 220.9 310.6 C216.9 310.2 214.2 309.5 211.3 308.7 C208.4 307.8 205.8 306.8 203.4 305.5 C201 304.3 198.9 302.8 196.9 301.1 C195 299.5 193.3 297.6 191.9 295.5 C190.4 293.4 189.2 291.2 188.3 288.7 C187.3 286.1 186.5 283.7 186.1 280.3 C185.6 276.9 185.3 272.1 185.3 268 C185.3 263.9 185.6 259.1 186.1 255.7 C186.5 252.3 187.3 249.9 188.3 247.3 C189.2 244.8 190.4 242.6 191.9 240.5 C193.3 238.4 195 236.5 196.9 234.9 C198.9 233.2 201 231.7 203.4 230.5 C205.8 229.2 208.4 228.2 211.3 227.3 C214.2 226.5 216.9 225.8 220.9 225.4 C224.8 225 230.3 224.8 235 224.8 C239.7 224.8 245.2 225 249.1 225.4 C253.1 225.8 255.8 226.5 258.7 227.3 C261.6 228.2 264.2 229.2 266.6 230.5 C269 231.7 271.1 233.2 273.1 234.9 C275 236.5 276.7 238.4 278.1 240.5 C279.6 242.6 280.8 244.8 281.7 247.3 C282.7 249.9 283.5 252.3 283.9 255.7 C284.4 259.1 284.7 263.9 284.7 268Z" stroke="rgba(230,255,242,.38)" stroke-width="1" />
+                </g>
+                <g class="polish">
+                  <path d="M335 268 C335 276.2 334.5 285.6 333.5 292.5 C332.5 299.3 331.1 304 329.1 309.1 C327.1 314.1 324.7 318.6 321.8 322.7 C318.8 326.9 315.5 330.6 311.6 333.9 C307.7 337.2 303.4 340.1 298.6 342.6 C293.8 345.1 288.6 347.2 282.8 348.9 C276.9 350.6 271.4 351.9 263.4 352.7 C255.5 353.6 244.5 354 235 354 C225.5 354 214.5 353.6 206.6 352.7 C198.6 351.9 193.1 350.6 187.2 348.9 C181.4 347.2 176.2 345.1 171.4 342.6 C166.6 340.1 162.3 337.2 158.4 333.9 C154.5 330.6 151.2 326.9 148.2 322.7 C145.3 318.6 142.9 314.1 140.9 309.1 C138.9 304 137.5 299.3 136.5 292.5 C135.5 285.6 135 276.2 135 268 C135 259.8 135.5 250.4 136.5 243.5 C137.5 236.7 138.9 232 140.9 226.9 C142.9 221.9 145.3 217.4 148.2 213.3 C151.2 209.1 154.5 205.4 158.4 202.1 C162.3 198.8 166.6 195.9 171.4 193.4 C176.2 190.9 181.4 188.8 187.2 187.1 C193.1 185.4 198.6 184.1 206.6 183.3 C214.5 182.4 225.5 182 235 182 C244.5 182 255.5 182.4 263.4 183.3 C271.4 184.1 276.9 185.4 282.8 187.1 C288.6 188.8 293.8 190.9 298.6 193.4 C303.4 195.9 307.7 198.8 311.6 202.1 C315.5 205.4 318.8 209.1 321.8 213.3 C324.7 217.4 327.1 221.9 329.1 226.9 C331.1 232 332.5 236.7 333.5 243.5 C334.5 250.4 335 259.8 335 268Z" fill="none" stroke="rgba(210,255,234,.28)" stroke-width="3" />
+                  <ellipse cx="190" cy="206" rx="46" ry="15" transform="rotate(-24 190 206)" fill="url(#sg-spec)" />
+                  <g clip-path="url(#sg-clip)"><polygon class="sweep" points="-16,160 24,160 -16,380 -56,380" fill="url(#sg-sweep)" /></g>
+                </g>
+                <path d="M343 268 C343 276.9 342.5 287.3 341.4 294.7 C340.3 302.2 338.7 307.4 336.6 312.9 C334.5 318.4 331.9 323.3 328.7 327.8 C325.6 332.3 321.9 336.4 317.7 340 C313.6 343.6 308.9 346.8 303.7 349.6 C298.5 352.3 292.9 354.6 286.6 356.4 C280.3 358.3 274.3 359.7 265.7 360.6 C257.1 361.5 245.2 362 235 362 C224.8 362 212.9 361.5 204.3 360.6 C195.7 359.7 189.7 358.3 183.4 356.4 C177.1 354.6 171.5 352.3 166.3 349.6 C161.1 346.8 156.4 343.6 152.3 340 C148.1 336.4 144.4 332.3 141.3 327.8 C138.1 323.3 135.5 318.4 133.4 312.9 C131.3 307.4 129.7 302.2 128.6 294.7 C127.5 287.3 127 276.9 127 268 C127 259.1 127.5 248.7 128.6 241.3 C129.7 233.8 131.3 228.6 133.4 223.1 C135.5 217.6 138.1 212.7 141.3 208.2 C144.4 203.7 148.1 199.6 152.3 196 C156.4 192.4 161.1 189.2 166.3 186.4 C171.5 183.7 177.1 181.4 183.4 179.6 C189.7 177.7 195.7 176.3 204.3 175.4 C212.9 174.5 224.8 174 235 174 C245.2 174 257.1 174.5 265.7 175.4 C274.3 176.3 280.3 177.7 286.6 179.6 C292.9 181.4 298.5 183.7 303.7 186.4 C308.9 189.2 313.6 192.4 317.7 196 C321.9 199.6 325.6 203.7 328.7 208.2 C331.9 212.7 334.5 217.6 336.6 223.1 C338.7 228.6 340.3 233.8 341.4 241.3 C342.5 248.7 343 259.1 343 268Z" fill="none" stroke="url(#sg-rim)" stroke-width="2.4" />
+              </g>
+              <g class="chips"><polygon points="204,176 234,150 266,172" style="--x:0px;--y:-26px;--r:-14deg" /><polygon points="346,284 362,320 326,352" style="--x:24px;--y:10px;--r:0deg" /><polygon points="118,250 112,296 134,344" style="--x:-24px;--y:4px;--r:14deg" /></g>
+              <g class="dust"><circle cx="128" cy="296.9" r="1.5" style="--x:-21.9px;--y:-9.7px;--d:0.84s" /><circle cx="139.5" cy="216.9" r="1.7" style="--x:-14.5px;--y:-18.7px;--d:1.22s" /><circle cx="328" cy="322.6" r="1.9" style="--x:15.7px;--y:-28px;--d:1.09s" /><circle cx="343.1" cy="293.5" r="1.7" style="--x:28.7px;--y:-8.8px;--d:0.98s" /><circle cx="296.5" cy="349.9" r="1.1" style="--x:7.8px;--y:-18.4px;--d:0.41s" /><circle cx="240.7" cy="365.9" r="1.5" style="--x:0.7px;--y:-19.8px;--d:1.29s" /><circle cx="123.8" cy="256.3" r="1.7" style="--x:-24.1px;--y:-19px;--d:0.77s" /><circle cx="215.3" cy="364.5" r="1.9" style="--x:-5.3px;--y:-8.1px;--d:1.11s" /><circle cx="190.3" cy="357.9" r="1.1" style="--x:-7px;--y:-23.6px;--d:1.18s" /><circle cx="144.2" cy="325.4" r="2.1" style="--x:-22.3px;--y:-21.5px;--d:1.29s" /><circle cx="347" cy="268.3" r="1.5" style="--x:17.4px;--y:-10px;--d:1.47s" /><circle cx="145.5" cy="326.9" r="1.9" style="--x:-12.1px;--y:-16.2px;--d:0.51s" /></g>
+            </g>
+
+            <g class="laser">
+              <rect x="-70" y="140" width="70" height="250" fill="url(#sg-laser)" />
+              <path d="M0 130 V400" stroke="#d4ffeb" stroke-width="1.4" />
+              <path d="M-5 128 H5 L0 138 Z M-5 402 H5 L0 392 Z" fill="#b6ffe0" />
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section id="works" class="h-section">
+      <div class="wrap">
+        <header class="h-head">
+          <p class="eyebrow">Works</p>
+          <h2>Small things, slowly polished.</h2>
+          <p>Each one starts from a specific annoyance: solve it first, then polish it until it feels right.</p>
+        </header>
+
+        <div class="h-works">
+          <article class="h-work">
+            <div class="h-visual term" data-typing role="img" aria-label="Terminal preview: sw verify builds and tests on a peer machine and passes in 1.6 seconds">
+              <div class="term-bar"><i></i><i></i><i></i><span>sw · verify</span></div>
+              <pre><code><span class="t-dim">$</span> sw verify
+<span class="t-ok">ok</span> mac-mini  <span class="t-dim">verify</span>  f3f2730 + 1 file
+  on mac-mini (macos)  /Users/me/projects/app
+  <span class="t-dim">›</span> reusing worktree
+  <span class="t-dim">›</span> applying patch
+  <span class="t-dim">›</span> [1/2] cargo build --release
+  <span class="t-dim">›</span> [2/2] cargo test
+<span class="t-ok">pass</span> mac-mini exit 0 in 1.6s</code></pre>
+            </div>
+            <div class="h-text">
+              <p class="h-idx"><b>01</b> Developer tool</p>
+              <h3><a href="/en/apps/sync-work/">sw</a></h3>
+              <p class="h-tag">Cross-machine verify and AI context sync</p>
+              <p class="h-desc">Verify your working tree on a second machine: uncommitted changes go straight to the peer to build and test, and your local AI session can come along too. No push needed, and the peer checkout stays untouched. LAN direct when possible, encrypted relay across networks.</p>
+              <dl class="h-spec"><dt>Status</dt><dd><span class="live">Stable</span></dd><dt>Version</dt><dd>v0.1.0</dd><dt>Platforms</dt><dd>macOS · Windows · Linux</dd><dt>Built with</dt><dd>Rust · iroh</dd><dt>License</dt><dd>MIT</dd></dl>
+              <div class="btn-row">
+                <a class="btn solid" href="/en/apps/sync-work/">Read guide <span aria-hidden="true">→</span></a>
+                <a class="btn line" href="https://github.com/txwmemoria/sync-work" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-work">
+            <div class="h-visual ld" role="img" aria-label="LingoDict window preview: the entry for abandon, with every phonetic symbol clickable">
+              <div class="ld-bar"><i></i><i></i><i></i><span>LingoDict</span></div>
+              <div class="ld-body">
+                <div class="ld-list">
+                  <div class="ld-search">Search English or 中文</div>
+                  <ol><li class="on">abandon</li><li>ability</li><li>able</li><li>aboard</li><li>about</li><li>above</li><li>abroad</li><li>absence</li></ol>
+                </div>
+                <div class="ld-entry">
+                  <span class="ld-book">CET-4 · bookmark</span>
+                  <p class="ld-word">abandon</p>
+                  <div class="ld-ipa">/<b>ə</b><b>ˈb</b><b class="hot">æ</b><b>n</b><b>d</b><b>ə</b><b>n</b>/<span class="say">🔊</span><span class="hint">tap æ → cat</span></div>
+                  <p class="ld-sense"><i>v.</i><span lang="zh-CN">放弃；抛弃；离弃</span></p><p class="ld-sense"><i>n.</i><span lang="zh-CN">放任；纵情</span></p>
+                  <p class="ld-ex">They had to <mark>abandon</mark> the car and walk.</p>
+                </div>
+              </div>
+            </div>
+            <div class="h-text">
+              <p class="h-idx"><b>02</b> Desktop app</p>
+              <h3><a href="/en/apps/lingo-dict/">LingoDict</a></h3>
+              <p class="h-tag">Offline English–Chinese dictionary</p>
+              <p class="h-desc">Search by English or Chinese, read through 81 vocabulary books with a bookmark in each, learn with spaced repetition, tap any phonetic symbol to hear it, and get writing suggestions from a model that runs on your machine. No account, no usage tracking.</p>
+              <dl class="h-spec"><dt>Status</dt><dd><span class="live">New release</span></dd><dt>Version</dt><dd>v0.5.2</dd><dt>Platforms</dt><dd>Windows · macOS</dd><dt>Built with</dt><dd>.NET 9 · Avalonia</dd><dt>Data</dt><dd>Offline · 21,319 headwords</dd></dl>
+              <div class="btn-row">
+                <a class="btn solid" href="/en/apps/lingo-dict/">Read guide <span aria-hidden="true">→</span></a>
+                <a class="btn line" href="/en/apps/lingo-dict/#download">Download <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-work">
+            <div class="h-visual ls" role="img" aria-label="Lumishot sketch: a screenshot on a gradient background with an arrow, step numbers and redaction">
+              <div class="ls-tools"><b class="on">↗</b><b>▢</b><b>✎</b><b>▦</b><b>T</b><b>①</b><span>Auto-redact</span></div>
+              <div class="ls-stage">
+                <div class="ls-shot">
+                  <div class="ls-bar"><i></i><i></i><i></i><span>Lumishot</span></div>
+                  <div class="ls-page">
+                    <p class="ls-h"></p>
+                    <p class="ls-l"></p><p class="ls-l s"></p>
+                    <p class="ls-mail"><span class="ls-blur"></span></p>
+                    <p class="ls-btn"></p>
+                  </div>
+                  <span class="ls-step one">1</span><span class="ls-step two">2</span>
+                  <svg class="ls-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 52 C40 50 76 34 104 12" /><path d="M90 10 L106 10 L102 26" /></svg>
+                </div>
+              </div>
+            </div>
+            <div class="h-text">
+              <p class="h-idx"><b>03</b> Desktop app</p>
+              <h3><a href="/en/apps/lumishot/">Lumishot</a></h3>
+              <p class="h-tag">Screenshot beautifier for Windows</p>
+              <p class="h-desc">Press a shortcut to capture a window or any region; the shot lands on a gradient background with rounded corners, a shadow and an optional device frame. Arrows, step numbers, redaction, OCR, scrolling capture, recording, pinning and collages in one tray app, all on your machine with no data collected.</p>
+              <dl class="h-spec"><dt>Status</dt><dd><span class="live">New</span></dd><dt>Version</dt><dd>v0.1.0</dd><dt>Platforms</dt><dd>Windows 10/11</dd><dt>Built with</dt><dd>.NET 9 · Avalonia · AOT</dd><dt>Privacy</dt><dd>Local only · no data collected</dd></dl>
+              <div class="btn-row">
+                <a class="btn solid" href="/en/apps/lumishot/">Read guide <span aria-hidden="true">→</span></a>
+                <a class="btn line" href="/en/apps/lumishot/#download">Download <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-work">
+            <div class="h-visual gm">
+              <svg viewBox="0 0 520 320" role="img" aria-label="A small garden: a path leads to a cabbage patch past a ladybug house, a scarecrow and a sunflower">
+              <defs>
+                <linearGradient id="gm-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e3efe0" /><stop offset="1" stop-color="#f8f3e4" />
+                </linearGradient>
+              </defs>
+              <rect width="520" height="320" fill="url(#gm-sky)" />
+              <circle cx="436" cy="66" r="44" fill="#f6e3a6" opacity=".45" />
+              <circle cx="436" cy="66" r="28" fill="#f3d98a" />
+              <g fill="#fff" opacity=".85"><ellipse cx="120" cy="58" rx="34" ry="11" /><ellipse cx="146" cy="50" rx="22" ry="12" /><ellipse cx="300" cy="84" rx="26" ry="8" /></g>
+              <path d="M0 170 C80 130 160 140 240 158 C330 178 420 128 520 146 L520 320 L0 320 Z" fill="#c9dfb6" />
+              <path d="M0 214 C110 186 210 196 300 210 C390 224 450 196 520 204 L520 320 L0 320 Z" fill="#aecb9c" />
+              <path d="M-10 262 C60 248 110 276 170 262 C230 248 260 224 330 230 C380 234 392 250 404 252" fill="none" stroke="#c9ab7c" stroke-width="26" stroke-linecap="round" />
+              <path d="M-10 262 C60 248 110 276 170 262 C230 248 260 224 330 230 C380 234 392 250 404 252" fill="none" stroke="#e6d3ad" stroke-width="20" stroke-linecap="round" />
+              <path d="M-10 262 C60 248 110 276 170 262 C230 248 260 224 330 230 C380 234 392 250 404 252" fill="none" stroke="#efe0c0" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" />
+              <rect x="400" y="214" width="96" height="70" rx="10" fill="#c49c76" />
+              <g stroke="#a8805c" stroke-width="3" stroke-linecap="round"><path d="M398 212 H498 M398 286 H498 M498 212 V286" /></g>
+              <g fill="#a8805c"><rect x="396" y="204" width="5" height="16" rx="2" /><rect x="430" y="204" width="5" height="16" rx="2" /><rect x="464" y="204" width="5" height="16" rx="2" /><rect x="495" y="204" width="5" height="16" rx="2" /></g>
+              <g>
+                <g fill="#b9da9c" stroke="#7fae73" stroke-width="1.5"><circle cx="420" cy="234" r="10" /><circle cx="448" cy="234" r="10" /><circle cx="476" cy="234" r="10" /><circle cx="420" cy="262" r="10" /><circle cx="448" cy="262" r="10" /><circle cx="476" cy="262" r="10" /></g>
+                <g fill="#eef7df"><circle cx="420" cy="235" r="4.5" /><circle cx="448" cy="235" r="4.5" /><circle cx="476" cy="235" r="4.5" /><circle cx="420" cy="263" r="4.5" /><circle cx="448" cy="263" r="4.5" /><circle cx="476" cy="263" r="4.5" /></g>
+              </g>
+              <g transform="translate(250 176)">
+                <path d="M-14 10 L0 -3 L14 10" fill="#d9796c" stroke="#5a4a3e" stroke-width="2" stroke-linejoin="round" />
+                <rect x="-11" y="9" width="22" height="20" rx="2" fill="#e3c39a" stroke="#5a4a3e" stroke-width="2" />
+                <circle cy="18" r="4" fill="#6b5545" />
+                <path d="M0 29 V40" stroke="#5a4a3e" stroke-width="2" />
+                <circle cx="8" cy="-2" r="5" fill="#d9675c" stroke="#5a4a3e" stroke-width="1.5" />
+              </g>
+              <g transform="translate(150 212)">
+                <path d="M0 -26 V22 M-16 -12 H16" stroke="#5a4a3e" stroke-width="3" stroke-linecap="round" />
+                <path d="M-10 -12 H10 L8 2 H-8 Z" fill="#9cc4a4" stroke="#5a4a3e" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cy="-22" r="7" fill="#f2deb4" stroke="#5a4a3e" stroke-width="1.8" />
+                <path d="M-13 -28 C-6 -31 6 -31 13 -28 C6 -26 -6 -26 -13 -28 Z" fill="#e5c36a" stroke="#5a4a3e" stroke-width="1.6" />
+              </g>
+              <g transform="translate(350 182)">
+                <path d="M0 0 V40" stroke="#5f9474" stroke-width="3" />
+                <g fill="#f0cf7a" stroke="#5a4a3e" stroke-width="1.2"><ellipse cy="-11" rx="4" ry="7" /><ellipse cy="11" rx="4" ry="7" /><ellipse cx="-11" rx="7" ry="4" /><ellipse cx="11" rx="7" ry="4" /><ellipse cx="-8" cy="-8" rx="4" ry="7" transform="rotate(-45 -8 -8)" /><ellipse cx="8" cy="-8" rx="4" ry="7" transform="rotate(45 8 -8)" /><ellipse cx="-8" cy="8" rx="4" ry="7" transform="rotate(45 -8 8)" /><ellipse cx="8" cy="8" rx="4" ry="7" transform="rotate(-45 8 8)" /></g>
+                <circle r="6" fill="#9a6b4a" stroke="#5a4a3e" stroke-width="1.2" />
+              </g>
+              <g transform="translate(84 252)">
+                <circle cx="-6" r="9" fill="#d9a07f" stroke="#5a4a3e" stroke-width="1.6" />
+                <path d="M-18 8 H10 C14 8 16 4 16 0 V-4 H20 V2 C20 10 14 13 8 13 H-18 Z" fill="#ead6b4" stroke="#5a4a3e" stroke-width="1.6" stroke-linejoin="round" />
+              </g>
+              <g fill="#f2c3a7"><ellipse cx="300" cy="128" rx="6" ry="4" transform="rotate(-30 300 128)" /><ellipse cx="309" cy="127" rx="5" ry="3.5" transform="rotate(30 309 127)" /></g>
+              <g fill="#cfd9f0"><ellipse cx="60" cy="150" rx="5" ry="3.5" transform="rotate(-30 60 150)" /><ellipse cx="68" cy="149" rx="4.5" ry="3" transform="rotate(30 68 149)" /></g>
+              <g fill="#e8a7a0"><circle cx="210" cy="292" r="3" /><circle cx="330" cy="300" r="3" /><circle cx="40" cy="300" r="3" /></g>
+              <g fill="#f0cf7a"><circle cx="236" cy="300" r="3" /><circle cx="120" cy="296" r="3" /></g>
+            </svg>
+              <div class="gm-tags"><a href="/en/games/garden/">Garden Guard</a><a href="/en/games/solitaire/">Clock-Out Solitaire</a><a href="/en/games/sling/">Cup Tower Slingshot</a><a href="/en/games/ants/">Garden Ants</a><a href="/en/games/">+ 10 more</a></div>
+            </div>
+            <div class="h-text">
+              <p class="h-idx"><b>04</b> Browser games</p>
+              <h3><a href="/en/games/">Slack Inc.</a></h3>
+              <p class="h-tag">Easy-on-the-eyes games</p>
+              <p class="h-desc">Twelve slow-paced games with a countryside feel, including Garden Guard, Garden Ants, Afternoon Sudoku and Garden Sweep. Soft colours, no flashing and no screen shake, made for a few quiet minutes between tasks. Runs in the browser; scores are saved only on your device.</p>
+              <dl class="h-spec"><dt>Status</dt><dd><span class="live">Play now</span></dd><dt>Games</dt><dd>14</dd><dt>Platforms</dt><dd>Browser · desktop / phone</dd><dt>Saves</dt><dd>This device only</dd></dl>
+              <div class="btn-row">
+                <a class="btn solid" href="/en/games/">Play <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="h-work">
+            <div class="h-visual gm">
+              <svg viewBox="0 0 520 320" role="img" aria-label="Swatch cards: six traditional Chinese colours, from vermilion red to begonia red">
+              <rect width="520" height="320" fill="#f4efe4" />
+              <g transform="translate(38 26)"><rect width="64" height="196" rx="6" fill="#fffdf8" stroke="#e4dccb" /><rect x="5" y="5" width="54" height="100" rx="3" fill="#ed5126" /><text x="32" y="120" writing-mode="tb" glyph-orientation-vertical="0" font-size="17" fill="#3b2f27" font-family="'Noto Serif SC','Songti SC','STSong',serif" text-anchor="start">朱红</text><text x="32" y="186" font-size="8.5" fill="#8a7d6e" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">#ED5126</text></g><g transform="translate(114 26)"><rect width="64" height="196" rx="6" fill="#fffdf8" stroke="#e4dccb" /><rect x="5" y="5" width="54" height="100" rx="3" fill="#ffd111" /><text x="32" y="120" writing-mode="tb" glyph-orientation-vertical="0" font-size="17" fill="#3b2f27" font-family="'Noto Serif SC','Songti SC','STSong',serif" text-anchor="start">藤黄</text><text x="32" y="186" font-size="8.5" fill="#8a7d6e" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">#FFD111</text></g><g transform="translate(190 26)"><rect width="64" height="196" rx="6" fill="#fffdf8" stroke="#e4dccb" /><rect x="5" y="5" width="54" height="100" rx="3" fill="#1ba784" /><text x="32" y="120" writing-mode="tb" glyph-orientation-vertical="0" font-size="17" fill="#3b2f27" font-family="'Noto Serif SC','Songti SC','STSong',serif" text-anchor="start">竹绿</text><text x="32" y="186" font-size="8.5" fill="#8a7d6e" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">#1BA784</text></g><g transform="translate(266 26)"><rect width="64" height="196" rx="6" fill="#fffdf8" stroke="#e4dccb" /><rect x="5" y="5" width="54" height="100" rx="3" fill="#0eb0c9" /><text x="32" y="120" writing-mode="tb" glyph-orientation-vertical="0" font-size="17" fill="#3b2f27" font-family="'Noto Serif SC','Songti SC','STSong',serif" text-anchor="start">孔雀蓝</text><text x="32" y="186" font-size="8.5" fill="#8a7d6e" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">#0EB0C9</text></g><g transform="translate(342 26)"><rect width="64" height="196" rx="6" fill="#fffdf8" stroke="#e4dccb" /><rect x="5" y="5" width="54" height="100" rx="3" fill="#1661ab" /><text x="32" y="120" writing-mode="tb" glyph-orientation-vertical="0" font-size="17" fill="#3b2f27" font-family="'Noto Serif SC','Songti SC','STSong',serif" text-anchor="start">靛青</text><text x="32" y="186" font-size="8.5" fill="#8a7d6e" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">#1661AB</text></g><g transform="translate(418 26)"><rect width="64" height="196" rx="6" fill="#fffdf8" stroke="#e4dccb" /><rect x="5" y="5" width="54" height="100" rx="3" fill="#f03752" /><text x="32" y="120" writing-mode="tb" glyph-orientation-vertical="0" font-size="17" fill="#3b2f27" font-family="'Noto Serif SC','Songti SC','STSong',serif" text-anchor="start">海棠红</text><text x="32" y="186" font-size="8.5" fill="#8a7d6e" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">#F03752</text></g>
+              <g fill="#ed5126" opacity=".9"><rect x="38" y="236" width="200" height="6" rx="3" /></g><g fill="#1661ab" opacity=".9"><rect x="244" y="236" width="110" height="6" rx="3" /></g><g fill="#1ba784"><rect x="360" y="236" width="68" height="6" rx="3" /></g><g fill="#ffd111"><rect x="434" y="236" width="48" height="6" rx="3" /></g>
+            </svg>
+              <div class="gm-tags"><a href="/en/colors/">Colour wall</a><a href="/en/colors/?view=palettes">Palettes</a><a href="/en/colors/?view=palettes#p-1">Fengya</a></div>
+            </div>
+            <div class="h-text">
+              <p class="h-idx"><b>05</b> Web tool</p>
+              <h3><a href="/en/colors/">Chinese traditional colours</a></h3>
+              <p class="h-tag">526 colours and 16 classic palettes</p>
+              <p class="h-desc">526 traditional Chinese colours, grouped by hue. Search by name, pinyin or hex, and click a colour to copy its hex value. There are also 16 classic palettes with their sources, each shown as a card you can save as an image.</p>
+              <dl class="h-spec"><dt>Status</dt><dd><span class="live">New</span></dd><dt>Size</dt><dd>526 colours · 16 palettes</dd><dt>Platform</dt><dd>Browser · desktop / phone</dd><dt>Data</dt><dd>zhongguose · MIT</dd></dl>
+              <div class="btn-row">
+                <a class="btn solid" href="/en/colors/">Open colours <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="h-section">
+      <div class="wrap">
+        <header class="h-head">
+          <p class="eyebrow">Principles</p>
+          <h2>How the software gets made</h2>
+        </header>
+        <div class="h-habits">
+          <div class="h-habit" data-id="P / 01">
+            <h3>Local first</h3>
+            <p>Whatever can be done on your machine stays there. The dictionary works offline, and game scores live only in your browser.</p>
+          </div>
+          <div class="h-habit" data-id="P / 02">
+            <h3>Small steps</h3>
+            <p>Change one thing at a time and keep at it until it feels right. No rewrites for their own sake.</p>
+          </div>
+          <div class="h-habit" data-id="P / 03">
+            <h3>Quiet by default</h3>
+            <p>No forced sign-up, no notifications, and no analytics built into the desktop apps. The games never flash or shake.</p>
+          </div>
+        </div>
+        <p class="h-contact">Find me on <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X (@oom_dev)</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub (txwmemoria)</a></p>
+      </div>
+    </section>
+
+    <section id="notes" class="h-section">
+      <div class="wrap">
+        <header class="h-head">
+          <p class="eyebrow">Notes</p>
+          <h2>Dev notes</h2>
+        </header>
+        <ul class="h-log">
+          <li><time>2026-12-07</time><span class="what">Desktop</span><p><a href="/en/notes/native-aot-desktop/">Compiling an Avalonia desktop app into one native exe: notes on Native AOT</a></p></li>
+          <li><time>2026-12-07</time><span class="what">Game development</span><p><a href="/en/notes/sling-physics/">Cups hanging in mid-air: Matter.js sleeping and level verification</a></p></li>
+          <li><time>2026-12-07</time><span class="what">Game development</span><p><a href="/en/notes/solitaire-solvable/">Every deal is winnable: running a solver before dealing</a></p></li>
+          <li><time>2026-12-07</time><span class="what">Front end</span><p><a href="/en/notes/weather-location/">Why the web weather always said Shanghai: time zones, IP and city search</a></p></li>
+        </ul>
+        <p style="margin-top:1.2rem"><a class="btn line" href="/en/notes/">All notes <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section id="updates" class="h-section">
+      <div class="wrap">
+        <header class="h-head">
+          <p class="eyebrow">Updates</p>
+          <h2>Recent updates</h2>
+        </header>
+        <ul class="h-log" data-auto>
+          <li><time>2026-12-07</time><span class="what">Dev notes</span><p><a href="/en/notes/">New section: write-ups of real problems from development. The first four cover a solitaire solver, a physics bug, web weather location and Native AOT publishing.</a></p></li>
+          <li><time>2026-12-07</time><span class="what">Lumishot 0.1.0</span><p><a href="/en/apps/lumishot/">First release: a screenshot beautifier for Windows. Backgrounds and frames applied automatically; annotate, redact, scroll-capture and record, all locally.</a></p></li>
+          <li><time>2026-12-06</time><span class="what">Slack Inc.</span><p><a href="/en/games/sling/">Added a 14th game, Cup Tower Slingshot, with two achievements: flick paper balls and topple towers of cups, books and boxes, with real physics across twenty levels and four items.</a></p></li>
+          <li><time>2026-12-06</time><span class="what">Slack Inc.</span><p><a href="/en/games/solitaire/">Added a 13th game, Clock-Out Solitaire, with three achievements: classic Klondike, draw one, unlimited passes, and every deal checked to be solvable.</a></p></li>
+          <li><time>2026-12-04</time><span class="what">Traditional colours</span><p><a href="/en/colors/">New page: 526 traditional Chinese colours and 16 sourced palettes, one click to copy.</a></p></li>
+          <li><time>2026-12-03</time><span class="what">Slack Inc.</span><p><a href="/en/games/">Rebuilt Garden Guard, Expense Match and Lunch Break Golf on PixiJS, and tidied every game page with collapsible guides.</a></p></li>
+          <li><time>2026-12-02</time><span class="what">Slack Inc.</span><p><a href="/en/games/ants/">Added a 12th game, Garden Ants, with three achievements: paint a pixel picture before slow ants carry the greens away.</a></p></li>
+          <li><time>2026-11-23</time><span class="what">LingoDict 0.5.2</span><p><a href="/en/apps/lingo-dict/#download">Windows and macOS installers released; the writing-check model now downloads from inside the app.</a></p></li>
+          <li><time>2026-11-10</time><span class="what">sw 0.1.0</span><p><a href="/en/apps/sync-work/">First stable release: cross-machine verify and AI session sync.</a></p></li>
+          <li><time>2026-11</time><span class="what">Slack Inc.</span><p><a href="/en/games/">Garden Guard gains ten maps, an endless mode, four bosses and ranged pests.</a></p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. Small, refined, efficient. · <a href="/en/privacy/">Privacy</a> · <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
 </body>
 </html>

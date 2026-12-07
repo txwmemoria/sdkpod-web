@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录 · SDK Pods</title>
+  <meta name="description" content="截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。" />
+  <meta property="og:title" content="把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录" />
+  <meta property="og:description" content="截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。" />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sdkpod.com/zh/notes/native-aot-desktop/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/zh/notes/native-aot-desktop/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/native-aot-desktop/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/native-aot-desktop/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录","description":"截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/native-aot-desktop/"}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="SDK Pods 首页">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#works">作品</a>
+        <a href="/games/">小游戏</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
+        <a href="/zh/notes/">笔记</a>        <a class="hide-s" href="/zh/colors/">传统色</a>
+        <a href="/zh/about/">关于</a>
+        <span class="tools">
+          <a class="pill" href="/en/notes/native-aot-desktop/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
+          <button type="button" data-theme-toggle aria-label="切换浅色或深色主题">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/zh/notes/">← 全部笔记</a>
+        <p class="spec">NOTE-04 · 桌面开发</p>
+        <h1>把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</h1>
+        <p class="tagline">Lumishot 0.1.0 的打包与自动发布</p>
+        <p class="lede">截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。</p>
+        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+      </div>
+    </section>
+
+    <div class="wrap app-layout">
+      <article class="prose">
+        <h2 id="why">为什么用 Native AOT</h2>
+        <p>普通的 .NET 程序启动时要由 JIT 把中间代码编译成机器码，第一次打开某个窗口也要现编。对一个常驻托盘、随时被快捷键唤起的截图工具，这段等待是能感觉到的。Native AOT 在发布时就把整个程序编译成原生代码：启动不需要 JIT，内存占用更小，而且发布出来的是一个不依赖 .NET 运行时的 exe。</p>
+        <p>代价是一些「运行时才决定」的能力用不了或者要改写：反射、动态生成代码、按名字找类型。Avalonia 和 .NET 9 在这方面已经准备得比较好，但项目自己的代码也要配合。</p>
+
+        <h2 id="setup">项目里为 AOT 做的设置</h2>
+<pre><code>&lt;PublishAot&gt;true&lt;/PublishAot&gt;
+&lt;RuntimeIdentifier&gt;win-x64&lt;/RuntimeIdentifier&gt;
+&lt;OptimizationPreference&gt;Speed&lt;/OptimizationPreference&gt;
+&lt;SatelliteResourceLanguages&gt;zh-CN&lt;/SatelliteResourceLanguages&gt;
+&lt;AvaloniaUseCompiledBindingsByDefault&gt;true&lt;/AvaloniaUseCompiledBindingsByDefault&gt;</code></pre>
+        <ul>
+          <li><strong>编译绑定。</strong>Avalonia 默认的数据绑定靠反射按名字找属性。打开编译绑定后，XAML 里的绑定在编译时就生成代码，既兼容 AOT，写错属性名也会在编译时报错。</li>
+          <li><strong>源生成的 JSON。</strong>设置文件用 <code>System.Text.Json</code> 读写，但不用反射版的序列化器，而是用 <code>[JsonSerializable(typeof(AppSettings))]</code> 让编译器生成序列化代码。</li>
+          <li><strong>只留需要的语言资源。</strong>界面只有中英文，<code>SatelliteResourceLanguages</code> 只保留 zh-CN，依赖包里其他语言的资源不会打进去。</li>
+          <li><strong>系统 DLL 只从 System32 加载。</strong>程序调用了不少 Win32 接口，程序集上加了 <code>DefaultDllImportSearchPaths(System32)</code>，防止同目录下同名的 DLL 被优先加载。</li>
+        </ul>
+
+        <h2 id="size">体积都花在哪</h2>
+        <p>0.1.0 的发布目录一共 49.8 MiB，打成 zip 是 21.8 MiB。里面只有六个文件：</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>文件</th><th>大小</th><th>是什么</th></tr></thead>
+            <tbody>
+              <tr><td><code>Lumishot.exe</code></td><td>31.8 MiB</td><td>程序本身，连同 .NET 运行库和 Avalonia，全部编成原生代码</td></tr>
+              <tr><td><code>libSkiaSharp.dll</code></td><td>11.1 MiB</td><td>Skia 绘图引擎，Avalonia 用它渲染界面，截图的美化和导出也靠它</td></tr>
+              <tr><td><code>av_libglesv2.dll</code></td><td>5.1 MiB</td><td>ANGLE，把 OpenGL ES 调用翻译成 Direct3D，用于 GPU 渲染</td></tr>
+              <tr><td><code>libHarfBuzzSharp.dll</code></td><td>1.7 MiB</td><td>HarfBuzz 文字排版</td></tr>
+              <tr><td><code>zh-CN/Lumishot.resources.dll</code></td><td>36 KiB</td><td>中文界面文字</td></tr>
+              <tr><td><code>build-info.json</code></td><td>&lt; 1 KB</td><td>版本、提交号、构建时间、exe 的 SHA-256</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>有一个容易漏掉的地方：SkiaSharp 和 HarfBuzz 的 NuGet 包会把原生调试符号（<code>.pdb</code>，约 100 MB）一起复制到发布目录。分发时用不到，项目里加了一个在发布后执行的 MSBuild 目标把它们删掉，不然包会大好几倍。</p>
+
+        <h2 id="toolchain">AOT 需要 C++ 工具链</h2>
+        <p>Native AOT 最后一步是调用 MSVC 的链接器，所以本机要装 Visual Studio 的「使用 C++ 的桌面开发」工作负载。.NET 通过 <code>vswhere.exe</code> 找它，而 vswhere 默认不在 PATH 里，于是本地的发布脚本会先把 Visual Studio Installer 的目录加进 PATH。GitHub 提供的 <code>windows-latest</code> 机器已经装好了这套工具，CI 上可以直接发布。</p>
+
+        <h2 id="ci">自动发布的流程</h2>
+        <p>源码仓库是私有的，安装包放在一个单独的公开仓库，网站上的下载链接指向那里。工作流分两条：</p>
+        <ul>
+          <li><strong>CI</strong>：每次推送和 PR，在 Windows 上构建并运行项目自带的回归程序。它不是 <code>dotnet test</code>，而是一个独立的可执行程序，跑完打印「多少项通过、多少项失败」，失败时退出码非 0，CI 就据此判断。0.1.0 时一共 113 项。</li>
+          <li><strong>Release</strong>：打 <code>v*</code> 标签时，先核对标签和项目文件里的版本号一致，再跑一遍回归检查，然后 AOT 发布、打 zip、算 SHA-256，最后建 Release。</li>
+        </ul>
+        <p>第一次正式发布就踩了一个小坑：校验文件是在 Windows 上用 PowerShell 写的，行尾是 CRLF。<code>shasum -c</code> 和 <code>sha256sum -c</code> 会把行尾的 <code>\r</code> 当作文件名的一部分，于是报「找不到文件」。改成用 <code>WriteAllText</code> 写入、只用 LF 结尾就好了。</p>
+
+        <h2 id="rename">顺带一提：改名时别丢用户数据</h2>
+        <p>这个项目开发时叫 Snapper，发布前改名为 Lumishot。程序把设置和截图历史存在 <code>%APPDATA%</code> 和 <code>%LOCALAPPDATA%</code> 下以应用名命名的文件夹里，改名意味着老用户一升级，设置和历史就「不见了」。所以新版第一次启动时，会在读取任何设置之前，把旧名字的文件夹整个搬到新名字下，并删掉旧的开机启动项。有一处故意没改名：分享功能的密钥用 Windows DPAPI 加密时附带的一串固定字符串。它变了，已经保存的密钥就解不开了。</p>
+
+        <h2 id="unsolved">还没解决的</h2>
+        <ul>
+          <li>程序没有代码签名，第一次运行会被 SmartScreen 拦一下，需要点「仍要运行」。代码签名证书是下一步要考虑的事。</li>
+          <li>目前只有 Windows x64。程序里截图、录屏、OCR 都直接调用 Windows 接口，移植到其他系统不是改个编译目标的事。</li>
+        </ul>
+      </article>
+
+      <aside class="side" aria-label="详情">
+        <dl class="facts">
+          <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
+          <div><dt>分类</dt><dd>桌面开发</dd></div>
+          <div><dt>相关作品</dt><dd><a href="/zh/apps/lumishot/">Lumishot 光截</a></dd></div>
+        </dl>
+        <p class="side-label">本页目录</p>
+        <ul class="toc">
+          <li><a href="#why">为什么用 Native AOT</a></li>
+          <li><a href="#setup">项目里为 AOT 做的设置</a></li>
+          <li><a href="#size">体积都花在哪</a></li>
+          <li><a href="#toolchain">AOT 需要 C++ 工具链</a></li>
+          <li><a href="#ci">自动发布的流程</a></li>
+          <li><a href="#rename">顺带一提：改名时别丢用户数据</a></li>
+          <li><a href="#unsolved">还没解决的</a></li>
+        </ul>
+        <p class="side-label">其他笔记</p>
+        <ul class="more-notes">
+          <li><a href="/zh/notes/sling-physics/">悬在半空的纸杯：Matter.js 的休眠和关卡验证</a></li>
+          <li><a href="/zh/notes/solitaire-solvable/">每一局都能解：发牌之前先跑一遍求解器</a></li>
+          <li><a href="/zh/notes/weather-location/">网页天气为什么总定位到上海：时区、IP 和城市搜索</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="/zh/privacy/">隐私说明</a> · <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

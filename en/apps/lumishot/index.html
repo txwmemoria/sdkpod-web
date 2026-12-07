@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lumishot — screenshot beautifier for Windows · SDK Pods</title>
-  <meta name="description" content="A screenshot beautifier for Windows: backgrounds, rounded corners and device frames applied automatically, plus arrows, step numbers, redaction, OCR, scrolling capture, screen recording and collages. Everything runs locally; no data collected." />
-  <meta property="og:title" content="Lumishot — screenshot beautifier for Windows" />
+  <title>Lumishot — screenshot beautifier for Windows and Mac · SDK Pods</title>
+  <meta name="description" content="A screenshot beautifier for Windows and Mac: backgrounds, rounded corners and device frames applied automatically, plus arrows, step numbers, redaction, OCR, scrolling capture, screen recording and collages. Everything runs locally; no data collected." />
+  <meta property="og:title" content="Lumishot — screenshot beautifier for Windows and Mac" />
   <meta property="og:description" content="Take a screenshot, make it look good in one step. Annotate, redact, scroll-capture and record, all on your machine." />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -51,12 +51,12 @@
         <a class="back" href="../../#works">← Back to works</a>
         <p class="spec">APP-03 · DESKTOP</p>
         <h1>Lumishot</h1>
-        <p class="tagline">Screenshot beautifier for Windows</p>
+        <p class="tagline">Screenshot beautifier for Windows and Mac</p>
         <p class="lede">Press a shortcut to capture a window or any region. The shot lands on a gradient background with rounded corners, a shadow and an optional device frame, ready to paste into docs, posts and slides. Arrows, step numbers, redaction, OCR, scrolling capture and screen recording live in one small tray app. No account, no network, no data collected.</p>
         <ul class="chips">
           <li class="on">New</li>
-          <li>v0.1.0</li>
-          <li>Windows 10/11</li>
+          <li>v0.2.0</li>
+          <li>Windows 10/11 · macOS 14+</li>
           <li>Local only</li>
         </ul>
         <div class="btn-row">
@@ -76,13 +76,13 @@
 
         <p><strong>Annotate.</strong> Arrow, rectangle, highlight, mosaic, text and step numbers, one key each. Crop freely or to a fixed ratio, rotate and flip; adjust brightness, contrast and saturation without touching the original, with full undo.</p>
 
-        <p><strong>Auto-redact.</strong> Windows' built-in offline text recognition finds e-mail addresses, phone numbers, card numbers, IPs, keys and ID numbers in the shot and blurs them in one go. You can also copy all the text out of a screenshot.</p>
+        <p><strong>Auto-redact.</strong> The system's built-in offline text recognition (Windows OCR, Vision on macOS) finds e-mail addresses, phone numbers, card numbers, IPs, keys and ID numbers in the shot and blurs them in one go. You can also copy all the text out of a screenshot.</p>
 
         <p><strong>Scrolling capture, recording, pinning.</strong> Scrolling capture scrolls for you or follows your mouse wheel, stitching as it goes. Recordings are saved as MP4 and can be paused. Pin a shot above all windows; scroll to zoom, double-click to close.</p>
 
         <p><strong>History and collages.</strong> Every capture stays in the history and can be reopened for editing. Combine several into one image in a row, column or grid and drag to reorder. Tick several to export them in a batch at a custom size.</p>
 
-        <p><strong>Share.</strong> Copy, save or hand off to the Windows share sheet. For a link, upload to S3-compatible storage you configure yourself (Cloudflare R2, for example); keys are stored encrypted with Windows DPAPI.</p>
+        <p><strong>Share.</strong> Copy, save or hand off to the system share sheet. For a link, upload to S3-compatible storage you configure yourself (Cloudflare R2, for example); keys are stored encrypted (DPAPI on Windows, a key in the keychain on Mac).</p>
 
         <h2 id="keys">Keyboard</h2>
         <div class="table-scroll">
@@ -108,27 +108,32 @@
           <table>
             <thead><tr><th>System</th><th>File</th></tr></thead>
             <tbody>
-              <tr><td>Windows 10 1809 or later (x64)</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.1.0/Lumishot-0.1.0-win-x64.zip">Lumishot-0.1.0-win-x64.zip</a></td></tr>
+              <tr><td>Windows 10 1809 or later (x64)</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-win-x64.zip">Lumishot-0.2.0-win-x64.zip</a></td></tr>
+              <tr><td>macOS 14 or later · Apple silicon</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-arm64.dmg">Lumishot-0.2.0-osx-arm64.dmg</a></td></tr>
+              <tr><td>macOS 14 or later · Intel</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-x64.dmg">Lumishot-0.2.0-osx-x64.dmg</a></td></tr>
             </tbody>
           </table>
         </div>
-        <p>Portable, no installer: unzip anywhere and run <code>Lumishot.exe</code>; it lives in the system tray. It is a Native AOT build, so no .NET install is needed. Screen recording needs Windows 10 1903 or later.</p>
-        <p>The app is <strong>not code-signed</strong>, so on first run SmartScreen may say “Windows protected your PC”: choose More info → Run anyway. Each zip has a <code>.sha256</code> checksum next to it; older versions are on the <a href="https://github.com/txwmemoria/lumishot-releases/releases" target="_blank" rel="noopener noreferrer">Releases page</a>.</p>
+        <p><strong>Windows</strong> is portable, no installer: unzip anywhere and run <code>Lumishot.exe</code>; it lives in the system tray. It is a Native AOT build, so no .NET install is needed. Screen recording needs Windows 10 1903 or later.</p>
+        <p><strong>Mac</strong>: open the dmg and drag Lumishot to Applications; its icon is in the menu bar. The first capture asks for Screen Recording permission; allow it, then quit and reopen Lumishot. Screen recording is not in the Mac version yet. Ctrl in shortcuts becomes ⌘, so the default capture shortcut is ⇧⌘X.</p>
+        <p>The app is <strong>not code-signed yet</strong>. On Windows, SmartScreen may say “Windows protected your PC” on first run: choose More info → Run anyway. On Mac, the first launch is blocked: open System Settings › Privacy &amp; Security and click Open Anyway at the bottom (on macOS 14 you can also right-click Lumishot in Finder and choose Open), or run <code>xattr -dr com.apple.quarantine /Applications/Lumishot.app</code> in Terminal. Each download has a <code>.sha256</code> checksum next to it; older versions are on the <a href="https://github.com/txwmemoria/lumishot-releases/releases" target="_blank" rel="noopener noreferrer">Releases page</a>.</p>
 
         <h2 id="privacy">Privacy</h2>
-        <p>Lumishot has no account, no ads, and no analytics or telemetry. Text recognition and auto-redaction use Windows' built-in offline engine, so screenshots never leave your computer. It only goes online when you choose Copy share link, and then only to storage you configured.</p>
-        <p>History lives in <code>%LOCALAPPDATA%\Lumishot\History</code> and settings in <code>%APPDATA%\Lumishot</code>; delete them any time, or turn history off in Settings.</p>
+        <p>Lumishot has no account, no ads, and no analytics or telemetry. Text recognition and auto-redaction use the system's built-in offline engine, so screenshots never leave your computer. It only goes online when you choose Copy share link, and then only to storage you configured.</p>
+        <p>History lives in <code>%LOCALAPPDATA%\Lumishot\History</code> and settings in <code>%APPDATA%\Lumishot</code>; on Mac both are in <code>~/Library/Application Support/Lumishot</code>. Delete them any time, or turn history off in Settings.</p>
       </article>
 
       <aside class="side" aria-label="Details">
         <dl class="facts">
-          <div><dt>Platform</dt><dd>Windows 10/11</dd></div>
-          <div><dt>Version</dt><dd class="mono">v0.1.0</dd></div>
+          <div><dt>Platform</dt><dd>Windows 10/11 · macOS 14+</dd></div>
+          <div><dt>Version</dt><dd class="mono">v0.2.0</dd></div>
           <div><dt>Released</dt><dd class="mono">2026-12-07</dd></div>
           <div><dt>Stack</dt><dd>Avalonia 12 · .NET 9</dd></div>
           <div><dt>Build</dt><dd>Native AOT</dd></div>
         </dl>
-        <a class="btn solid block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.1.0/Lumishot-0.1.0-win-x64.zip">Windows portable (zip)</a>
+        <a class="btn solid block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-win-x64.zip">Windows portable (zip)</a>
+        <a class="btn solid block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-arm64.dmg">Mac · Apple silicon (dmg)</a>
+        <a class="btn line block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-x64.dmg">Mac · Intel (dmg)</a>
         <a class="btn line block" href="https://github.com/txwmemoria/lumishot-releases/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
         <p class="side-label">On this page</p>
         <ul class="toc">

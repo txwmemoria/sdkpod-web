@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lumishot 光截 — Windows 截图美化工具 · SDK Pods</title>
-  <meta name="description" content="Windows 上的截图美化工具：截图后自动加背景、圆角和设备外框，箭头、步骤编号、打码、文字识别、滚动长截图、录屏和拼图。全部在本机完成，不收集任何数据。" />
-  <meta property="og:title" content="Lumishot 光截 — Windows 截图美化工具" />
+  <title>Lumishot 光截 — Windows / Mac 截图美化工具 · SDK Pods</title>
+  <meta name="description" content="Windows 和 Mac 上的截图美化工具：截图后自动加背景、圆角和设备外框，箭头、步骤编号、打码、文字识别、滚动长截图、录屏和拼图。全部在本机完成，不收集任何数据。" />
+  <meta property="og:title" content="Lumishot 光截 — Windows / Mac 截图美化工具" />
   <meta property="og:description" content="截一张图，一步变好看。标注、打码、长截图、录屏，全部在本机。" />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -51,12 +51,12 @@
         <a class="back" href="../../#works">← 返回作品</a>
         <p class="spec">APP-03 · 桌面应用</p>
         <h1>Lumishot</h1>
-        <p class="tagline">光截 · Windows 截图美化工具</p>
+        <p class="tagline">光截 · Windows / Mac 截图美化工具</p>
         <p class="lede">按一下快捷键截窗口或任意区域，截图自动放到渐变背景上，加好圆角、阴影和设备外框，复制出去就能贴进文档、推文和 PPT。箭头、步骤编号、打码、文字识别、长截图、录屏都在一个托盘小工具里。不注册，不联网，不收集任何数据。</p>
         <ul class="chips">
           <li class="on">新作</li>
-          <li>v0.1.0</li>
-          <li>Windows 10/11</li>
+          <li>v0.2.0</li>
+          <li>Windows 10/11 · macOS 14+</li>
           <li>本机处理</li>
         </ul>
         <div class="btn-row">
@@ -76,13 +76,13 @@
 
         <p><strong>标注。</strong>箭头、矩形、高亮、马赛克、文字、步骤编号，每样一个单键。裁剪支持自由或固定比例，能旋转、翻转；亮度、对比度、饱和度可调，原图不动，随时撤销。</p>
 
-        <p><strong>自动打码。</strong>用 Windows 自带的离线文字识别找出截图里的邮箱、电话、银行卡、IP、密钥、证件号，一键打上马赛克。也可以把截图里的文字整段提取出来。</p>
+        <p><strong>自动打码。</strong>用系统自带的离线文字识别（Windows 的 OCR、macOS 的 Vision）找出截图里的邮箱、电话、银行卡、IP、密钥、证件号，一键打上马赛克。也可以把截图里的文字整段提取出来。</p>
 
         <p><strong>长截图、录屏、钉图。</strong>滚动截图可以自动滚，也可以自己用滚轮滚，边滚边拼。录屏存成 MP4，可暂停。钉图把截图悬浮在所有窗口之上，滚轮缩放，双击关闭。</p>
 
         <p><strong>历史和拼图。</strong>截过的图都在历史里，可以再次打开编辑；多张图能拼成一张，横排、竖排、网格，拖拽调整顺序。勾选多张可以批量导出，导出尺寸可以自定。</p>
 
-        <p><strong>分享。</strong>复制到剪贴板、保存、交给 Windows 分享面板；想要链接的话，可以上传到你自己配置的 S3 兼容存储（如 Cloudflare R2），密钥用 Windows DPAPI 加密保存。</p>
+        <p><strong>分享。</strong>复制到剪贴板、保存、交给系统的分享面板；想要链接的话，可以上传到你自己配置的 S3 兼容存储（如 Cloudflare R2），密钥在 Windows 上用 DPAPI、在 Mac 上用钥匙串里的密钥 加密保存。</p>
 
         <h2 id="keys">快捷键</h2>
         <div class="table-scroll">
@@ -108,27 +108,32 @@
           <table>
             <thead><tr><th>系统</th><th>文件</th></tr></thead>
             <tbody>
-              <tr><td>Windows 10 1809 及以上（x64）</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.1.0/Lumishot-0.1.0-win-x64.zip">Lumishot-0.1.0-win-x64.zip</a></td></tr>
+              <tr><td>Windows 10 1809 及以上（x64）</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-win-x64.zip">Lumishot-0.2.0-win-x64.zip</a></td></tr>
+              <tr><td>macOS 14 及以上 · Apple 芯片</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-arm64.dmg">Lumishot-0.2.0-osx-arm64.dmg</a></td></tr>
+              <tr><td>macOS 14 及以上 · Intel</td><td><a href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-x64.dmg">Lumishot-0.2.0-osx-x64.dmg</a></td></tr>
             </tbody>
           </table>
         </div>
-        <p>便携版，不用安装：解压到任意文件夹，运行 <code>Lumishot.exe</code>，它会待在任务栏右下角的托盘里。程序是 Native AOT 编译的原生 exe，不需要装 .NET。录屏需要 Windows 10 1903 或更高版本。</p>
-        <p>程序<strong>没有代码签名</strong>，第一次运行时 SmartScreen 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。每个 zip 旁边有 <code>.sha256</code> 校验文件，历史版本在<a href="https://github.com/txwmemoria/lumishot-releases/releases" target="_blank" rel="noopener noreferrer">发布页</a>。</p>
+        <p><strong>Windows</strong> 是便携版，不用安装：解压到任意文件夹，运行 <code>Lumishot.exe</code>，它会待在任务栏右下角的托盘里。程序是 Native AOT 编译的原生 exe，不需要装 .NET。录屏需要 Windows 10 1903 或更高版本。</p>
+        <p><strong>Mac</strong> 版打开 dmg 后把 Lumishot 拖进「应用程序」，图标在屏幕右上角的菜单栏里。第一次截图时系统会请求「屏幕录制」权限，允许后需要退出光截再重新打开。Mac 版暂不支持录屏，快捷键里的 Ctrl 对应 ⌘，默认截图键是 ⇧⌘X。</p>
+        <p>程序<strong>还没有代码签名</strong>：Windows 第一次运行时 SmartScreen 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」；Mac 第一次打开会被系统拦下，到「系统设置 › 隐私与安全性」底部点「仍要打开」（macOS 14 上也可以在 Finder 里右键 Lumishot 选「打开」），或者在终端运行 <code>xattr -dr com.apple.quarantine /Applications/Lumishot.app</code>。每个安装包旁边有 <code>.sha256</code> 校验文件，历史版本在<a href="https://github.com/txwmemoria/lumishot-releases/releases" target="_blank" rel="noopener noreferrer">发布页</a>。</p>
 
         <h2 id="privacy">隐私</h2>
-        <p>光截没有账号，不显示广告，不带任何统计或遥测。文字识别和自动打码用的是 Windows 自带的离线引擎，截图不会离开你的电脑。只有你主动点「复制分享链接」时才会联网，而且上传到的是你自己配置的存储。</p>
-        <p>截图历史在 <code>%LOCALAPPDATA%\Lumishot\History</code>，设置在 <code>%APPDATA%\Lumishot</code>，都可以随时删除；历史也可以在设置里关掉。</p>
+        <p>光截没有账号，不显示广告，不带任何统计或遥测。文字识别和自动打码用的是系统自带的离线引擎，截图不会离开你的电脑。只有你主动点「复制分享链接」时才会联网，而且上传到的是你自己配置的存储。</p>
+        <p>截图历史在 <code>%LOCALAPPDATA%\Lumishot\History</code>，设置在 <code>%APPDATA%\Lumishot</code>；Mac 上两者都在 <code>~/Library/Application Support/Lumishot</code>。都可以随时删除，历史也可以在设置里关掉。</p>
       </article>
 
       <aside class="side" aria-label="详情">
         <dl class="facts">
-          <div><dt>平台</dt><dd>Windows 10/11</dd></div>
-          <div><dt>版本</dt><dd class="mono">v0.1.0</dd></div>
+          <div><dt>平台</dt><dd>Windows 10/11 · macOS 14+</dd></div>
+          <div><dt>版本</dt><dd class="mono">v0.2.0</dd></div>
           <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
           <div><dt>技术</dt><dd>Avalonia 12 · .NET 9</dd></div>
           <div><dt>编译</dt><dd>Native AOT</dd></div>
         </dl>
-        <a class="btn solid block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.1.0/Lumishot-0.1.0-win-x64.zip">Windows 便携版 (zip)</a>
+        <a class="btn solid block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-win-x64.zip">Windows 便携版 (zip)</a>
+        <a class="btn solid block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-arm64.dmg">Mac · Apple 芯片 (dmg)</a>
+        <a class="btn line block" href="https://github.com/txwmemoria/lumishot-releases/releases/download/v0.2.0/Lumishot-0.2.0-osx-x64.dmg">Mac · Intel (dmg)</a>
         <a class="btn line block" href="https://github.com/txwmemoria/lumishot-releases/releases" target="_blank" rel="noopener noreferrer">发布页 <span aria-hidden="true">↗</span></a>
         <p class="side-label">本页目录</p>
         <ul class="toc">

@@ -1,0 +1,50 @@
+# Rebuilds the Notes pages when a note's Markdown changes (from the web editor at
+# /admin/ or a normal push), then commits the generated HTML back to main.
+# GitHub Pages publishes main as it is, so the commit is what takes the change live.
+name: Build notes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/notes/**'
+      - 'tools/build-notes.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-notes
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Commit generated pages
+        run: |
+          git add -A zh/notes en/notes zh/index.html en/index.html index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Notes: rebuild pages"
+          # Someone may have pushed meanwhile; generated files only, so a rebase is safe.
+          git pull --rebase origin main
+          git push origin HEAD:main

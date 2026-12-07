@@ -1,0 +1,13 @@
+{
+  "name": "sdkpod-web",
+  "private": true,
+  "type": "module",
+  "description": "Build scripts for sdkpod.com. The site itself is static HTML.",
+  "scripts": {
+    "build": "node tools/build-notes.mjs && node tools/build-root.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.0"
+  }
+}

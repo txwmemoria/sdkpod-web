@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Web editor for the Notes section, served at https://sdkpod.com/admin/.
+# Saving commits to main; the "Build notes" workflow then turns content/notes/*.md
+# into the pages under /zh/notes/ and /en/notes/. See tools/build-notes.mjs.
+
+backend:
+  name: github
+  repo: txwmemoria/sdkpod-web
+  branch: main
+  # Sign in with a GitHub personal access token (Contents: read and write on this repository).
+  # OAuth would need a GitHub App plus an auth worker; add base_url and drop this line then.
+  auth_methods: [token]
+  commit_messages:
+    create: 'Notes: add {{slug}}'
+    update: 'Notes: update {{slug}}'
+    delete: 'Notes: delete {{slug}}'
+    uploadMedia: 'Notes: upload {{path}}'
+    deleteMedia: 'Notes: delete {{path}}'
+
+site_url: https://sdkpod.com
+media_folder: /assets/img/notes
+public_folder: /assets/img/notes
+
+i18n:
+  structure: multiple_files
+  locales: [zh, en]
+  default_locale: zh
+
+collections:
+  - name: notes
+    label: 开发笔记
+    label_singular: 笔记
+    description: 每篇一个网址名，中文和英文各一份（英文可以不写）。保存后约 1～2 分钟上线。
+    folder: /content/notes
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug:
+      template: '{{year}}-{{month}}-{{day}}'
+      editable: [create]
+      hint: 文章网址里的名字，只能用小写英文、数字和连字符，例如 solitaire-solver。发布后不要再改。
+      pattern: ['^[a-z0-9][a-z0-9-]*$', '只能用小写英文字母、数字和连字符']
+    summary: '{{date}} · {{title}}'
+    sortable_fields: [date, title]
+    preview_path: '/{{locale}}/notes/{{slug}}/'
+    fields:
+      - { name: title, label: 标题, widget: string, i18n: true }
+      - { name: tagline, label: 副标题, widget: string, i18n: true, required: false, hint: 一句话，显示在标题下面 }
+      - { name: lede, label: 摘要, widget: text, i18n: true, hint: 两三句话，用在列表、搜索结果和分享卡片里 }
+      - { name: topic, label: 分类, widget: string, i18n: true, hint: 例如 游戏开发 / Game development、前端 / Front end }
+      - { name: date, label: 发布日期, widget: datetime, type: date, format: YYYY-MM-DD, default: '{{now}}', i18n: duplicate }
+      - { name: updated, label: 更新日期, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate, hint: 内容有实质改动时再填 }
+      - { name: related_url, label: 相关作品链接, widget: string, required: false, i18n: true, hint: 站内路径，例如 /games/sling/ }
+      - { name: related_label, label: 相关作品名称, widget: string, required: false, i18n: true }
+      - { name: draft, label: 草稿（不上线）, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { name: body, label: 正文, widget: richtext, i18n: true, hint: 用「标题 2」分节，每个小标题会自动进入页面右侧的目录 }

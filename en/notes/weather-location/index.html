@@ -61,50 +61,45 @@
 
     <div class="wrap app-layout">
       <article class="prose">
-        <h2 id="why">Why it was always Shanghai</h2>
-        <p>The first version looked only at the browser's time zone. <code>Intl.DateTimeFormat().resolvedOptions().timeZone</code> needs no permission and no network; if it said <code>Asia/Shanghai</code>, we showed Shanghai's weather.</p>
-        <p>The trouble is that almost every device in mainland China uses <code>Asia/Shanghai</code>, from Harbin to Sanya. A time zone tells you roughly which country someone is in and nothing about the city. A visitor in Beijing saw Shanghai's weather, and that was the report.</p>
-
-        <h2 id="options">Finding the city without a permission prompt</h2>
-        <p>The browser's geolocation API is the most accurate, but it pops up a permission request. A casual game lobby asking for your location the moment it opens feels wrong, so geolocation can only be something the user chooses, not the default.</p>
-        <p>That leaves IP geolocation: a public IP maps roughly to a city. We use GeoJS, which is free and needs no key. It has two known problems:</p>
-        <ul>
-          <li><strong>Behind a proxy or VPN, you get the exit server's location.</strong> A visitor in Hangzhou might see the weather in Tokyo or Los Angeles, which is worse than showing Shanghai.</li>
-          <li><strong>City names come back in English.</strong> "Hangzhou" looks out of place in the Chinese interface.</li>
-        </ul>
-
-        <h2 id="check">Using the time zone to vet the IP result</h2>
-        <p>The fix for the first problem reuses the time zone. GeoJS also returns the time zone of the IP's location. If it <strong>matches</strong> the browser's own time zone, the IP location is probably right; if not, a proxy is the likely reason, so we ignore it and fall back to the time zone's representative city.</p>
+<h2 id="why-it-was-always-shanghai">Why it was always Shanghai</h2>
+<p>The first version looked only at the browser&#39;s time zone. <code>Intl.DateTimeFormat().resolvedOptions().timeZone</code> needs no permission and no network; if it said <code>Asia/Shanghai</code>, we showed Shanghai&#39;s weather.</p>
+<p>The trouble is that almost every device in mainland China uses <code>Asia/Shanghai</code>, from Harbin to Sanya. A time zone tells you roughly which country someone is in and nothing about the city. A visitor in Beijing saw Shanghai&#39;s weather, and that was the report.</p>
+<h2 id="finding-the-city-without-a-permission-prompt">Finding the city without a permission prompt</h2>
+<p>The browser&#39;s geolocation API is the most accurate, but it pops up a permission request. A casual game lobby asking for your location the moment it opens feels wrong, so geolocation can only be something the user chooses, not the default.</p>
+<p>That leaves IP geolocation: a public IP maps roughly to a city. We use GeoJS, which is free and needs no key. It has two known problems:</p>
+<ul>
+<li><strong>Behind a proxy or VPN, you get the exit server&#39;s location</strong>. A visitor in Hangzhou might see the weather in Tokyo or Los Angeles, which is worse than showing Shanghai.</li>
+<li><strong>City names come back in English</strong>. &quot;Hangzhou&quot; looks out of place in the Chinese interface.</li>
+</ul>
+<h2 id="using-the-time-zone-to-vet-the-ip-result">Using the time zone to vet the IP result</h2>
+<p>The fix for the first problem reuses the time zone. GeoJS also returns the time zone of the IP&#39;s location. If it <strong>matches</strong> the browser&#39;s own time zone, the IP location is probably right; if not, a proxy is the likely reason, so we ignore it and fall back to the time zone&#39;s representative city.</p>
 <pre><code>if (j.timezone !== tz || !j.city || isNaN(lat) || isNaN(lon)) return rec; // not used
 rec.lat = Math.round(lat * 100) / 100;   // two decimals only, about a kilometre
-rec.lon = Math.round(lon * 100) / 100;</code></pre>
-        <p>The check doesn't catch everything (a proxy in the same time zone gets through), but it stops the most common and most visible mistake.</p>
-
-        <h2 id="names">Turning English city names into Chinese</h2>
-        <p>The second problem is solved with Open-Meteo's place search. We search for the English city name from GeoJS, ask for Chinese names, and pick the result in <strong>the same country, within 80 km of the IP coordinates, and closest</strong>. That step matters because many places share a name; taking the first match by name alone can land on a small town in another country.</p>
-
-        <h2 id="search">Most reliable of all: let people choose</h2>
-        <p>However good the guess, it is sometimes wrong. So the city name itself is a button that opens a small panel:</p>
-        <ul>
-          <li><strong>Search for a city</strong> in Chinese or English using the same place search, and the choice is remembered;</li>
-          <li><strong>Use my location</strong>, which is the only time browser geolocation is used, again keeping two decimals;</li>
-          <li><strong>Automatic</strong>, which clears the manual choice and goes back to guessing.</li>
-        </ul>
-
-        <h2 id="priority">The final order</h2>
-        <ol>
-          <li>A city the user picked, or coordinates from "Use my location";</li>
-          <li>The IP location, but only if its time zone matches the browser's; looked up at most once a day;</li>
-          <li>A representative city for the browser's time zone (Shanghai for <code>Asia/Shanghai</code>, Berlin for <code>Europe/Berlin</code>).</li>
-        </ol>
-        <p>Everything is stored only in your browser. Weather results are cached for 30 minutes, so going in and out of the lobby doesn't repeat requests. Weather data comes from Open-Meteo (CC BY 4.0), credited in the footer, and the privacy notice names both outside services that are contacted.</p>
-
-        <h2 id="lesson">Takeaways</h2>
-        <ul>
-          <li>A time zone is a good country-level signal, not a city-level one.</li>
-          <li>Assume IP geolocation may be seeing a proxy, and cross-check it with an independent signal.</li>
-          <li>Next to any automatic guess, give people a way to correct it, somewhere they'll see it. We made the city name itself the button.</li>
-        </ul>
+rec.lon = Math.round(lon * 100) / 100;
+</code></pre>
+<p>The check doesn&#39;t catch everything (a proxy in the same time zone gets through), but it stops the most common and most visible mistake.</p>
+<h2 id="turning-english-city-names-into-chinese">Turning English city names into Chinese</h2>
+<p>The second problem is solved with Open-Meteo&#39;s place search. We search for the English city name from GeoJS, ask for Chinese names, and pick the result in <strong>the same country, within 80 km of the IP coordinates, and closest</strong>. That step matters because many places share a name; taking the first match by name alone can land on a small town in another country.</p>
+<h2 id="most-reliable-of-all-let-people-choose">Most reliable of all: let people choose</h2>
+<p>However good the guess, it is sometimes wrong. So the city name itself is a button that opens a small panel:</p>
+<ul>
+<li><strong>Search for a city</strong> in Chinese or English using the same place search, and the choice is remembered;</li>
+<li><strong>Use my location</strong>, which is the only time browser geolocation is used, again keeping two decimals;</li>
+<li><strong>Automatic</strong>, which clears the manual choice and goes back to guessing.</li>
+</ul>
+<h2 id="the-final-order">The final order</h2>
+<ol>
+<li>A city the user picked, or coordinates from &quot;Use my location&quot;;</li>
+<li>The IP location, but only if its time zone matches the browser&#39;s; looked up at most once a day;</li>
+<li>A representative city for the browser&#39;s time zone (Shanghai for <code>Asia/Shanghai</code>, Berlin for <code>Europe/Berlin</code>).</li>
+</ol>
+<p>Everything is stored only in your browser. Weather results are cached for 30 minutes, so going in and out of the lobby doesn&#39;t repeat requests. Weather data comes from Open-Meteo (CC BY 4.0), credited in the footer, and the privacy notice names both outside services that are contacted.</p>
+<h2 id="takeaways">Takeaways</h2>
+<ul>
+<li>A time zone is a good country-level signal, not a city-level one.</li>
+<li>Assume IP geolocation may be seeing a proxy, and cross-check it with an independent signal.</li>
+<li>Next to any automatic guess, give people a way to correct it, somewhere they&#39;ll see it. We made the city name itself the button.</li>
+</ul>
       </article>
 
       <aside class="side" aria-label="Details">
@@ -115,13 +110,13 @@ rec.lon = Math.round(lon * 100) / 100;</code></pre>
         </dl>
         <p class="side-label">On this page</p>
         <ul class="toc">
-          <li><a href="#why">Why it was always Shanghai</a></li>
-          <li><a href="#options">Finding the city without a permission prompt</a></li>
-          <li><a href="#check">Using the time zone to vet the IP result</a></li>
-          <li><a href="#names">Turning English city names into Chinese</a></li>
-          <li><a href="#search">Most reliable of all: let people choose</a></li>
-          <li><a href="#priority">The final order</a></li>
-          <li><a href="#lesson">Takeaways</a></li>
+          <li><a href="#why-it-was-always-shanghai">Why it was always Shanghai</a></li>
+          <li><a href="#finding-the-city-without-a-permission-prompt">Finding the city without a permission prompt</a></li>
+          <li><a href="#using-the-time-zone-to-vet-the-ip-result">Using the time zone to vet the IP result</a></li>
+          <li><a href="#turning-english-city-names-into-chinese">Turning English city names into Chinese</a></li>
+          <li><a href="#most-reliable-of-all-let-people-choose">Most reliable of all: let people choose</a></li>
+          <li><a href="#the-final-order">The final order</a></li>
+          <li><a href="#takeaways">Takeaways</a></li>
         </ul>
         <p class="side-label">More notes</p>
         <ul class="more-notes">

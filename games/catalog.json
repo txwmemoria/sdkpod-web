@@ -1,4 +1,5 @@
 [
+  { "id": "refill", "achievements": ["refillLatte", "refillTea", "refill5k"], "related": ["cups", "cables", "memory"] },
   { "id": "cables", "achievements": ["cablesAll", "cablesClean", "cablesFast"], "related": ["lights", "sudoku", "slide"] },
   { "id": "garden", "achievements": ["gardenWin", "gardenFull", "gardenEndless"], "related": ["ants", "sweep", "sudoku"] },
   { "id": "sling", "achievements": ["slingWin", "slingOne"], "related": ["golf", "receipt", "solitaire"] },

@@ -772,6 +772,48 @@
       out += back(232, 106) + back(232, 114) + back(232, 122) + card(232, 140, '5', 'h', true);
       return out;
     })(),
+    refill: (function () {
+      var out = '<rect x="64" y="14" width="192" height="152" rx="14" fill="#dfcfb7" stroke="var(--cv-ink)" stroke-opacity=".16"/>';
+      /* 3x3 展示杯垫 */
+      for (var r = 0; r < 3; r++) {
+        for (var c = 0; c < 3; c++) {
+          var gx = 78 + c * 56, gy = 24 + r * 44;
+          var hi = (r === 1 && c === 1);
+          out += '<rect x="' + gx + '" y="' + gy + '" width="48" height="38" rx="8" fill="' + (hi ? '#f6e7d0' : '#f1e9dc') + '" stroke="' + (hi ? '#b07d56' : '#c4b199') + '" stroke-width="' + (hi ? '1.8' : '1') + '"/>';
+        }
+      }
+      /* 三个白开水纸杯（围成合并） */
+      function water(cx, cy) {
+        return '<path d="M' + (cx - 8) + ' ' + (cy - 7) + ' L' + (cx + 8) + ' ' + (cy - 7) + ' L' + (cx + 6) + ' ' + (cy + 10) + ' L' + (cx - 6) + ' ' + (cy + 10) + 'z" fill="#f7fbfe" stroke="#5b7f94" stroke-width="1.3"/>' +
+          '<path d="M' + (cx - 7) + ' ' + (cy - 1) + ' Q' + cx + ' ' + (cy - 4) + ' ' + (cx + 7) + ' ' + (cy - 1) + ' L' + (cx + 6.5) + ' ' + (cy + 5) + ' Q' + cx + ' ' + (cy + 2) + ' ' + (cx - 6.5) + ' ' + (cy + 5) + 'z" fill="#8ec0dc"/>' +
+          '<ellipse cx="' + cx + '" cy="' + (cy - 7) + '" rx="8.5" ry="2.4" fill="#d4ebf8" stroke="#5b7f94" stroke-width="1.2"/>';
+      }
+      /* 红茶马克杯 */
+      function tea(cx, cy) {
+        return '<path d="M' + (cx + 8) + ' ' + (cy - 3) + ' a4 4 0 0 1 0 8" fill="none" stroke="#5a4132" stroke-width="1.6"/>' +
+          '<rect x="' + (cx - 9) + '" y="' + (cy - 7) + '" width="17" height="17" rx="4" fill="#f2cfb8" stroke="#5a4132" stroke-width="1.3"/>' +
+          '<ellipse cx="' + (cx - 0.5) + '" cy="' + (cy - 6.5) + '" rx="8" ry="2.4" fill="#a64b32" stroke="#5a4132" stroke-width="1.2"/>' +
+          '<rect x="' + (cx - 4) + '" y="' + (cy + 1) + '" width="5" height="6" rx="1" fill="#e7bd58" stroke="#5a4132" stroke-width="1"/>';
+      }
+      /* 中央拿铁（带拉花爱心 + 浅金光晕） */
+      function latte(cx, cy) {
+        return '<ellipse cx="' + cx + '" cy="' + (cy + 9) + '" rx="14" ry="3.8" fill="#f4ede4" stroke="#5a4132" stroke-width="1.3"/>' +
+          '<path d="M' + (cx - 11) + ' ' + (cy - 4) + ' Q' + (cx - 10) + ' ' + (cy + 9) + ' ' + cx + ' ' + (cy + 9) + ' Q' + (cx + 10) + ' ' + (cy + 9) + ' ' + (cx + 11) + ' ' + (cy - 4) + 'z" fill="#fbf6ee" stroke="#5a4132" stroke-width="1.4"/>' +
+          '<ellipse cx="' + cx + '" cy="' + (cy - 4) + '" rx="11" ry="4.5" fill="#a86f47" stroke="#5a4132" stroke-width="1.3"/>' +
+          '<path d="M' + cx + ' ' + (cy - 1.5) + ' c-3.8-2.2-3.5-5.5 0-3.5 c3.5-2 3.8 1.3 0 3.5z" fill="#fff6ea"/>';
+      }
+      /* 右下角冷萃 */
+      function cold(cx, cy) {
+        return '<path d="M' + (cx + 1) + ' ' + (cy - 9) + ' L' + (cx + 6) + ' ' + (cy - 15) + '" stroke="#5f96b3" stroke-width="2" stroke-linecap="round"/>' +
+          '<rect x="' + (cx - 8) + '" y="' + (cy - 10) + '" width="16" height="22" rx="3" fill="#4e2e1d" stroke="#5a4132" stroke-width="1.3"/>' +
+          '<rect x="' + (cx - 5) + '" y="' + (cy - 6) + '" width="5" height="4.5" rx="1" fill="#dff3fc" opacity=".85"/>' +
+          '<rect x="' + (cx + 1) + '" y="' + (cy - 5) + '" width="5" height="4.5" rx="1" fill="#dff3fc" opacity=".85"/>';
+      }
+      out += water(102, 43) + water(158, 43) + tea(214, 43);
+      out += tea(102, 87) + latte(158, 87) + water(214, 87);
+      out += water(102, 131) + tea(158, 131) + cold(214, 131);
+      return out;
+    })(),
     cables: (function () {
       var out = '<rect x="74" y="14" width="172" height="152" rx="14" fill="var(--cv-paper)" opacity=".88" stroke="var(--cv-ink)" stroke-opacity=".14"/>';
       /* 4x4 格子底线 */
@@ -1357,7 +1399,8 @@
     antsWin: 'g_ants', antsClean: 'honey', antsCalm: 'leaf',
     slingWin: 'g_sling', slingOne: 'apple',
     solWin: 'g_solitaire', solClean: 'ribbon', solFast: 'coffee',
-    cablesAll: 'g_cables', cablesClean: 'ribbon', cablesFast: 'calendar'
+    cablesAll: 'g_cables', cablesClean: 'ribbon', cablesFast: 'calendar',
+    refillLatte: 'g_refill', refillTea: 'ribbon', refill5k: 'coffee'
   };
 
   /* 有插画就放插画，没有就退回 emoji */
@@ -1442,6 +1485,9 @@
     if (run.gameId === 'cables' && m.level30) grant('cablesAll');
     if (run.gameId === 'cables' && m.clean9) grant('cablesClean');
     if (run.gameId === 'cables' && m.dailyFast) grant('cablesFast');
+    if (run.gameId === 'refill' && (m.bestTier || 0) >= 5) grant('refillLatte');
+    if (run.gameId === 'refill' && (m.bestTier || 0) >= 8) grant('refillTea');
+    if (run.gameId === 'refill' && run.score >= 5000) grant('refill5k');
 
     if (unlocked.length) {
       var last = MG.achById(unlocked[unlocked.length - 1]);

@@ -495,7 +495,10 @@
     { id: 'solFast', icon: '☕', name: '提前下班', desc: '《下班前接龙》4 分钟内收完一副' },
     { id: 'cablesAll', icon: '🔌', name: '机房老手', desc: '《理网线》打通全部 30 关' },
     { id: 'cablesClean', icon: '🧵', name: '一线到底', desc: '《理网线》不用提示解开任意 9×9 关卡' },
-    { id: 'cablesFast', icon: '⚡', name: '手速拉满', desc: '《理网线》60 秒内完成今日挑战' }
+    { id: 'cablesFast', icon: '⚡', name: '手速拉满', desc: '《理网线》60 秒内完成今日挑战' },
+    { id: 'refillLatte', icon: '☕', name: '拉花初成', desc: '《续杯合成》首次合成第 5 档「拿铁」' },
+    { id: 'refillTea', icon: '🍰', name: '茶歇顶配', desc: '《续杯合成》合成最高档「下午茶套餐」' },
+    { id: 'refill5k', icon: '🫖', name: '续杯达人', desc: '《续杯合成》单局达到 5,000 分' }
   ];
 
   MG.achById = function (id) {

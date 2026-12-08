@@ -420,6 +420,13 @@
       '<rect x="7" y="11" width="21" height="29" rx="3.5" fill="#86ad97" transform="rotate(-12 17 25)" ' + SW + '/>' +
       '<rect x="19" y="8" width="21" height="29" rx="3.5" fill="#fffcf5" transform="rotate(9 29 22)" ' + SW + '/>' +
       '<path d="M29 28c-5-3.4-4.2-7.6-.2-5.4c4-2.2 4.8 2 .2 5.4z" fill="#d7807a" transform="rotate(9 29 22)" ' + SW + '/>',
+    g_refill:
+      '<ellipse cx="24" cy="36" rx="17" ry="5" fill="#d9c0a3" ' + SW + '/>' +
+      '<path d="M35 21a5.5 5.5 0 0 1 0 10" fill="none" ' + SW + '/>' +
+      '<path d="M11 19q1 15 13 15q12 0 13-15z" fill="#fbf5ec" ' + SW + '/>' +
+      '<ellipse cx="24" cy="19" rx="13" ry="5.2" fill="#a86f47" ' + SW + '/>' +
+      '<path d="M24 22.2c-4.2-2.4-4-6.2 0-4c4-2.2 4.2 1.6 0 4z" fill="#fff6ea"/>' +
+      '<path d="M18 11q-1.5-2.5 0-5M24 10q-1.5-2.5 0-5M30 11q-1.5-2.5 0-5" fill="none" stroke="#c89a6e" stroke-width="1.6" stroke-linecap="round"/>',
     g_cables:
       '<rect x="6" y="7" width="36" height="34" rx="5" fill="#e6e9e4" ' + SW + '/>' +
       '<path d="M15 16 H25 V32 H33" fill="none" stroke="#4784c4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +

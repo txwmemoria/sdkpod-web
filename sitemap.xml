@@ -173,6 +173,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/"/>
   </url>
   <url>
+    <loc>https://sdkpod.com/games/refill/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/refill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/refill/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/refill/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/games/refill/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/refill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/refill/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/refill/"/>
+  </url>
+  <url>
     <loc>https://sdkpod.com/games/cables/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/cables/"/>

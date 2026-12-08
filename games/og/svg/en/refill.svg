@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101816"/>
+      <stop offset="1" stop-color="#070c0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="46%" r="46%">
+      <stop offset="0" stop-color="#b07d56" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#b07d56" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#b07d56" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#d7efe4" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8fff0"/>
+      <stop offset="0.45" stop-color="#8ee0bf"/>
+      <stop offset="1" stop-color="#3eae86"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M28 28 h22 M28 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 28 h-22 M1172 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M28 602 h22 M28 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 602 h-22 M1172 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <text x="76" y="168" fill="#8fd9b4" font-family="Inter" font-size="18" letter-spacing="3.2">SLACK INC.</text>
+  <text x="250" y="168" fill="#93a59c" font-family="Inter" font-size="18">~3 min</text>
+  <text x="76" y="258" fill="#f4f7f5" font-family="Inter" font-size="60" font-weight="700">Refill</text>
+  <rect x="78" y="284" width="84" height="6" rx="3" fill="#b07d56"/>
+  <text x="76" y="336" fill="#c9d7d0" font-family="Inter" font-size="24">A calm break-room merge puzzle. Match three</text>
+<text x="76" y="370" fill="#c9d7d0" font-family="Inter" font-size="24">identical drinks on the counter to upgrade</text>
+<text x="76" y="404" fill="#c9d7d0" font-family="Inter" font-size="24">from paper-cup water to an afternoon tea…</text>
+  <text x="76" y="548" fill="#7f9088" font-family="Inter" font-size="18">Slack Inc. · SDK Pods</text>
+  <text x="76" y="576" fill="#66786f" font-family="Inter" font-size="16">sdkpod.com/en/games/refill</text>
+
+  <g>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#b9ffdc" stroke-opacity=".16"/>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#8fd9b4" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1.5 8"/>
+    <path d="M820 128 A214 214 0 0 1 1108 188" fill="none" stroke="#b07d56" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="930" cy="300" r="156" fill="#0e1714" stroke="#1c3330" stroke-width="2"/>
+    <g transform="translate(930 300)"><rect x="-94" y="-94" width="188" height="188" rx="18" fill="#2b221b" stroke="#534031" stroke-width="2.5"/><rect x="-82" y="-82" width="164" height="164" rx="10" fill="#201914"/><rect x="-74" y="-74" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="-22" y="-74" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="30" y="-74" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="-74" y="-22" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="-22" y="-22" width="44" height="44" rx="8" fill="#3f3023" stroke="#d4a36a" stroke-width="2"/><rect x="30" y="-22" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="-74" y="30" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="-22" y="30" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><rect x="30" y="30" width="44" height="44" rx="8" fill="#2a221c" stroke="#43352a" stroke-width="1.2"/><path d="M-61 -60 L-43 -60 L-45 -41 L-59 -41z" fill="#e6f2f9" stroke="#4d6d80" stroke-width="1.4"/><path d="M-60 -53 Q-52 -56 -44 -53 L-44.8 -47 Q-52 -50 -59.2 -47z" fill="#7cb2d0"/><ellipse cx="-52" cy="-60" rx="9.5" ry="2.6" fill="#c6e4f4" stroke="#4d6d80" stroke-width="1.3"/><path d="M-9 -60 L9 -60 L7 -41 L-7 -41z" fill="#e6f2f9" stroke="#4d6d80" stroke-width="1.4"/><path d="M-8 -53 Q0 -56 8 -53 L7.2 -47 Q0 -50 -7.2 -47z" fill="#7cb2d0"/><ellipse cx="0" cy="-60" rx="9.5" ry="2.6" fill="#c6e4f4" stroke="#4d6d80" stroke-width="1.3"/><path d="M60 -55 a4.5 4.5 0 0 1 0 9" fill="none" stroke="#3a281e" stroke-width="2"/><rect x="42" y="-60" width="18" height="19" rx="4.5" fill="#e8c3aa" stroke="#3a281e" stroke-width="1.5"/><ellipse cx="51" cy="-59.5" rx="8.5" ry="2.5" fill="#a64b32" stroke="#3a281e" stroke-width="1.3"/><rect x="47" y="-51" width="5.5" height="6.5" rx="1" fill="#e7bd58" stroke="#3a281e" stroke-width="1.1"/><path d="M-44 -3 a4.5 4.5 0 0 1 0 9" fill="none" stroke="#3a281e" stroke-width="2"/><rect x="-62" y="-8" width="18" height="19" rx="4.5" fill="#e8c3aa" stroke="#3a281e" stroke-width="1.5"/><ellipse cx="-53" cy="-7.5" rx="8.5" ry="2.5" fill="#a64b32" stroke="#3a281e" stroke-width="1.3"/><rect x="-57" y="1" width="5.5" height="6.5" rx="1" fill="#e7bd58" stroke="#3a281e" stroke-width="1.1"/><ellipse cx="0" cy="10" rx="15" ry="4" fill="#e8ddd0" stroke="#3a281e" stroke-width="1.4"/><path d="M-12 -4 Q-11 10 0 10 Q11 10 12 -4z" fill="#fbf5ec" stroke="#3a281e" stroke-width="1.5"/><ellipse cx="0" cy="-4" rx="12" ry="5" fill="#a86f47" stroke="#3a281e" stroke-width="1.4"/><path d="M0 -1.2 c-4.2-2.4-3.8-6 0-3.8 c3.8-2.2 4.2 1.4 0 3.8z" fill="#fff6ea"/><path d="M43 -8 L61 -8 L59 11 L45 11z" fill="#e6f2f9" stroke="#4d6d80" stroke-width="1.4"/><path d="M44 -1 Q52 -4 60 -1 L59.2 5 Q52 2 44.8 5z" fill="#7cb2d0"/><ellipse cx="52" cy="-8" rx="9.5" ry="2.6" fill="#c6e4f4" stroke="#4d6d80" stroke-width="1.3"/><path d="M-61 44 L-43 44 L-45 63 L-59 63z" fill="#e6f2f9" stroke="#4d6d80" stroke-width="1.4"/><path d="M-60 51 Q-52 48 -44 51 L-44.8 57 Q-52 54 -59.2 57z" fill="#7cb2d0"/><ellipse cx="-52" cy="44" rx="9.5" ry="2.6" fill="#c6e4f4" stroke="#4d6d80" stroke-width="1.3"/><path d="M8 49 a4.5 4.5 0 0 1 0 9" fill="none" stroke="#3a281e" stroke-width="2"/><rect x="-10" y="44" width="18" height="19" rx="4.5" fill="#e8c3aa" stroke="#3a281e" stroke-width="1.5"/><ellipse cx="-1" cy="44.5" rx="8.5" ry="2.5" fill="#a64b32" stroke="#3a281e" stroke-width="1.3"/><rect x="-5" y="53" width="5.5" height="6.5" rx="1" fill="#e7bd58" stroke="#3a281e" stroke-width="1.1"/><path d="M53 42 L59 35" stroke="#78b0cc" stroke-width="2.2" stroke-linecap="round"/><rect x="43" y="41" width="18" height="24" rx="3.5" fill="#4e2e1d" stroke="#3a281e" stroke-width="1.4"/><rect x="46" y="45.5" width="5.5" height="5" rx="1" fill="#dff3fc" opacity=".88"/><rect x="53" y="46.5" width="5.5" height="5" rx="1" fill="#dff3fc" opacity=".88"/></g>
+    
+  </g>
+</svg>

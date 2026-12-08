@@ -32,6 +32,7 @@ const T = (lang, key) => {
 const IDS = JSON.parse(read(rel('games/catalog.json'))).map((g) => g.id);
 
 const ACCENT = {
+  refill: '#b07d56',
   cables: '#5792a6',
   garden: '#7fae73',
   sling: '#c27c5c',
@@ -465,8 +466,58 @@ function artCables() {
   return out;
 }
 
+function artRefill() {
+  let out = `<rect x="-94" y="-94" width="188" height="188" rx="18" fill="#2b221b" stroke="#534031" stroke-width="2.5"/>`;
+  out += `<rect x="-82" y="-82" width="164" height="164" rx="10" fill="#201914"/>`;
+  const step = 52;
+  const x0 = -78;
+  const y0 = -78;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const gx = x0 + c * step + 4;
+      const gy = y0 + r * step + 4;
+      const hi = r === 1 && c === 1;
+      out += `<rect x="${gx}" y="${gy}" width="44" height="44" rx="8" fill="${hi ? '#3f3023' : '#2a221c'}" stroke="${hi ? '#d4a36a' : '#43352a'}" stroke-width="${hi ? '2' : '1.2'}"/>`;
+    }
+  }
+  const cx = (c) => x0 + c * step + 26;
+  const cy = (r) => y0 + r * step + 26;
+  const water = (c, r) => {
+    const x = cx(c), y = cy(r);
+    return `<path d="M${x - 9} ${y - 8} L${x + 9} ${y - 8} L${x + 7} ${y + 11} L${x - 7} ${y + 11}z" fill="#e6f2f9" stroke="#4d6d80" stroke-width="1.4"/>` +
+      `<path d="M${x - 8} ${y - 1} Q${x} ${y - 4} ${x + 8} ${y - 1} L${x + 7.2} ${y + 5} Q${x} ${y + 2} ${x - 7.2} ${y + 5}z" fill="#7cb2d0"/>` +
+      `<ellipse cx="${x}" cy="${y - 8}" rx="9.5" ry="2.6" fill="#c6e4f4" stroke="#4d6d80" stroke-width="1.3"/>`;
+  };
+  const tea = (c, r) => {
+    const x = cx(c), y = cy(r);
+    return `<path d="M${x + 8} ${y - 3} a4.5 4.5 0 0 1 0 9" fill="none" stroke="#3a281e" stroke-width="2"/>` +
+      `<rect x="${x - 10}" y="${y - 8}" width="18" height="19" rx="4.5" fill="#e8c3aa" stroke="#3a281e" stroke-width="1.5"/>` +
+      `<ellipse cx="${x - 1}" cy="${y - 7.5}" rx="8.5" ry="2.5" fill="#a64b32" stroke="#3a281e" stroke-width="1.3"/>` +
+      `<rect x="${x - 5}" y="${y + 1}" width="5.5" height="6.5" rx="1" fill="#e7bd58" stroke="#3a281e" stroke-width="1.1"/>`;
+  };
+  const latte = (c, r) => {
+    const x = cx(c), y = cy(r);
+    return `<ellipse cx="${x}" cy="${y + 10}" rx="15" ry="4" fill="#e8ddd0" stroke="#3a281e" stroke-width="1.4"/>` +
+      `<path d="M${x - 12} ${y - 4} Q${x - 11} ${y + 10} ${x} ${y + 10} Q${x + 11} ${y + 10} ${x + 12} ${y - 4}z" fill="#fbf5ec" stroke="#3a281e" stroke-width="1.5"/>` +
+      `<ellipse cx="${x}" cy="${y - 4}" rx="12" ry="5" fill="#a86f47" stroke="#3a281e" stroke-width="1.4"/>` +
+      `<path d="M${x} ${y - 1.2} c-4.2-2.4-3.8-6 0-3.8 c3.8-2.2 4.2 1.4 0 3.8z" fill="#fff6ea"/>`;
+  };
+  const cold = (c, r) => {
+    const x = cx(c), y = cy(r);
+    return `<path d="M${x + 1} ${y - 10} L${x + 7} ${y - 17}" stroke="#78b0cc" stroke-width="2.2" stroke-linecap="round"/>` +
+      `<rect x="${x - 9}" y="${y - 11}" width="18" height="24" rx="3.5" fill="#4e2e1d" stroke="#3a281e" stroke-width="1.4"/>` +
+      `<rect x="${x - 6}" y="${y - 6.5}" width="5.5" height="5" rx="1" fill="#dff3fc" opacity=".88"/>` +
+      `<rect x="${x + 1}" y="${y - 5.5}" width="5.5" height="5" rx="1" fill="#dff3fc" opacity=".88"/>`;
+  };
+  out += water(0, 0) + water(1, 0) + tea(2, 0);
+  out += tea(0, 1) + latte(1, 1) + water(2, 1);
+  out += water(0, 2) + tea(1, 2) + cold(2, 2);
+  return out;
+}
+
 const ART = {
   hub: artHub,
+  refill: artRefill,
   golf: artGolf,
   receipt: artReceipt,
   snake: artSnake,
@@ -604,7 +655,7 @@ for (const lang of ['zh', 'en']) {
     lang,
     id: 'hub',
     name: lang === 'zh' ? '摸鱼司' : 'Slack Inc.',
-    tagline: lang === 'zh' ? '15 款慢节奏、不晃眼的小游戏。打开就能玩，有人走过来就按 Esc。' : 'Fifteen slow mini-games that go easy on your eyes. Open one and play. Someone coming? Hit Esc.',
+    tagline: lang === 'zh' ? '16 款慢节奏、不晃眼的小游戏。打开就能玩，有人走过来就按 Esc。' : 'Sixteen slow mini-games that go easy on your eyes. Open one and play. Someone coming? Hit Esc.',
     duration: lang === 'zh' ? '护眼小游戏' : 'Easy on the eyes',
     accent: ACCENT.hub,
   });

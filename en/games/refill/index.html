@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Refill is a free turn-based merge puzzle set on an office break-room counter: place drinks on a 5×5 coaster grid, merge 3+ matching drinks from water up to an afternoon tea set, with a Hold slot, Cloth wipe, one Undo, and a shared Daily queue.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Refill · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/refill/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/refill/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/refill/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/refill/">
+<meta property="og:title" content="Refill · How to play · Slack Inc.">
+<meta property="og:description" content="Refill is a free turn-based merge puzzle set on an office break-room counter: place drinks on a 5×5 coaster grid, merge 3+ matching drinks from water up to an afternoon tea set, with a Hold slot, Cloth wipe, one Undo, and a shared Daily queue.">
+<meta property="og:url" content="https://sdkpod.com/en/games/refill/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/en/refill.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Refill · Slack Inc.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/en/refill.png">
+<meta name="twitter:image:alt" content="Refill · Slack Inc.">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=48">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Refill","description":"Refill is a free turn-based merge puzzle set on an office break-room counter: place drinks on a 5×5 coaster grid, merge 3+ matching drinks from water up to an afternoon tea set, with a Hold slot, Cloth wipe, one Undo, and a shared Daily queue.","url":"https://sdkpod.com/en/games/refill/","image":"https://sdkpod.com/games/og/en/refill.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Merge","Puzzle"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Refill","item":"https://sdkpod.com/en/games/refill/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do diagonal drinks count as connected?","acceptedAnswer":{"@type":"Answer","text":"No. Only orthogonally adjacent (up, down, left, right) coasters connect. L-shapes, T-shapes, and zigzags all merge as long as at least 3 matching drinks are linked orthogonally."}},{"@type":"Question","name":"Why didn't two tier-8 Afternoon Tea Sets merge?","acceptedAnswer":{"@type":"Answer","text":"Tier 8 is the top tier, so two sets side by side simply stay on the counter. Connect three or more tier-8 sets orthogonally and they clear themselves off the counter for a large bonus."}},{"@type":"Question","name":"If the board is full while I have a Cloth in Hold, is the game over?","acceptedAnswer":{"@type":"Answer","text":"Not if you haven't used Hold this turn. You can still swap the Cloth out of Hold (or draw a Cloth from Next into an empty Hold) and wipe a drink to keep playing."}},{"@type":"Question","name":"How can I tell tiers apart quickly?","acceptedAnswer":{"@type":"Answer","text":"Every tier has a distinct cup silhouette and colour, plus a small tier number (1–8) printed in the bottom-right corner of its coaster. You can also open Menu in the top-right corner at any time to see the full 1→8 ladder."}},{"@type":"Question","name":"How does Daily mode differ from Classic, and where are scores saved?","acceptedAnswer":{"@type":"Answer","text":"Classic deals a fresh random queue every round; Daily uses your local date as a seed so everyone receives the exact same drink sequence that day (and works with the hub's Daily Challenge). Best scores and achievements stay only in your browser's local storage."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Refill</span></nav>
+  <header class="gp-head"><h1>Refill</h1><p class="lede">A calm break-room merge puzzle. Match three identical drinks on the counter to upgrade from paper-cup water to an afternoon tea set · ~3 min · Merge, Puzzle</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Twenty-five coasters sit on the break-room counter in a 5×5 grid. Each turn you see the current drink and the one coming after it. Place the current drink on any empty coaster; whenever three or more orthogonally connected drinks of the same tier meet, they merge into one drink of the next tier on the cell you just placed.</p>
+  <p>There are 8 drink tiers in all — Water, Instant Coffee, Black Tea, Americano, Latte, Pour-over, Cold Brew, and the Afternoon Tea Set. Play Classic mode with a fresh random queue each game, or Daily mode where everyone gets the exact same queue sequence for that local calendar date.</p>
+  <p class="guide-howto"><strong>In short: </strong>Place the current drink on any empty coaster. Three or more orthogonally connected drinks of the same tier merge into one drink of the next tier on the cell you placed — and merges can chain. Three connected tier-8 Afternoon Tea Sets clear themselves for a big bonus. Use Hold once per turn, Undo once per game, and Cloth to wipe any occupied coaster.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Click / Tap</kbd></td><td>place drink (touch: tap once to preview, again to place)</td></tr>
+<tr><td><kbd>E / Space</kbd></td><td>swap Hold slot</td></tr>
+<tr><td><kbd>Z</kbd></td><td>undo (1 per game)</td></tr>
+<tr><td><kbd>R</kbd></td><td>new game</td></tr>
+<tr><td><kbd>P</kbd></td><td>pause</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>First Latte</strong><span>Craft your first Latte (tier 5) in Refill</span></li>
+    <li><strong>Tea Time</strong><span>Reach the Afternoon Tea Set (tier 8) in Refill</span></li>
+    <li><strong>Bottomless Cup</strong><span>Score 5,000+ in a single game of Refill</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>Tap or click any empty coaster to place the current drink. On desktop, hovering previews the placement; on touch screens, the first tap previews and tapping the same coaster again places (tapping another coaster moves the preview).</li>
+<li>If the placed drink is part of an orthogonally connected group of 3 or more identical drinks, the whole group merges into one drink of the next tier on the placed coaster, freeing the other cells. Merges chain automatically if the newly created drink forms another group of 3+.</li>
+<li>Each merge awards points equal to the tier value times the group size, multiplied by the chain step (×2 for the second merge in a chain, ×3 for the third, and so on). Three or more connected tier-8 Afternoon Tea Sets clear themselves for a big bonus.</li>
+<li>The Hold slot lets you stash or swap the current drink once per turn (click Hold or press E / Space). You also get one Undo per game (button or Z) that restores the board, queue, and Hold slot to before your last placement.</li>
+<li>After turn 20, a Cloth occasionally appears in the queue (roughly 1 in 25 turns). Placing it on an occupied coaster wipes that drink away; placing it on an empty coaster wastes it (the preview warns you first). The game ends when the counter is full and no move can be made.</li>
+</ul></div>
+  <div><h2>Tips</h2>
+<ul>
+<li>Keep your highest-tier drinks tucked along one edge or corner so the rest of the counter stays open for sorting Water and Instant Coffee.</li>
+<li>Watch the merge preview before clicking: aim to finish a merge on the coaster that sits right next to two drinks of the next tier so you trigger ×2 and ×3 chain bonuses.</li>
+<li>Use the Hold slot proactively. Stash an awkward tier-3 Black Tea until you build two more beside each other, or hold a Cloth while the counter is still roomy so you have an emergency clear later.</li>
+<li>A 4-cup merge pays slightly more points than a 3-cup merge, but both produce only one upgraded drink — when coasters get tight, tidy 3-merges keep the board alive much longer.</li>
+<li>Achievements track three milestones: craft your first tier-5 Latte for First Latte, score 5,000+ in one game for Bottomless Cup, and reach the tier-8 Afternoon Tea Set for Tea Time.</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Do diagonal drinks count as connected?</summary><p>No. Only orthogonally adjacent (up, down, left, right) coasters connect. L-shapes, T-shapes, and zigzags all merge as long as at least 3 matching drinks are linked orthogonally.</p></details>
+    <details><summary>Why didn't two tier-8 Afternoon Tea Sets merge?</summary><p>Tier 8 is the top tier, so two sets side by side simply stay on the counter. Connect three or more tier-8 sets orthogonally and they clear themselves off the counter for a large bonus.</p></details>
+    <details><summary>If the board is full while I have a Cloth in Hold, is the game over?</summary><p>Not if you haven't used Hold this turn. You can still swap the Cloth out of Hold (or draw a Cloth from Next into an empty Hold) and wipe a drink to keep playing.</p></details>
+    <details><summary>How can I tell tiers apart quickly?</summary><p>Every tier has a distinct cup silhouette and colour, plus a small tier number (1–8) printed in the bottom-right corner of its coaster. You can also open Menu in the top-right corner at any time to see the full 1→8 ladder.</p></details>
+    <details><summary>How does Daily mode differ from Classic, and where are scores saved?</summary><p>Classic deals a fresh random queue every round; Daily uses your local date as a seed so everyone receives the exact same drink sequence that day (and works with the hub's Daily Challenge). Best scores and achievements stay only in your browser's local storage.</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>Mug Shelf</h3><span class="gcard-time">~2 min</span></div><p>Everyone’s mugs ended up in a heap. Put them back, one colour per shelf.</p></div></a>
+    <a class="gcard" href="/en/games/cables/"><div class="gcard-body"><div class="gcard-title"><h3>Cable Tidy</h3><span class="gcard-time">~2 min</span></div><p>The patch panel is a mess. Connect each pair of matching ports without crossing cables — and fill every square.</p></div></a>
+    <a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-legal">· <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'refill', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['refill','cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=41"></script>
+<script src="/games/js/i18n.js?v=45"></script>
+<script src="/games/js/art.js?v=34"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/refill.js?v=1"></script>
+<script src="/games/js/app.js?v=45"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "zh": {
+    "metaDesc": "《续杯合成》是一款茶水间主题的回合制放置合成小游戏：在 5×5 台面杯垫上摆放饮品，三杯及以上相邻同级饮品合成升级，从白开水一路合成下午茶套餐。支持保温杯位暂存、每日同序挑战与每局一次撤销。",
+    "intro": [
+      "茶水间台面上摆着 5×5 共二十五个杯垫。每回合你会拿到一杯当前饮品，并能提前看到下一杯是什么。把它放到空杯垫上，只要上下左右连成三杯或更多同档饮品，它们就会在落子格合成一杯更高档的饮品。",
+      "饮品共有 8 档：白开水、速溶咖啡、茶包红茶、美式、拿铁、手冲、冷萃、下午茶套餐。游戏分经典与每日两种模式——经典模式每局随机出杯并记录本机最高分，每日模式按本地日期固定队列顺序，当天所有人拿到的饮品顺序完全一致。"
+    ],
+    "rules": [
+      "每回合点选任意空杯垫放上当前饮品。桌面端悬停即可预览，手机触屏先点一次看预览、再点同一格落子，点别的格子会移动预览。",
+      "只要落子后形成了上下左右相邻、数量不少于 3 杯的同档饮品，整组会合成为 1 杯高一档的饮品留在落子格，其余杯垫空出。如果新合成的饮品又凑齐了 3 杯同档，会立刻触发连锁合成。",
+      "每次合成得分等于该档单杯分值乘以参与合成的杯数，连锁合成还会叠加倍率（第 2 连 ×2、第 3 连 ×3，以此类推）。3 套及以上 8 级「下午茶套餐」相连时会全部清盘并给出高额加分。",
+      "「保温杯位」每回合可使用一次，用来把当前饮品暂存起来或与槽里的饮品交换；每局还附带 1 次「撤销」（快捷键 Z），会把盘面、队列和保温杯位一起退回上一步。",
+      "第 20 回合之后，队列里偶尔会出现「抹布」：点在已有饮品的杯垫上可以直接擦掉这杯腾出空位；点在空杯垫上会白白浪费，预览时会提前给出提醒。台面放满且无杯可擦时本局结束。"
+    ],
+    "tips": [
+      "把高档饮品尽量归拢到台面的同一条边或同一个角落，留出另一半空间专门处理源源不断的白开水和速溶咖啡。",
+      "落子前看一眼预览高亮：尽量把两杯同档饮品摆成能接住下一杯的位置，并顺手把目标落子格留成能衔接更高一档的「中转位」，方便一次打出两连、三连合成。",
+      "「保温杯位」别空着也别乱换：遇到暂时碍事的 3 档茶包红茶可以先存进去，等手头凑够另外两杯再换出来直接合成；拿到抹布但台面还很宽裕时，也可以先存进保温杯位留到救急。",
+      "四杯合成虽然多拿一点基础分，但最后仍然只得到一杯高档饮品；台面紧张时，稳稳凑三杯合成比硬攒四杯更省格子。",
+      "三枚成就分别对应不同阶段：首次合成第 5 档「拿铁」解锁「拉花初成」，单局打到 5,000 分解锁「续杯达人」，一路合成到第 8 档「下午茶套餐」解锁「茶歇顶配」。"
+    ],
+    "faq": [
+      {
+        "q": "斜着相邻的三杯算合成吗？",
+        "a": "不算。只有上下左右正交相连的同档饮品才会合成；不过 L 形、T 形或折线形只要两两正交连通且总数满 3 杯，都会一起合进最后落子的那一格。"
+      },
+      {
+        "q": "两个第 8 档「下午茶套餐」挨在一起怎么没动静？",
+        "a": "8 档已经是最高档，两套相邻不会合成；只有凑齐三套及以上上下左右相连的下午茶套餐时，它们才会一起清空台面并给出一笔高额奖励分。"
+      },
+      {
+        "q": "抹布什么时候会出现？台面满了我保温杯位里有抹布会直接判负吗？",
+        "a": "第 20 回合之后，队列每次出杯大约有 1/25 的概率刷出抹布。只要当前手里拿着抹布，或者本回合还没用过保温杯位且槽里（或空槽时的下一杯）就是抹布，台面放满也不会直接结束，换出抹布擦掉一杯就能继续。"
+      },
+      {
+        "q": "怎么快速分清杯子的档位？",
+        "a": "每一档饮品的杯型和颜色都不一样，同时每个杯垫右下角都印着对应的数字（1–8）。点右上角「茶单」还能随时查看全部 8 档饮品外观和三连得分。"
+      },
+      {
+        "q": "每日模式和经典模式有什么区别？成绩存在哪里？",
+        "a": "经典模式每局都是新的随机队列；每日模式按你设备当天的本地日期生成固定队列，无论从大厅「今日挑战」还是游戏顶栏切换进来，当天大家拿到的出杯顺序都一样。所有最高分与成就只保存在当前浏览器的本地存储中。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Refill is a free turn-based merge puzzle set on an office break-room counter: place drinks on a 5×5 coaster grid, merge 3+ matching drinks from water up to an afternoon tea set, with a Hold slot, Cloth wipe, one Undo, and a shared Daily queue.",
+    "intro": [
+      "Twenty-five coasters sit on the break-room counter in a 5×5 grid. Each turn you see the current drink and the one coming after it. Place the current drink on any empty coaster; whenever three or more orthogonally connected drinks of the same tier meet, they merge into one drink of the next tier on the cell you just placed.",
+      "There are 8 drink tiers in all — Water, Instant Coffee, Black Tea, Americano, Latte, Pour-over, Cold Brew, and the Afternoon Tea Set. Play Classic mode with a fresh random queue each game, or Daily mode where everyone gets the exact same queue sequence for that local calendar date."
+    ],
+    "rules": [
+      "Tap or click any empty coaster to place the current drink. On desktop, hovering previews the placement; on touch screens, the first tap previews and tapping the same coaster again places (tapping another coaster moves the preview).",
+      "If the placed drink is part of an orthogonally connected group of 3 or more identical drinks, the whole group merges into one drink of the next tier on the placed coaster, freeing the other cells. Merges chain automatically if the newly created drink forms another group of 3+.",
+      "Each merge awards points equal to the tier value times the group size, multiplied by the chain step (×2 for the second merge in a chain, ×3 for the third, and so on). Three or more connected tier-8 Afternoon Tea Sets clear themselves for a big bonus.",
+      "The Hold slot lets you stash or swap the current drink once per turn (click Hold or press E / Space). You also get one Undo per game (button or Z) that restores the board, queue, and Hold slot to before your last placement.",
+      "After turn 20, a Cloth occasionally appears in the queue (roughly 1 in 25 turns). Placing it on an occupied coaster wipes that drink away; placing it on an empty coaster wastes it (the preview warns you first). The game ends when the counter is full and no move can be made."
+    ],
+    "tips": [
+      "Keep your highest-tier drinks tucked along one edge or corner so the rest of the counter stays open for sorting Water and Instant Coffee.",
+      "Watch the merge preview before clicking: aim to finish a merge on the coaster that sits right next to two drinks of the next tier so you trigger ×2 and ×3 chain bonuses.",
+      "Use the Hold slot proactively. Stash an awkward tier-3 Black Tea until you build two more beside each other, or hold a Cloth while the counter is still roomy so you have an emergency clear later.",
+      "A 4-cup merge pays slightly more points than a 3-cup merge, but both produce only one upgraded drink — when coasters get tight, tidy 3-merges keep the board alive much longer.",
+      "Achievements track three milestones: craft your first tier-5 Latte for First Latte, score 5,000+ in one game for Bottomless Cup, and reach the tier-8 Afternoon Tea Set for Tea Time."
+    ],
+    "faq": [
+      {
+        "q": "Do diagonal drinks count as connected?",
+        "a": "No. Only orthogonally adjacent (up, down, left, right) coasters connect. L-shapes, T-shapes, and zigzags all merge as long as at least 3 matching drinks are linked orthogonally."
+      },
+      {
+        "q": "Why didn't two tier-8 Afternoon Tea Sets merge?",
+        "a": "Tier 8 is the top tier, so two sets side by side simply stay on the counter. Connect three or more tier-8 sets orthogonally and they clear themselves off the counter for a large bonus."
+      },
+      {
+        "q": "If the board is full while I have a Cloth in Hold, is the game over?",
+        "a": "Not if you haven't used Hold this turn. You can still swap the Cloth out of Hold (or draw a Cloth from Next into an empty Hold) and wipe a drink to keep playing."
+      },
+      {
+        "q": "How can I tell tiers apart quickly?",
+        "a": "Every tier has a distinct cup silhouette and colour, plus a small tier number (1–8) printed in the bottom-right corner of its coaster. You can also open Menu in the top-right corner at any time to see the full 1→8 ladder."
+      },
+      {
+        "q": "How does Daily mode differ from Classic, and where are scores saved?",
+        "a": "Classic deals a fresh random queue every round; Daily uses your local date as a seed so everyone receives the exact same drink sequence that day (and works with the hub's Daily Challenge). Best scores and achievements stay only in your browser's local storage."
+      }
+    ]
+  }
+}

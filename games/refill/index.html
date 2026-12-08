@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="《续杯合成》是一款茶水间主题的回合制放置合成小游戏：在 5×5 台面杯垫上摆放饮品，三杯及以上相邻同级饮品合成升级，从白开水一路合成下午茶套餐。支持保温杯位暂存、每日同序挑战与每局一次撤销。">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>续杯合成 · 玩法与技巧 · 摸鱼司</title>
+<link rel="canonical" href="https://sdkpod.com/games/refill/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/refill/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/refill/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/refill/">
+<meta property="og:title" content="续杯合成 · 玩法与技巧 · 摸鱼司">
+<meta property="og:description" content="《续杯合成》是一款茶水间主题的回合制放置合成小游戏：在 5×5 台面杯垫上摆放饮品，三杯及以上相邻同级饮品合成升级，从白开水一路合成下午茶套餐。支持保温杯位暂存、每日同序挑战与每局一次撤销。">
+<meta property="og:url" content="https://sdkpod.com/games/refill/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/zh/refill.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="续杯合成 · 摸鱼司">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/zh/refill.png">
+<meta name="twitter:image:alt" content="续杯合成 · 摸鱼司">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=48">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"续杯合成","description":"《续杯合成》是一款茶水间主题的回合制放置合成小游戏：在 5×5 台面杯垫上摆放饮品，三杯及以上相邻同级饮品合成升级，从白开水一路合成下午茶套餐。支持保温杯位暂存、每日同序挑战与每局一次撤销。","url":"https://sdkpod.com/games/refill/","image":"https://sdkpod.com/games/og/zh/refill.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["合成","策略"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"续杯合成","item":"https://sdkpod.com/games/refill/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"斜着相邻的三杯算合成吗？","acceptedAnswer":{"@type":"Answer","text":"不算。只有上下左右正交相连的同档饮品才会合成；不过 L 形、T 形或折线形只要两两正交连通且总数满 3 杯，都会一起合进最后落子的那一格。"}},{"@type":"Question","name":"两个第 8 档「下午茶套餐」挨在一起怎么没动静？","acceptedAnswer":{"@type":"Answer","text":"8 档已经是最高档，两套相邻不会合成；只有凑齐三套及以上上下左右相连的下午茶套餐时，它们才会一起清空台面并给出一笔高额奖励分。"}},{"@type":"Question","name":"抹布什么时候会出现？台面满了我保温杯位里有抹布会直接判负吗？","acceptedAnswer":{"@type":"Answer","text":"第 20 回合之后，队列每次出杯大约有 1/25 的概率刷出抹布。只要当前手里拿着抹布，或者本回合还没用过保温杯位且槽里（或空槽时的下一杯）就是抹布，台面放满也不会直接结束，换出抹布擦掉一杯就能继续。"}},{"@type":"Question","name":"怎么快速分清杯子的档位？","acceptedAnswer":{"@type":"Answer","text":"每一档饮品的杯型和颜色都不一样，同时每个杯垫右下角都印着对应的数字（1–8）。点右上角「茶单」还能随时查看全部 8 档饮品外观和三连得分。"}},{"@type":"Question","name":"每日模式和经典模式有什么区别？成绩存在哪里？","acceptedAnswer":{"@type":"Answer","text":"经典模式每局都是新的随机队列；每日模式按你设备当天的本地日期生成固定队列，无论从大厅「今日挑战」还是游戏顶栏切换进来，当天大家拿到的出杯顺序都一样。所有最高分与成就只保存在当前浏览器的本地存储中。"}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/games/" aria-label="摸鱼司" data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">摸</span>
+      <span data-i18n="app.brand">摸鱼司</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">音乐</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">假装工作</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/games/">摸鱼司</a> <span>/</span> <span>续杯合成</span></nav>
+  <header class="gp-head"><h1>续杯合成</h1><p class="lede">茶水间台面上的慢节奏合成。把三杯一样的饮品凑在一起，从白开水一路续成下午茶套餐 · 约 3 分钟 · 合成，策略</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>茶水间台面上摆着 5×5 共二十五个杯垫。每回合你会拿到一杯当前饮品，并能提前看到下一杯是什么。把它放到空杯垫上，只要上下左右连成三杯或更多同档饮品，它们就会在落子格合成一杯更高档的饮品。</p>
+  <p>饮品共有 8 档：白开水、速溶咖啡、茶包红茶、美式、拿铁、手冲、冷萃、下午茶套餐。游戏分经典与每日两种模式——经典模式每局随机出杯并记录本机最高分，每日模式按本地日期固定队列顺序，当天所有人拿到的饮品顺序完全一致。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>点击空杯垫放上当前饮品，三杯及以上上下左右相邻的同级饮品会合成一杯更高档的饮品并可连锁升级；三套 8 级下午茶相连会清空台面拿大奖。每回合可用保温杯位暂存或交换一次，每局可撤销一步。偶尔刷出的抹布可以擦掉任意一杯。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
+<thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
+<tbody>
+<tr><td><kbd>点击 / 轻点</kbd></td><td>放上饮品（手机首点预览、再点落子）</td></tr>
+<tr><td><kbd>E / 空格</kbd></td><td>保温杯位暂存 / 交换</td></tr>
+<tr><td><kbd>Z</kbd></td><td>撤销一步（每局 1 次）</td></tr>
+<tr><td><kbd>R</kbd></td><td>重新开局</td></tr>
+<tr><td><kbd>P</kbd></td><td>暂停</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>拉花初成</strong><span>《续杯合成》首次合成第 5 档「拿铁」</span></li>
+    <li><strong>茶歇顶配</strong><span>《续杯合成》合成最高档「下午茶套餐」</span></li>
+    <li><strong>续杯达人</strong><span>《续杯合成》单局达到 5,000 分</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>每回合点选任意空杯垫放上当前饮品。桌面端悬停即可预览，手机触屏先点一次看预览、再点同一格落子，点别的格子会移动预览。</li>
+<li>只要落子后形成了上下左右相邻、数量不少于 3 杯的同档饮品，整组会合成为 1 杯高一档的饮品留在落子格，其余杯垫空出。如果新合成的饮品又凑齐了 3 杯同档，会立刻触发连锁合成。</li>
+<li>每次合成得分等于该档单杯分值乘以参与合成的杯数，连锁合成还会叠加倍率（第 2 连 ×2、第 3 连 ×3，以此类推）。3 套及以上 8 级「下午茶套餐」相连时会全部清盘并给出高额加分。</li>
+<li>「保温杯位」每回合可使用一次，用来把当前饮品暂存起来或与槽里的饮品交换；每局还附带 1 次「撤销」（快捷键 Z），会把盘面、队列和保温杯位一起退回上一步。</li>
+<li>第 20 回合之后，队列里偶尔会出现「抹布」：点在已有饮品的杯垫上可以直接擦掉这杯腾出空位；点在空杯垫上会白白浪费，预览时会提前给出提醒。台面放满且无杯可擦时本局结束。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
+<ul>
+<li>把高档饮品尽量归拢到台面的同一条边或同一个角落，留出另一半空间专门处理源源不断的白开水和速溶咖啡。</li>
+<li>落子前看一眼预览高亮：尽量把两杯同档饮品摆成能接住下一杯的位置，并顺手把目标落子格留成能衔接更高一档的「中转位」，方便一次打出两连、三连合成。</li>
+<li>「保温杯位」别空着也别乱换：遇到暂时碍事的 3 档茶包红茶可以先存进去，等手头凑够另外两杯再换出来直接合成；拿到抹布但台面还很宽裕时，也可以先存进保温杯位留到救急。</li>
+<li>四杯合成虽然多拿一点基础分，但最后仍然只得到一杯高档饮品；台面紧张时，稳稳凑三杯合成比硬攒四杯更省格子。</li>
+<li>三枚成就分别对应不同阶段：首次合成第 5 档「拿铁」解锁「拉花初成」，单局打到 5,000 分解锁「续杯达人」，一路合成到第 8 档「下午茶套餐」解锁「茶歇顶配」。</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>斜着相邻的三杯算合成吗？</summary><p>不算。只有上下左右正交相连的同档饮品才会合成；不过 L 形、T 形或折线形只要两两正交连通且总数满 3 杯，都会一起合进最后落子的那一格。</p></details>
+    <details><summary>两个第 8 档「下午茶套餐」挨在一起怎么没动静？</summary><p>8 档已经是最高档，两套相邻不会合成；只有凑齐三套及以上上下左右相连的下午茶套餐时，它们才会一起清空台面并给出一笔高额奖励分。</p></details>
+    <details><summary>抹布什么时候会出现？台面满了我保温杯位里有抹布会直接判负吗？</summary><p>第 20 回合之后，队列每次出杯大约有 1/25 的概率刷出抹布。只要当前手里拿着抹布，或者本回合还没用过保温杯位且槽里（或空槽时的下一杯）就是抹布，台面放满也不会直接结束，换出抹布擦掉一杯就能继续。</p></details>
+    <details><summary>怎么快速分清杯子的档位？</summary><p>每一档饮品的杯型和颜色都不一样，同时每个杯垫右下角都印着对应的数字（1–8）。点右上角「茶单」还能随时查看全部 8 档饮品外观和三连得分。</p></details>
+    <details><summary>每日模式和经典模式有什么区别？成绩存在哪里？</summary><p>经典模式每局都是新的随机队列；每日模式按你设备当天的本地日期生成固定队列，无论从大厅「今日挑战」还是游戏顶栏切换进来，当天大家拿到的出杯顺序都一样。所有最高分与成就只保存在当前浏览器的本地存储中。</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/cups/"><div class="gcard-body"><div class="gcard-title"><h3>茶水间收杯子</h3><span class="gcard-time">约 2 分钟</span></div><p>大家的杯子堆成一团。按颜色收回杯架，每格一种颜色。</p></div></a>
+    <a class="gcard" href="/games/cables/"><div class="gcard-body"><div class="gcard-title"><h3>理网线</h3><span class="gcard-time">约 2 分钟</span></div><p>配线架乱成一团。把同色网口一一连通，不能交叉，还要铺满每个格子。</p></div></a>
+    <a class="gcard" href="/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>工位配对</h3><span class="gcard-time">约 1 分钟</span></div><p>菜园里收来的小东西，翻两张，凑一对。</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
+    <span class="foot-privacy">· <a href="/zh/privacy/" data-i18n="app.privacy">隐私说明</a></span>
+    <span class="foot-legal">· <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">音乐 Musopen · 公共领域</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">天气 Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'refill', lang: 'zh' };</script>
+<script>window.MG_CATALOG = ['refill','cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=41"></script>
+<script src="/games/js/i18n.js?v=45"></script>
+<script src="/games/js/art.js?v=34"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/refill.js?v=1"></script>
+<script src="/games/js/app.js?v=45"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

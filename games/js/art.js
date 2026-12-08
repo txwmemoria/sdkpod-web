@@ -420,6 +420,15 @@
       '<rect x="7" y="11" width="21" height="29" rx="3.5" fill="#86ad97" transform="rotate(-12 17 25)" ' + SW + '/>' +
       '<rect x="19" y="8" width="21" height="29" rx="3.5" fill="#fffcf5" transform="rotate(9 29 22)" ' + SW + '/>' +
       '<path d="M29 28c-5-3.4-4.2-7.6-.2-5.4c4-2.2 4.8 2 .2 5.4z" fill="#d7807a" transform="rotate(9 29 22)" ' + SW + '/>',
+    g_cables:
+      '<rect x="6" y="7" width="36" height="34" rx="5" fill="#e6e9e4" ' + SW + '/>' +
+      '<path d="M15 16 H25 V32 H33" fill="none" stroke="#4784c4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M15 32 H20 V22 H33 V16" fill="none" stroke="#d4625a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="10.5" y="11.5" width="9" height="9" rx="2" fill="#4784c4" ' + SW + '/>' +
+      '<rect x="28.5" y="27.5" width="9" height="9" rx="2" fill="#4784c4" ' + SW + '/>' +
+      '<rect x="10.5" y="27.5" width="9" height="9" rx="2" fill="#d4625a" ' + SW + '/>' +
+      '<rect x="28.5" y="11.5" width="9" height="9" rx="2" fill="#d4625a" ' + SW + '/>' +
+      '<circle cx="17" cy="14" r="1.1" fill="#7ef0a8"/><circle cx="35" cy="30" r="1.1" fill="#7ef0a8"/>',
     g_ants:
       '<path d="M12 31l-4 7M19 32l-1 7M26 32l3 7M14 27l-5-3M24 26l4-4" fill="none" ' + SW + '/>' +
       '<ellipse cx="12" cy="31" rx="6" ry="4.5" fill="#8b654a" ' + SW + '/>' +

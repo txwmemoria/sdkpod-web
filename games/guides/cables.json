@@ -1,0 +1,88 @@
+{
+  "zh": {
+    "metaDesc": "《理网线》是一款免费的网页连线解谜小游戏（Numberlink）：把配线架上的同色网口逐一连线，不能交叉且要铺满全盘。内置 30 个由浅入深的唯一解关卡与每日 7×7 挑战，端口带编号照顾色觉，电脑和手机浏览器直接玩。",
+    "intro": [
+      "打开机柜，配线架上成对的网口散落各处。你需要把每一对颜色和编号相同的网口用一条连续的网线连起来，网线不能交叉，也不能留出空着的格子。",
+      "游戏分两种模式：关卡模式共 30 关，从 5×5 一路做到 9×9，每 6 关升一档尺寸，全部预先验证过有唯一解；每日模式每天按本地日期生成一道 7×7 题目，当天所有人拿到的都是同一张配线板。"
+    ],
+    "rules": [
+      "每对颜色相同的网口都标着同一个数字（1–9），需要用一条只走上下左右的连续网线把它们连在一起。",
+      "两条网线不能交叉，也不能共用同一个格子。穿过其他网线时，对方会在交叉点被切断。",
+      "仅把所有成对网口连起来还不够，配线板上的每一个格子都必须被某条网线铺满，才算整理完成。",
+      "每一对网口连通时，两个端口右上角的指示灯会亮起绿光；如果开启了站内声音，会听到一声轻响。",
+      "关卡模式按顺序解锁，每关按使用提示次数评星：0 次提示为三星，1 次为两星，2 次及以上为一星。随时可以在选关面板重玩已解锁的关卡。"
+    ],
+    "tips": [
+      "先看四个角落和贴边的网口。角落只有两个方向能走，线路走向往往一开始就被定死了。",
+      "不要让两条线在边沿包出一块「死角」。只要出现一个只剩单口进出的空位，又不是网口，那条走法肯定铺不满全盘。",
+      "同一条网线很少需要自己贴着自己绕圈，如果发现某条线走得特别绕，先把它退回去看看是不是挡住了别的颜色。",
+      "不确定时可以先把确定的外围线路铺好，再往中间收拢；或者按 H 用一次提示，程序会直接按标准解铺好一条完整网线。",
+      "想拿「一线到底」成就，需要在 9×9 关卡（第 25–30 关）全程不用提示；想拿「手速拉满」，要在 60 秒内解开当日 7×7 挑战。"
+    ],
+    "faq": [
+      {
+        "q": "把所有颜色都连上了，为什么还没过关？",
+        "a": "《理网线》要求铺满配线板上的全部格子。如果还有空白格，说明至少有一条网线走得太近了，需要绕一点路把空位占满。右上角会实时显示已连通对数和格子覆盖百分比。"
+      },
+      {
+        "q": "不小心拖错了怎么修改？",
+        "a": "往回拖就能逐格退线，松手会保留画到一半的网线；轻点某个网口可以直接清掉该颜色的整条线；也可以按 Z（或点底部「撤销」）退回上一步，按 R 清空整张盘面重来。"
+      },
+      {
+        "q": "分不清某些颜色怎么办？",
+        "a": "每个网口中央都印着对应的数字（1–9），同号配对、不同号不连，不靠颜色也能正常游玩。浅色和深色主题下也都配了深色外轮廓。"
+      },
+      {
+        "q": "提示会怎么做？",
+        "a": "点「提示」或按 H，会从当前未完成（或偏离标准解）的线路里挑一条，直接把正确路线完整铺好，并自动裁掉挡路的其他网线。每用一次提示会记入本关提示次数。"
+      },
+      {
+        "q": "手机上能玩吗？通关进度存在哪里？",
+        "a": "能。在手机屏幕上按住网口直接拖动即可，拖拽时不会带动页面滚动。关卡解锁、星级和每日完成记录都保存在当前浏览器的本地存储里，无需账号，也不会上传。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Cable Tidy is a free Numberlink path-connecting puzzle in your browser: route cables between matching patch-panel ports without crossing and fill every square. 30 unique-solution levels from 5×5 to 9×9 plus a daily 7×7 puzzle, colourblind-friendly with port numbers.",
+    "intro": [
+      "The office patch panel is tangled. Pairs of matching ports sit across the grid, and your job is to connect each pair with one continuous cable — no crossings, no shared squares, and no empty squares left behind.",
+      "There are two modes. Levels runs through 30 fixed puzzles from 5×5 up to 9×9 (six of each size), every one checked for a unique solution. Daily generates one 7×7 board from today's local date so everyone playing that day gets the exact same puzzle."
+    ],
+    "rules": [
+      "Every pair of ports shares a colour and a number (1–9). Route a continuous cable through horizontally and vertically adjacent squares to link them.",
+      "Cables cannot cross or share a square. Dragging across another cable cuts that cable at the point you enter.",
+      "Connecting every pair is not enough on its own: every square on the grid must be covered for the board to count as solved.",
+      "When a pair connects, the tiny LEDs on both RJ45 ports light up green, with a quiet click if site sound is turned on.",
+      "Levels unlock in order and earn up to three stars: 3 stars for no hints, 2 stars for one hint, and 1 star for two or more. You can replay any unlocked level from the level select grid."
+    ],
+    "tips": [
+      "Start with corners and ports along the outer edge. Corners only have two ways out, so edge routes are often forced from the start.",
+      "Watch out for dead-end pockets. If a route leaves an empty non-port square with only one open neighbour, no valid cable can pass through it.",
+      "A single cable rarely needs to hug itself in tight loops. If one line looks cramped, pull it back and check whether another colour wants that lane.",
+      "Lock in the forced outer paths first and work inward. If you get stuck, press H for a hint to lay down one complete cable from the solution.",
+      "For Clean Patch, solve any 9×9 level (25–30) without hints. For Quick Patch, clear today's 7×7 daily puzzle in under 60 seconds."
+    ],
+    "faq": [
+      {
+        "q": "All my pairs are connected — why isn't the level finished?",
+        "a": "Every square on the patch panel has to be covered. If empty squares remain, at least one cable needs to take a longer route through them. The counter in the top right shows connected pairs and board coverage."
+      },
+      {
+        "q": "How do I fix a mistake while drawing?",
+        "a": "Drag back over your own cable to retract it, or let go to leave a partial cable in place. Tap either port of a colour to clear its cable, press Z to undo a move, or press R to clear the board."
+      },
+      {
+        "q": "Is it playable if some colours look similar?",
+        "a": "Yes. Every port is labelled with a number (1–9) so you can match pairs by number as well as colour, and cables have dark outlines in both light and dark themes."
+      },
+      {
+        "q": "What does the Hint button do?",
+        "a": "Pressing Hint (or H) picks an unfinished or off-route pair, trims any cables in its way, and lays down its full correct cable from the stored solution. Each use counts toward your hint total."
+      },
+      {
+        "q": "Does it work on a phone, and where is progress saved?",
+        "a": "Yes. Press and drag directly on the board; touch dragging is locked to the grid so the page won't scroll. Unlocked levels, stars and daily completions are saved in your browser's local storage on this device."
+      }
+    ]
+  }
+}

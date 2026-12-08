@@ -32,6 +32,7 @@ const T = (lang, key) => {
 const IDS = JSON.parse(read(rel('games/catalog.json'))).map((g) => g.id);
 
 const ACCENT = {
+  cables: '#5792a6',
   garden: '#7fae73',
   sling: '#c27c5c',
   solitaire: '#b56f68',
@@ -429,6 +430,41 @@ function artAnts() {
   return out;
 }
 
+function artCables() {
+  const step = 40;
+  const x0 = -80;
+  const y0 = -80;
+  const cx = (c) => x0 + (c + 0.5) * step;
+  const cy = (r) => y0 + (r + 0.5) * step;
+  let out = `<rect x="-92" y="-92" width="184" height="184" rx="16" fill="#1a2422" stroke="#364a45" stroke-width="2.5"/>`;
+  out += `<rect x="-80" y="-80" width="160" height="160" rx="8" fill="#111917"/>`;
+  for (let k = 1; k < 4; k++) {
+    const p = -80 + k * step;
+    out += `<path d="M${p} -80 V80 M-80 ${p} H80" stroke="#d7efe4" stroke-opacity=".12" stroke-width="1.2"/>`;
+  }
+  const cable = (pts, col, edge) => {
+    const d = pts.map(([c, r], i) => `${i ? 'L' : 'M'}${cx(c)} ${cy(r)}`).join(' ');
+    return `<path d="${d}" fill="none" stroke="${edge}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${d}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+  };
+  const port = (c, r, col, edge, lbl) => {
+    const x = cx(c) - 14;
+    const y = cy(r) - 14;
+    return `<rect x="${x}" y="${y}" width="28" height="28" rx="6" fill="${col}" stroke="${edge}" stroke-width="2"/>` +
+      `<rect x="${x + 6}" y="${y + 3}" width="16" height="4" fill="#000" opacity=".32"/>` +
+      `<circle cx="${x + 23}" cy="${y + 5}" r="2.5" fill="#7ef0a8"/>` +
+      `<text x="${x + 14}" y="${y + 21}" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#fff">${lbl}</text>`;
+  };
+  out += cable([[0, 0], [0, 1], [1, 1], [1, 2], [0, 2], [0, 3]], '#5e9cd9', '#2a5685');
+  out += cable([[1, 0], [2, 0], [2, 1], [3, 1], [3, 2]], '#e0726a', '#8a352f');
+  out += cable([[1, 3], [2, 3], [2, 2]], '#5fb680', '#2b6642');
+  out += port(0, 0, '#5e9cd9', '#2a5685', '1') + port(0, 3, '#5e9cd9', '#2a5685', '1');
+  out += port(1, 0, '#e0726a', '#8a352f', '2') + port(3, 2, '#e0726a', '#8a352f', '2');
+  out += port(1, 3, '#5fb680', '#2b6642', '3') + port(2, 2, '#5fb680', '#2b6642', '3');
+  out += port(3, 0, '#e3aa48', '#8c6018', '4') + port(3, 3, '#e3aa48', '#8c6018', '4');
+  return out;
+}
+
 const ART = {
   hub: artHub,
   golf: artGolf,
@@ -445,6 +481,7 @@ const ART = {
   sling: artSling,
   solitaire: artSolitaire,
   ants: artAnts,
+  cables: artCables,
 };
 
 function card({ lang, id, name, tagline, duration, accent }) {
@@ -567,7 +604,7 @@ for (const lang of ['zh', 'en']) {
     lang,
     id: 'hub',
     name: lang === 'zh' ? '摸鱼司' : 'Slack Inc.',
-    tagline: lang === 'zh' ? '12 款慢节奏、不晃眼的小游戏。打开就能玩，有人走过来就按 Esc。' : 'Twelve slow mini-games that go easy on your eyes. Open one and play. Someone coming? Hit Esc.',
+    tagline: lang === 'zh' ? '15 款慢节奏、不晃眼的小游戏。打开就能玩，有人走过来就按 Esc。' : 'Fifteen slow mini-games that go easy on your eyes. Open one and play. Someone coming? Hit Esc.',
     duration: lang === 'zh' ? '护眼小游戏' : 'Easy on the eyes',
     accent: ACCENT.hub,
   });

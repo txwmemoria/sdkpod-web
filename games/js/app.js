@@ -772,6 +772,37 @@
       out += back(232, 106) + back(232, 114) + back(232, 122) + card(232, 140, '5', 'h', true);
       return out;
     })(),
+    cables: (function () {
+      var out = '<rect x="74" y="14" width="172" height="152" rx="14" fill="var(--cv-paper)" opacity=".88" stroke="var(--cv-ink)" stroke-opacity=".14"/>';
+      /* 4x4 格子底线 */
+      for (var k = 1; k < 4; k++) {
+        var gx = 86 + k * 37, gy = 22 + k * 34;
+        out += '<path d="M' + gx + ' 22 V158 M86 ' + gy + ' H234" stroke="var(--cv-ink)" stroke-opacity=".1" stroke-width="1"/>';
+      }
+      function cx(c) { return 86 + (c + 0.5) * 37; }
+      function cy(r) { return 22 + (r + 0.5) * 34; }
+      function cable(pts, col, edge) {
+        var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + cx(p[0]) + ' ' + cy(p[1]); }).join(' ');
+        return '<path d="' + d + '" fill="none" stroke="' + edge + '" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+      function port(c, r, col, edge, lbl) {
+        var x = cx(c) - 11, y = cy(r) - 11;
+        return '<rect x="' + x + '" y="' + y + '" width="22" height="22" rx="5" fill="' + col + '" stroke="' + edge + '" stroke-width="1.5"/>' +
+          '<rect x="' + (x + 5) + '" y="' + (y + 2.5) + '" width="12" height="3" fill="#000" opacity=".28"/>' +
+          '<circle cx="' + (x + 18) + '" cy="' + (y + 4) + '" r="2" fill="#7ef0a8"/>' +
+          '<text x="' + (x + 11) + '" y="' + (y + 16) + '" text-anchor="middle" font-size="10" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">' + lbl + '</text>';
+      }
+      out += cable([[0, 0], [0, 1], [1, 1], [1, 2], [0, 2], [0, 3]], '#4784c4', '#2c598a');
+      out += cable([[1, 0], [2, 0], [2, 1], [3, 1], [3, 2]], '#d4625a', '#973c36');
+      out += cable([[3, 0], [3, 0]], '#d69b36', '#96681c');
+      out += cable([[1, 3], [2, 3], [2, 2]], '#4c9e6c', '#2e6b46');
+      out += port(0, 0, '#4784c4', '#2c598a', '1') + port(0, 3, '#4784c4', '#2c598a', '1');
+      out += port(1, 0, '#d4625a', '#973c36', '2') + port(3, 2, '#d4625a', '#973c36', '2');
+      out += port(1, 3, '#4c9e6c', '#2e6b46', '3') + port(2, 2, '#4c9e6c', '#2e6b46', '3');
+      out += port(3, 0, '#d69b36', '#96681c', '4') + port(3, 3, '#d69b36', '#96681c', '4');
+      return out;
+    })(),
     ants: (function () {
       var out = '<rect x="26" y="28" width="114" height="124" rx="14" fill="var(--cv-paper)" opacity=".55"/>';
       var grid = [
@@ -1325,7 +1356,8 @@
     gardenWin: 'cabbage', gardenFull: 'td_ladybug', gardenEndless: 'td_frog',
     antsWin: 'g_ants', antsClean: 'honey', antsCalm: 'leaf',
     slingWin: 'g_sling', slingOne: 'apple',
-    solWin: 'g_solitaire', solClean: 'ribbon', solFast: 'coffee'
+    solWin: 'g_solitaire', solClean: 'ribbon', solFast: 'coffee',
+    cablesAll: 'g_cables', cablesClean: 'ribbon', cablesFast: 'calendar'
   };
 
   /* 有插画就放插画，没有就退回 emoji */
@@ -1407,6 +1439,9 @@
     if (run.gameId === 'solitaire' && m.won) grant('solWin');
     if (run.gameId === 'solitaire' && m.won && !m.undos && !m.hints) grant('solClean');
     if (run.gameId === 'solitaire' && m.won && m.fast) grant('solFast');
+    if (run.gameId === 'cables' && m.level30) grant('cablesAll');
+    if (run.gameId === 'cables' && m.clean9) grant('cablesClean');
+    if (run.gameId === 'cables' && m.dailyFast) grant('cablesFast');
 
     if (unlocked.length) {
       var last = MG.achById(unlocked[unlocked.length - 1]);
@@ -1657,6 +1692,10 @@
         renderMeta();
       },
       finish: function (payload) { finishGame(payload || {}); },
+      checkAch: function (meta) {
+        if (!play) return;
+        evaluateAchievements({ gameId: play.def.id, score: play.score, meta: meta || {}, daily: !!play.daily });
+      },
       sound: function (name) { MG.audio.play(name); },
       toast: MG.toast,
       store: store

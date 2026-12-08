@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="《理网线》是一款免费的网页连线解谜小游戏（Numberlink）：把配线架上的同色网口逐一连线，不能交叉且要铺满全盘。内置 30 个由浅入深的唯一解关卡与每日 7×7 挑战，端口带编号照顾色觉，电脑和手机浏览器直接玩。">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>理网线 · 玩法与技巧 · 摸鱼司</title>
+<link rel="canonical" href="https://sdkpod.com/games/cables/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/cables/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/cables/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/cables/">
+<meta property="og:title" content="理网线 · 玩法与技巧 · 摸鱼司">
+<meta property="og:description" content="《理网线》是一款免费的网页连线解谜小游戏（Numberlink）：把配线架上的同色网口逐一连线，不能交叉且要铺满全盘。内置 30 个由浅入深的唯一解关卡与每日 7×7 挑战，端口带编号照顾色觉，电脑和手机浏览器直接玩。">
+<meta property="og:url" content="https://sdkpod.com/games/cables/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/zh/cables.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="理网线 · 摸鱼司">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/zh/cables.png">
+<meta name="twitter:image:alt" content="理网线 · 摸鱼司">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=47">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"理网线","description":"《理网线》是一款免费的网页连线解谜小游戏（Numberlink）：把配线架上的同色网口逐一连线，不能交叉且要铺满全盘。内置 30 个由浅入深的唯一解关卡与每日 7×7 挑战，端口带编号照顾色觉，电脑和手机浏览器直接玩。","url":"https://sdkpod.com/games/cables/","image":"https://sdkpod.com/games/og/zh/cables.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","拖拽"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"理网线","item":"https://sdkpod.com/games/cables/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"把所有颜色都连上了，为什么还没过关？","acceptedAnswer":{"@type":"Answer","text":"《理网线》要求铺满配线板上的全部格子。如果还有空白格，说明至少有一条网线走得太近了，需要绕一点路把空位占满。右上角会实时显示已连通对数和格子覆盖百分比。"}},{"@type":"Question","name":"不小心拖错了怎么修改？","acceptedAnswer":{"@type":"Answer","text":"往回拖就能逐格退线，松手会保留画到一半的网线；轻点某个网口可以直接清掉该颜色的整条线；也可以按 Z（或点底部「撤销」）退回上一步，按 R 清空整张盘面重来。"}},{"@type":"Question","name":"分不清某些颜色怎么办？","acceptedAnswer":{"@type":"Answer","text":"每个网口中央都印着对应的数字（1–9），同号配对、不同号不连，不靠颜色也能正常游玩。浅色和深色主题下也都配了深色外轮廓。"}},{"@type":"Question","name":"提示会怎么做？","acceptedAnswer":{"@type":"Answer","text":"点「提示」或按 H，会从当前未完成（或偏离标准解）的线路里挑一条，直接把正确路线完整铺好，并自动裁掉挡路的其他网线。每用一次提示会记入本关提示次数。"}},{"@type":"Question","name":"手机上能玩吗？通关进度存在哪里？","acceptedAnswer":{"@type":"Answer","text":"能。在手机屏幕上按住网口直接拖动即可，拖拽时不会带动页面滚动。关卡解锁、星级和每日完成记录都保存在当前浏览器的本地存储里，无需账号，也不会上传。"}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/games/" aria-label="摸鱼司" data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">摸</span>
+      <span data-i18n="app.brand">摸鱼司</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">音乐</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">假装工作</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/games/">摸鱼司</a> <span>/</span> <span>理网线</span></nav>
+  <header class="gp-head"><h1>理网线</h1><p class="lede">配线架乱成一团。把同色网口一一连通，不能交叉，还要铺满每个格子 · 约 2 分钟 · 解谜，拖拽</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>打开机柜，配线架上成对的网口散落各处。你需要把每一对颜色和编号相同的网口用一条连续的网线连起来，网线不能交叉，也不能留出空着的格子。</p>
+  <p>游戏分两种模式：关卡模式共 30 关，从 5×5 一路做到 9×9，每 6 关升一档尺寸，全部预先验证过有唯一解；每日模式每天按本地日期生成一道 7×7 题目，当天所有人拿到的都是同一张配线板。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>按住网口拖出网线，连到另一端同色同编号的网口。网线只能横竖走、不能交叉或重叠，所有格子都铺满才算理顺。往回拖可退线，拖进别的网线会将其切断，轻点网口可清除该条线路。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
+<thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
+<tbody>
+<tr><td><kbd>按住拖动</kbd></td><td>拉网线 · 回拖退线</td></tr>
+<tr><td><kbd>轻点网口</kbd></td><td>清除该条网线</td></tr>
+<tr><td><kbd>Z</kbd></td><td>撤销</td></tr>
+<tr><td><kbd>H</kbd></td><td>提示一条线路</td></tr>
+<tr><td><kbd>R</kbd></td><td>重来本关</td></tr>
+<tr><td><kbd>P</kbd></td><td>暂停</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>机房老手</strong><span>《理网线》打通全部 30 关</span></li>
+    <li><strong>一线到底</strong><span>《理网线》不用提示解开任意 9×9 关卡</span></li>
+    <li><strong>手速拉满</strong><span>《理网线》60 秒内完成今日挑战</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>每对颜色相同的网口都标着同一个数字（1–9），需要用一条只走上下左右的连续网线把它们连在一起。</li>
+<li>两条网线不能交叉，也不能共用同一个格子。穿过其他网线时，对方会在交叉点被切断。</li>
+<li>仅把所有成对网口连起来还不够，配线板上的每一个格子都必须被某条网线铺满，才算整理完成。</li>
+<li>每一对网口连通时，两个端口右上角的指示灯会亮起绿光；如果开启了站内声音，会听到一声轻响。</li>
+<li>关卡模式按顺序解锁，每关按使用提示次数评星：0 次提示为三星，1 次为两星，2 次及以上为一星。随时可以在选关面板重玩已解锁的关卡。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
+<ul>
+<li>先看四个角落和贴边的网口。角落只有两个方向能走，线路走向往往一开始就被定死了。</li>
+<li>不要让两条线在边沿包出一块「死角」。只要出现一个只剩单口进出的空位，又不是网口，那条走法肯定铺不满全盘。</li>
+<li>同一条网线很少需要自己贴着自己绕圈，如果发现某条线走得特别绕，先把它退回去看看是不是挡住了别的颜色。</li>
+<li>不确定时可以先把确定的外围线路铺好，再往中间收拢；或者按 H 用一次提示，程序会直接按标准解铺好一条完整网线。</li>
+<li>想拿「一线到底」成就，需要在 9×9 关卡（第 25–30 关）全程不用提示；想拿「手速拉满」，要在 60 秒内解开当日 7×7 挑战。</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>把所有颜色都连上了，为什么还没过关？</summary><p>《理网线》要求铺满配线板上的全部格子。如果还有空白格，说明至少有一条网线走得太近了，需要绕一点路把空位占满。右上角会实时显示已连通对数和格子覆盖百分比。</p></details>
+    <details><summary>不小心拖错了怎么修改？</summary><p>往回拖就能逐格退线，松手会保留画到一半的网线；轻点某个网口可以直接清掉该颜色的整条线；也可以按 Z（或点底部「撤销」）退回上一步，按 R 清空整张盘面重来。</p></details>
+    <details><summary>分不清某些颜色怎么办？</summary><p>每个网口中央都印着对应的数字（1–9），同号配对、不同号不连，不靠颜色也能正常游玩。浅色和深色主题下也都配了深色外轮廓。</p></details>
+    <details><summary>提示会怎么做？</summary><p>点「提示」或按 H，会从当前未完成（或偏离标准解）的线路里挑一条，直接把正确路线完整铺好，并自动裁掉挡路的其他网线。每用一次提示会记入本关提示次数。</p></details>
+    <details><summary>手机上能玩吗？通关进度存在哪里？</summary><p>能。在手机屏幕上按住网口直接拖动即可，拖拽时不会带动页面滚动。关卡解锁、星级和每日完成记录都保存在当前浏览器的本地存储里，无需账号，也不会上传。</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+    <a class="gcard" href="/games/slide/"><div class="gcard-body"><div class="gcard-title"><h3>整理文件柜</h3><span class="gcard-time">约 2 分钟</span></div><p>文件柜被翻乱了，空出一格。把文件夹滑回 1 到 8 的顺序。</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
+    <span class="foot-privacy">· <a href="/zh/privacy/" data-i18n="app.privacy">隐私说明</a></span>
+    <span class="foot-legal">· <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">音乐 Musopen · 公共领域</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">天气 Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'cables', lang: 'zh' };</script>
+<script>window.MG_CATALOG = ['cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=40"></script>
+<script src="/games/js/i18n.js?v=44"></script>
+<script src="/games/js/art.js?v=33"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/games/cables.js?v=1"></script>
+<script src="/games/js/app.js?v=44"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+</body>
+</html>

@@ -492,7 +492,10 @@
     { id: 'slingOne', icon: '🎯', name: '一发入魂', desc: '《弹倒纸杯塔》只用一个纸团清空一关' },
     { id: 'solWin', icon: '🃏', name: '准时收工', desc: '《下班前接龙》收完一整副牌' },
     { id: 'solClean', icon: '🎀', name: '一气呵成', desc: '《下班前接龙》不撤销、不看提示收完一副' },
-    { id: 'solFast', icon: '☕', name: '提前下班', desc: '《下班前接龙》4 分钟内收完一副' }
+    { id: 'solFast', icon: '☕', name: '提前下班', desc: '《下班前接龙》4 分钟内收完一副' },
+    { id: 'cablesAll', icon: '🔌', name: '机房老手', desc: '《理网线》打通全部 30 关' },
+    { id: 'cablesClean', icon: '🧵', name: '一线到底', desc: '《理网线》不用提示解开任意 9×9 关卡' },
+    { id: 'cablesFast', icon: '⚡', name: '手速拉满', desc: '《理网线》60 秒内完成今日挑战' }
   ];
 
   MG.achById = function (id) {

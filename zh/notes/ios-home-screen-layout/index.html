@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱 · SDK Pods</title>
+  <meta name="description" content="手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。" />
+  <meta property="og:title" content="用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱" />
+  <meta property="og:description" content="手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。" />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sdkpod.com/zh/notes/ios-home-screen-layout/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/zh/notes/ios-home-screen-layout/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/ios-home-screen-layout/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/ios-home-screen-layout/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=2026120405" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱","description":"手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/ios-home-screen-layout/"}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="SDK Pods 首页">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#works">作品</a>
+        <a href="/games/">小游戏</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
+        <a href="/zh/notes/">笔记</a>        <a class="hide-s" href="/zh/colors/">传统色</a>
+        <a href="/zh/about/">关于</a>
+        <span class="tools">
+          <a class="pill" href="/en/notes/ios-home-screen-layout/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
+          <button type="button" data-theme-toggle aria-label="切换浅色或深色主题">◐</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-hero note-hero">
+      <div class="wrap">
+        <a class="back" href="/zh/notes/">← 全部笔记</a>
+        <p class="spec">NOTE-05 · 工具</p>
+        <h1>用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱</h1>
+        <p class="tagline">读出布局、改成想要的样子、一次写回手机</p>
+        <p class="lede">手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。</p>
+        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-14">2026-12-14</time></p>
+      </div>
+    </section>
+
+    <div class="wrap app-layout">
+      <article class="prose">
+<h2 id="s1">先说结论</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>能读布局</th>
+<th>能写布局</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>快捷指令、Finder 同步</td>
+<td>否</td>
+<td>否</td>
+<td>做不到</td>
+</tr>
+<tr>
+<td>Apple Configurator 的 <code>cfgutil</code></td>
+<td>能</td>
+<td>需要受监管设备</td>
+<td>设成受监管要抹掉整台手机</td>
+</tr>
+<tr>
+<td>iPhone 镜像 + 模拟拖动</td>
+<td>看得到</td>
+<td>能，但一次拖一个</td>
+<td>慢，容易拖歪</td>
+</tr>
+<tr>
+<td>pymobiledevice3 调 SpringBoard 服务</td>
+<td>能</td>
+<td>能</td>
+<td>第三方开源工具，要自己写一点 Python</td>
+</tr>
+</tbody></table>
+</div>
+<p>我们最后用的是两者结合：<code>cfgutil</code> 读一份清晰的布局清单方便核对，pymobiledevice3 负责备份和写回。实测环境是 iOS 27.3 的 iPhone，普通个人设备，没有受监管，也没有越狱。</p>
+<h2 id="s2">为什么 iOS 自己做不到</h2>
+<p>很早以前 iTunes 可以在电脑上拖图标排主屏幕，后来这个功能被去掉了，Finder 同步也没有接上。快捷指令能开 App、改设置，但碰不到图标位置。</p>
+<p>企业设备可以用 MDM 下发「主屏幕布局」描述文件，Apple Configurator 也有同样的功能，但它们面向的是受监管（supervised）设备。把自己的手机设成受监管，需要先抹掉整台手机，不值得。</p>
+<h2 id="s3">第一步：读出现在的布局</h2>
+<p>在 Mac 上从 App Store 装 Apple Configurator，用数据线连上 iPhone，手机上点「信任此电脑」。</p>
+<p><code>cfgutil</code> 就在 App 包里，不一定在 PATH 上：</p>
+<pre><code class="language-bash">CFG=&quot;/Applications/Apple Configurator.app/Contents/MacOS/cfgutil&quot;
+&quot;$CFG&quot; list
+&quot;$CFG&quot; --format JSON get-icon-layout &gt; layout.json
+</code></pre>
+<p>输出是一个嵌套数组：第一个元素是底栏，后面每个元素是一页；文件夹写成 <code>[&quot;文件夹名&quot;, [第一页的 App], [第二页的 App]]</code>，App 用 bundle id 表示。它不包含小组件。</p>
+<p>bundle id 不好读，可以用 Xcode 自带的 <code>devicectl</code> 换成 App 名字：</p>
+<pre><code class="language-bash">xcrun devicectl list devices
+xcrun devicectl device info apps --device &lt;设备 ID&gt; --include-all-apps --json-output apps.json
+</code></pre>
+<p>把两份文件对一下，就能得到一份「第几页、哪个文件夹、里面有什么」的清单。光是这份清单就能看出很多问题：我们看到了三个都叫「效率」的文件夹，「图书」文件夹里放的是音乐和视频 App，设置和 App Store 藏在一个文件夹的第二页。</p>
+<h2 id="s4">第二步：装 pymobiledevice3 并备份</h2>
+<p><a rel="noopener" target="_blank" href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a> 是一个开源的 Python 工具，通过 USB 和 iPhone 上的各种系统服务通信。其中 SpringBoard 服务（主屏幕的那个进程）提供了读写图标布局的接口，当年 iTunes 排图标用的就是它。</p>
+<p>装在一个独立的虚拟环境里，不影响系统：</p>
+<pre><code class="language-bash">python3 -m venv ~/.pmd3
+~/.pmd3/bin/pip install pymobiledevice3
+</code></pre>
+<p><strong>动手之前先备份。</strong> 下面这个脚本把当前布局原样存成 plist，这份文件就是你的后悔药：</p>
+<pre><code class="language-python"># sb_get.py：把当前主屏幕布局存成 plist
+import asyncio, inspect, plistlib, sys
+from pymobiledevice3.lockdown import create_using_usbmux
+from pymobiledevice3.services.springboard import SpringBoardServicesService
+
+async def aw(x):  # 兼容同步和异步两种版本的接口
+    return (await x) if inspect.isawaitable(x) else x
+
+async def main():
+    sb = SpringBoardServicesService(await aw(create_using_usbmux()))
+    state = await aw(sb.get_icon_state(format_version=&quot;2&quot;))
+    plistlib.dump(state, open(sys.argv[1], &quot;wb&quot;), fmt=plistlib.FMT_XML)
+
+asyncio.run(main())
+</code></pre>
+<pre><code class="language-bash">~/.pmd3/bin/python sb_get.py backup.plist
+</code></pre>
+<p>在我们的环境里，脚本退出时会打印一段 <code>Event loop is closed</code> 的报错，那是连接清理阶段的问题，文件已经正常写好，可以忽略。</p>
+<h2 id="s5">看懂布局文件</h2>
+<p><code>backup.plist</code> 比 <code>cfgutil</code> 的输出详细得多，结构是：</p>
+<ul>
+<li>顶层是一个数组，第 0 项是底栏，后面每项是一页；</li>
+<li>普通 App 是一个字典，有 <code>bundleIdentifier</code>、<code>displayName</code> 等字段；</li>
+<li>文件夹是 <code>listType: folder</code> 的字典，<code>displayName</code> 是文件夹名，<code>iconLists</code> 是文件夹里的分页，每页一个数组；</li>
+<li>小组件带 <code>elementType: widget</code> 和 <code>gridSize</code>（small、medium 等）；叠放的小组件把几个小组件放在 <code>elements</code> 里；Siri 建议是 <code>elementType: appPredictions</code>。</li>
+</ul>
+<p>小组件也占格子：一页是 4 列 6 行共 24 格，小号小组件占 4 格，中号占 8 格。我们的第一页有一个中号、三个小号小组件再加 4 个 App，正好占满 24 格。所以排新布局时，那些小组件所在的页最好原样保留。</p>
+<h2 id="s6">第三步：用脚本生成新布局</h2>
+<p>思路很简单：先把所有 App 的字典按名字收进一个「池子」，再按你写的分类一个个取出来，装进新的文件夹。最后检查池子是不是空了，有剩下的就报错，保证没有 App 被漏掉。</p>
+<pre><code class="language-python"># build.py：按分类生成新布局（节选）
+import plistlib, sys
+
+S = plistlib.load(open(sys.argv[1], &quot;rb&quot;))
+pool = {}
+
+def walk(x):
+    if x.get(&quot;listType&quot;) == &quot;folder&quot;:
+        for page in x[&quot;iconLists&quot;]:
+            for y in page:
+                walk(y)
+    elif x.get(&quot;elementType&quot;) is None and (&quot;bundleIdentifier&quot; in x or &quot;displayIdentifier&quot; in x):
+        pool.setdefault(x[&quot;displayName&quot;], []).append(x)
+
+for page in S[2:]:          # 底栏和第一页（小组件页）原样保留
+    for x in page:
+        walk(x)
+
+def take(name):
+    if not pool.get(name):
+        sys.exit(f&quot;找不到 {name}&quot;)
+    return pool[name].pop(0)
+
+def folder(title, names):
+    items = [take(n) for n in names]
+    # 每页最多 9 个，超过的放到文件夹第二页
+    return {&quot;displayName&quot;: title, &quot;listType&quot;: &quot;folder&quot;,
+            &quot;iconLists&quot;: [items[i:i + 9] for i in range(0, len(items), 9)]}
+
+predictions = [x for x in S[2] if x.get(&quot;elementType&quot;) == &quot;appPredictions&quot;]
+page2 = predictions + [take(n) for n in [&quot;Settings&quot;, &quot;Notes&quot;, &quot;Chrome&quot;]] + [
+    folder(&quot;工具&quot;, [&quot;Calculator&quot;, &quot;Voice Memos&quot;, &quot;Files&quot;]),
+    folder(&quot;音乐&quot;, [&quot;Music&quot;, &quot;Classical&quot;]),
+    # ……按自己的习惯继续写
+]
+page3 = [folder(&quot;学习&quot;, [&quot;Books&quot;, &quot;Translate&quot;])]
+
+left = [n for n, l in pool.items() for _ in l]
+if left:
+    sys.exit(f&quot;还没分类：{left}&quot;)
+
+plistlib.dump([S[0], S[1], page2, page3], open(sys.argv[2], &quot;wb&quot;), fmt=plistlib.FMT_XML)
+</code></pre>
+<p>几个细节：</p>
+<ul>
+<li>按 <code>displayName</code> 取 App 很方便，但会有重名，比如微软和谷歌的身份验证器都叫 Authenticator，所以池子里每个名字对应的是一个列表。</li>
+<li>个别 App 的字典里没有 <code>bundleIdentifier</code>，只有 <code>displayIdentifier</code>（我们碰到的是库乐队），两个都要认。</li>
+<li>文件夹一页最多 9 个，超过了打开时要滑。我们分类时尽量让每个文件夹不超过 9 个，这样一打开就能看全。</li>
+</ul>
+<h2 id="s7">第四步：写回手机</h2>
+<pre><code class="language-python"># sb_set.py：写入新布局，再读回来存一份
+import asyncio, inspect, plistlib, sys
+from pymobiledevice3.lockdown import create_using_usbmux
+from pymobiledevice3.services.springboard import SpringBoardServicesService
+
+async def aw(x):
+    return (await x) if inspect.isawaitable(x) else x
+
+async def main():
+    sb = SpringBoardServicesService(await aw(create_using_usbmux()))
+    await aw(sb.set_icon_state(plistlib.load(open(sys.argv[1], &quot;rb&quot;))))
+    state = await aw(sb.get_icon_state(format_version=&quot;2&quot;))
+    plistlib.dump(state, open(sys.argv[2], &quot;wb&quot;), fmt=plistlib.FMT_XML)
+    print(&quot;pages after:&quot;, len(state))
+
+asyncio.run(main())
+</code></pre>
+<pre><code class="language-bash">~/.pmd3/bin/python sb_set.py new.plist after.plist
+</code></pre>
+<p>不用重启手机，写完马上读回来，拿到的就已经是新布局。保险起见，再用 <code>cfgutil get-icon-layout</code> 读一次，数一下 App 总数和写之前是否一致。</p>
+<p>想恢复原样，把第二步的备份写回去就行：</p>
+<pre><code class="language-bash">~/.pmd3/bin/python sb_set.py backup.plist after.plist
+</code></pre>
+<h2 id="s8">最大的坑：App 资源库里的 App 会被加回来</h2>
+<p>第一次写回之后，App 数没少，页数却多了：原本只放在 App 资源库、不在主屏幕上的五十多个 App，被系统自动补到了主屏幕末尾，多出了三页散图标。</p>
+<p>原因是新布局里没提到的 App，SpringBoard 会当成「新装的」，按默认规则放到主屏幕上。这个接口里没有「只放在资源库」的写法。</p>
+<p>解决办法是在新布局里给每个 App 都安排一个位置：先写一次，读回来，把多出来的 App 也分进文件夹，再写一次。脚本最后的「池子必须为空」检查就是为这个加的。如果你很在意让某些 App 只留在资源库，写回之后还得在手机上手动「从主屏幕移除」。</p>
+<h2 id="s9">小结</h2>
+<ul>
+<li>读布局：<code>cfgutil get-icon-layout</code> 给出清晰的清单，适合核对。</li>
+<li>写布局：pymobiledevice3 的 <code>set_icon_state</code>，不受监管的个人设备上也能用，小组件可以原样保留。</li>
+<li>写之前一定备份，写之后一定读回来核对。</li>
+<li>每个 App 都要在新布局里有位置，否则会被系统补回主屏幕。</li>
+</ul>
+<p>这套流程整理一百六十多个 App，从读布局到写完核对，前后几分钟。花时间的是想清楚分类，而不是拖图标。</p>
+      </article>
+
+      <aside class="side" aria-label="详情">
+        <dl class="facts">
+          <div><dt>发布</dt><dd class="mono">2026-12-14</dd></div>
+          <div><dt>分类</dt><dd>工具</dd></div>
+        </dl>
+        <p class="side-label">本页目录</p>
+        <ul class="toc">
+          <li><a href="#s1">先说结论</a></li>
+          <li><a href="#s2">为什么 iOS 自己做不到</a></li>
+          <li><a href="#s3">第一步：读出现在的布局</a></li>
+          <li><a href="#s4">第二步：装 pymobiledevice3 并备份</a></li>
+          <li><a href="#s5">看懂布局文件</a></li>
+          <li><a href="#s6">第三步：用脚本生成新布局</a></li>
+          <li><a href="#s7">第四步：写回手机</a></li>
+          <li><a href="#s8">最大的坑：App 资源库里的 App 会被加回来</a></li>
+          <li><a href="#s9">小结</a></li>
+        </ul>
+        <p class="side-label">其他笔记</p>
+        <ul class="more-notes">
+          <li><a href="/zh/notes/native-aot-desktop/">把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</a></li>
+          <li><a href="/zh/notes/sling-physics/">悬在半空的纸杯：Matter.js 的休眠和关卡验证</a></li>
+          <li><a href="/zh/notes/solitaire-solvable/">每一局都能解：发牌之前先跑一遍求解器</a></li>
+          <li><a href="/zh/notes/weather-location/">网页天气为什么总定位到上海：时区、IP 和城市搜索</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。 · <a href="/zh/privacy/">隐私说明</a> · <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a> · <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=2026120403" defer></script>
+  <script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

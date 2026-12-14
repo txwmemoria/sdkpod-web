@@ -59,6 +59,7 @@
 
     <div class="wrap" style="padding-block: 2.5rem 4rem; max-width: 52rem;">
       <ul class="note-list">
+        <li><a class="note-card" href="/zh/notes/ios-home-screen-layout/"><span class="note-tag">工具</span><time datetime="2026-12-14">2026-12-14</time><h2>用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱</h2><p>手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。</p></a></li>
         <li><a class="note-card" href="/zh/notes/native-aot-desktop/"><span class="note-tag">桌面开发</span><time datetime="2026-12-07">2026-12-07</time><h2>把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</h2><p>截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。</p></a></li>
         <li><a class="note-card" href="/zh/notes/sling-physics/"><span class="note-tag">游戏开发</span><time datetime="2026-12-07">2026-12-07</time><h2>悬在半空的纸杯：Matter.js 的休眠和关卡验证</h2><p>《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。</p></a></li>
         <li><a class="note-card" href="/zh/notes/solitaire-solvable/"><span class="note-tag">游戏开发</span><time datetime="2026-12-07">2026-12-07</time><h2>每一局都能解：发牌之前先跑一遍求解器</h2><p>随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p></a></li>

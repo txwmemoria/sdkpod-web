@@ -51,15 +51,27 @@
   <!-- notes:start -->
   <url>
     <loc>https://sdkpod.com/zh/notes/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/en/notes/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/ios-home-screen-layout/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/ios-home-screen-layout/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/ios-home-screen-layout/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/ios-home-screen-layout/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/ios-home-screen-layout/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/ios-home-screen-layout/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/zh/notes/native-aot-desktop/</loc>

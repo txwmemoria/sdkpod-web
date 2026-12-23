@@ -92,10 +92,10 @@ function gameDesc(g, lang) {
 const HUB_TEXT = {
   zh: {
     title: '摸鱼司 · 护眼小游戏合集 · SDK Pods',
-    desc: '摸鱼司是 SDK Pods 的护眼小游戏合集：续杯合成、理网线、菜园守卫、纸牌接龙、弹弓推纸杯塔、蚂蚁搬菜、数独、扫雷、叠方块等 16 款慢节奏小游戏，颜色柔和不晃眼，纯浏览器运行、无需安装。',
+    desc: '摸鱼司是 SDK Pods 的护眼小游戏合集：空当接龙、数织、连连看、排座位、续杯合成、理网线、菜园守卫、纸牌接龙、弹弓推纸杯塔、蚂蚁搬菜、数独、扫雷、叠方块等 20 款慢节奏小游戏，颜色柔和不晃眼，纯浏览器运行、无需安装。',
     h1: '摸鱼司 · 护眼小游戏',
     h2: '全部小游戏',
-    lede: '16 款慢节奏、不晃眼的小游戏，打开就能玩。有人走过来，按 Esc。',
+    lede: '20 款慢节奏、不晃眼的小游戏，打开就能玩。有人走过来，按 Esc。',
     strip: '摸鱼司 · GAMES',
   },
   en: {
@@ -103,7 +103,7 @@ const HUB_TEXT = {
     desc: 'Slack Inc. is the SDK Pods collection of easy-on-the-eyes mini-games: Refill, Cable Tidy, Garden Guard, Solitaire, a cup-tower slingshot, Garden Ants, Sudoku, Minesweeper, falling blocks, Snake and more. Slow-paced, soft colors, runs right in your browser.',
     h1: 'Slack Inc. · Easy-on-the-eyes mini-games',
     h2: 'All games',
-    lede: '16 slow-paced mini-games that go easy on your eyes. Open and play. Someone coming? Hit Esc.',
+    lede: '20 slow-paced mini-games that go easy on your eyes. Open and play. Someone coming? Hit Esc.',
     strip: 'Slack Inc. · GAMES',
   },
 };
@@ -140,6 +140,8 @@ function headSeo({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt }
 const PIXI_GAMES = ['garden', 'solitaire', 'sling', 'ants', 'receipt', 'golf'];
 // games that also need the Matter.js physics engine (games/js/vendor/matter.min.js)
 const MATTER_GAMES = ['sling'];
+// games built on the shared card faces (games/js/cards.js); hubs load it too, the scripts read it on load
+const CARD_GAMES = ['solitaire', 'freecell'];
 
 function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAlt, jsonld, main, globals, gameId }) {
   const l = L[lang];
@@ -154,6 +156,7 @@ function renderPage({ lang, title, desc, canonical, zhUrl, enUrl, image, imageAl
       if (line.includes('/games/js/vendor/pixi.min.js')) return PIXI_GAMES.includes(gameId);
       if (line.includes('/games/js/vendor/matter.min.js')) return MATTER_GAMES.includes(gameId);
       if (!gameId) return true;
+      if (line.includes('/games/js/cards.js')) return CARD_GAMES.includes(gameId);
       const m = line.match(/src="\/games\/js\/games\/([a-z]+)\.js/);
       return !m || m[1] === gameId;
     })

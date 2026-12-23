@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Hot-Desk FreeCell is free classic FreeCell in your browser: all 52 cards face up, four free cells, and every deal checked to be solvable. Tap to auto-move or drag, with undo and hints that really lead to a win. No download, on desktop or phone.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Hot-Desk FreeCell · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/freecell/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/freecell/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/freecell/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/freecell/">
+<meta property="og:title" content="Hot-Desk FreeCell · How to play · Slack Inc.">
+<meta property="og:description" content="Hot-Desk FreeCell is free classic FreeCell in your browser: all 52 cards face up, four free cells, and every deal checked to be solvable. Tap to auto-move or drag, with undo and hints that really lead to a win. No download, on desktop or phone.">
+<meta property="og:url" content="https://sdkpod.com/en/games/freecell/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/en/freecell.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hot-Desk FreeCell · Slack Inc.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/en/freecell.png">
+<meta name="twitter:image:alt" content="Hot-Desk FreeCell · Slack Inc.">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=49">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Hot-Desk FreeCell","description":"Hot-Desk FreeCell is free classic FreeCell in your browser: all 52 cards face up, four free cells, and every deal checked to be solvable. Tap to auto-move or drag, with undo and hints that really lead to a win. No download, on desktop or phone.","url":"https://sdkpod.com/en/games/freecell/","image":"https://sdkpod.com/games/og/en/freecell.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Cards","Strategy"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Hot-Desk FreeCell","item":"https://sdkpod.com/en/games/freecell/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is every deal solvable?","acceptedAnswer":{"@type":"Answer","text":"Yes. The game solves each deal before giving it to you and skips any it can't finish. If you end up in a dead end, undo a few steps and try another way."}},{"@type":"Question","name":"Why won't my run of cards move?","acceptedAnswer":{"@type":"Answer","text":"There isn't enough free space. Moving a run really means passing cards through empty desks and columns one by one, so fewer empty spots means a shorter run. The message tells you how many you can move right now."}},{"@type":"Question","name":"The hint couldn't find a way. Is the game lost?","acceptedAnswer":{"@type":"Answer","text":"Not for certain, but probably. The search has a limit, and when it finds nothing it suggests undoing a few steps."}},{"@type":"Question","name":"What is today's puzzle?","acceptedAnswer":{"@type":"Answer","text":"One fixed deal for the day, the same for everyone who plays on that date."}},{"@type":"Question","name":"Where are my scores saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Hot-Desk FreeCell</span></nav>
+  <header class="gp-head"><h1>Hot-Desk FreeCell</h1><p class="lede">Classic FreeCell: all 52 cards face up and four hot desks to juggle them. Every deal is checked to be solvable · ~7 min · Cards, Strategy</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>This is classic FreeCell. Unlike ordinary solitaire, all 52 cards start face up. There is no stock and nothing is hidden, so winning is mostly down to planning. The four free cells in the top left are called hot desks here, and each holds one card.</p>
+  <p>Before every deal, the game solves it once and only hands you deals it could finish. When you ask for a hint, it solves onward from your current position and marks a step that leads to a win.</p>
+  <p class="guide-howto"><strong>In short: </strong>Build the eight columns down in alternating colours. The four hot desks in the top left hold one card each; the four foundations in the top right go up by suit from Ace to King. Tap a card to send it to a good spot, or drag it. Get all four suits to King to win.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Click / drag a card</kbd></td><td>move it</td></tr>
+<tr><td><kbd>U / Ctrl+Z</kbd></td><td>undo</td></tr>
+<tr><td><kbd>T</kbd></td><td>hint</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+<tr><td><kbd>P</kbd></td><td>pause</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>All Checked In</strong><span>Clear a full deck in Hot-Desk FreeCell</span></li>
+    <li><strong>Planned Ahead</strong><span>Win Hot-Desk FreeCell with no undo and no hints</span></li>
+    <li><strong>Desk Shortage</strong><span>Win Hot-Desk FreeCell using at most two hot desks at a time</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>The 52 cards are dealt into eight columns, seven cards in the first four and six in the rest, all face up. The exposed card at the end of each column can be moved.</li>
+<li>A card can go on the end of another column if it is the opposite colour and exactly one lower, such as a red 7 on a black 8. An empty column takes any card.</li>
+<li>Each of the four hot desks holds one card, and you can take it back whenever you like.</li>
+<li>A run that is already in order can move together. With n empty desks you can move n+1 cards, and each empty column doubles that. When you move into an empty column, that column doesn't count.</li>
+<li>Each foundation in the top right takes one suit from Ace to King. Low cards that can no longer be needed go up by themselves, and once everything left is in order the rest is collected in one go.</li>
+<li>Scoring: 10 points per card on a foundation, minus 5 per undo. Clearing the deck adds 200 plus a speed bonus that is bigger for less time and fewer moves.</li>
+</ul></div>
+  <div><h2>Tips</h2>
+<ul>
+<li>Find the Aces and twos first, and dig out the columns that bury them.</li>
+<li>Keep the desks empty where you can. With all four full you can only move one card at a time, and it is easy to get stuck.</li>
+<li>An empty column is worth more than an empty desk because it doubles how many cards you can move. Don't spend it on a stray low card.</li>
+<li>Think three or four moves ahead. Every card is visible, so many dead ends can be seen coming.</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Is every deal solvable?</summary><p>Yes. The game solves each deal before giving it to you and skips any it can't finish. If you end up in a dead end, undo a few steps and try another way.</p></details>
+    <details><summary>Why won't my run of cards move?</summary><p>There isn't enough free space. Moving a run really means passing cards through empty desks and columns one by one, so fewer empty spots means a shorter run. The message tells you how many you can move right now.</p></details>
+    <details><summary>The hint couldn't find a way. Is the game lost?</summary><p>Not for certain, but probably. The search has a limit, and when it finds nothing it suggests undoing a few steps.</p></details>
+    <details><summary>What is today's puzzle?</summary><p>One fixed deal for the day, the same for everyone who plays on that date.</p></details>
+    <details><summary>Where are my scores saved?</summary><p>In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them.</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/solitaire/"><div class="gcard-body"><div class="gcard-title"><h3>Clock-Out Solitaire</h3><span class="gcard-time">~5 min</span></div><p>Classic Klondike solitaire: draw one, unlimited passes, and every deal is checked to be solvable.</p></div></a>
+    <a class="gcard" href="/en/games/cables/"><div class="gcard-body"><div class="gcard-title"><h3>Cable Tidy</h3><span class="gcard-time">~2 min</span></div><p>The patch panel is a mess. Connect each pair of matching ports without crossing cables — and fill every square.</p></div></a>
+    <a class="gcard" href="/en/games/seats/"><div class="gcard-body"><div class="gcard-title"><h3>Seating Plan</h3><span class="gcard-time">~3 min</span></div><p>One person in every row, column and department, and nobody next to anybody. Each puzzle has exactly one answer.</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-legal">· <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'freecell', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['freecell','nonogram','snacks','seats','refill','cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=42"></script>
+<script src="/games/js/i18n.js?v=46"></script>
+<script src="/games/js/art.js?v=35"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/kit.js?v=1"></script>
+<script src="/games/js/cards.js?v=1"></script>
+<script src="/games/js/games/freecell.js?v=1"></script>
+<script src="/games/js/app.js?v=46"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

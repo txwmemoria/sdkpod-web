@@ -32,6 +32,10 @@ const T = (lang, key) => {
 const IDS = JSON.parse(read(rel('games/catalog.json'))).map((g) => g.id);
 
 const ACCENT = {
+  freecell: '#7d8fb8',
+  nonogram: '#c98276',
+  snacks: '#cf9a5c',
+  seats: '#8c86bd',
   refill: '#b07d56',
   cables: '#5792a6',
   garden: '#7fae73',
@@ -515,8 +519,70 @@ function artRefill() {
   return out;
 }
 
+function artFreecell() {
+  const card = (x, y, rank, red) => {
+    const ink = red ? '#c0574d' : '#2f3b36';
+    const pip = red ? 'M0 9 C-13 0 -10 -10 0 -5 C10 -10 13 0 0 9z' : 'M0 -10 C13 0 10 9 1.500 4 L4 10 H-4 L-1.500 4 C-10 9 -13 0 0 -10z';
+    return `<g transform="translate(${x} ${y})"><rect width="42" height="58" rx="6" fill="#fffcf5" stroke="#1d2723" stroke-width="1.5"/>` +
+      `<text x="5" y="17" font-family="Inter" font-size="15" font-weight="700" fill="${ink}">${rank}</text><path transform="translate(23 38)" d="${pip}" fill="${ink}"/></g>`;
+  };
+  let out = '';
+  for (let i = 0; i < 4; i++) out += `<rect x="${-98 + i * 50}" y="-104" width="42" height="58" rx="6" fill="#17211e" stroke="#7d8fb8" stroke-opacity=".7" stroke-dasharray="5 4"/>`;
+  out += card(-98, -104, 'Q', true) + card(-48, -104, '4', false);
+  [['K', 'Q', 'J', '10'], ['7', '3', '9'], ['9', '8', '7', '6', '5'], ['5', '10']].forEach((col, c) =>
+    col.forEach((r, k) => { out += card(-98 + c * 50, -34 + k * 20, r, (c + k) % 2 === 1); }));
+  return out;
+}
+
+function artNonogram() {
+  const rows = ['..rrrr..', '.rrrrrr.', 'rrwrrwrr', 'rrrrrrrr', '...ww...', '...ww...', '..wwww..', 'gggggggg'];
+  const pal = { r: '#e0726a', w: '#efe3cf', g: '#8fbf7f' };
+  const side = [4, 6, 8, 8, 2, 2, 4, 8];
+  const top = [3, 4, 4, 8, 8, 4, 4, 3];
+  let out = '';
+  rows.forEach((row, r) => {
+    out += `<text x="-84" y="${-58 + r * 21}" text-anchor="middle" font-family="Inter" font-size="13" fill="#c9d7d0">${side[r]}</text>`;
+    for (let c = 0; c < 8; c++) {
+      const hide = row[c] === '.' || c + r > 11;
+      out += `<rect x="${-72 + c * 21}" y="${-72 + r * 21}" width="19" height="19" rx="3" fill="${hide ? '#d7efe4' : pal[row[c]]}"${hide ? ' opacity=".09"' : ''}/>`;
+    }
+  });
+  top.forEach((n, c) => { out += `<text x="${-62.5 + c * 21}" y="-80" text-anchor="middle" font-family="Inter" font-size="13" fill="#c9d7d0">${n}</text>`; });
+  return out;
+}
+
+function artSnacks() {
+  const tile = (x, y, body, hot) => `<g transform="translate(${x} ${y})"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="${PAPER}" stroke="${hot ? '#cf9a5c' : '#1d2723'}" stroke-width="${hot ? 4 : 1.5}"/>${body}</g>`;
+  const S = 'stroke="#5a4a3e" stroke-width="2"';
+  const donut = `<circle r="17" fill="#e3a2a0" ${S}/><circle r="6" fill="${PAPER}" ${S}/><path d="M-10 -7l3 2M8 -10l-2 4M10 6l-4 -1M-8 9l3 -2" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/>`;
+  const cup = `<path d="M-14 -8h24v8c0 9-5 13-12 13s-12-4-12-13z" fill="#a9c79a" ${S}/><path d="M10 -4h3a5 5 0 0 1 0 10h-4" fill="none" ${S}/>`;
+  const apple = `<path d="M0 -8c-9-6-16 0-15 9c1 9 8 15 15 11c7 4 14-2 15-11c1-9-6-15-15-9z" fill="#d9675c" ${S}/><path d="M0 -8c0-4 2-7 5-9" fill="none" ${S}/>`;
+  const carrot = `<path d="M-12 14c0-12 8-22 17-20c4 9-6 19-17 20z" fill="#e29a56" ${S}/><path d="M5 -6l4 -9M6 -5l9 -5" ${S}/>`;
+  return tile(-62, -40, donut, true) + tile(62, 24, donut, true) + tile(-62, 24, cup) + tile(0, 24, apple) + tile(0, 88, cup) + tile(-62, 88, carrot) + tile(62, 88, apple) +
+    '<path d="M-31 -40 H62 V-7" fill="none" stroke="#cf9a5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+
+function artSeats() {
+  const reg = ['aaabbb', 'aacbbd', 'ecccdd', 'eeccfd', 'eecfff', 'eeefff'];
+  const pal = { a: '#d9a096', b: '#e3c682', c: '#9fc495', d: '#98b6d2', e: '#b5a5d4', f: '#dbb083' };
+  const who = [3, 0, 4, 2, 5, 1];
+  let out = '<rect x="-94" y="-94" width="188" height="188" rx="10" fill="#1d2723"/>';
+  reg.forEach((row, r) => {
+    for (let c = 0; c < 6; c++) {
+      const x = -90 + c * 30, y = -90 + r * 30;
+      out += `<rect x="${x + 0.5}" y="${y + 0.5}" width="29" height="29" fill="${pal[row[c]]}"/>`;
+      if (who[r] === c) out += `<path d="M${x + 5} ${y + 27}c0-8 4-10 10-10s10 2 10 10z" fill="#fbf6ec" stroke="#3a2f27" stroke-width="1.5"/><circle cx="${x + 15}" cy="${y + 11}" r="6" fill="#73533d" stroke="#3a2f27" stroke-width="1.5"/>`;
+    }
+  });
+  return out;
+}
+
 const ART = {
   hub: artHub,
+  freecell: artFreecell,
+  nonogram: artNonogram,
+  snacks: artSnacks,
+  seats: artSeats,
   refill: artRefill,
   golf: artGolf,
   receipt: artReceipt,

@@ -498,7 +498,19 @@
     { id: 'cablesFast', icon: '⚡', name: '手速拉满', desc: '《理网线》60 秒内完成今日挑战' },
     { id: 'refillLatte', icon: '☕', name: '拉花初成', desc: '《续杯合成》首次合成第 5 档「拿铁」' },
     { id: 'refillTea', icon: '🍰', name: '茶歇顶配', desc: '《续杯合成》合成最高档「下午茶套餐」' },
-    { id: 'refill5k', icon: '🫖', name: '续杯达人', desc: '《续杯合成》单局达到 5,000 分' }
+    { id: 'refill5k', icon: '🫖', name: '续杯达人', desc: '《续杯合成》单局达到 5,000 分' },
+    { id: 'fcWin', icon: '🂡', name: '全员到岗', desc: '《工位空当接龙》收完一整副牌' },
+    { id: 'fcClean', icon: '🎀', name: '胸有成竹', desc: '《工位空当接龙》不撤销、不看提示收完一副' },
+    { id: 'fcTwo', icon: '🪑', name: '工位紧张', desc: '《工位空当接龙》全程最多同时占两个临时工位' },
+    { id: 'nnTen', icon: '🖼️', name: '小有画意', desc: '《窗台数织》完成一幅 10×10' },
+    { id: 'nnClean', icon: '✂️', name: '全靠推理', desc: '《窗台数织》不用提示完成一幅 10×10' },
+    { id: 'nnAll', icon: '🌻', name: '窗台画展', desc: '《窗台数织》涂完全部 24 幅图' },
+    { id: 'snWin', icon: '🍩', name: '茶歇清盘', desc: '《茶点连连看》收完三盘' },
+    { id: 'snClean', icon: '🧺', name: '眼力真好', desc: '《茶点连连看》不用提示和重新摆收完三盘' },
+    { id: 'snFast', icon: '⚡', name: '茶还没凉', desc: '《茶点连连看》4 分钟内收完三盘' },
+    { id: 'stWin', icon: '🪑', name: '行政高手', desc: '《排座位》排好一张 8×8 或更大的' },
+    { id: 'stNine', icon: '🗂️', name: '大办公室', desc: '《排座位》不用提示排好 9×9' },
+    { id: 'stFast', icon: '⏱️', name: '一眼排好', desc: '《排座位》90 秒内不用提示排好 8×8 或更大的' }
   ];
 
   MG.achById = function (id) {

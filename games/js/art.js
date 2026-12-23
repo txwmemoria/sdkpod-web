@@ -420,6 +420,21 @@
       '<rect x="7" y="11" width="21" height="29" rx="3.5" fill="#86ad97" transform="rotate(-12 17 25)" ' + SW + '/>' +
       '<rect x="19" y="8" width="21" height="29" rx="3.5" fill="#fffcf5" transform="rotate(9 29 22)" ' + SW + '/>' +
       '<path d="M29 28c-5-3.4-4.2-7.6-.2-5.4c4-2.2 4.8 2 .2 5.4z" fill="#d7807a" transform="rotate(9 29 22)" ' + SW + '/>',
+    g_freecell:
+      '<rect x="5" y="7" width="17" height="24" rx="3" fill="#fffcf5" ' + SW + '/>' +
+      '<rect x="15" y="12" width="17" height="24" rx="3" fill="#fffcf5" ' + SW + '/>' +
+      '<rect x="25" y="17" width="17" height="24" rx="3" fill="#fffcf5" ' + SW + '/>' +
+      '<path d="M33.5 23c5 4 4.200 8.200 1 6.200l1 3.800h-4l1-3.800c-3.200 2-4-2.200 1-6.200z" fill="#5a6f9c" ' + SW + '/>' +
+      '<circle cx="10" cy="13" r="2" fill="#d9796c"/><circle cx="20" cy="18" r="2" fill="#5a6f9c"/>',
+    g_nonogram:
+      '<rect x="7" y="7" width="34" height="34" rx="4" fill="#f6efe2" ' + SW + '/>' +
+      '<path d="M15 15h6v6h6v-6h6v12h-6v6h-6v-6h-6z" fill="#d9796c" ' + SW + '/>' +
+      '<path d="M9 15h30M9 21h30M9 27h30M9 33h30M15 9v30M21 9v30M27 9v30M33 9v30" stroke="' + O + '" stroke-width="1" opacity=".3"/>',
+    g_seats:
+      '<path d="M7 7h17v17H7z" fill="#cfc2e6"/><path d="M24 7h17v17H24z" fill="#f0d9a0"/><path d="M7 24h17v17H7z" fill="#bcd8b4"/><path d="M24 24h17v17H24z" fill="#e9bcb3"/>' +
+      '<rect x="7" y="7" width="34" height="34" rx="3" fill="none" ' + SW + '/><path d="M24 7v34M7 24h34" ' + SW + '/>' +
+      '<path d="M14 39c0-9 4-13 10-13s10 4 10 13z" fill="#fbf6ec" ' + SW + '/><circle cx="24" cy="19" r="7" fill="#f3d3b5" ' + SW + '/>' +
+      '<path d="M17 18c0-5 3-7 7-7s7 2 7 7c-5 0-6-2-7-3c-1 2-4 3-7 3z" fill="#73533d"/>',
     g_refill:
       '<ellipse cx="24" cy="36" rx="17" ry="5" fill="#d9c0a3" ' + SW + '/>' +
       '<path d="M35 21a5.5 5.5 0 0 1 0 10" fill="none" ' + SW + '/>' +
@@ -450,6 +465,7 @@
   /* 一些别名：游戏图标里直接复用的素材 */
   P.g_receipt = P.receipt;
   P.g_sweep = P.bee;
+  P.g_snacks = P.donut;
 
   function svg(name) {
     var body = P[name];

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="《排座位》是免费的网页逻辑小游戏：每行、每列、每个颜色的部门各坐一个人，任何两个人都不能相邻，斜对角也不行。6×6 到 9×9 四种大小，题目随机生成，每题只有一种坐法。电脑和手机都能玩。">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>排座位 · 玩法与技巧 · 摸鱼司</title>
+<link rel="canonical" href="https://sdkpod.com/games/seats/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/seats/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/seats/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/seats/">
+<meta property="og:title" content="排座位 · 玩法与技巧 · 摸鱼司">
+<meta property="og:description" content="《排座位》是免费的网页逻辑小游戏：每行、每列、每个颜色的部门各坐一个人，任何两个人都不能相邻，斜对角也不行。6×6 到 9×9 四种大小，题目随机生成，每题只有一种坐法。电脑和手机都能玩。">
+<meta property="og:url" content="https://sdkpod.com/games/seats/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/zh/seats.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="排座位 · 摸鱼司">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/zh/seats.png">
+<meta name="twitter:image:alt" content="排座位 · 摸鱼司">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=49">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"排座位","description":"《排座位》是免费的网页逻辑小游戏：每行、每列、每个颜色的部门各坐一个人，任何两个人都不能相邻，斜对角也不行。6×6 到 9×9 四种大小，题目随机生成，每题只有一种坐法。电脑和手机都能玩。","url":"https://sdkpod.com/games/seats/","image":"https://sdkpod.com/games/og/zh/seats.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","点击"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"排座位","item":"https://sdkpod.com/games/seats/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"每一题都只有一种坐法吗？","acceptedAnswer":{"@type":"Answer","text":"是。题目生成时会把所有坐法数一遍，多于一种就调整部门的边界，直到只剩一种。"}},{"@type":"Question","name":"提示会做什么？","acceptedAnswer":{"@type":"Answer","text":"如果有人坐错了，先请那个人起来；都没坐错的话，就帮你坐好一个人。"}},{"@type":"Question","name":"小圆点和叉有什么区别？","acceptedAnswer":{"@type":"Answer","text":"小圆点是根据已经坐下的人自动算出来的，人一走它就消失；叉是你自己打的，会一直留着。"}},{"@type":"Question","name":"成绩和进度存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/games/" aria-label="摸鱼司" data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">摸</span>
+      <span data-i18n="app.brand">摸鱼司</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">音乐</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">假装工作</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/games/">摸鱼司</a> <span>/</span> <span>排座位</span></nav>
+  <header class="gp-head"><h1>排座位</h1><p class="lede">每行、每列、每个部门各坐一个人，谁也别挨着谁。每题只有一种坐法 · 约 3 分钟 · 解谜，点击</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>新办公室要排座位，几条要求听着简单，凑在一起就得动动脑子：每行一个人，每列一个人，每个部门一个人，而且谁也不能挨着谁。</p>
+  <p>题目是现场随机生成的，玩不完。每一题出来之前都数过解的个数，正好只有一种坐法。大小有 6×6、7×7、8×8、9×9 四种，「今日一题」固定是 8×8。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>一种颜色是一个部门。让每一行、每一列、每个部门都正好坐一个人，而且任何两个人都不能相邻，斜对角也不行。点一下打叉，再点一下坐人，再点清空；按住划过去可以连着打叉。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
+<thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
+<tbody>
+<tr><td><kbd>点一下</kbd></td><td>叉 → 坐人 → 清空</td></tr>
+<tr><td><kbd>按住划过</kbd></td><td>连着打叉</td></tr>
+<tr><td><kbd>右键</kbd></td><td>直接坐人</td></tr>
+<tr><td><kbd>方向键 + 回车 / X</kbd></td><td>键盘操作</td></tr>
+<tr><td><kbd>U</kbd></td><td>撤销</td></tr>
+<tr><td><kbd>T</kbd></td><td>提示</td></tr>
+<tr><td><kbd>P</kbd></td><td>暂停</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>行政高手</strong><span>《排座位》排好一张 8×8 或更大的</span></li>
+    <li><strong>大办公室</strong><span>《排座位》不用提示排好 9×9</span></li>
+    <li><strong>一眼排好</strong><span>《排座位》90 秒内不用提示排好 8×8 或更大的</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>盘面上一种颜色就是一个部门，部门之间有粗线隔开。</li>
+<li>每一行、每一列、每个部门都正好坐一个人。</li>
+<li>任何两个人都不能相邻，上下左右和斜对角都不行。</li>
+<li>点一下打叉，表示这里不坐人；再点一下坐人；再点清空。按住划过去可以连着打叉，右键可以直接坐人。</li>
+<li>坐下一个人以后，不能再坐的格子会自动出现小圆点。两个人互相冲突时，格子会变红。</li>
+<li>计分：6×6 从 400 分、7×7 从 600 分、8×8 从 900 分、9×9 从 1200 分开始，每过一秒少 1 分，每用一次提示少 80 分，最低 100 分。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
+<ul>
+<li>从格子最少的部门下手，只有一两格的部门几乎就是答案。</li>
+<li>如果一个部门全在同一行，这一行别的部门就都不能坐了，整行其他格子都可以打叉。</li>
+<li>两个部门加起来只占两列，那这两列就归它们，别的部门在这两列里都可以打叉。</li>
+<li>一个格子坐了人会让某个部门完全没地方坐，那这个格子就一定不坐人。</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>每一题都只有一种坐法吗？</summary><p>是。题目生成时会把所有坐法数一遍，多于一种就调整部门的边界，直到只剩一种。</p></details>
+    <details><summary>提示会做什么？</summary><p>如果有人坐错了，先请那个人起来；都没坐错的话，就帮你坐好一个人。</p></details>
+    <details><summary>小圆点和叉有什么区别？</summary><p>小圆点是根据已经坐下的人自动算出来的，人一走它就消失；叉是你自己打的，会一直留着。</p></details>
+    <details><summary>成绩和进度存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/nonogram/"><div class="gcard-body"><div class="gcard-title"><h3>窗台数织</h3><span class="gcard-time">约 4 分钟</span></div><p>按行列数字涂格子，涂完是一幅小画。24 幅图，每天还有一张新窗花，都不用猜。</p></div></a>
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+    <a class="gcard" href="/games/lights/"><div class="gcard-body"><div class="gcard-title"><h3>关灯下班</h3><span class="gcard-time">约 2 分钟</span></div><p>最后一个走的人负责关灯。点一下，这盏和旁边四盏一起切换。</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
+    <span class="foot-privacy">· <a href="/zh/privacy/" data-i18n="app.privacy">隐私说明</a></span>
+    <span class="foot-legal">· <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">音乐 Musopen · 公共领域</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">天气 Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'seats', lang: 'zh' };</script>
+<script>window.MG_CATALOG = ['freecell','nonogram','snacks','seats','refill','cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=42"></script>
+<script src="/games/js/i18n.js?v=46"></script>
+<script src="/games/js/art.js?v=35"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/kit.js?v=1"></script>
+<script src="/games/js/games/seats.js?v=1"></script>
+<script src="/games/js/app.js?v=46"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

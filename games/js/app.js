@@ -772,6 +772,63 @@
       out += back(232, 106) + back(232, 114) + back(232, 122) + card(232, 140, '5', 'h', true);
       return out;
     })(),
+    freecell: (function () {
+      function card(x, y, rank, red) {
+        var ink = red ? '#c0574d' : '#3a4640';
+        var pip = red ? '<path d="M0 7 C-10 0 -8 -8 0 -4 C8 -8 10 0 0 7z"/>' : '<path d="M0 -8 C10 0 8 7 1 3 L3 8 H-3 L-1 3 C-8 7 -10 0 0 -8z"/>';
+        return '<g transform="translate(' + x + ' ' + y + ')"><rect width="30" height="42" rx="5" fill="#fffcf5" stroke="#5a4a3e" stroke-opacity=".28"/>' +
+          '<text x="4" y="13" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="' + ink + '">' + rank + '</text>' +
+          '<g transform="translate(16 27)" fill="' + ink + '">' + pip + '</g></g>';
+      }
+      var out = '', i;
+      for (i = 0; i < 8; i++) out += '<rect x="' + (20 + i * 35.5) + '" y="14" width="30" height="42" rx="5" fill="var(--cv-paper)" fill-opacity=".4" stroke="var(--cv-ink)" stroke-opacity=".2" stroke-dasharray="4 3"/>';
+      out += card(20, 14, 'Q', true) + card(55.5, 14, '4', false) + card(162, 14, 'A', false) + card(197.5, 14, '2', true);
+      [['K', 'Q', 'J'], ['7', '3'], ['9', '8', '7', '6'], ['5', '10'], ['J', '10', '9'], ['2'], ['8', '7', '6'], ['K', '5']].forEach(function (col, c) {
+        col.forEach(function (r, k) { out += card(20 + c * 35.5, 68 + k * 17, r, (c + k) % 2 === 1); });
+      });
+      return out;
+    })(),
+    nonogram: (function () {
+      var rows = ['..rrrr..', '.rrrrrr.', 'rrwrrwrr', 'rrrrrrrr', '...ww...', '...ww...', '..wwww..', 'gggggggg'];
+      var pal = { r: '#d9675c', w: '#efe3cf', g: '#8fbf7f' };
+      var top = [3, 4, 4, 8, 8, 4, 4, 3], side = [4, 6, 8, 8, 2, 2, 4, 8];
+      var out = '<rect x="86" y="8" width="150" height="164" rx="12" fill="var(--cv-paper)" opacity=".75"/>';
+      rows.forEach(function (row, r) {
+        out += '<text x="103" y="' + (42 + r * 16.5) + '" text-anchor="end" font-size="10" font-weight="600" font-family="system-ui,sans-serif" fill="var(--cv-ink)" opacity=".65">' + side[r] + '</text>';
+        for (var c = 0; c < 8; c++) {
+          var hidden = c + r > 11;
+          out += '<rect x="' + (110 + c * 15) + '" y="' + (31 + r * 16.5) + '" width="13.500" height="15" rx="2.500" fill="' + (row[c] === '.' || hidden ? 'var(--cv-ink)' : pal[row[c]]) + '"' + (row[c] === '.' || hidden ? ' opacity=".08"' : '') + '/>';
+        }
+      });
+      top.forEach(function (n, c) { out += '<text x="' + (117 + c * 15) + '" y="25" text-anchor="middle" font-size="10" font-weight="600" font-family="system-ui,sans-serif" fill="var(--cv-ink)" opacity=".65">' + n + '</text>'; });
+      return out;
+    })(),
+    snacks: (function () {
+      var kinds = ['donut', 'teacup', 'apple', 'milktea', 'strawberry', '', '', 'donut', 'bento', 'teacup', '', 'honey', 'apple', 'milktea', 'bento'];
+      var out = '<path d="M77 30 V14 H161 V75" fill="none" stroke="var(--ga)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+      kinds.forEach(function (k, i) {
+        if (!k) return;
+        var x = 58 + (i % 5) * 42, y = 30 + Math.floor(i / 5) * 46;
+        out += '<rect x="' + x + '" y="' + y + '" width="38" height="42" rx="9" fill="var(--cv-paper)" stroke="' + (k === 'donut' ? 'var(--ga)' : 'var(--cv-ink)') + '" stroke-opacity="' + (k === 'donut' ? 1 : 0.14) + '" stroke-width="' + (k === 'donut' ? 2.5 : 1) + '"/>';
+        out += MG.art.html(k).replace('<svg ', '<svg x="' + (x + 5) + '" y="' + (y + 7) + '" width="28" height="28" ');
+      });
+      return out;
+    })(),
+    seats: (function () {
+      var reg = ['aaabbb', 'aacbbd', 'ecccdd', 'eeccfd', 'eecfff', 'eeefff'];
+      var pal = { a: '#e9bcb3', b: '#f0d9a0', c: '#bcd8b4', d: '#b7cfe4', e: '#cfc2e6', f: '#eccaa4' };
+      var who = [3, 0, 4, 2, 5, 1];
+      var out = '<rect x="84" y="14" width="152" height="152" rx="10" fill="var(--cv-ink)" opacity=".5"/>';
+      reg.forEach(function (row, r) {
+        for (var c = 0; c < 6; c++) {
+          var x = 87 + c * 24.4, y = 17 + r * 24.4;
+          out += '<rect x="' + x + '" y="' + y + '" width="23.500" height="23.500" fill="' + pal[row[c]] + '"/>';
+          if (who[r] === c && r !== 4) out += '<path d="M' + (x + 4) + ' ' + (y + 21) + 'c0-6 3.500-8 7.700-8s7.700 2 7.700 8z" fill="#fbf6ec" stroke="#5a4a3e"/><circle cx="' + (x + 11.7) + '" cy="' + (y + 8.5) + '" r="4.600" fill="#8b654a" stroke="#5a4a3e"/>';
+          else if (r === 4 && c !== 5 && c % 2) out += '<path d="M' + (x + 8) + ' ' + (y + 8) + 'l7 7m0 -7l-7 7" stroke="#5a4a3e" stroke-opacity=".45" stroke-width="1.600"/>';
+        }
+      });
+      return out;
+    })(),
     refill: (function () {
       var out = '<rect x="64" y="14" width="192" height="152" rx="14" fill="#dfcfb7" stroke="var(--cv-ink)" stroke-opacity=".16"/>';
       /* 3x3 展示杯垫 */
@@ -1400,7 +1457,11 @@
     slingWin: 'g_sling', slingOne: 'apple',
     solWin: 'g_solitaire', solClean: 'ribbon', solFast: 'coffee',
     cablesAll: 'g_cables', cablesClean: 'ribbon', cablesFast: 'calendar',
-    refillLatte: 'g_refill', refillTea: 'ribbon', refill5k: 'coffee'
+    refillLatte: 'g_refill', refillTea: 'ribbon', refill5k: 'coffee',
+    fcWin: 'g_freecell', fcClean: 'ribbon', fcTwo: 'coffee',
+    nnTen: 'g_nonogram', nnClean: 'ribbon', nnAll: 'sunflower',
+    snWin: 'donut', snClean: 'basket', snFast: 'milktea',
+    stWin: 'g_seats', stNine: 'ribbon', stFast: 'calendar'
   };
 
   /* 有插画就放插画，没有就退回 emoji */
@@ -1488,6 +1549,18 @@
     if (run.gameId === 'refill' && (m.bestTier || 0) >= 5) grant('refillLatte');
     if (run.gameId === 'refill' && (m.bestTier || 0) >= 8) grant('refillTea');
     if (run.gameId === 'refill' && run.score >= 5000) grant('refill5k');
+    if (run.gameId === 'freecell' && m.won) grant('fcWin');
+    if (run.gameId === 'freecell' && m.won && !m.undos && !m.hints) grant('fcClean');
+    if (run.gameId === 'freecell' && m.won && m.peak <= 2) grant('fcTwo');
+    if (run.gameId === 'nonogram' && m.won && m.size === 10) grant('nnTen');
+    if (run.gameId === 'nonogram' && m.won && m.size === 10 && !m.hints) grant('nnClean');
+    if (run.gameId === 'nonogram' && m.all) grant('nnAll');
+    if (run.gameId === 'snacks' && m.won) grant('snWin');
+    if (run.gameId === 'snacks' && m.won && !m.helped) grant('snClean');
+    if (run.gameId === 'snacks' && m.won && m.seconds <= 240) grant('snFast');
+    if (run.gameId === 'seats' && m.won && m.size >= 8) grant('stWin');
+    if (run.gameId === 'seats' && m.won && m.size === 9 && !m.hints) grant('stNine');
+    if (run.gameId === 'seats' && m.won && m.size >= 8 && m.seconds <= 90 && !m.hints) grant('stFast');
 
     if (unlocked.length) {
       var last = MG.achById(unlocked[unlocked.length - 1]);

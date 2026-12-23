@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101816"/>
+      <stop offset="1" stop-color="#070c0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="46%" r="46%">
+      <stop offset="0" stop-color="#cf9a5c" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#cf9a5c" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#cf9a5c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#d7efe4" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8fff0"/>
+      <stop offset="0.45" stop-color="#8ee0bf"/>
+      <stop offset="1" stop-color="#3eae86"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M28 28 h22 M28 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 28 h-22 M1172 28 v22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M28 602 h22 M28 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1172 602 h-22 M1172 602 v-22" fill="none" stroke="#b9ffdc" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <text x="76" y="168" fill="#8fd9b4" font-family="Inter" font-size="18" letter-spacing="3.2">SLACK INC.</text>
+  <text x="250" y="168" fill="#93a59c" font-family="Inter" font-size="18">~4 min</text>
+  <text x="76" y="258" fill="#f4f7f5" font-family="Inter" font-size="60" font-weight="700">Snack Link</text>
+  <rect x="78" y="284" width="84" height="6" rx="3" fill="#cf9a5c"/>
+  <text x="76" y="336" fill="#c9d7d0" font-family="Inter" font-size="24">Match two identical snacks with a line that</text>
+<text x="76" y="370" fill="#c9d7d0" font-family="Inter" font-size="24">turns at most twice. Three trays per game,</text>
+<text x="76" y="404" fill="#c9d7d0" font-family="Inter" font-size="24">and the later ones move.</text>
+  <text x="76" y="548" fill="#7f9088" font-family="Inter" font-size="18">Slack Inc. · SDK Pods</text>
+  <text x="76" y="576" fill="#66786f" font-family="Inter" font-size="16">sdkpod.com/en/games/snacks</text>
+
+  <g>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#b9ffdc" stroke-opacity=".16"/>
+    <circle cx="930" cy="300" r="214" fill="none" stroke="#8fd9b4" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1.5 8"/>
+    <path d="M820 128 A214 214 0 0 1 1108 188" fill="none" stroke="#cf9a5c" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="930" cy="300" r="156" fill="#0e1714" stroke="#1c3330" stroke-width="2"/>
+    <g transform="translate(930 300)"><g transform="translate(-62 -40)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#cf9a5c" stroke-width="4"/><circle r="17" fill="#e3a2a0" stroke="#5a4a3e" stroke-width="2"/><circle r="6" fill="#f6f3ec" stroke="#5a4a3e" stroke-width="2"/><path d="M-10 -7l3 2M8 -10l-2 4M10 6l-4 -1M-8 9l3 -2" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(62 24)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#cf9a5c" stroke-width="4"/><circle r="17" fill="#e3a2a0" stroke="#5a4a3e" stroke-width="2"/><circle r="6" fill="#f6f3ec" stroke="#5a4a3e" stroke-width="2"/><path d="M-10 -7l3 2M8 -10l-2 4M10 6l-4 -1M-8 9l3 -2" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(-62 24)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#1d2723" stroke-width="1.5"/><path d="M-14 -8h24v8c0 9-5 13-12 13s-12-4-12-13z" fill="#a9c79a" stroke="#5a4a3e" stroke-width="2"/><path d="M10 -4h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#5a4a3e" stroke-width="2"/></g><g transform="translate(0 24)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#1d2723" stroke-width="1.5"/><path d="M0 -8c-9-6-16 0-15 9c1 9 8 15 15 11c7 4 14-2 15-11c1-9-6-15-15-9z" fill="#d9675c" stroke="#5a4a3e" stroke-width="2"/><path d="M0 -8c0-4 2-7 5-9" fill="none" stroke="#5a4a3e" stroke-width="2"/></g><g transform="translate(0 88)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#1d2723" stroke-width="1.5"/><path d="M-14 -8h24v8c0 9-5 13-12 13s-12-4-12-13z" fill="#a9c79a" stroke="#5a4a3e" stroke-width="2"/><path d="M10 -4h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#5a4a3e" stroke-width="2"/></g><g transform="translate(-62 88)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#1d2723" stroke-width="1.5"/><path d="M-12 14c0-12 8-22 17-20c4 9-6 19-17 20z" fill="#e29a56" stroke="#5a4a3e" stroke-width="2"/><path d="M5 -6l4 -9M6 -5l9 -5" stroke="#5a4a3e" stroke-width="2"/></g><g transform="translate(62 88)"><rect x="-27" y="-27" width="54" height="54" rx="11" fill="#f6f3ec" stroke="#1d2723" stroke-width="1.5"/><path d="M0 -8c-9-6-16 0-15 9c1 9 8 15 15 11c7 4 14-2 15-11c1-9-6-15-15-9z" fill="#d9675c" stroke="#5a4a3e" stroke-width="2"/><path d="M0 -8c0-4 2-7 5-9" fill="none" stroke="#5a4a3e" stroke-width="2"/></g><path d="M-31 -40 H62 V-7" fill="none" stroke="#cf9a5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+  </g>
+</svg>

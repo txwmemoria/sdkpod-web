@@ -9,15 +9,11 @@
   'use strict';
   var MG = w.MG;
 
-  var FONT = 'system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
-  var SERIF = 'Georgia,"Songti SC","Noto Serif SC",serif';
-  var RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var C = MG.cards;
+  var SERIF = C.SERIF;
+  var suitOf = C.suitOf, rankOf = C.rankOf, redOf = C.redOf;
+  var suitPath = C.suitPath, palette = C.palette, roundRect = C.roundRect;
   var FAST_SECS = 240;
-
-  /* 牌 id 0..51：花色 = id / 13（0♠ 1♥ 2♣ 3♦），点数 = id % 13 + 1 */
-  function suitOf(id) { return (id / 13) | 0; }
-  function rankOf(id) { return id % 13 + 1; }
-  function redOf(id) { return suitOf(id) % 2 === 1; }
 
   /* ------------------------------------------------------------ 求解器 */
   /* 单张翻牌、不限轮数时，牌堆里的每一张迟早都能翻到，所以把「牌堆 + 废牌」当成一个随取的集合。
@@ -195,63 +191,6 @@
     return cv;
   }
 
-  function suitPath(ctx, suit, cx, cy, s) {
-    ctx.beginPath();
-    if (suit === 1) { /* ♥ */
-      ctx.moveTo(cx, cy + s * 0.42);
-      ctx.bezierCurveTo(cx - s * 0.62, cy - s * 0.02, cx - s * 0.48, cy - s * 0.52, cx, cy - s * 0.22);
-      ctx.bezierCurveTo(cx + s * 0.48, cy - s * 0.52, cx + s * 0.62, cy - s * 0.02, cx, cy + s * 0.42);
-    } else if (suit === 3) { /* ♦ */
-      ctx.moveTo(cx, cy - s * 0.5);
-      ctx.quadraticCurveTo(cx + s * 0.18, cy - s * 0.16, cx + s * 0.38, cy);
-      ctx.quadraticCurveTo(cx + s * 0.18, cy + s * 0.16, cx, cy + s * 0.5);
-      ctx.quadraticCurveTo(cx - s * 0.18, cy + s * 0.16, cx - s * 0.38, cy);
-      ctx.quadraticCurveTo(cx - s * 0.18, cy - s * 0.16, cx, cy - s * 0.5);
-    } else if (suit === 0) { /* ♠ */
-      ctx.moveTo(cx, cy - s * 0.48);
-      ctx.bezierCurveTo(cx + s * 0.62, cy - s * 0.02, cx + s * 0.5, cy + s * 0.42, cx + s * 0.06, cy + s * 0.2);
-      ctx.lineTo(cx + s * 0.16, cy + s * 0.48);
-      ctx.lineTo(cx - s * 0.16, cy + s * 0.48);
-      ctx.lineTo(cx - s * 0.06, cy + s * 0.2);
-      ctx.bezierCurveTo(cx - s * 0.5, cy + s * 0.42, cx - s * 0.62, cy - s * 0.02, cx, cy - s * 0.48);
-    } else { /* ♣ */
-      var r = s * 0.19;
-      ctx.moveTo(cx + r, cy - s * 0.24);
-      ctx.arc(cx, cy - s * 0.24, r, 0, Math.PI * 2);
-      ctx.moveTo(cx - s * 0.2 + r, cy + s * 0.06);
-      ctx.arc(cx - s * 0.2, cy + s * 0.06, r, 0, Math.PI * 2);
-      ctx.moveTo(cx + s * 0.2 + r, cy + s * 0.06);
-      ctx.arc(cx + s * 0.2, cy + s * 0.06, r, 0, Math.PI * 2);
-      ctx.moveTo(cx - s * 0.08, cy);
-      ctx.lineTo(cx + s * 0.08, cy);
-      ctx.lineTo(cx + s * 0.16, cy + s * 0.48);
-      ctx.lineTo(cx - s * 0.16, cy + s * 0.48);
-      ctx.closePath();
-    }
-    ctx.fill();
-  }
-
-  function palette(dark) {
-    return dark ? {
-      paper: '#e4ddcf', paperEdge: 'rgba(0,0,0,.35)', red: '#b4584f', black: '#2b3430',
-      faceTint: 'rgba(176,112,106,.13)', back1: '#4f7563', back2: '#3e5f50', backLine: 'rgba(240,232,214,.28)',
-      slot: 'rgba(255,255,255,.07)', slotLine: 'rgba(255,255,255,.16)', felt: 0x18211d, glow: 'rgba(240,206,120,.9)'
-    } : {
-      paper: '#fffcf5', paperEdge: 'rgba(70,58,44,.22)', red: '#c0574d', black: '#2a3631',
-      faceTint: 'rgba(192,87,77,.08)', back1: '#86ad97', back2: '#6c9682', backLine: 'rgba(255,250,238,.45)',
-      slot: 'rgba(80,70,50,.06)', slotLine: 'rgba(80,70,50,.18)', felt: 0xe9eee5, glow: 'rgba(214,160,64,.95)'
-    };
-  }
-
-  function roundRect(ctx, x, y, wPx, hPx, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + wPx, y, x + wPx, y + hPx, r);
-    ctx.arcTo(x + wPx, y + hPx, x, y + hPx, r);
-    ctx.arcTo(x, y + hPx, x, y, r);
-    ctx.arcTo(x, y, x + wPx, y, r);
-    ctx.closePath();
-  }
 
   function buildTextures(PIXI, cw, ch, res, dark) {
     var P = palette(dark);
@@ -261,39 +200,7 @@
 
     for (var id = 0; id < 52; id++) {
       var cv = c2d(W, H), c = cv.getContext('2d');
-      var suit = suitOf(id), rank = rankOf(id);
-      var ink = suit % 2 ? P.red : P.black;
-      roundRect(c, 1, 1, W - 2, H - 2, R);
-      c.fillStyle = P.paper; c.fill();
-      c.lineWidth = Math.max(1, res);
-      c.strokeStyle = P.paperEdge; c.stroke();
-      /* 左上角：点数 + 小花色 */
-      var fs = Math.round(W * (rank === 10 ? 0.27 : 0.31));
-      c.fillStyle = ink;
-      c.font = '700 ' + fs + 'px ' + FONT;
-      c.textAlign = 'left'; c.textBaseline = 'top';
-      c.fillText(RANKS[rank], W * 0.09, H * 0.055);
-      var tw = c.measureText(RANKS[rank]).width;
-      suitPath(c, suit, W * 0.09 + tw + W * 0.15, H * 0.055 + fs * 0.5, W * 0.24);
-      /* 右下角：倒过来的小点数 */
-      c.save();
-      c.translate(W, H); c.rotate(Math.PI);
-      c.font = '700 ' + Math.round(fs * 0.72) + 'px ' + FONT;
-      c.globalAlpha = 0.75;
-      c.fillText(RANKS[rank], W * 0.09, H * 0.05);
-      c.restore();
-      /* 中间 */
-      if (rank > 10) {
-        roundRect(c, W * 0.17, H * 0.3, W * 0.66, H * 0.56, R * 0.7);
-        c.fillStyle = P.faceTint; c.fill();
-        c.fillStyle = ink;
-        c.font = '600 ' + Math.round(W * 0.42) + 'px ' + SERIF;
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(RANKS[rank], W * 0.5, H * 0.53);
-        suitPath(c, suit, W * 0.5, H * 0.77, W * 0.2);
-      } else {
-        suitPath(c, suit, W * 0.5, H * 0.6, W * (rank === 1 ? 0.56 : 0.44));
-      }
+      C.drawFace(c, id, W, H, R, res, P);
       pack.faces.push(tex(cv));
     }
 

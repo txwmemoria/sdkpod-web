@@ -1,0 +1,80 @@
+{
+  "zh": {
+    "metaDesc": "《排座位》是免费的网页逻辑小游戏：每行、每列、每个颜色的部门各坐一个人，任何两个人都不能相邻，斜对角也不行。6×6 到 9×9 四种大小，题目随机生成，每题只有一种坐法。电脑和手机都能玩。",
+    "intro": [
+      "新办公室要排座位，几条要求听着简单，凑在一起就得动动脑子：每行一个人，每列一个人，每个部门一个人，而且谁也不能挨着谁。",
+      "题目是现场随机生成的，玩不完。每一题出来之前都数过解的个数，正好只有一种坐法。大小有 6×6、7×7、8×8、9×9 四种，「今日一题」固定是 8×8。"
+    ],
+    "rules": [
+      "盘面上一种颜色就是一个部门，部门之间有粗线隔开。",
+      "每一行、每一列、每个部门都正好坐一个人。",
+      "任何两个人都不能相邻，上下左右和斜对角都不行。",
+      "点一下打叉，表示这里不坐人；再点一下坐人；再点清空。按住划过去可以连着打叉，右键可以直接坐人。",
+      "坐下一个人以后，不能再坐的格子会自动出现小圆点。两个人互相冲突时，格子会变红。",
+      "计分：6×6 从 400 分、7×7 从 600 分、8×8 从 900 分、9×9 从 1200 分开始，每过一秒少 1 分，每用一次提示少 80 分，最低 100 分。"
+    ],
+    "tips": [
+      "从格子最少的部门下手，只有一两格的部门几乎就是答案。",
+      "如果一个部门全在同一行，这一行别的部门就都不能坐了，整行其他格子都可以打叉。",
+      "两个部门加起来只占两列，那这两列就归它们，别的部门在这两列里都可以打叉。",
+      "一个格子坐了人会让某个部门完全没地方坐，那这个格子就一定不坐人。"
+    ],
+    "faq": [
+      {
+        "q": "每一题都只有一种坐法吗？",
+        "a": "是。题目生成时会把所有坐法数一遍，多于一种就调整部门的边界，直到只剩一种。"
+      },
+      {
+        "q": "提示会做什么？",
+        "a": "如果有人坐错了，先请那个人起来；都没坐错的话，就帮你坐好一个人。"
+      },
+      {
+        "q": "小圆点和叉有什么区别？",
+        "a": "小圆点是根据已经坐下的人自动算出来的，人一走它就消失；叉是你自己打的，会一直留着。"
+      },
+      {
+        "q": "成绩和进度存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Seating Plan is a free logic puzzle in your browser. Seat one person in every row, column and coloured department, with nobody touching, not even diagonally. Four sizes from 6×6 to 9×9, endless random puzzles, each with exactly one answer. Desktop or phone.",
+    "intro": [
+      "The new office needs a seating plan. Each rule sounds easy, but together they take some thought: one person per row, one per column, one per department, and nobody next to anybody.",
+      "Puzzles are made on the spot, so you won't run out. Before you see one, the game counts its solutions and makes sure there is exactly one. Choose from 6×6, 7×7, 8×8 and 9×9; today's puzzle is always 8×8."
+    ],
+    "rules": [
+      "Each colour is one department, and thick lines separate them.",
+      "Every row, every column and every department has exactly one person.",
+      "No two people may touch, including diagonally.",
+      "Tap once for a cross, meaning nobody sits here. Tap again to seat a person, and again to clear. Press and slide to cross out several cells, or right-click to seat someone directly.",
+      "Once someone is seated, cells that can no longer be used get a small dot automatically. If two people conflict, their cells turn red.",
+      "Scoring starts at 400 for 6×6, 600 for 7×7, 900 for 8×8 and 1200 for 9×9, minus 1 per second and 80 per hint, with a minimum of 100."
+    ],
+    "tips": [
+      "Start with the smallest departments. One with only a cell or two is nearly solved already.",
+      "If a department sits entirely in one row, nobody else can use that row, so cross out the rest of it.",
+      "If two departments together cover only two columns, those columns belong to them, and you can cross out everyone else there.",
+      "If seating someone in a cell would leave a department with no seats, that cell must be empty."
+    ],
+    "faq": [
+      {
+        "q": "Does every puzzle have just one answer?",
+        "a": "Yes. While making a puzzle, the game counts every possible seating and adjusts the department borders until only one is left."
+      },
+      {
+        "q": "What does a hint do?",
+        "a": "If someone is in the wrong seat, it moves them out first. Otherwise it seats one person for you."
+      },
+      {
+        "q": "What's the difference between dots and crosses?",
+        "a": "Dots are worked out from the people already seated and disappear when they leave. Crosses are your own notes and stay until you remove them."
+      },
+      {
+        "q": "Where are my scores saved?",
+        "a": "In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."
+      }
+    ]
+  }
+}

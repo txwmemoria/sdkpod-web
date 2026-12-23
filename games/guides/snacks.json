@@ -1,0 +1,80 @@
+{
+  "zh": {
+    "metaDesc": "《茶点连连看》是免费的网页连连看小游戏：找出两个一样的茶点，用最多拐两个弯的线连起来收走。一局三盘，后两盘会下落和往中间靠，卡住了自动重新摆。没有倒计时，电脑和手机浏览器直接玩。",
+    "intro": [
+      "热茶、甜甜圈、奶茶、便当……八列七行的盘子上摆着 56 个小图案，两两配对。点两个一样的，中间能连上就收走。",
+      "一局有三盘。第一盘收走后不动；第二盘上面的会落下来补位；第三盘左右两边会往中间靠，原本连不上的可能突然就连上了。没有倒计时，慢慢找也能收完。"
+    ],
+    "rules": [
+      "两个一样的图案，能用一条最多拐两个弯的线连起来，就可以收走。线只能横着或竖着走，不能穿过别的图案，但可以从盘子外面绕。",
+      "每种图案有 4 个，任意两个都能配对，不一定非要哪两个。",
+      "没有能连的时候，会自动把剩下的重新摆一次，不扣分也不占次数。",
+      "一局有 3 次提示、2 次手动重新摆，三盘共用。",
+      "计分：每收一对 10 分；4 秒内接着收下一对会累积连击，每级多 2 分，最多多 20 分。每收完一盘加 100 分。",
+      "三盘都收完后还有结算加分：10 分钟以内越快越高，每省下一次提示或重新摆加 40 分。"
+    ],
+    "tips": [
+      "先看紧挨着的和靠边的。边上的图案能从盘子外面绕，最容易连上。",
+      "同一种图案剩 4 个时别急着点，想想收哪两个能给别的让出路。",
+      "第二盘从上往下收，动得少，好记；从下往上收，动得多，适合想打乱局面的时候。",
+      "想要连击就先找好两三对，再一起点。"
+    ],
+    "faq": [
+      {
+        "q": "会不会走到死局？",
+        "a": "不会。每次收走一对后都会检查，没有能连的就自动重新摆，直到至少有一对能连。"
+      },
+      {
+        "q": "为什么两个一样的连不上？",
+        "a": "中间的线要拐三个弯以上，或者被别的图案挡住了。先收掉挡路的，或者换另外一个同样的图案。"
+      },
+      {
+        "q": "有时间限制吗？",
+        "a": "没有。时间只影响最后的结算加分。"
+      },
+      {
+        "q": "成绩和进度存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Snack Link is a free tile-matching game in your browser. Join two identical snacks with a line that turns at most twice. Three trays per game, with falling and sliding tiles later on, and automatic rearranging if you get stuck. No countdown, on desktop or phone.",
+    "intro": [
+      "Tea, donuts, milk tea, bento: 56 little pictures sit on a tray eight across and seven down, all in matching sets. Pick two alike, and if a line can join them they are cleared.",
+      "A game has three trays. On the first, nothing moves. On the second, snacks fall down to fill the gaps. On the third, both sides slide towards the middle, so pairs that couldn't be joined may suddenly line up. There is no countdown, so take your time."
+    ],
+    "rules": [
+      "Two identical pictures can be cleared if a line with at most two turns joins them. The line runs straight across or up and down and can't pass through other pictures, but it may go around the outside of the tray.",
+      "There are four of each picture and any two of them make a pair.",
+      "When nothing can be joined, the remaining snacks are rearranged automatically, at no cost.",
+      "You get three hints and two manual rearranges per game, shared across all three trays.",
+      "Scoring: 10 points per pair. Clearing another pair within 4 seconds builds a streak worth 2 extra points per step, up to 20. Each finished tray adds 100.",
+      "After the third tray there is a final bonus: more points the faster you finish within 10 minutes, plus 40 for every hint or rearrange you didn't use."
+    ],
+    "tips": [
+      "Check neighbours and edges first. Pictures on the edge can be reached around the outside, so they are the easiest to join.",
+      "With four of a kind still on the tray, stop and think about which two open a path for something else.",
+      "On tray two, clearing from the top moves less and is easier to follow. Clearing from the bottom moves more, which helps when you want to mix things up.",
+      "For a long streak, spot two or three pairs before you start clicking."
+    ],
+    "faq": [
+      {
+        "q": "Can I get stuck?",
+        "a": "No. After every match the game checks the tray, and if nothing can be joined it rearranges the rest until at least one pair can."
+      },
+      {
+        "q": "Why can't I join two that look the same?",
+        "a": "The line would need three or more turns, or something is in the way. Clear the obstacle first, or try another copy of the same picture."
+      },
+      {
+        "q": "Is there a time limit?",
+        "a": "No. Time only affects the final bonus."
+      },
+      {
+        "q": "Where are my scores saved?",
+        "a": "In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."
+      }
+    ]
+  }
+}

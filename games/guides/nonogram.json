@@ -1,0 +1,80 @@
+{
+  "zh": {
+    "metaDesc": "《窗台数织》是免费的网页数织（Nonogram）小游戏：按行列数字涂格子，涂完是一幅小画。24 幅图从 5×5 到 10×10，每天还有一张新的对称窗花，全部能靠推理解开、不用猜。电脑和手机都能玩。",
+    "intro": [
+      "数织也叫绘图方块、Nonogram。每一行、每一列旁边都有几个数字，告诉你这条线上有几段连续的涂色格、每段多长。把横竖两边的线索对起来，就能一格一格推出整幅画。",
+      "这里有 24 幅小画，5×5 有 6 幅，8×8 有 8 幅，10×10 有 10 幅，涂完会显出颜色。「今日一题」是当天新剪的窗花，上下左右都对称，同一天大家拿到的一样。每一题都检查过：只看单独一行或一列就能一直推到底，只有一个解。"
+    ],
+    "rules": [
+      "数字的顺序就是涂色段的顺序：行从左到右，列从上到下。比如「3 2」表示先连续涂 3 格，隔至少一格，再连续涂 2 格。",
+      "点一下涂格，再点一下取消。按住划过去可以连着涂，方向会锁在这一行或这一列，已经有内容的格子不会被盖掉。",
+      "切到「打叉」或用右键，可以把确定是空的格子标出来。叉只是给自己看的记号，不标也能过关。",
+      "一条线上的涂色格和数字对上以后，这条线的数字会变淡。",
+      "所有行列都对上就算完成，不需要手动提交。",
+      "计分：5×5 从 400 分、8×8 从 800 分、10×10 从 1200 分开始，每过一秒少 1 分，每用一次提示少 60 分，最低 100 分。"
+    ],
+    "tips": [
+      "先看大数字。10 格的行里写着 8，不管怎么摆，中间 6 格一定是涂上的。",
+      "把一行的数字加起来，再加上中间必须空的格子，正好等于行宽的话，这一行可以直接填完。",
+      "及时打叉。知道哪里是空的，和知道哪里要涂一样有用。",
+      "窗花是对称的：推出左上角的一格，就等于知道了好几格。"
+    ],
+    "faq": [
+      {
+        "q": "会不会遇到必须猜的地方？",
+        "a": "不会。所有图案和每日窗花都用程序验证过，每一步都能从某一行或某一列推出来。"
+      },
+      {
+        "q": "涂错了会提醒吗？",
+        "a": "平时不会当场标红。点「提示」时，如果有涂错的格子，会先帮你改正一格；没有错就告诉你下一格，并标出是从哪一行或哪一列推出来的。"
+      },
+      {
+        "q": "手机上格子会不会太小？",
+        "a": "最大是 10×10，格子会按屏幕宽度铺满；按住划动时方向会锁定，手指稍微歪一点也不会涂到旁边。"
+      },
+      {
+        "q": "成绩和进度存在哪里？",
+        "a": "存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"
+      }
+    ]
+  },
+  "en": {
+    "metaDesc": "Windowsill Nonogram is a free picture logic puzzle in your browser. Fill cells by the row and column numbers to reveal a small picture: 24 pictures from 5×5 to 10×10, plus a new symmetrical papercut every day. All solvable by logic, on desktop or phone.",
+    "intro": [
+      "Nonograms are also known as picture logic or griddlers. The numbers beside each row and column tell you how many runs of filled cells it has and how long each one is. Check rows against columns and you can work out the whole picture cell by cell.",
+      "There are 24 small pictures: six at 5×5, eight at 8×8 and ten at 10×10, and each shows its colours when you finish. Today's puzzle is a freshly cut paper flower, symmetrical in every direction and the same for everyone that day. Every puzzle has been checked: looking at one row or column at a time is enough to get to the end, and there is only one solution."
+    ],
+    "rules": [
+      "Numbers are in order: left to right for rows, top to bottom for columns. For example, 3 2 means three filled cells in a row, a gap of at least one, then two filled cells.",
+      "Tap to fill a cell and tap again to clear it. Press and slide to fill several; the stroke stays in that row or column and never overwrites cells you've already marked.",
+      "Switch to Cross, or right-click, to mark cells you know are empty. Crosses are notes for yourself and aren't required.",
+      "When the filled cells in a line match its numbers, those numbers fade.",
+      "The puzzle is finished as soon as every row and column matches. There is nothing to submit.",
+      "Scoring starts at 400 for 5×5, 800 for 8×8 and 1200 for 10×10, minus 1 per second and 60 per hint, with a minimum of 100."
+    ],
+    "tips": [
+      "Start with the big numbers. In a 10-cell row marked 8, the middle six cells are filled wherever the run sits.",
+      "Add up a line's numbers plus the gaps between them. If the total equals the width, you can fill the whole line at once.",
+      "Use crosses. Knowing where a line is empty is as useful as knowing where it is filled.",
+      "The papercuts are symmetrical, so one cell worked out in the top left tells you several others."
+    ],
+    "faq": [
+      {
+        "q": "Will I ever have to guess?",
+        "a": "No. Every picture and every daily papercut is checked by program, and each step can be worked out from a single row or column."
+      },
+      {
+        "q": "Does it tell me when I make a mistake?",
+        "a": "Not as you go. If you ask for a hint and something is wrong, it corrects one cell first. Otherwise it gives you the next cell and marks the row or column it follows from."
+      },
+      {
+        "q": "Are the cells big enough on a phone?",
+        "a": "The largest grid is 10×10 and it fills the width of your screen. Strokes lock to one row or column, so a slightly crooked finger won't mark the cells beside it."
+      },
+      {
+        "q": "Where are my scores saved?",
+        "a": "In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."
+      }
+    ]
+  }
+}

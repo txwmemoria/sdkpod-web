@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Snack Link is a free tile-matching game in your browser. Join two identical snacks with a line that turns at most twice. Three trays per game, with falling and sliding tiles later on, and automatic rearranging if you get stuck. No countdown, on desktop or phone.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Snack Link · How to play · Slack Inc.</title>
+<link rel="canonical" href="https://sdkpod.com/en/games/snacks/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/snacks/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/snacks/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/snacks/">
+<meta property="og:title" content="Snack Link · How to play · Slack Inc.">
+<meta property="og:description" content="Snack Link is a free tile-matching game in your browser. Join two identical snacks with a line that turns at most twice. Three trays per game, with falling and sliding tiles later on, and automatic rearranging if you get stuck. No countdown, on desktop or phone.">
+<meta property="og:url" content="https://sdkpod.com/en/games/snacks/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/en/snacks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snack Link · Slack Inc.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/en/snacks.png">
+<meta name="twitter:image:alt" content="Snack Link · Slack Inc.">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=49">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Snack Link","description":"Snack Link is a free tile-matching game in your browser. Join two identical snacks with a line that turns at most twice. Three trays per game, with falling and sliding tiles later on, and automatic rearranging if you get stuck. No countdown, on desktop or phone.","url":"https://sdkpod.com/en/games/snacks/","image":"https://sdkpod.com/games/og/en/snacks.png","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","genre":["Matching","Click"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Slack Inc. · Easy-on-the-eyes mini-games · SDK Pods","url":"https://sdkpod.com/en/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/en/"},{"@type":"ListItem","position":2,"name":"Slack Inc.","item":"https://sdkpod.com/en/games/"},{"@type":"ListItem","position":3,"name":"Snack Link","item":"https://sdkpod.com/en/games/snacks/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I get stuck?","acceptedAnswer":{"@type":"Answer","text":"No. After every match the game checks the tray, and if nothing can be joined it rearranges the rest until at least one pair can."}},{"@type":"Question","name":"Why can't I join two that look the same?","acceptedAnswer":{"@type":"Answer","text":"The line would need three or more turns, or something is in the way. Clear the obstacle first, or try another copy of the same picture."}},{"@type":"Question","name":"Is there a time limit?","acceptedAnswer":{"@type":"Answer","text":"No. Time only affects the final bonus."}},{"@type":"Question","name":"Where are my scores saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>Slack Inc. · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/en/games/" aria-label="Slack Inc." data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">S</span>
+      <span data-i18n="app.brand">Slack Inc.</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">Music</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">Boss key</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/en/games/">Slack Inc.</a> <span>/</span> <span>Snack Link</span></nav>
+  <header class="gp-head"><h1>Snack Link</h1><p class="lede">Match two identical snacks with a line that turns at most twice. Three trays per game, and the later ones move · ~4 min · Matching, Click</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>About this game</h2>
+  <p>Tea, donuts, milk tea, bento: 56 little pictures sit on a tray eight across and seven down, all in matching sets. Pick two alike, and if a line can join them they are cleared.</p>
+  <p>A game has three trays. On the first, nothing moves. On the second, snacks fall down to fill the gaps. On the third, both sides slide towards the middle, so pairs that couldn't be joined may suddenly line up. There is no countdown, so take your time.</p>
+  <p class="guide-howto"><strong>In short: </strong>Pick two identical snacks. If a line with at most two turns can join them without crossing another snack, they are cleared; the line may run around the outside of the tray. On tray two, snacks fall down; on tray three, they slide to the middle. If nothing can be joined, the tray is rearranged for you.</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>Controls</h2>
+  <table class="controls">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Click two alike</kbd></td><td>link and clear</td></tr>
+<tr><td><kbd>Arrows + Enter</kbd></td><td>pick by keyboard</td></tr>
+<tr><td><kbd>T</kbd></td><td>hint</td></tr>
+<tr><td><kbd>S</kbd></td><td>rearrange</td></tr>
+<tr><td><kbd>Space / Enter</kbd></td><td>start · resume</td></tr>
+<tr><td><kbd>P</kbd></td><td>pause</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>Achievements</h2>
+  <ul class="ach-list">
+    <li><strong>Clean Plates</strong><span>Clear all three trays in Snack Link</span></li>
+    <li><strong>Sharp Eyes</strong><span>Clear Snack Link without using hints or rearranging</span></li>
+    <li><strong>Still Warm</strong><span>Clear Snack Link within 4 minutes</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">Rules, tips & FAQ</span><span class="guide-fold-Toggle" data-open="Show" data-close="Hide"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>Rules & scoring</h2>
+<ul>
+<li>Two identical pictures can be cleared if a line with at most two turns joins them. The line runs straight across or up and down and can't pass through other pictures, but it may go around the outside of the tray.</li>
+<li>There are four of each picture and any two of them make a pair.</li>
+<li>When nothing can be joined, the remaining snacks are rearranged automatically, at no cost.</li>
+<li>You get three hints and two manual rearranges per game, shared across all three trays.</li>
+<li>Scoring: 10 points per pair. Clearing another pair within 4 seconds builds a streak worth 2 extra points per step, up to 20. Each finished tray adds 100.</li>
+<li>After the third tray there is a final bonus: more points the faster you finish within 10 minutes, plus 40 for every hint or rearrange you didn't use.</li>
+</ul></div>
+  <div><h2>Tips</h2>
+<ul>
+<li>Check neighbours and edges first. Pictures on the edge can be reached around the outside, so they are the easiest to join.</li>
+<li>With four of a kind still on the tray, stop and think about which two open a path for something else.</li>
+<li>On tray two, clearing from the top moves less and is easier to follow. Clearing from the bottom moves more, which helps when you want to mix things up.</li>
+<li>For a long streak, spot two or three pairs before you start clicking.</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>Can I get stuck?</summary><p>No. After every match the game checks the tray, and if nothing can be joined it rearranges the rest until at least one pair can.</p></details>
+    <details><summary>Why can't I join two that look the same?</summary><p>The line would need three or more turns, or something is in the way. Clear the obstacle first, or try another copy of the same picture.</p></details>
+    <details><summary>Is there a time limit?</summary><p>No. Time only affects the final bonus.</p></details>
+    <details><summary>Where are my scores saved?</summary><p>In your browser's local storage on this device. There's no account and nothing is uploaded. Switching browsers or devices, or clearing site data, removes them.</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>Try another one</h2><a href="/en/games/">All games →</a></div>
+  <div class="related">
+    <a class="gcard" href="/en/games/memory/"><div class="gcard-body"><div class="gcard-title"><h3>Desk Match</h3><span class="gcard-time">~1 min</span></div><p>Little things from the garden. Flip two, find a pair.</p></div></a>
+    <a class="gcard" href="/en/games/receipt/"><div class="gcard-body"><div class="gcard-title"><h3>Expense Match</h3><span class="gcard-time">60 sec</span></div><p>Lining up receipts three in a row is the last dignity of an office worker.</p></div></a>
+    <a class="gcard" href="/en/games/refill/"><div class="gcard-body"><div class="gcard-title"><h3>Refill</h3><span class="gcard-time">~3 min</span></div><p>A calm break-room merge puzzle. Match three identical drinks on the counter to upgrade from paper-cup water to an afternoon tea set.</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · take five</a>
+    <span class="foot-privacy">· <a href="/en/privacy/" data-i18n="app.privacy">Privacy</a></span>
+    <span class="foot-legal">· <a href="/en/about/">About</a> · <a href="/en/terms/">Terms</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">Music: Musopen · public domain</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">Weather by Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'snacks', lang: 'en' };</script>
+<script>window.MG_CATALOG = ['freecell','nonogram','snacks','seats','refill','cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=42"></script>
+<script src="/games/js/i18n.js?v=46"></script>
+<script src="/games/js/art.js?v=35"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/kit.js?v=1"></script>
+<script src="/games/js/games/snacks.js?v=1"></script>
+<script src="/games/js/app.js?v=46"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

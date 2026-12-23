@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="《窗台数织》是免费的网页数织（Nonogram）小游戏：按行列数字涂格子，涂完是一幅小画。24 幅图从 5×5 到 10×10，每天还有一张新的对称窗花，全部能靠推理解开、不用猜。电脑和手机都能玩。">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="favicon" href="/assets/img/mark.svg" type="image/svg+xml">
+<script>try{var d=JSON.parse(localStorage.getItem("mg.v1")||"{}"),t=d.theme||localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>窗台数织 · 玩法与技巧 · 摸鱼司</title>
+<link rel="canonical" href="https://sdkpod.com/games/nonogram/">
+<link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/games/nonogram/">
+<link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/nonogram/">
+<link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/nonogram/">
+<meta property="og:title" content="窗台数织 · 玩法与技巧 · 摸鱼司">
+<meta property="og:description" content="《窗台数织》是免费的网页数织（Nonogram）小游戏：按行列数字涂格子，涂完是一幅小画。24 幅图从 5×5 到 10×10，每天还有一张新的对称窗花，全部能靠推理解开、不用猜。电脑和手机都能玩。">
+<meta property="og:url" content="https://sdkpod.com/games/nonogram/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sdkpod.com/games/og/zh/nonogram.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="窗台数织 · 摸鱼司">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkpod.com/games/og/zh/nonogram.png">
+<meta name="twitter:image:alt" content="窗台数织 · 摸鱼司">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<link rel="stylesheet" href="/games/css/style.css?v=49">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"窗台数织","description":"《窗台数织》是免费的网页数织（Nonogram）小游戏：按行列数字涂格子，涂完是一幅小画。24 幅图从 5×5 到 10×10，每天还有一张新的对称窗花，全部能靠推理解开、不用猜。电脑和手机都能玩。","url":"https://sdkpod.com/games/nonogram/","image":"https://sdkpod.com/games/og/zh/nonogram.png","inLanguage":"zh-CN","gamePlatform":"Web browser","applicationCategory":"Game","genre":["解谜","数字"],"author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"摸鱼司 · 护眼小游戏合集 · SDK Pods","url":"https://sdkpod.com/games/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SDK Pods","item":"https://sdkpod.com/zh/"},{"@type":"ListItem","position":2,"name":"摸鱼司","item":"https://sdkpod.com/games/"},{"@type":"ListItem","position":3,"name":"窗台数织","item":"https://sdkpod.com/games/nonogram/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会不会遇到必须猜的地方？","acceptedAnswer":{"@type":"Answer","text":"不会。所有图案和每日窗花都用程序验证过，每一步都能从某一行或某一列推出来。"}},{"@type":"Question","name":"涂错了会提醒吗？","acceptedAnswer":{"@type":"Answer","text":"平时不会当场标红。点「提示」时，如果有涂错的格子，会先帮你改正一格；没有错就告诉你下一格，并标出是从哪一行或哪一列推出来的。"}},{"@type":"Question","name":"手机上格子会不会太小？","acceptedAnswer":{"@type":"Answer","text":"最大是 10×10，格子会按屏幕宽度铺满；按住划动时方向会锁定，手指稍微歪一点也不会涂到旁边。"}},{"@type":"Question","name":"成绩和进度存在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。"}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sdk-strip"><a href="/">← SDK Pods</a><span>摸鱼司 · GAMES</span></div>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/games/" aria-label="摸鱼司" data-i18n-aria="app.brand">
+      <span class="brand-mark" aria-hidden="true" data-i18n="app.mark">摸</span>
+      <span data-i18n="app.brand">摸鱼司</span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <div class="top-actions">
+      <div class="music" id="music">
+        <button class="music-btn" id="btnMusic" type="button" data-i18n-title="music.title">
+          <span class="music-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label" data-i18n="music.play">音乐</span>
+        </button>
+        <button class="icon-btn music-next" id="btnMusicNext" type="button" data-i18n-title="music.next" data-i18n-aria="music.next" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-quiet" id="btnFake" type="button" data-i18n-title="app.bossKey">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></span>
+        <span class="btn-label" data-i18n="app.bossKey">假装工作</span>
+        <kbd>Esc</kbd>
+      </button>
+      <button class="icon-btn" id="btnLang" type="button" data-i18n-title="app.langTitle" data-i18n-aria="app.langTitle">EN</button>
+      <button class="icon-btn" id="btnSound" type="button" data-i18n-title="app.soundOff" aria-label="Sound"></button>
+      <button class="icon-btn" id="btnTheme" type="button" data-i18n-title="app.themeDark" aria-label="Theme"></button>
+      <a class="home-link" id="homeLink" href="/" data-i18n-title="app.home">
+        <img src="/assets/img/mark.svg" width="18" height="18" alt="">
+        <span>SDK Pods</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="gp">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/games/">摸鱼司</a> <span>/</span> <span>窗台数织</span></nav>
+  <header class="gp-head"><h1>窗台数织</h1><p class="lede">按行列数字涂格子，涂完是一幅小画。24 幅图，每天还有一张新窗花，都不用猜 · 约 4 分钟 · 解谜，数字</p></header>
+  <div class="view" id="view"></div>
+  <article class="guide">
+<div class="guide-grid">
+<section class="guide-card guide-story">
+  <h2>游戏简介</h2>
+  <p>数织也叫绘图方块、Nonogram。每一行、每一列旁边都有几个数字，告诉你这条线上有几段连续的涂色格、每段多长。把横竖两边的线索对起来，就能一格一格推出整幅画。</p>
+  <p>这里有 24 幅小画，5×5 有 6 幅，8×8 有 8 幅，10×10 有 10 幅，涂完会显出颜色。「今日一题」是当天新剪的窗花，上下左右都对称，同一天大家拿到的一样。每一题都检查过：只看单独一行或一列就能一直推到底，只有一个解。</p>
+  <p class="guide-howto"><strong>一句话玩法：</strong>每行左边、每列上面的数字，是这一行或这一列里连续涂色格的长度，几段之间至少空一格。确定要涂的涂上，确定是空的打个叉。全部对上，小画就出来了。</p>
+</section>
+<section class="guide-card guide-side">
+<div class="guide-block">
+  <h2>操作一览</h2>
+  <table class="controls">
+<thead><tr><th scope="col">按键 / 操作</th><th scope="col">作用</th></tr></thead>
+<tbody>
+<tr><td><kbd>点格子 · 按住划过</kbd></td><td>涂格</td></tr>
+<tr><td><kbd>右键 / X</kbd></td><td>打叉</td></tr>
+<tr><td><kbd>方向键 + F / X</kbd></td><td>键盘涂格 / 打叉</td></tr>
+<tr><td><kbd>U / Ctrl+Z</kbd></td><td>撤销</td></tr>
+<tr><td><kbd>T</kbd></td><td>提示</td></tr>
+<tr><td><kbd>P</kbd></td><td>暂停</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-block">
+  <h2>本游戏成就</h2>
+  <ul class="ach-list">
+    <li><strong>小有画意</strong><span>《窗台数织》完成一幅 10×10</span></li>
+    <li><strong>全靠推理</strong><span>《窗台数织》不用提示完成一幅 10×10</span></li>
+    <li><strong>窗台画展</strong><span>《窗台数织》涂完全部 24 幅图</span></li>
+  </ul>
+</div>
+</section>
+</div>
+<details class="guide-fold">
+  <summary class="guide-fold-bar"><span class="guide-fold-title">详细规则、技巧与常见问题</span><span class="guide-fold-Toggle" data-open="展开" data-close="收起"></span></summary>
+  <div class="guide-fold-body">
+<div class="guide-cols">
+  <div><h2>规则与计分</h2>
+<ul>
+<li>数字的顺序就是涂色段的顺序：行从左到右，列从上到下。比如「3 2」表示先连续涂 3 格，隔至少一格，再连续涂 2 格。</li>
+<li>点一下涂格，再点一下取消。按住划过去可以连着涂，方向会锁在这一行或这一列，已经有内容的格子不会被盖掉。</li>
+<li>切到「打叉」或用右键，可以把确定是空的格子标出来。叉只是给自己看的记号，不标也能过关。</li>
+<li>一条线上的涂色格和数字对上以后，这条线的数字会变淡。</li>
+<li>所有行列都对上就算完成，不需要手动提交。</li>
+<li>计分：5×5 从 400 分、8×8 从 800 分、10×10 从 1200 分开始，每过一秒少 1 分，每用一次提示少 60 分，最低 100 分。</li>
+</ul></div>
+  <div><h2>实用技巧</h2>
+<ul>
+<li>先看大数字。10 格的行里写着 8，不管怎么摆，中间 6 格一定是涂上的。</li>
+<li>把一行的数字加起来，再加上中间必须空的格子，正好等于行宽的话，这一行可以直接填完。</li>
+<li>及时打叉。知道哪里是空的，和知道哪里要涂一样有用。</li>
+<li>窗花是对称的：推出左上角的一格，就等于知道了好几格。</li>
+</ul></div>
+</div>
+<div class="guide-faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details><summary>会不会遇到必须猜的地方？</summary><p>不会。所有图案和每日窗花都用程序验证过，每一步都能从某一行或某一列推出来。</p></details>
+    <details><summary>涂错了会提醒吗？</summary><p>平时不会当场标红。点「提示」时，如果有涂错的格子，会先帮你改正一格；没有错就告诉你下一格，并标出是从哪一行或哪一列推出来的。</p></details>
+    <details><summary>手机上格子会不会太小？</summary><p>最大是 10×10，格子会按屏幕宽度铺满；按住划动时方向会锁定，手指稍微歪一点也不会涂到旁边。</p></details>
+    <details><summary>成绩和进度存在哪里？</summary><p>存在你这台设备的浏览器本地存储里，不需要注册账号，也不会上传。换浏览器、换设备或清除网站数据后，记录就没有了。</p></details>
+  </div>
+</div>
+  </div>
+</details>
+<section class="guide-related">
+  <div class="guide-rel-head"><h2>顺手再玩一局</h2><a href="/games/">全部小游戏 →</a></div>
+  <div class="related">
+    <a class="gcard" href="/games/sudoku/"><div class="gcard-body"><div class="gcard-title"><h3>午后数独</h3><span class="gcard-time">约 8 分钟</span></div><p>一杯茶的时间，填满九宫格。每道题只有唯一解。</p></div></a>
+    <a class="gcard" href="/games/seats/"><div class="gcard-body"><div class="gcard-title"><h3>排座位</h3><span class="gcard-time">约 3 分钟</span></div><p>每行、每列、每个部门各坐一个人，谁也别挨着谁。每题只有一种坐法。</p></div></a>
+    <a class="gcard" href="/games/sweep/"><div class="gcard-body"><div class="gcard-title"><h3>菜园扫雷</h3><span class="gcard-time">约 3 分钟</span></div><p>菜地里藏着几窝蜜蜂。看数字，翻开安全的土，给蜂窝插上小旗。</p></div></a>
+  </div>
+</section>
+  </article>
+</main>
+
+  <footer class="foot">
+    <a href="/" data-i18n="app.footer">SDK Pods · 歇一会儿</a>
+    <span class="foot-privacy">· <a href="/zh/privacy/" data-i18n="app.privacy">隐私说明</a></span>
+    <span class="foot-legal">· <a href="/zh/about/">关于</a> · <a href="/zh/terms/">使用条款</a></span>
+    <span class="foot-social">· <a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a> · <a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></span>
+    <span class="foot-wx" id="footMusic" hidden>· <a href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener noreferrer" data-i18n="music.credit">音乐 Musopen · 公共领域</a></span>
+    <span class="foot-wx" id="footWx" hidden>· <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="app.wxCredit">天气 Open-Meteo</a></span>
+  </footer>
+</div>
+
+<!-- 假装工作：内容由 js/fake.js 生成（表格 / 代码 / 会议纪要，Tab 轮换） -->
+<div class="fakescreen" id="fakescreen" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google AdSense：填好 client（ca-pub-…）和两个广告单元 id 就会出现；留空则不加载任何广告代码 -->
+<script>window.MG_ADS = { client: 'ca-pub-8749238606288275', hub: '', play: '8050100466', feed: { slot: '8241672150', layout: '-fb+5w+4e-db+86' } };</script>
+<script>window.MG_PAGE = { view: 'game', id: 'nonogram', lang: 'zh' };</script>
+<script>window.MG_CATALOG = ['freecell','nonogram','snacks','seats','refill','cables','garden','sling','solitaire','ants','sudoku','sweep','lights','cups','slide','memory','receipt','golf','tetris','snake'];</script>
+<script src="/games/js/core.js?v=42"></script>
+<script src="/games/js/i18n.js?v=46"></script>
+<script src="/games/js/art.js?v=35"></script>
+<script src="/games/js/weather.js?v=27"></script>
+<script src="/games/js/music.js?v=26"></script>
+<script src="/games/js/ads.js?v=27"></script>
+<script src="/games/js/fake.js?v=26"></script>
+<script src="/games/js/kit.js?v=1"></script>
+<script src="/games/js/games/nonogram.js?v=1"></script>
+<script src="/games/js/app.js?v=46"></script>
+<script src="/assets/js/foot-art.js?v=2026120401" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

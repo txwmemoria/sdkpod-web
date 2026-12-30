@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths:
       - 'content/notes/**'
+      - 'content/works.json'
       - 'tools/build-notes.mjs'
+      - 'tools/build-works.mjs'
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:
@@ -37,7 +39,7 @@ jobs:
 
       - name: Commit generated pages
         run: |
-          git add -A zh/notes en/notes zh/index.html en/index.html index.html sitemap.xml
+          git add -A zh/notes en/notes zh/works en/works zh/index.html en/index.html index.html sitemap.xml
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0

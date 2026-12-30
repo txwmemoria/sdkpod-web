@@ -62,7 +62,7 @@
     panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
     document.addEventListener("click", (e) => { if (!panel.hidden && !top.contains(e.target)) set(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
-    matchMedia("(min-width: 641px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+    matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) set(false); });
   })();
 
   // Remember the chosen language so the root page redirects there next time.
@@ -86,85 +86,8 @@
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hero stage: a stone worked in four passes (切 磋 琢 磨), looping. CSS does
-  // the drawing; this only steps data-pass on the figure, updates the readouts
-  // and pauses when the hero is off-screen or the tab is hidden. The markup
-  // already shows the finished pass 4, which reduced-motion visitors keep.
-  (() => {
-    const stage = document.querySelector(".h-stage");
-    if (!stage || calm) return;
-    const zh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
-    const t = [1, 2, 3, 4].map((n) => stage.querySelector(".t" + n));
-    if (t.some((el) => !el)) return;
-    const pass = zh ? ["切", "磋", "琢", "磨"] : ["CUT", "FILE", "CARVE", "POLISH"];
-    const state = zh ? ["粗胚", "平整", "纹样", "镜面"] : ["ROUGH", "LEVEL", "PATTERNED", "POLISHED"];
-    const tol = ["±0.40", "±0.12", "±0.03", "±0.01"];
-    const dur = [2800, 2400, 2800, 3300]; // ms per pass; the fade between loops adds 0.8 s
-    const FADE = 800, CUT_AT = 1500;
-    let cur = 3, bar = -1, t0 = 0, raf = 0, timer = 0, cutTimer = 0;
-    let onScreen = true, running = false;
-
-    const readout = (i) => {
-      t[0].innerHTML = `PASS 0${i + 1}/04 · <b>${pass[i]}</b>`;
-      t[1].innerHTML = `TOL · <b>${tol[i]}</b> mm`;
-      t[2].innerHTML = `SURFACE · <b>${state[i]}</b>`;
-    };
-    const meter = (p) => {
-      const q = Math.round(Math.min(p, 1) * 50); // 2% steps
-      if (q === bar) return;
-      bar = q;
-      const on = Math.round(q / 5);
-      t[3].textContent = "█".repeat(on) + "░".repeat(10 - on) + " " + String(q * 2).padStart(2, " ") + "%";
-    };
-    const tick = () => {
-      raf = 0;
-      if (!running) return;
-      meter((performance.now() - t0) / dur[cur]);
-      raf = requestAnimationFrame(tick);
-    };
-    const enter = (i) => {
-      cur = i; bar = -1; t0 = performance.now();
-      stage.dataset.pass = i + 1;
-      stage.classList.remove("cut");
-      readout(i);
-      meter(0);
-      clearTimeout(cutTimer);
-      if (i === 0) cutTimer = setTimeout(() => stage.classList.add("cut"), CUT_AT);
-      timer = setTimeout(() => {
-        if (i < 3) return enter(i + 1);
-        meter(1);
-        stage.dataset.pass = 0; // fade the stone out, then start over
-        timer = setTimeout(() => enter(0), FADE);
-      }, dur[i]);
-    };
-    const run = () => {
-      if (running || !onScreen || document.hidden) return;
-      running = true;
-      if (stage.dataset.pass === "4" && !stage.classList.contains("live")) {
-        // first start: snap to the beginning without transitions
-        stage.classList.add("live", "boot");
-        enter(0);
-        void stage.offsetWidth;
-        stage.classList.remove("boot");
-      } else {
-        enter(Math.max(0, (+stage.dataset.pass || 0) - 1));
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    const halt = () => {
-      running = false;
-      clearTimeout(timer); clearTimeout(cutTimer); cancelAnimationFrame(raf);
-    };
-    const sync = () => (onScreen && !document.hidden ? run() : halt());
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.05 }).observe(stage);
-    }
-    document.addEventListener("visibilitychange", sync);
-    sync();
-  })();
-
   // Recent updates: refresh the hand-written log from GitHub Releases.
-  const log = document.querySelector("ul.h-log[data-auto]");
+  const log = document.querySelector("ul.log[data-auto]");
   if (log) {
     const zh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
     const repos = [
@@ -210,7 +133,8 @@
       // 手写的条目：同一版本就沿用手写的说明（比默认文案具体），旧版本丢掉，其余（比如小游戏的更新）照留
       const written = new Map();
       const others = [];
-      [...log.children].forEach((li) => {
+      const older = document.querySelector(".log[data-older]");
+      [...log.children, ...(older ? older.children : [])].forEach((li) => {
         const what = ((li.querySelector(".what") || {}).textContent || "").trim();
         const a = li.querySelector("p a");
         const row = { date: (li.querySelector("time") || {}).textContent || "", what, href: a && a.getAttribute("href"), text: a ? a.textContent : "" };
@@ -225,74 +149,50 @@
         };
       }).concat(others);
       rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-      const frag = document.createDocumentFragment();
-      rows.slice(0, 5).forEach((r) => {
+      const draw = (list) => list.map((r) => {
         const li = document.createElement("li");
         const tm = document.createElement("time"); tm.textContent = r.date;
         const w = document.createElement("span"); w.className = "what"; w.textContent = r.what;
         const p = document.createElement("p"), a = document.createElement("a");
         a.href = r.href || "#"; a.textContent = r.text; p.append(a);
         li.append(tm, w, p);
-        frag.append(li);
+        return li;
       });
-      log.replaceChildren(frag);
+      log.replaceChildren(...draw(rows.slice(0, 5)));
+      if (older) older.replaceChildren(...draw(rows.slice(5)));
     });
   }
 
-  // Hero terminal: type the command, then print the output line by line.
-  const code = document.querySelector(".hero .term code, [data-typing] code");
-  if (code && !calm) {
-    code.innerHTML = code.innerHTML
-      .split("\n")
-      .map((line) => `<span class="tl">${line}</span>`)
-      .join("\n");
-    code.classList.add("typing");
-
-    const lines = [...code.querySelectorAll(".tl")];
+  // Terminal: type the command, then print the output line by line.
+  // The text is there from the start; it is only cleared and retyped just before it scrolls in.
+  const code = document.querySelector("[data-typing] code");
+  if (code && !calm && "IntersectionObserver" in window && code.getBoundingClientRect().top > innerHeight) {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const caret = document.createElement("span");
     caret.className = "caret";
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    (async () => {
-      const first = lines[0];
-      const cmd = first.lastChild; // text node: " sw verify"
-      const text = cmd.textContent;
+    let lines = [], text = "", cmd;
+    const prepare = () => {
+      code.innerHTML = code.innerHTML.split("\n").map((line) => `<span class="tl">${line}</span>`).join("\n");
+      code.classList.add("typing");
+      lines = [...code.querySelectorAll(".tl")];
+      cmd = lines[0].lastChild; // text node: " sw verify"
+      text = cmd.textContent;
       cmd.textContent = " ";
-      first.append(caret);
-      first.classList.add("on");
-      await wait(900);
-      for (const ch of text.slice(1)) {
-        cmd.textContent += ch;
-        await wait(55 + Math.random() * 60);
-      }
-      const pauses = [450, 180, 320, 260, 650, 750, 380];
+      lines[0].append(caret);
+      lines[0].classList.add("on");
+    };
+    const type = async () => {
+      await wait(300);
+      for (const ch of text.slice(1)) { cmd.textContent += ch; await wait(50); }
+      const pauses = [350, 150, 260, 220, 520, 600, 320];
       for (let i = 1; i < lines.length; i++) {
         await wait(pauses[i - 1] || 250);
         lines[i].classList.add("on");
         lines[i].append(caret);
       }
-    })();
-  }
-
-  // Scroll reveal: only blocks that start below the fold are hidden, so
-  // nothing visible on load ever flashes.
-  if (!calm && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-    document
-      .querySelectorAll(".section > .wrap > .section-head, .work, .about > div, .prose > h2, .prose > pre, .prose > .table-scroll, .h-head, .h-work, .h-habit, .h-log li")
-      .forEach((el) => {
-        if (el.getBoundingClientRect().top < innerHeight) return;
-        el.classList.add("reveal");
-        io.observe(el);
-      });
+    };
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); prepare(); seen.observe(code); } }, { rootMargin: "120px" });
+    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); type(); } }, { threshold: 0.35 });
+    near.observe(code);
   }
 })();

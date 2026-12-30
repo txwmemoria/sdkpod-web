@@ -1,0 +1,505 @@
+[
+  {
+    "id": "sw",
+    "featured": true,
+    "group": "cli",
+    "pea": {
+      "color": "#1c2938",
+      "look": "prompt"
+    },
+    "url": {
+      "zh": "/zh/apps/sync-work/",
+      "en": "/en/apps/sync-work/"
+    },
+    "name": {
+      "zh": "sw",
+      "en": "sw"
+    },
+    "tag": {
+      "zh": "跨机器验证与 AI 上下文同步",
+      "en": "Cross-machine verify and AI context sync"
+    },
+    "desc": {
+      "zh": "在两台对等机器之间验证当前工作区：未提交的改动直接送到另一台编译、测试，本地的 AI 会话也能一并带过去。不需要先 push，对端工作区保持原样；局域网直连，跨网络走加密中继。",
+      "en": "Verify your working tree on a second machine: uncommitted changes go straight to the peer to build and test, and your local AI session can come along too. No push needed, and the peer checkout stays untouched. LAN direct when possible, encrypted relay across networks."
+    },
+    "spec": {
+      "zh": [
+        [
+          "状态",
+          "稳定"
+        ],
+        [
+          "版本",
+          "v0.1.0"
+        ],
+        [
+          "平台",
+          "macOS · Windows · Linux"
+        ],
+        [
+          "技术",
+          "Rust · iroh"
+        ],
+        [
+          "许可",
+          "MIT"
+        ]
+      ],
+      "en": [
+        [
+          "Status",
+          "Stable"
+        ],
+        [
+          "Version",
+          "v0.1.0"
+        ],
+        [
+          "Platforms",
+          "macOS · Windows · Linux"
+        ],
+        [
+          "Built with",
+          "Rust · iroh"
+        ],
+        [
+          "License",
+          "MIT"
+        ]
+      ]
+    },
+    "links": {
+      "zh": [
+        [
+          "阅读介绍",
+          "/zh/apps/sync-work/"
+        ],
+        [
+          "GitHub",
+          "https://github.com/txwmemoria/sync-work"
+        ]
+      ],
+      "en": [
+        [
+          "Read guide",
+          "/en/apps/sync-work/"
+        ],
+        [
+          "GitHub",
+          "https://github.com/txwmemoria/sync-work"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lingodict",
+    "featured": true,
+    "group": "desktop",
+    "pea": {
+      "color": "#1661ab",
+      "look": "glasses"
+    },
+    "url": {
+      "zh": "/zh/apps/lingo-dict/",
+      "en": "/en/apps/lingo-dict/"
+    },
+    "name": {
+      "zh": "LingoDict",
+      "en": "LingoDict"
+    },
+    "tag": {
+      "zh": "离线英汉词典",
+      "en": "Offline English–Chinese dictionary"
+    },
+    "desc": {
+      "zh": "英文、中文都能查；81 本词书逐本翻，每本各记一个书签；间隔重复背单词；音标里每个音都能点着听；写作检查用本机上的模型逐条给建议。不注册，不上报使用数据。",
+      "en": "Search by English or Chinese, read through 81 vocabulary books with a bookmark in each, learn with spaced repetition, tap any phonetic symbol to hear it, and get writing suggestions from a model that runs on your machine. No account, no usage tracking."
+    },
+    "spec": {
+      "zh": [
+        [
+          "状态",
+          "新版本"
+        ],
+        [
+          "版本",
+          "v0.5.2"
+        ],
+        [
+          "平台",
+          "Windows · macOS"
+        ],
+        [
+          "技术",
+          ".NET 9 · Avalonia"
+        ],
+        [
+          "数据",
+          "离线 · 21,319 个词头"
+        ]
+      ],
+      "en": [
+        [
+          "Status",
+          "New release"
+        ],
+        [
+          "Version",
+          "v0.5.2"
+        ],
+        [
+          "Platforms",
+          "Windows · macOS"
+        ],
+        [
+          "Built with",
+          ".NET 9 · Avalonia"
+        ],
+        [
+          "Data",
+          "Offline · 21,319 headwords"
+        ]
+      ]
+    },
+    "links": {
+      "zh": [
+        [
+          "阅读介绍",
+          "/zh/apps/lingo-dict/"
+        ],
+        [
+          "下载",
+          "/zh/apps/lingo-dict/#download"
+        ]
+      ],
+      "en": [
+        [
+          "Read guide",
+          "/en/apps/lingo-dict/"
+        ],
+        [
+          "Download",
+          "/en/apps/lingo-dict/#download"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "games",
+    "featured": true,
+    "group": "games",
+    "pea": {
+      "color": "#96c24e",
+      "look": "nap"
+    },
+    "url": {
+      "zh": "/games/",
+      "en": "/en/games/"
+    },
+    "name": {
+      "zh": "摸鱼司",
+      "en": "Slack Inc."
+    },
+    "tag": {
+      "zh": "护眼小游戏合集",
+      "en": "Easy-on-the-eyes games"
+    },
+    "desc": {
+      "zh": "二十款慢节奏的田园风小游戏：空当接龙、数织、续杯合成、理网线、菜园守卫、蚂蚁搬菜、午后数独等。柔和配色，没有闪屏和震屏，适合工作间隙放松几分钟。打开浏览器就能玩，成绩只保存在本机。",
+      "en": "Twenty slow-paced games with a countryside feel, including Hot-Desk FreeCell, Windowsill Nonogram, Refill, Cable Tidy, Garden Guard, Garden Ants and Afternoon Sudoku. Soft colours, no flashing and no screen shake, made for a few quiet minutes between tasks. Runs in the browser; scores are saved only on your device."
+    },
+    "spec": {
+      "zh": [
+        [
+          "状态",
+          "在线可玩"
+        ],
+        [
+          "规模",
+          "20 款"
+        ],
+        [
+          "平台",
+          "浏览器 · 电脑 / 手机"
+        ],
+        [
+          "存档",
+          "仅本机"
+        ]
+      ],
+      "en": [
+        [
+          "Status",
+          "Play now"
+        ],
+        [
+          "Games",
+          "20"
+        ],
+        [
+          "Platforms",
+          "Browser · desktop / phone"
+        ],
+        [
+          "Saves",
+          "This device only"
+        ]
+      ]
+    },
+    "links": {
+      "zh": [
+        [
+          "开始玩",
+          "/games/"
+        ]
+      ],
+      "en": [
+        [
+          "Play games",
+          "/en/games/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lumishot",
+    "featured": true,
+    "group": "desktop",
+    "pea": {
+      "color": "#f03752",
+      "look": "lens"
+    },
+    "url": {
+      "zh": "/zh/apps/lumishot/",
+      "en": "/en/apps/lumishot/"
+    },
+    "name": {
+      "zh": "Lumishot",
+      "en": "Lumishot"
+    },
+    "tag": {
+      "zh": "光截 · Windows / Mac 截图美化工具",
+      "en": "Screenshot beautifier for Windows and Mac"
+    },
+    "desc": {
+      "zh": "按快捷键截窗口或任意区域，截图自动放到渐变背景上，加好圆角、阴影和设备外框。箭头、步骤编号、打码、文字识别、滚动长截图、录屏、钉图和拼图都在一个常驻托盘（Mac 上是菜单栏）的小工具里；全部在本机完成，不收集任何数据。",
+      "en": "Press a shortcut to capture a window or any region; the shot lands on a gradient background with rounded corners, a shadow and an optional device frame. Arrows, step numbers, redaction, OCR, scrolling capture, recording, pinning and collages in one small tray (menu bar on Mac) app, all on your machine with no data collected."
+    },
+    "spec": {
+      "zh": [
+        [
+          "状态",
+          "新作"
+        ],
+        [
+          "版本",
+          "v0.2.2"
+        ],
+        [
+          "平台",
+          "Windows 10/11 · macOS 14+"
+        ],
+        [
+          "技术",
+          ".NET 9 · Avalonia · AOT"
+        ],
+        [
+          "隐私",
+          "本机处理 · 不收集数据"
+        ]
+      ],
+      "en": [
+        [
+          "Status",
+          "New"
+        ],
+        [
+          "Version",
+          "v0.2.2"
+        ],
+        [
+          "Platforms",
+          "Windows 10/11 · macOS 14+"
+        ],
+        [
+          "Built with",
+          ".NET 9 · Avalonia · AOT"
+        ],
+        [
+          "Privacy",
+          "Local only · no data collected"
+        ]
+      ]
+    },
+    "links": {
+      "zh": [
+        [
+          "阅读介绍",
+          "/zh/apps/lumishot/"
+        ],
+        [
+          "下载",
+          "/zh/apps/lumishot/#download"
+        ]
+      ],
+      "en": [
+        [
+          "Read guide",
+          "/en/apps/lumishot/"
+        ],
+        [
+          "Download",
+          "/en/apps/lumishot/#download"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "colors",
+    "featured": true,
+    "group": "web",
+    "pea": {
+      "color": "#ffffff",
+      "tile": "#51c4d3",
+      "look": "stripes"
+    },
+    "url": {
+      "zh": "/zh/colors/",
+      "en": "/en/colors/"
+    },
+    "name": {
+      "zh": "中国传统色",
+      "en": "Chinese colours"
+    },
+    "tag": {
+      "zh": "526 种色值与 16 组经典配色",
+      "en": "526 traditional colours and 16 classic palettes"
+    },
+    "desc": {
+      "zh": "526 种中国传统色，按色系浏览，可以用名称、拼音或色值查找，点一下复制 HEX。另有 16 组标注出处的经典配色，每组做成一张卡片，可以保存为图片。",
+      "en": "526 traditional Chinese colours, grouped by hue. Search by name, pinyin or hex, and click a colour to copy its hex value. There are also 16 classic palettes with their sources, each shown as a card you can save as an image."
+    },
+    "spec": {
+      "zh": [
+        [
+          "状态",
+          "新上线"
+        ],
+        [
+          "规模",
+          "526 色 · 16 组配色"
+        ],
+        [
+          "平台",
+          "浏览器 · 电脑 / 手机"
+        ],
+        [
+          "数据",
+          "中国色 · 开源 MIT"
+        ]
+      ],
+      "en": [
+        [
+          "Status",
+          "New"
+        ],
+        [
+          "Size",
+          "526 colours · 16 palettes"
+        ],
+        [
+          "Platform",
+          "Browser · desktop / phone"
+        ],
+        [
+          "Data",
+          "zhongguose · MIT"
+        ]
+      ]
+    },
+    "links": {
+      "zh": [
+        [
+          "打开色谱",
+          "/zh/colors/"
+        ],
+        [
+          "看配色板",
+          "/zh/colors/?view=palettes"
+        ]
+      ],
+      "en": [
+        [
+          "Open colours",
+          "/en/colors/"
+        ],
+        [
+          "See palettes",
+          "/en/colors/?view=palettes"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "ledger",
+    "featured": true,
+    "group": "web",
+    "pea": {
+      "color": "#fb8b05",
+      "look": "coin"
+    },
+    "url": {
+      "zh": "https://ledger.sdkpod.com/",
+      "en": "https://ledger.sdkpod.com/"
+    },
+    "name": {
+      "zh": "Stick Ledger",
+      "en": "Stick Ledger"
+    },
+    "tag": {
+      "zh": "用简单的图讲日常的钱",
+      "en": "Everyday money, drawn simply"
+    },
+    "desc": {
+      "zh": "算美国通胀让现金少了多少购买力、利息扣税和扣通胀后还剩多少。网站是英文的。",
+      "en": "See what U.S. inflation did to your cash and what interest leaves after tax and inflation."
+    },
+    "spec": {
+      "zh": [
+        [
+          "平台",
+          "浏览器"
+        ],
+        [
+          "语言",
+          "英文"
+        ]
+      ],
+      "en": [
+        [
+          "Platform",
+          "Browser"
+        ],
+        [
+          "Language",
+          "English"
+        ]
+      ]
+    },
+    "links": {
+      "zh": [
+        [
+          "打开理财工具",
+          "https://ledger.sdkpod.com/"
+        ]
+      ],
+      "en": [
+        [
+          "Open Stick Ledger",
+          "https://ledger.sdkpod.com/"
+        ]
+      ]
+    }
+  }
+]

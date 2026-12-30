@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Build scripts for sdkpod.com. The site itself is static HTML.",
   "scripts": {
-    "build": "node tools/build-notes.mjs && node tools/build-root.mjs"
+    "build": "node tools/build-notes.mjs && node tools/build-works.mjs && node tools/build-root.mjs"
   },
   "dependencies": {
     "js-yaml": "^5.5.1",

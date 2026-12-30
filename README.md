@@ -1,9 +1,11 @@
 # SDK Pods
 
-Personal app studio site for **sdkpod.com**. Plain HTML, CSS and a few lines of JavaScript — no build step, no dependencies, no web fonts.
+Personal app studio site for **sdkpod.com**. Plain HTML, CSS and a few lines of JavaScript. The generated parts are committed; one display font (Familjen Grotesk, OFL) is served from `assets/fonts/`.
 
 ```
-index.html                    language redirect (saved choice → browser language)
+index.html                    root page, generated from en/index.html
+content/works.json            every work: names, links, colour and look of its pea
+{zh,en}/works/index.html      all works, generated
 en/index.html                 home (English)
 zh/index.html                 home (中文)
 en/apps/sync-work/index.html  sw guide (English)
@@ -11,7 +13,7 @@ zh/apps/sync-work/index.html  sw guide (中文)
 en/apps/lingo-dict/index.html LingoDict guide (English)
 zh/apps/lingo-dict/index.html LingoDict guide (中文)
 games/                        摸鱼司 mini-games (own hub, bilingual in-page, plain scripts)
-404.html                      self-contained not-found page
+404.html                      not-found page
 assets/css/site.css           all styles, light + dark
 assets/js/site.js             theme toggle, copy buttons, language memory
 assets/img/mark.svg           logo / favicon
@@ -29,7 +31,20 @@ Then open <http://localhost:8080>.
 
 ## Editing
 
-Edit the HTML directly. Each page exists once per language; keep `en/` and `zh/` in step. To add an app, copy `en/apps/sync-work/` and `zh/apps/sync-work/` to a new folder and add a matching `<article class="work">` block to both home pages.
+Edit the HTML directly. Each page exists once per language; keep `en/` and `zh/` in step. To add an app, copy `en/apps/sync-work/` and `zh/apps/sync-work/` to a new folder, then add the work to `content/works.json` as below.
+
+### Works and the pod
+
+`content/works.json` drives the pod at the top of the home pages, the game covers on the home pages, both works pages and their sitemap entries. The first six entries with `"featured": true` sit in the pod; every entry appears on the works pages. `pea.look` is one of `prompt`, `glasses`, `nap`, `lens`, `stripes`, `coin`, `smile` or `glyph`.
+
+```bash
+npm run build                 # notes, works pages, pod and covers markup, root page
+node tools/build-peas.mjs     # redraw the pea pictures (needs Chrome, about 40 s); then npm run build
+node tools/build-covers.mjs   # after adding a game or changing its cover (needs Chrome)
+node tools/build-share.mjs    # redraw assets/img/og.png from the pod (needs Chrome)
+```
+
+`npm run build` does not need Chrome.
 
 The games live in `games/`: `js/core.js` (store, effects), `js/i18n.js` (all copy, zh + en), `js/app.js` (hub and game shell), one file per game in `js/games/`. To add a game, create `js/games/<id>.js` that calls `MG.register({...})`, add its `<script>` tag to `games/index.html` before `js/app.js`, and add its copy to `i18n.js`. Keep new games slow-paced and easy on the eyes: no screen shake, no flashing. The games read the site's `theme` and `lang` choices from localStorage.
 

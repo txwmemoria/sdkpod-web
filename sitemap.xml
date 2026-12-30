@@ -464,4 +464,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/games/snake/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdkpod.com/games/snake/"/>
   </url>
+<!-- works:start -->
+  <url>
+    <loc>https://sdkpod.com/en/works/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/works/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/works/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/works/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/works/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/works/"/>
+  </url>
+<!-- works:end -->
 </urlset>

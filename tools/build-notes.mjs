@@ -29,13 +29,13 @@ const SRC = path.join(root, 'content/notes');
 const LANGS = ['zh', 'en'];
 const HOME_COUNT = 5;
 const T = {
-  zh: { section: '开发笔记', back: '← 全部笔记', spec: 'NOTE', published: '发布', updated: '更新', topic: '分类', related: '相关作品',
+  zh: { section: '开发笔记', back: '← 全部笔记', published: '发布', updated: '更新', topic: '分类', related: '相关作品',
         toc: '本页目录', more: '其他笔记', by: 'SDK Pods', details: '详情',
         indexTitle: '开发笔记 · SDK Pods', indexH1: '开发笔记',
         indexTag: '做这些小软件和小游戏时碰到的问题，以及怎么解决的',
         indexLede: '这里记录 SDK Pods 的作品在开发过程中遇到的具体问题：一个 bug 的来龙去脉、一个算法为什么这样写、一个工具链的坑。每篇都对应仓库里真实的代码，写的是我们实际做了什么、量到了什么，也写没解决的地方。',
         indexDesc: 'SDK Pods 的开发笔记：纸牌接龙求解器、Matter.js 物理 bug、网页天气定位、.NET Native AOT 发布等，每篇都基于真实代码。' },
-  en: { section: 'Dev notes', back: '← All notes', spec: 'NOTE', published: 'Published', updated: 'Updated', topic: 'Topic', related: 'Related',
+  en: { section: 'Dev notes', back: '← All notes', published: 'Published', updated: 'Updated', topic: 'Topic', related: 'Related',
         toc: 'On this page', more: 'More notes', by: 'SDK Pods', details: 'Details',
         indexTitle: 'Dev notes · SDK Pods', indexH1: 'Dev notes',
         indexTag: 'Problems we ran into building these small apps and games, and how we solved them',
@@ -100,7 +100,7 @@ function load() {
 // ---------- Page shell ----------
 function shell(lang) {
   const src = fs.readFileSync(path.join(root, lang, 'apps/lumishot/index.html'), 'utf8');
-  return { head: src.slice(0, src.indexOf('  <main>')), foot: src.slice(src.indexOf('  </main>')) };
+  return { head: src.slice(0, src.indexOf('  <main id="main">')), foot: src.slice(src.indexOf('  </main>')) };
 }
 
 // Rewrites the shared head for a page at `url`. otherUrl: the same page in the other language, or null.
@@ -123,7 +123,8 @@ function head(base, lang, url, title, desc, otherUrl, ld) {
        .replace(/href="\.\.\/\.\.\/"/g, `href="/${lang}/"`)
        .replace(/href="\.\.\/\.\.\/#works"/g, `href="/${lang}/#works"`)
        .replace(/href="\.\.\/\.\.\/\.\.\/games\/"/g, 'href="/games/"');
-  h = h.replace('</head>', `  <link rel="stylesheet" href="/assets/css/notes.css?v=2026120701" />\n${ld ? `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`);
+  h = h.replace(/(<meta name="theme-color" content=")[^"]*(" media="\(prefers-color-scheme: light\)")/, '$1#f0f5e5$2');
+  h = h.replace('</head>', `  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />\n${ld ? `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`);
   if (/apps\/lumishot/.test(h.replace(/<meta[^>]*description[^>]*>/g, ''))) throw new Error('shell leftover in ' + url);
   return h;
 }
@@ -160,14 +161,13 @@ for (const lang of LANGS) {
 for (const lang of LANGS) {
   const t = T[lang], base = shell(lang), other = lang === 'zh' ? 'en' : 'zh';
   const all = notes[lang];
-  all.forEach((n, i) => {
+  all.forEach((n) => {
     const url = `/${lang}/notes/${n.slug}/`;
     const otherUrl = has(other, n.slug) ? `/${other}/notes/${n.slug}/` : null;
     const ld = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: n.title, description: n.lede,
       datePublished: n.date, dateModified: n.updated, inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
       author: { '@type': 'Organization', name: 'SDK Pods', url: `${SITE}/${lang}/about/` },
       publisher: { '@type': 'Organization', name: 'SDK Pods', url: `${SITE}/` }, mainEntityOfPage: `${SITE}${url}` };
-    const no = String(all.length - i).padStart(2, '0');
     const facts = [
       `          <div><dt>${t.published}</dt><dd class="mono">${n.date}</dd></div>`,
       n.updated !== n.date ? `          <div><dt>${t.updated}</dt><dd class="mono">${n.updated}</dd></div>` : '',
@@ -175,11 +175,11 @@ for (const lang of LANGS) {
       n.related ? `          <div><dt>${t.related}</dt><dd><a href="${esc(n.related[0])}">${esc(n.related[1])}</a></dd></div>` : '',
     ].filter(Boolean).join('\n');
     const others = all.filter((x) => x !== n);
-    const main = `  <main>
+    const main = `  <main id="main">
     <section class="app-hero note-hero">
       <div class="wrap">
         <a class="back" href="/${lang}/notes/">${t.back}</a>
-        <p class="spec">${t.spec}-${no} · ${esc(n.topic)}</p>
+        <p class="spec">${esc(n.topic)}</p>
         <h1>${esc(n.title)}</h1>
 ${n.tagline ? `        <p class="tagline">${esc(n.tagline)}</p>\n` : ''}        <p class="lede">${esc(n.lede)}</p>
         <p class="note-meta"><span>${t.by}</span><time datetime="${n.date}">${n.date}</time></p>
@@ -213,11 +213,10 @@ ${others.map((x) => `          <li><a href="/${lang}/notes/${x.slug}/">${esc(x.t
 
   // Index
   const url = `/${lang}/notes/`;
-  const main = `  <main>
+  const main = `  <main id="main">
     <section class="app-hero note-hero">
       <div class="wrap">
         <a class="back" href="/${lang}/">${lang === 'zh' ? '← 返回首页' : '← Home'}</a>
-        <p class="spec">${t.spec}S · ${t.section}</p>
         <h1>${t.indexH1}</h1>
         <p class="tagline">${t.indexTag}</p>
         <p class="lede">${t.indexLede}</p>

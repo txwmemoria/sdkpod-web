@@ -1,15 +1,13 @@
 /* 中国传统色 page. Uses the site tokens from site.css; the swatches carry their own colour. */
 
-.cc-head { padding: clamp(1.6rem, 4vw, 2.6rem) 0 1.2rem; }
+.cc-head { padding: clamp(1.6rem, 4vw, 2.6rem) 0 1.8rem; background: var(--paper-2); }
 .cc-head .back { display: inline-block; margin-bottom: 0.9rem; font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
 .cc-head .back:hover { color: var(--ink); }
-.cc-kicker { margin: 0; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
 .cc-head h1 {
   margin: 0.3rem 0 0.6rem;
-  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
   line-height: 1.15;
 }
 .cc-lede { margin: 0; max-width: 40rem; color: var(--ink-2); }

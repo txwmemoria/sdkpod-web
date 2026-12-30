@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>同一片水，两台手机：不用服务器的好友挑战 · SDK Pods</title>
-  <meta name="description" content="《一竿巨物》是我们正在做的 iPhone 路亚游戏，还没有上架。里面有一个好友挑战：你把一串码发给朋友，朋友打开后面对的是同样的天气、同样的潮水、同样的一群鱼。中间没有服务器。这篇写这串码里装了什么，怎么保证两边一样，以及它保证不了什么。" />
+  <meta name="description" content="《一竿巨物》里有个好友挑战：把一串码发给朋友，朋友打开，天气、潮水、水里的鱼都和你那边一样。中间没有服务器，要传的东西全在那十二个字符里。" />
   <meta property="og:title" content="同一片水，两台手机：不用服务器的好友挑战" />
-  <meta property="og:description" content="《一竿巨物》是我们正在做的 iPhone 路亚游戏，还没有上架。里面有一个好友挑战：你把一串码发给朋友，朋友打开后面对的是同样的天气、同样的潮水、同样的一群鱼。中间没有服务器。这篇写这串码里装了什么，怎么保证两边一样，以及它保证不了什么。" />
+  <meta property="og:description" content="《一竿巨物》里有个好友挑战：把一串码发给朋友，朋友打开，天气、潮水、水里的鱼都和你那边一样。中间没有服务器，要传的东西全在那十二个字符里。" />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"同一片水，两台手机：不用服务器的好友挑战","description":"《一竿巨物》是我们正在做的 iPhone 路亚游戏，还没有上架。里面有一个好友挑战：你把一串码发给朋友，朋友打开后面对的是同样的天气、同样的潮水、同样的一群鱼。中间没有服务器。这篇写这串码里装了什么，怎么保证两边一样，以及它保证不了什么。","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/fishing-same-water/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"同一片水，两台手机：不用服务器的好友挑战","description":"《一竿巨物》里有个好友挑战：把一串码发给朋友，朋友打开，天气、潮水、水里的鱼都和你那边一样。中间没有服务器，要传的东西全在那十二个字符里。","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/fishing-same-water/"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -54,7 +54,7 @@
         <div class="words">
           <a class="back" href="/zh/notes/">← 全部笔记</a>
           <h1>同一片水，<wbr>两台<wbr>手机：<wbr>不用<wbr>服务器的<wbr>好友<wbr>挑战</h1>
-          <p class="tagline">十二个<wbr>字符，<wbr>装下<wbr>天气、<wbr>潮水和<wbr>水里的<wbr>每一条鱼</p>
+          <p class="tagline">十二个<wbr>字符，<wbr>装下<wbr>天气、<wbr>潮水和<wbr>水里的鱼</p>
           <p class="meta"><span>游戏开发</span><span>发布 <time datetime="2026-12-30">2026-12-30</time></span></p>
         </div>
         <img src="/assets/img/note-art/twins.webp" width="1200" height="900" alt="两部手机里，同一条鱼在同一刻跃出水面" fetchpriority="high" />
@@ -65,20 +65,16 @@
       <details class="note-toc" open>
         <summary>本页目录</summary>
         <ul>
-          <li><a href="#s1">一串码里装了什么</a></li>
-          <li><a href="#s2">抄错一个字怎么办</a></li>
-          <li><a href="#s3">同一个种子，同一群鱼</a></li>
-          <li><a href="#s4">怎么确认真的一样</a></li>
-          <li><a href="#s5">钓点从 7 个变成 50 个之后</a></li>
-          <li><a href="#s6">没做到的地方</a></li>
+          <li><a href="#s1">同一群鱼</a></li>
+          <li><a href="#s2">钓点加到五十个，码不够用了</a></li>
+          <li><a href="#s3">两台真手机还没试过</a></li>
         </ul>
       </details>
       <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
-<p class="lead">《一竿巨物》是我们正在做的 iPhone 路亚游戏，还没有上架。里面有一个好友挑战：你把一串码发给朋友，朋友打开后面对的是同样的天气、同样的潮水、同样的一群鱼。中间没有服务器。这篇写这串码里装了什么，怎么保证两边一样，以及它保证不了什么。</p>
-<h2 id="s1">一串码里装了什么</h2>
-<p>钓鱼比赛要公平，两个人就得在同一片水里钓。最直接的办法是把水里的一切存到服务器上，让两台手机去取。可这个游戏离线就能玩，我们不想为一个小功能架一台服务器。</p>
-<p>换个想法：水里的一切本来就是算出来的。只要两台手机从同一个起点开始算，结果就该一样。所以要传的只是起点，它小到能写成这样：</p>
+<p class="lead">《一竿巨物》里有个好友挑战：把一串码发给朋友，朋友打开，天气、潮水、水里的鱼都和你那边一样。中间没有服务器，要传的东西全在那十二个字符里。</p>
+<p>《一竿巨物》是我在做的 iPhone 路亚游戏，还没上架。它离线就能玩，我不想为了一个比赛功能去架服务器。</p>
+<p>好在水里的一切本来就是算出来的。两台手机从同一个起点算，结果就该一样，那把起点告诉对方就行。写出来是这样：</p>
 <pre><code>LKC-5J85-SAPP-M1J5
 </code></pre>
 <p>拆开是 55 个二进制位：</p>
@@ -149,37 +145,28 @@
 </tbody></table>
 </div>
 <figure><img loading="lazy" src="/assets/img/notes/lunkercast-inlet-jetty.jpg" alt="游戏里的入海口石堤：左边是沙岸，右边是一道伸进海里的石堤" width="1080" height="473" /><figcaption>这串码指向的地方：入海口石堤。游戏内画面。</figcaption></figure>
-<h2 id="s2">抄错一个字怎么办</h2>
-<p>码是要给人看、给人念的，所以用了 Crockford 的 Base32：32 个字符，去掉了容易看混的 I、L、O 和 U。真有人把 0 念成 O、把 1 抄成 L，解码时也会当成 0 和 1。</p>
-<p>55 位内容后面再加 5 位 CRC 校验，一共 60 位，正好 12 个字符。这个校验能查出任何一个字符抄错，也能查出任何两个相邻字符写反。抄错的码会直接被拒绝，不会把你带到另一片水。</p>
-<h2 id="s3">同一个种子，同一群鱼</h2>
-<p>种子交给一个很短的随机数生成器 SplitMix64：</p>
+<p>码要给人看，也可能要念给别人听，所以用了 Crockford 的 Base32，一共 32 个字符，去掉了容易看混的 I、L、O 和 U。有人把 0 写成 O、把 1 写成 L，也照样能认。</p>
+<p>55 位后面再加 5 位 CRC 校验，凑成 60 位，正好 12 个字符。抄错任何一个字符，或者把相邻两个写反，都能查出来，游戏会直接拒绝这串码。</p>
+<h2 id="s1">同一群鱼</h2>
+<p>码里的种子交给 SplitMix64，一个很短的随机数生成器：</p>
 <pre><code class="language-swift">state &amp;+= 0x9E3779B97F4A7C15
 var z = state
 z = (z ^ (z &gt;&gt; 30)) &amp;* 0xBF58476D1CE4E5B9
 z = (z ^ (z &gt;&gt; 27)) &amp;* 0x94D049BB133111EB
 return z ^ (z &gt;&gt; 31)
 </code></pre>
-<p>系统自带的随机数每次都不一样，不能用。游戏里所有影响结果的随机，都得从这一个生成器里按顺序取。只要有一处多取了一个数，后面的全都会错开。</p>
-<p>光有随机数还不够，还有几样东西会偷偷把两边带偏：</p>
-<ul>
-<li><strong>手机的时钟。</strong> 平时天气和鱼口跟着真实时间走，挑战里改成跟着「已经钓了多少秒」走。你早上钓、朋友晚上钓，遇到的是同一场雨。</li>
-<li><strong>暂停。</strong> 打开任何一个面板，15 分钟的计时和水里的一切都一起停住。</li>
-<li><strong>设置。</strong> 站位不能换，饵按码里的规定，随机事件开不开也听码的，不看各自手机上的设置。</li>
-</ul>
-<h2 id="s4">怎么确认真的一样</h2>
-<p>测试的做法是：甲生成挑战，乙只拿到那串文字，自己解码。然后让两边执行同一套写好的抛投和收线，各跑 240 秒，最后比较钓到的鱼、发生过的每一个事件和整个模拟的最终状态，必须完全相等。水库、有潮水和随机事件的石堤、山溪都这样跑过。</p>
-<p>反过来也要测：换一个种子，水里的鱼必须不同；同一个挑战换一种抛法，结果也必须不同。不然「两边一样」可能只是因为什么都没发生。</p>
-<h2 id="s5">钓点从 7 个变成 50 个之后</h2>
-<p>第一版的钓点只留了 3 位，最多 8 个。后来钓点加到 50 个，装不下了。</p>
-<p>总长度不想变，就从种子里借 3 位：第 2 版的钓点有 6 位，能放 64 个；种子从 17 位减到 14 位，每种天气和时间的组合仍有 16384 群不同的鱼。最早的八个钓点继续发第 1 版的码，旧版游戏也能读。</p>
-<p>这也定下了一条以后不能破的规矩：<strong>钓点在列表里的位置，是每一串发出去的码的一部分</strong>。新钓点只能加在最后，不能插队，也不能重排。</p>
-<h2 id="s6">没做到的地方</h2>
-<ul>
-<li>一样的是起点和规则，不是过程。你和朋友抛得不一样，鱼的反应就不一样，这正是比赛的意思。</li>
-<li>模拟的步长跟着画面帧率走。测试里两边步长相同，结果逐位相等；两台帧率不同的真手机上，即使操作一模一样，细节也可能慢慢错开。这一点还没有在两台真机上验证。</li>
-<li>比赛结果也是一串码，由玩家自己发回来。它能防抄错，防不了存心作弊。朋友之间玩，我们觉得够了。</li>
-</ul>
+<p>游戏里凡是影响结果的随机，都从它这里按顺序取。哪一处多取了一个数，后面就全错开了。</p>
+<p>手机的时钟也会捣乱。平时游戏里的天气和鱼口跟着真实时间走，挑战里得改成跟着「已经钓了多少秒」走，不然你早上钓、朋友晚上钓，遇到的就不是同一场雨。打开任何面板，15 分钟的计时和水里的一切都会停住。站位不能换，用什么饵、有没有随机事件都听码的，各自手机上的设置不算数。</p>
+<p>测试时，甲生成挑战，乙只拿到那串文字。两边按同一套写好的动作抛投、收线，各跑 240 秒，再比较钓到的鱼、发生过的每个事件和最后的状态，必须完全相等。水库、有潮水和随机事件的石堤、山溪都跑过。</p>
+<p>还得反着测一遍：换个种子，水里的鱼要不一样；同一个挑战换种抛法，结果也要不一样。万一两边什么都没发生，那也是「完全相等」。</p>
+<h2 id="s2">钓点加到五十个，码不够用了</h2>
+<p>最早钓点只留了 3 位，最多 8 个。后来加到 50 个，装不下了。</p>
+<p>我不想让码变长，就从种子那里借了 3 位。第 2 版的钓点有 6 位，能放 64 个；种子从 17 位减到 14 位，每种天气和时间的组合还有 16384 群不同的鱼。最早的八个钓点继续发第 1 版的码，旧版游戏也能读。</p>
+<p>从此钓点在列表里的位置就不能动了，因为每一串发出去的码都记着它。新钓点只能加在最后。</p>
+<h2 id="s3">两台真手机还没试过</h2>
+<p>模拟的步长跟着画面帧率走。测试里两边步长相同，结果逐位相等。换成两台帧率不同的真手机，就算操作一模一样，细节也可能慢慢错开。这个我还没测。</p>
+<p>真玩起来，你和朋友抛得本来就不一样，一样的只是开局和规则。</p>
+<p>比赛结果也是一串码，由玩家自己发回来。能防抄错，防不了存心作弊。朋友之间玩，我觉得够了。</p>
 <a class="from" href="https://lunkercast.com/zh/" target="_blank" rel="noopener"><img src="/assets/img/notes/lunkercast.jpg" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>一竿巨物 Lunkercast</b></div></a>
       </article>
     </div>

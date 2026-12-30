@@ -1,7 +1,7 @@
 ---
 title: 'Compiling an Avalonia desktop app into one native exe: notes on Native AOT'
-tagline: Packaging and automated releases for Lumishot 0.1.0
-lede: 'A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don''t need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.'
+tagline: 'Lumishot 0.1.0: six files, 49.8 MiB'
+lede: 'Lumishot is a screenshot tool, so the window has to be there as soon as you press the shortcut. It''s written with Avalonia 12 and .NET 9 and compiled to a native program with Native AOT, so users don''t need to install .NET. These are the settings I changed, what the 49.8 MiB consists of, and the line ending that spoiled the first release.'
 topic: Desktop
 date: '2026-12-07'
 related_url: /en/apps/lumishot/
@@ -9,13 +9,11 @@ related_label: Lumishot
 draft: false
 ---
 
-## Why Native AOT
+A regular .NET program has the JIT compile it at start-up, and again the first time each window opens. A screenshot tool sits in the tray and gets called up at any moment, so you notice that wait. Native AOT compiles everything when I publish. There's no JIT at start-up, and it uses less memory.
 
-A regular .NET program has the JIT compile intermediate code to machine code at start-up, and again the first time each window opens. For a tray app summoned by a hotkey, that delay is noticeable. Native AOT compiles the whole program to native code at publish time: no JIT at start-up, less memory, and an exe that doesn't depend on the .NET runtime.
+In return, reflection, code generated at run time and looking types up by name either stop working or need rewriting. Avalonia and .NET 9 are well prepared for that. The rest was my own code.
 
-The cost is that things decided at run time either stop working or need rewriting: reflection, generated code, looking types up by name. Avalonia and .NET 9 are well prepared for this, but the project's own code has to cooperate.
-
-## Project settings for AOT
+## The settings
 
 ```
 <PublishAot>true</PublishAot>
@@ -25,14 +23,15 @@ The cost is that things decided at run time either stop working or need rewritin
 <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
 ```
 
-- **Compiled bindings**. Avalonia's default data binding finds properties by name through reflection. With compiled bindings, XAML bindings become generated code at build time, which works with AOT and turns a misspelt property into a build error.
-- **Source-generated JSON**. Settings are read and written with `System.Text.Json`, but through code generated from `[JsonSerializable(typeof(AppSettings))]` rather than the reflection-based serializer.
-- **Only the languages we ship**. The UI is English and Chinese, so `SatelliteResourceLanguages` keeps only zh-CN and resources for other languages in dependencies are left out.
-- **System DLLs only from System32**. The app calls many Win32 functions, and the assembly is marked `DefaultDllImportSearchPaths(System32)` so a same-named DLL next to the exe can't be loaded first.
+The last line turns on compiled bindings. By default Avalonia finds properties by name through reflection. With this on, bindings become code at build time, which works with AOT, and a misspelt property name is a build error.
 
-## Where the size goes
+Settings are read and written with `System.Text.Json`, and that can't go through reflection either. It takes `[JsonSerializable(typeof(AppSettings))]`, which has the compiler generate the code.
 
-The 0.1.0 publish folder is 49.8 MiB, 21.8 MiB zipped. It contains six files:
+The interface is only in English and Chinese, so `SatelliteResourceLanguages` keeps zh-CN and leaves out the other languages that come with dependencies. The app also calls a lot of Win32 functions, so I marked the assembly `DefaultDllImportSearchPaths(System32)`. That way a DLL with the same name next to the exe can't get loaded first.
+
+## What's in 49.8 MiB
+
+The 0.1.0 publish folder is 49.8 MiB, or 21.8 MiB zipped. It has six files:
 
 | File | Size | What it is |
 | --- | --- | --- |
@@ -43,26 +42,22 @@ The 0.1.0 publish folder is 49.8 MiB, 21.8 MiB zipped. It contains six files:
 | `zh-CN/Lumishot.resources.dll` | 36 KiB | Chinese UI text |
 | `build-info.json` | < 1 KB | Version, commit, build time and the exe's SHA-256 |
 
-One thing is easy to miss: the SkiaSharp and HarfBuzz NuGet packages copy their native debug symbols (`.pdb`, about 100 MB) into the publish folder. Nobody needs them in a download, so the project has an MSBuild target that runs after publishing and deletes them; otherwise the package would be several times larger.
+The SkiaSharp and HarfBuzz NuGet packages also drop their debug symbols (`.pdb`, about 100 MB) into the publish folder, and users have no use for them. I added an MSBuild target that deletes them after publishing. Otherwise the download would be several times larger.
 
-## AOT needs a C++ toolchain
+## Releasing
 
-The last step of Native AOT runs the MSVC linker, so the machine needs Visual Studio's "Desktop development with C++" workload. .NET finds it through `vswhere.exe`, which isn't on PATH by default, so the local publish script adds the Visual Studio Installer folder to PATH first. GitHub's `windows-latest` runners already have the toolchain, so CI can publish directly.
+The last step of AOT uses the MSVC linker, so you need Visual Studio's "Desktop development with C++". .NET finds it through `vswhere.exe`, which isn't on PATH by default, so my publish script adds the Visual Studio Installer folder first. GitHub's `windows-latest` machines have all of it already.
 
-## The release pipeline
+The source is in a private repository and the downloads are in a public one, which the website links to. On every push and pull request, CI builds on Windows and runs the project's own regression program. I don't use `dotnet test`. It's a standalone executable that prints how many checks passed and failed, and exits non-zero if any did. There were 113 checks at 0.1.0.
 
-The source repository is private and the downloads live in a separate public repository, which the website links to. There are two workflows:
+A `v*` tag makes a release. It checks the tag against the version in the project file, runs the regression checks again, then compiles, zips, computes the SHA-256 and creates the release.
 
-- **CI** runs on every push and pull request: build on Windows and run the project's own regression program. It isn't `dotnet test` but a standalone executable that prints how many checks passed and failed and exits non-zero on failure, which is what CI goes by. At 0.1.0 there were 113 checks.
-- **Release** runs on a `v*` tag: check the tag matches the version in the project file, run the regression checks again, publish with AOT, zip, compute the SHA-256, and create the release.
+On the very first one, the checksum didn't work. `shasum -c` said the file didn't exist. PowerShell had written the checksum file on Windows with CRLF line endings, and both `shasum -c` and `sha256sum -c` took the `\r` as part of the file name. I switched to `WriteAllText` with a plain LF, and that was it.
 
-The very first release hit a small snag: the checksum file was written by PowerShell on Windows with CRLF line endings. `shasum -c` and `sha256sum -c` treat the trailing `\r` as part of the file name and report that the file doesn't exist. Writing it with `WriteAllText` and a plain LF fixed it.
+## It used to have another name
 
-## An aside: don't lose user data when you rename
+Lumishot was called Snapper during development, and I renamed it before release. Settings and screenshot history live in folders named after the app under `%APPDATA%` and `%LOCALAPPDATA%`, so after a plain rename, everything would "disappear" for anyone upgrading. On first launch the new version moves the old folder to the new name before it reads any settings, and removes the old start-up entry.
 
-The project was called Snapper during development and was renamed Lumishot before release. Settings and screenshot history live in folders named after the app under `%APPDATA%` and `%LOCALAPPDATA%`, so a rename would make them "disappear" for anyone upgrading. The new version therefore moves the old folders to the new name on first launch, before any settings are read, and removes the old start-up entry. One thing deliberately kept the old name: the fixed string mixed into Windows DPAPI encryption for the sharing keys. If it changed, saved keys could no longer be decrypted.
+One thing I left alone on purpose. The keys for sharing are encrypted with Windows DPAPI together with a fixed string, and that string still has the old name in it. Change it and saved keys can't be decrypted.
 
-## Still open
-
-- The app isn't code-signed, so SmartScreen stops it on first run until you choose Run anyway. A signing certificate is the next thing to look at.
-- It is Windows x64 only. Capture, recording and OCR call Windows APIs directly, so another platform is more than a change of build target.
+The app isn't code-signed yet, so SmartScreen stops it on first run and you have to choose "Run anyway". A certificate is the next thing to look at. It's also Windows x64 only. Capture, recording and OCR call Windows directly, so another platform would mean rewriting a good part of it.

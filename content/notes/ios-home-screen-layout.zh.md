@@ -1,13 +1,13 @@
 ---
 title: 用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱
-tagline: 读出布局、改成想要的样子、一次写回手机
-lede: 手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。
+tagline: '一百六十多个 App，用脚本排，一次写回去'
+lede: '手机里一百六十多个 App，散在五六页上，光叫「效率」的文件夹就有三个。我不想一个个拖，就用数据线连上 Mac，把主屏幕布局读出来，用脚本重新排好，再写回手机。没有抹机，没有越狱，小组件也还在原位。'
 topic: 工具
 date: '2026-12-14'
 draft: false
 ---
 
-## 先说结论
+先看看有哪些路可走：
 
 | 方法 | 能读布局 | 能写布局 | 代价 |
 |---|---|---|---|
@@ -16,19 +16,13 @@ draft: false
 | iPhone 镜像 + 模拟拖动 | 看得到 | 能，但一次拖一个 | 慢，容易拖歪 |
 | pymobiledevice3 调 SpringBoard 服务 | 能 | 能 | 第三方开源工具，要自己写一点 Python |
 
-我们最后用的是两者结合：`cfgutil` 读一份清晰的布局清单方便核对，pymobiledevice3 负责备份和写回。实测环境是 iOS 27.3 的 iPhone，普通个人设备，没有受监管，也没有越狱。
+我用了两个：`cfgutil` 读出来的清单清楚，拿来核对；备份和写回交给 pymobiledevice3。手机是 iOS 27.3，普通个人设备，没有受监管，也没有越狱。
 
-## 为什么 iOS 自己做不到
-
-很早以前 iTunes 可以在电脑上拖图标排主屏幕，后来这个功能被去掉了，Finder 同步也没有接上。快捷指令能开 App、改设置，但碰不到图标位置。
-
-企业设备可以用 MDM 下发「主屏幕布局」描述文件，Apple Configurator 也有同样的功能，但它们面向的是受监管（supervised）设备。把自己的手机设成受监管，需要先抹掉整台手机，不值得。
+很早以前 iTunes 能在电脑上拖图标，后来这个功能没了，Finder 也没接上。快捷指令碰不到图标位置。公司的设备可以用 MDM 下发主屏幕布局，Apple Configurator 也行，但都要求手机受监管，而设成受监管得先抹掉整台手机，不值得。
 
 ## 第一步：读出现在的布局
 
-在 Mac 上从 App Store 装 Apple Configurator，用数据线连上 iPhone，手机上点「信任此电脑」。
-
-`cfgutil` 就在 App 包里，不一定在 PATH 上：
+在 Mac 上从 App Store 装 Apple Configurator，用数据线连上 iPhone，手机上点「信任此电脑」。`cfgutil` 就在 App 包里，不一定在 PATH 上：
 
 ```bash
 CFG="/Applications/Apple Configurator.app/Contents/MacOS/cfgutil"
@@ -36,29 +30,29 @@ CFG="/Applications/Apple Configurator.app/Contents/MacOS/cfgutil"
 "$CFG" --format JSON get-icon-layout > layout.json
 ```
 
-输出是一个嵌套数组：第一个元素是底栏，后面每个元素是一页；文件夹写成 `["文件夹名", [第一页的 App], [第二页的 App]]`，App 用 bundle id 表示。它不包含小组件。
+输出是一个嵌套数组：第一个元素是底栏，后面每个元素是一页；文件夹写成 `["文件夹名", [第一页的 App], [第二页的 App]]`，App 用 bundle id 表示。小组件不在里面。
 
-bundle id 不好读，可以用 Xcode 自带的 `devicectl` 换成 App 名字：
+bundle id 不好认，可以用 Xcode 自带的 `devicectl` 换成 App 名字：
 
 ```bash
 xcrun devicectl list devices
 xcrun devicectl device info apps --device <设备 ID> --include-all-apps --json-output apps.json
 ```
 
-把两份文件对一下，就能得到一份「第几页、哪个文件夹、里面有什么」的清单。光是这份清单就能看出很多问题：我们看到了三个都叫「效率」的文件夹，「图书」文件夹里放的是音乐和视频 App，设置和 App Store 藏在一个文件夹的第二页。
+两份文件一对，每一页、每个文件夹里有什么就都清楚了。我这才看到自己手机有多乱：三个文件夹都叫「效率」，「图书」里放的是音乐和视频 App，设置和 App Store 藏在一个文件夹的第二页。
 
-## 第二步：装 pymobiledevice3 并备份
+## 第二步：装 pymobiledevice3，先备份
 
-[pymobiledevice3](https://github.com/doronz88/pymobiledevice3) 是一个开源的 Python 工具，通过 USB 和 iPhone 上的各种系统服务通信。其中 SpringBoard 服务（主屏幕的那个进程）提供了读写图标布局的接口，当年 iTunes 排图标用的就是它。
+[pymobiledevice3](https://github.com/doronz88/pymobiledevice3) 是一个开源的 Python 工具，通过 USB 和 iPhone 上的系统服务通信。主屏幕那个进程叫 SpringBoard，它的服务可以读写图标布局，当年 iTunes 排图标用的就是这个接口。
 
-装在一个独立的虚拟环境里，不影响系统：
+装在独立的虚拟环境里：
 
 ```bash
 python3 -m venv ~/.pmd3
 ~/.pmd3/bin/pip install pymobiledevice3
 ```
 
-**动手之前先备份。** 下面这个脚本把当前布局原样存成 plist，这份文件就是你的后悔药：
+动手之前一定先备份。下面的脚本把当前布局原样存成 plist，排坏了就靠它恢复：
 
 ```python
 # sb_get.py：把当前主屏幕布局存成 plist
@@ -81,22 +75,21 @@ asyncio.run(main())
 ~/.pmd3/bin/python sb_get.py backup.plist
 ```
 
-在我们的环境里，脚本退出时会打印一段 `Event loop is closed` 的报错，那是连接清理阶段的问题，文件已经正常写好，可以忽略。
+我这里脚本退出时会打印一段 `Event loop is closed` 的报错，那是断开连接时的问题，文件已经写好了，不用管。
 
-## 看懂布局文件
+## 布局文件长什么样
 
-`backup.plist` 比 `cfgutil` 的输出详细得多，结构是：
+`backup.plist` 比 `cfgutil` 的输出详细得多。顶层是一个数组，第 0 项是底栏，后面每项是一页。里面会碰到这几种东西：
 
-- 顶层是一个数组，第 0 项是底栏，后面每项是一页；
-- 普通 App 是一个字典，有 `bundleIdentifier`、`displayName` 等字段；
-- 文件夹是 `listType: folder` 的字典，`displayName` 是文件夹名，`iconLists` 是文件夹里的分页，每页一个数组；
-- 小组件带 `elementType: widget` 和 `gridSize`（small、medium 等）；叠放的小组件把几个小组件放在 `elements` 里；Siri 建议是 `elementType: appPredictions`。
+- App 是一个字典，有 `bundleIdentifier`、`displayName` 等字段；
+- 文件夹是 `listType: folder` 的字典，`displayName` 是名字，`iconLists` 是里面的分页，每页一个数组；
+- 小组件带 `elementType: widget` 和 `gridSize`（small、medium 等），叠放的小组件把几个放在 `elements` 里，Siri 建议是 `elementType: appPredictions`。
 
-小组件也占格子：一页是 4 列 6 行共 24 格，小号小组件占 4 格，中号占 8 格。我们的第一页有一个中号、三个小号小组件再加 4 个 App，正好占满 24 格。所以排新布局时，那些小组件所在的页最好原样保留。
+小组件也占格子。一页 4 列 6 行，共 24 格，小号占 4 格，中号占 8 格。我的第一页有一个中号、三个小号，再加 4 个 App，正好占满。有小组件的那一页，最好原样留着别动。
 
-## 第三步：用脚本生成新布局
+## 第三步：排新布局
 
-思路很简单：先把所有 App 的字典按名字收进一个「池子」，再按你写的分类一个个取出来，装进新的文件夹。最后检查池子是不是空了，有剩下的就报错，保证没有 App 被漏掉。
+脚本先把所有 App 按名字收进一个「池子」，再照你写的分类一个个取出来，放进新文件夹。最后池子里要是还有剩的，就报错，这样不会漏掉 App。
 
 ```python
 # build.py：按分类生成新布局（节选）
@@ -143,11 +136,7 @@ if left:
 plistlib.dump([S[0], S[1], page2, page3], open(sys.argv[2], "wb"), fmt=plistlib.FMT_XML)
 ```
 
-几个细节：
-
-- 按 `displayName` 取 App 很方便，但会有重名，比如微软和谷歌的身份验证器都叫 Authenticator，所以池子里每个名字对应的是一个列表。
-- 个别 App 的字典里没有 `bundleIdentifier`，只有 `displayIdentifier`（我们碰到的是库乐队），两个都要认。
-- 文件夹一页最多 9 个，超过了打开时要滑。我们分类时尽量让每个文件夹不超过 9 个，这样一打开就能看全。
+有几处要留意。名字会重复，微软和谷歌的身份验证器都叫 Authenticator，所以池子里每个名字对应一个列表。个别 App 没有 `bundleIdentifier`，只有 `displayIdentifier`，我碰到的是库乐队，两个字段都要认。文件夹一页最多放 9 个，再多就得滑，我尽量没让哪个文件夹超过 9 个。
 
 ## 第四步：写回手机
 
@@ -174,27 +163,20 @@ asyncio.run(main())
 ~/.pmd3/bin/python sb_set.py new.plist after.plist
 ```
 
-不用重启手机，写完马上读回来，拿到的就已经是新布局。保险起见，再用 `cfgutil get-icon-layout` 读一次，数一下 App 总数和写之前是否一致。
+不用重启，写完马上读，拿到的就是新布局。再用 `cfgutil get-icon-layout` 读一次，数一下 App 总数和之前是不是一样。
 
-想恢复原样，把第二步的备份写回去就行：
+想恢复原样，把备份写回去：
 
 ```bash
 ~/.pmd3/bin/python sb_set.py backup.plist after.plist
 ```
 
-## 最大的坑：App 资源库里的 App 会被加回来
+## 多出来三页
 
-第一次写回之后，App 数没少，页数却多了：原本只放在 App 资源库、不在主屏幕上的五十多个 App，被系统自动补到了主屏幕末尾，多出了三页散图标。
+第一次写回之后，App 一个没少，页数却多了。五十多个原本只放在 App 资源库里的 App，全被补到了主屏幕末尾，散成三页。
 
-原因是新布局里没提到的 App，SpringBoard 会当成「新装的」，按默认规则放到主屏幕上。这个接口里没有「只放在资源库」的写法。
+新布局里没提到的 App，SpringBoard 会当成刚装的，按默认规则放上主屏幕。这个接口里也没有「只放在资源库」的写法。
 
-解决办法是在新布局里给每个 App 都安排一个位置：先写一次，读回来，把多出来的 App 也分进文件夹，再写一次。脚本最后的「池子必须为空」检查就是为这个加的。如果你很在意让某些 App 只留在资源库，写回之后还得在手机上手动「从主屏幕移除」。
+所以每个 App 都得有个位置。先写一次，读回来，把多出来的也分进文件夹，再写一次。脚本最后检查池子是不是空的，就是为了这个。真想让某些 App 只留在资源库，写完以后还得在手机上手动「从主屏幕移除」。
 
-## 小结
-
-- 读布局：`cfgutil get-icon-layout` 给出清晰的清单，适合核对。
-- 写布局：pymobiledevice3 的 `set_icon_state`，不受监管的个人设备上也能用，小组件可以原样保留。
-- 写之前一定备份，写之后一定读回来核对。
-- 每个 App 都要在新布局里有位置，否则会被系统补回主屏幕。
-
-这套流程整理一百六十多个 App，从读布局到写完核对，前后几分钟。花时间的是想清楚分类，而不是拖图标。
+从读布局到写完核对，前后几分钟。想清楚怎么分类花的时间更多。

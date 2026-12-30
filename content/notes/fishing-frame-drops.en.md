@@ -1,7 +1,7 @@
 ---
 title: Nobody touched the phone, and the game began to stutter
-tagline: A dropped-frame case that isn't quite closed
-lede: 'Left alone on a phone, Lunkercast would fall from 60 frames a second to the thirties after a while. The phone was not hot and the scene had not changed. It turned out that the graphics chip had slowed itself down. This note covers how we measured it, what we did about it, and why we can''t call it fixed yet.'
+tagline: 'From 60 frames a second to 36, at a normal temperature'
+lede: 'Leave Lunkercast alone on a phone and after half a minute it falls from 60 frames a second to about 36, with the temperature normal. The graphics chip had dropped itself to its lowest speed. I added a remedy, but since then the drop hasn''t come back and the remedy has never kicked in, so I don''t know yet whether it works.'
 topic: Game development
 date: '2026-12-30'
 related_url: https://lunkercast.com/
@@ -9,60 +9,40 @@ related_label: Lunkercast
 draft: false
 ---
 
-## The symptom: it stutters when you stand still
+Lunkercast is a lure-fishing game for iPhone that I'm making. It isn't released yet. On 24 December I was measuring frame rates on a real phone. I turned off the power saver that drops to 30 frames when nobody is playing, and left the phone lying there.
 
-Lunkercast is the lure-fishing game for iPhone we are working on; it is not released yet. It draws 60 frames a second, which leaves 16.7 milliseconds for each.
+The first half minute was steady. At about 28 seconds the rate fell to around 36 and never came back up. I ran it three more times and got the same thing each time.
 
-On 24 December we measured frame rates on a real phone. We switched off the power saver that drops to 30 frames when nobody is playing, and left the phone alone. The first half minute was steady. After about 28 seconds the rate fell to around 36 and stayed there. We ran it four times and it happened four times.
-
-The system reported a normal temperature, so this was not the usual slowdown of a hot phone.
+It wasn't heat. The system reported a normal temperature.
 
 ![Jiangnan Sluice: a two-storey sluice house and white houses with dark roofs behind the water](/assets/img/notes/lunkercast-jiangnan-sluice.jpg "One of the spots we tested on: Jiangnan Sluice. Picture from the game.")
 
-## The cause: the graphics chip thinks it can rest
+## Late by 0.3 milliseconds
 
-We used Xcode's Metal System Trace to record two seconds at two moments and see how fast the graphics chip was running:
+I recorded two seconds with Xcode's Metal System Trace at the 12-second mark, and two more at 45.
 
-| Moment | Speed of the chip | Picture |
-|---|---|---|
-| 12 seconds in | medium about half the time | nearly every frame on time |
-| 45 seconds in | lowest all the time | about 17 ms to draw a frame |
+At 12 seconds the graphics chip was at medium speed about half the time and nearly every frame was on time. By 45 seconds it sat at its lowest speed and needed about 17 milliseconds to draw a frame. Nobody was touching the phone, so the system was saving power.
 
-When nobody touches the phone for a while, the system drops the graphics chip to its lowest speed to save power. The same picture that used to fit now takes 17 milliseconds, a hair over 16.7.
+At 60 frames a second, each frame gets 16.7 milliseconds. Seventeen is barely over, but the screen refreshes on a fixed beat, and a frame that misses one has to wait for the next. That frame takes 33. The picture ends up jumping between 60 and 30, which looks worse than a steady 30.
 
-But the screen doesn't wait. A frame that is 0.3 milliseconds late has to wait for the next refresh, so it takes 33. The picture jumps between 60 and 30, which looks worse than an honest 30.
+It happens in real play too. When I fished with the recorder on, I got 39.5 to 60 frames a second, mostly 45 to 58.
 
-It wasn't only in tests. In actual play we recorded 39.5 to 60 frames a second, mostly between 45 and 58.
+Then I tried different quality settings, 50 seconds each. Smooth, which has no shadows or lamp light and draws 1.8 pixels per point, held 59.8. High fell to 37. High is normally 2.4 pixels per point but was at 2.2 in that run, probably because the phone had warmed a little and already been stepped down once. I didn't measure Balanced, the one in between.
 
-## Which quality holds up
+## Draw it a bit coarser
 
-Again left alone, for 50 seconds:
+It was only just over the limit, so drawing a little less should be enough. I added some code that checks the frame rate every 2 seconds. If a fifth of the frames took more than 24 milliseconds, that's a bad check. After two bad checks in a row, the 3D scene loses 0.2 pixels per point. It can do that three times and stops at 1.8, because below that the picture looks soft. Text and buttons aren't affected, and if the player chose Ultra it leaves everything alone.
 
-| Quality | Pixels per point | Result |
-|---|---|---|
-| Smooth (no shadows or lamp light) | 1.8 | 59.8 fps |
-| High | 2.2 | fell to 37 fps |
+Once it has stepped down, it doesn't step back up. When the chip speeds up, the sharper picture fits again; when it slows down, it doesn't. Going back and forth would make the scene turn sharp and soft by turns.
 
-High is normally 2.4 pixels per point. It was 2.2 in that run, probably because the phone had warmed a little and had already been stepped down once. We did not measure Balanced, the one in between. But the direction was clear: we were only just over, and drawing a little less would bring us back under 16.7.
+I also took out the shadows cast by moonlight. They were too faint to see and still cost an extra pass.
 
-## The remedy: draw a little less when it stutters
+## Now it's smooth, and I don't know why
 
-We added a small frame watcher:
+On 29 December the new version went on the phone. I left it alone at Jiangnan Sluice for 60 seconds, by day and by night, and got 59 to 60 frames a second.
 
-1. It counts every 2 seconds. If a fifth of the frames were late (more than 24 milliseconds), those 2 seconds count as bad.
-2. Two bad counts in a row, and the 3D scene is drawn one step coarser, 0.2 pixels per point less. A single late frame doesn't matter.
-3. Three steps at most, and never below 1.8, where it starts to look soft. Text and buttons always stay at full sharpness.
-4. **It never goes back up by itself.** If it did, the finer picture would fit while the chip runs fast and fail when it slows down. The scene would flip between two levels of sharpness, which is easier to notice than staying slightly coarse.
-5. If the player has picked Ultra, it doesn't take away a single pixel.
+But the code that watches the frame rate never triggered. The daytime scene ran the same code as five days earlier, and it didn't drop either. I don't know why the 36 from the 24th didn't show up this time. The remedy has tests, but it hasn't had to do anything on a real phone.
 
-We also removed the shadows cast by moonlight. At night you can hardly see them, but they still cost an extra pass.
+I also wanted the game to go down to 30 frames by itself when nobody is playing, to save power. iOS 27 ignores the request and keeps running at 60. That one is still open.
 
-## Why we can't call it fixed
-
-On 29 December the new version went on the phone. Left alone for 60 seconds at Jiangnan Sluice, it held 59 to 60 frames a second, by day and by night.
-
-That sounds like a fix, but it doesn't count as one: the watcher never stepped in. And by day, the code that draws the scene was the same as five days before, yet the drop didn't come back there either. So something else kept the 36 away this time, and we don't know what. The watcher's rules are tested, but it has not yet done its job on a real phone.
-
-One more thing didn't work out. We wanted the game to drop to 30 frames by itself while you stand still, to save power. iOS 27 ignores the request and goes on at 60.
-
-So this is where it stands: the cause is measured, the remedy is in, and only some real fishing will show whether it works.
+Whether the remedy works, only some real fishing will tell.

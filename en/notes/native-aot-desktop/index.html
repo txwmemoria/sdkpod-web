@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Compiling an Avalonia desktop app into one native exe: notes on Native AOT · SDK Pods</title>
-  <meta name="description" content="A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions." />
+  <meta name="description" content="Lumishot is a screenshot tool, so the window has to be there as soon as you press the shortcut. It's written with Avalonia 12 and .NET 9 and compiled to a native program with Native AOT, so users don't need to install .NET. These are the settings I changed, what the 49.8 MiB consists of, and the line ending that spoiled the first release." />
   <meta property="og:title" content="Compiling an Avalonia desktop app into one native exe: notes on Native AOT" />
-  <meta property="og:description" content="A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions." />
+  <meta property="og:description" content="Lumishot is a screenshot tool, so the window has to be there as soon as you press the shortcut. It's written with Avalonia 12 and .NET 9 and compiled to a native program with Native AOT, so users don't need to install .NET. These are the settings I changed, what the 49.8 MiB consists of, and the line ending that spoiled the first release." />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compiling an Avalonia desktop app into one native exe: notes on Native AOT","description":"A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/native-aot-desktop/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compiling an Avalonia desktop app into one native exe: notes on Native AOT","description":"Lumishot is a screenshot tool, so the window has to be there as soon as you press the shortcut. It's written with Avalonia 12 and .NET 9 and compiled to a native program with Native AOT, so users don't need to install .NET. These are the settings I changed, what the 49.8 MiB consists of, and the line ending that spoiled the first release.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/native-aot-desktop/"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
         <div class="words">
           <a class="back" href="/en/notes/">← All notes</a>
           <h1>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h1>
-          <p class="tagline">Packaging and automated releases for Lumishot 0.1.0</p>
+          <p class="tagline">Lumishot 0.1.0: six files, 49.8 MiB</p>
           <p class="meta"><span>Desktop</span><span>Published <time datetime="2026-12-07">2026-12-07</time></span></p>
         </div>
         <img src="/assets/img/note-art/blocks.webp" width="1200" height="900" alt="Four blocks sized like the files in the release" fetchpriority="high" />
@@ -65,36 +65,29 @@
       <details class="note-toc" open>
         <summary>On this page</summary>
         <ul>
-          <li><a href="#why-native-aot">Why Native AOT</a></li>
-          <li><a href="#project-settings-for-aot">Project settings for AOT</a></li>
-          <li><a href="#where-the-size-goes">Where the size goes</a></li>
-          <li><a href="#aot-needs-a-c-toolchain">AOT needs a C++ toolchain</a></li>
-          <li><a href="#the-release-pipeline">The release pipeline</a></li>
-          <li><a href="#an-aside-dont-lose-user-data-when-you-rename">An aside: don&#39;t lose user data when you rename</a></li>
-          <li><a href="#still-open">Still open</a></li>
+          <li><a href="#the-settings">The settings</a></li>
+          <li><a href="#whats-in-49-8-mib">What&#39;s in 49.8 MiB</a></li>
+          <li><a href="#releasing">Releasing</a></li>
+          <li><a href="#it-used-to-have-another-name">It used to have another name</a></li>
         </ul>
       </details>
       <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
-<p class="lead">A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.</p>
-<h2 id="why-native-aot">Why Native AOT</h2>
-<p>A regular .NET program has the JIT compile intermediate code to machine code at start-up, and again the first time each window opens. For a tray app summoned by a hotkey, that delay is noticeable. Native AOT compiles the whole program to native code at publish time: no JIT at start-up, less memory, and an exe that doesn&#39;t depend on the .NET runtime.</p>
-<p>The cost is that things decided at run time either stop working or need rewriting: reflection, generated code, looking types up by name. Avalonia and .NET 9 are well prepared for this, but the project&#39;s own code has to cooperate.</p>
-<h2 id="project-settings-for-aot">Project settings for AOT</h2>
+<p class="lead">Lumishot is a screenshot tool, so the window has to be there as soon as you press the shortcut. It's written with Avalonia 12 and .NET 9 and compiled to a native program with Native AOT, so users don't need to install .NET. These are the settings I changed, what the 49.8 MiB consists of, and the line ending that spoiled the first release.</p>
+<p>A regular .NET program has the JIT compile it at start-up, and again the first time each window opens. A screenshot tool sits in the tray and gets called up at any moment, so you notice that wait. Native AOT compiles everything when I publish. There&#39;s no JIT at start-up, and it uses less memory.</p>
+<p>In return, reflection, code generated at run time and looking types up by name either stop working or need rewriting. Avalonia and .NET 9 are well prepared for that. The rest was my own code.</p>
+<h2 id="the-settings">The settings</h2>
 <pre><code>&lt;PublishAot&gt;true&lt;/PublishAot&gt;
 &lt;RuntimeIdentifier&gt;win-x64&lt;/RuntimeIdentifier&gt;
 &lt;OptimizationPreference&gt;Speed&lt;/OptimizationPreference&gt;
 &lt;SatelliteResourceLanguages&gt;zh-CN&lt;/SatelliteResourceLanguages&gt;
 &lt;AvaloniaUseCompiledBindingsByDefault&gt;true&lt;/AvaloniaUseCompiledBindingsByDefault&gt;
 </code></pre>
-<ul>
-<li><strong>Compiled bindings</strong>. Avalonia&#39;s default data binding finds properties by name through reflection. With compiled bindings, XAML bindings become generated code at build time, which works with AOT and turns a misspelt property into a build error.</li>
-<li><strong>Source-generated JSON</strong>. Settings are read and written with <code>System.Text.Json</code>, but through code generated from <code>[JsonSerializable(typeof(AppSettings))]</code> rather than the reflection-based serializer.</li>
-<li><strong>Only the languages we ship</strong>. The UI is English and Chinese, so <code>SatelliteResourceLanguages</code> keeps only zh-CN and resources for other languages in dependencies are left out.</li>
-<li><strong>System DLLs only from System32</strong>. The app calls many Win32 functions, and the assembly is marked <code>DefaultDllImportSearchPaths(System32)</code> so a same-named DLL next to the exe can&#39;t be loaded first.</li>
-</ul>
-<h2 id="where-the-size-goes">Where the size goes</h2>
-<p>The 0.1.0 publish folder is 49.8 MiB, 21.8 MiB zipped. It contains six files:</p>
+<p>The last line turns on compiled bindings. By default Avalonia finds properties by name through reflection. With this on, bindings become code at build time, which works with AOT, and a misspelt property name is a build error.</p>
+<p>Settings are read and written with <code>System.Text.Json</code>, and that can&#39;t go through reflection either. It takes <code>[JsonSerializable(typeof(AppSettings))]</code>, which has the compiler generate the code.</p>
+<p>The interface is only in English and Chinese, so <code>SatelliteResourceLanguages</code> keeps zh-CN and leaves out the other languages that come with dependencies. The app also calls a lot of Win32 functions, so I marked the assembly <code>DefaultDllImportSearchPaths(System32)</code>. That way a DLL with the same name next to the exe can&#39;t get loaded first.</p>
+<h2 id="whats-in-49-8-mib">What&#39;s in 49.8 MiB</h2>
+<p>The 0.1.0 publish folder is 49.8 MiB, or 21.8 MiB zipped. It has six files:</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -136,23 +129,16 @@
 </tr>
 </tbody></table>
 </div>
-<p>One thing is easy to miss: the SkiaSharp and HarfBuzz NuGet packages copy their native debug symbols (<code>.pdb</code>, about 100 MB) into the publish folder. Nobody needs them in a download, so the project has an MSBuild target that runs after publishing and deletes them; otherwise the package would be several times larger.</p>
-<h2 id="aot-needs-a-c-toolchain">AOT needs a C++ toolchain</h2>
-<p>The last step of Native AOT runs the MSVC linker, so the machine needs Visual Studio&#39;s &quot;Desktop development with C++&quot; workload. .NET finds it through <code>vswhere.exe</code>, which isn&#39;t on PATH by default, so the local publish script adds the Visual Studio Installer folder to PATH first. GitHub&#39;s <code>windows-latest</code> runners already have the toolchain, so CI can publish directly.</p>
-<h2 id="the-release-pipeline">The release pipeline</h2>
-<p>The source repository is private and the downloads live in a separate public repository, which the website links to. There are two workflows:</p>
-<ul>
-<li><strong>CI</strong> runs on every push and pull request: build on Windows and run the project&#39;s own regression program. It isn&#39;t <code>dotnet test</code> but a standalone executable that prints how many checks passed and failed and exits non-zero on failure, which is what CI goes by. At 0.1.0 there were 113 checks.</li>
-<li><strong>Release</strong> runs on a <code>v*</code> tag: check the tag matches the version in the project file, run the regression checks again, publish with AOT, zip, compute the SHA-256, and create the release.</li>
-</ul>
-<p>The very first release hit a small snag: the checksum file was written by PowerShell on Windows with CRLF line endings. <code>shasum -c</code> and <code>sha256sum -c</code> treat the trailing <code>\r</code> as part of the file name and report that the file doesn&#39;t exist. Writing it with <code>WriteAllText</code> and a plain LF fixed it.</p>
-<h2 id="an-aside-dont-lose-user-data-when-you-rename">An aside: don&#39;t lose user data when you rename</h2>
-<p>The project was called Snapper during development and was renamed Lumishot before release. Settings and screenshot history live in folders named after the app under <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code>, so a rename would make them &quot;disappear&quot; for anyone upgrading. The new version therefore moves the old folders to the new name on first launch, before any settings are read, and removes the old start-up entry. One thing deliberately kept the old name: the fixed string mixed into Windows DPAPI encryption for the sharing keys. If it changed, saved keys could no longer be decrypted.</p>
-<h2 id="still-open">Still open</h2>
-<ul>
-<li>The app isn&#39;t code-signed, so SmartScreen stops it on first run until you choose Run anyway. A signing certificate is the next thing to look at.</li>
-<li>It is Windows x64 only. Capture, recording and OCR call Windows APIs directly, so another platform is more than a change of build target.</li>
-</ul>
+<p>The SkiaSharp and HarfBuzz NuGet packages also drop their debug symbols (<code>.pdb</code>, about 100 MB) into the publish folder, and users have no use for them. I added an MSBuild target that deletes them after publishing. Otherwise the download would be several times larger.</p>
+<h2 id="releasing">Releasing</h2>
+<p>The last step of AOT uses the MSVC linker, so you need Visual Studio&#39;s &quot;Desktop development with C++&quot;. .NET finds it through <code>vswhere.exe</code>, which isn&#39;t on PATH by default, so my publish script adds the Visual Studio Installer folder first. GitHub&#39;s <code>windows-latest</code> machines have all of it already.</p>
+<p>The source is in a private repository and the downloads are in a public one, which the website links to. On every push and pull request, CI builds on Windows and runs the project&#39;s own regression program. I don&#39;t use <code>dotnet test</code>. It&#39;s a standalone executable that prints how many checks passed and failed, and exits non-zero if any did. There were 113 checks at 0.1.0.</p>
+<p>A <code>v*</code> tag makes a release. It checks the tag against the version in the project file, runs the regression checks again, then compiles, zips, computes the SHA-256 and creates the release.</p>
+<p>On the very first one, the checksum didn&#39;t work. <code>shasum -c</code> said the file didn&#39;t exist. PowerShell had written the checksum file on Windows with CRLF line endings, and both <code>shasum -c</code> and <code>sha256sum -c</code> took the <code>\r</code> as part of the file name. I switched to <code>WriteAllText</code> with a plain LF, and that was it.</p>
+<h2 id="it-used-to-have-another-name">It used to have another name</h2>
+<p>Lumishot was called Snapper during development, and I renamed it before release. Settings and screenshot history live in folders named after the app under <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code>, so after a plain rename, everything would &quot;disappear&quot; for anyone upgrading. On first launch the new version moves the old folder to the new name before it reads any settings, and removes the old start-up entry.</p>
+<p>One thing I left alone on purpose. The keys for sharing are encrypted with Windows DPAPI together with a fixed string, and that string still has the old name in it. Change it and saved keys can&#39;t be decrypted.</p>
+<p>The app isn&#39;t code-signed yet, so SmartScreen stops it on first run and you have to choose &quot;Run anyway&quot;. A certificate is the next thing to look at. It&#39;s also Windows x64 only. Capture, recording and OCR call Windows directly, so another platform would mean rewriting a good part of it.</p>
 <a class="from" href="/en/apps/lumishot/"><img class="whole" src="/assets/img/peas/lumishot.webp" alt="" loading="lazy" /><div><span>This note is about</span><b>Lumishot</b></div></a>
       </article>
     </div>

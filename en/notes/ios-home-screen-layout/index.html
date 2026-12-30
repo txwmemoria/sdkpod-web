@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak · SDK Pods</title>
-  <meta name="description" content="A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are." />
+  <meta name="description" content="I had 160-odd apps spread over five or six pages, and three folders all called &quot;Productivity&quot;. I didn't want to drag them one by one, so I connected the phone to a Mac, read the home screen layout, sorted it in a script and wrote it back. No wipe, no jailbreak, and the widgets stayed where they were." />
   <meta property="og:title" content="Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak" />
-  <meta property="og:description" content="A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are." />
+  <meta property="og:description" content="I had 160-odd apps spread over five or six pages, and three folders all called &quot;Productivity&quot;. I didn't want to drag them one by one, so I connected the phone to a Mac, read the home screen layout, sorted it in a script and wrote it back. No wipe, no jailbreak, and the widgets stayed where they were." />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak","description":"A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/ios-home-screen-layout/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak","description":"I had 160-odd apps spread over five or six pages, and three folders all called \"Productivity\". I didn't want to drag them one by one, so I connected the phone to a Mac, read the home screen layout, sorted it in a script and wrote it back. No wipe, no jailbreak, and the widgets stayed where they were.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/ios-home-screen-layout/"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
         <div class="words">
           <a class="back" href="/en/notes/">← All notes</a>
           <h1>Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</h1>
-          <p class="tagline">Read the layout, reshape it in a script, write it back in one go</p>
+          <p class="tagline">160-odd apps, sorted by a script and written back in one go</p>
           <p class="meta"><span>Tools</span><span>Published <time datetime="2026-12-14">2026-12-14</time></span></p>
         </div>
         <img src="/assets/img/note-art/phone.webp" width="1200" height="900" alt="App icons lifting off a phone, about to be put back in order" fetchpriority="high" />
@@ -65,21 +65,18 @@
       <details class="note-toc" open>
         <summary>On this page</summary>
         <ul>
-          <li><a href="#the-short-version">The short version</a></li>
-          <li><a href="#why-ios-cant-do-it-on-its-own">Why iOS can&#39;t do it on its own</a></li>
           <li><a href="#step-1-read-the-current-layout">Step 1: read the current layout</a></li>
           <li><a href="#step-2-install-pymobiledevice3-and-back-up">Step 2: install pymobiledevice3 and back up</a></li>
-          <li><a href="#reading-the-layout-file">Reading the layout file</a></li>
-          <li><a href="#step-3-build-the-new-layout-in-a-script">Step 3: build the new layout in a script</a></li>
+          <li><a href="#what-the-layout-file-looks-like">What the layout file looks like</a></li>
+          <li><a href="#step-3-build-the-new-layout">Step 3: build the new layout</a></li>
           <li><a href="#step-4-write-it-back">Step 4: write it back</a></li>
-          <li><a href="#the-big-gotcha-app-library-apps-come-back">The big gotcha: App Library apps come back</a></li>
-          <li><a href="#summary">Summary</a></li>
+          <li><a href="#three-extra-pages">Three extra pages</a></li>
         </ul>
       </details>
       <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
-<p class="lead">A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are.</p>
-<h2 id="the-short-version">The short version</h2>
+<p class="lead">I had 160-odd apps spread over five or six pages, and three folders all called &quot;Productivity&quot;. I didn't want to drag them one by one, so I connected the phone to a Mac, read the home screen layout, sorted it in a script and wrote it back. No wipe, no jailbreak, and the widgets stayed where they were.</p>
+<p>These are the ways to do it:</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -116,30 +113,27 @@
 </tr>
 </tbody></table>
 </div>
-<p>We ended up combining two of them: <code>cfgutil</code> gives a clean listing that is easy to check, and pymobiledevice3 does the backup and the write. Tested on an iPhone running iOS 27.3, an ordinary personal device, neither supervised nor jailbroken.</p>
-<h2 id="why-ios-cant-do-it-on-its-own">Why iOS can&#39;t do it on its own</h2>
-<p>iTunes once let you drag icons around the home screen from a computer. That feature was removed, and Finder sync never picked it up. Shortcuts can open apps and change settings, but it cannot touch icon positions.</p>
-<p>Managed devices can receive a Home Screen Layout profile through MDM, and Apple Configurator can apply the same thing, but both are aimed at supervised devices. Supervising your own phone means erasing it first, which is not worth it.</p>
+<p>I used two of them. <code>cfgutil</code> gives a clear listing, so I checked against that, and pymobiledevice3 did the backup and the writing. The phone runs iOS 27.3 and is an ordinary personal one, neither supervised nor jailbroken.</p>
+<p>iTunes once let you drag icons around from a computer. That was removed, and Finder never picked it up. Shortcuts can&#39;t touch icon positions. Companies can push a home screen layout through MDM, and Apple Configurator can do it too, but both need a supervised device, and supervising your own phone means erasing it first. Not worth it.</p>
 <h2 id="step-1-read-the-current-layout">Step 1: read the current layout</h2>
-<p>Install Apple Configurator from the Mac App Store, connect the iPhone by cable and tap &quot;Trust This Computer&quot; on the phone.</p>
-<p><code>cfgutil</code> lives inside the app bundle and may not be on your PATH:</p>
+<p>Install Apple Configurator from the Mac App Store, connect the iPhone by cable and tap &quot;Trust This Computer&quot; on the phone. <code>cfgutil</code> lives inside the app bundle and may not be on your PATH:</p>
 <pre><code class="language-bash">CFG=&quot;/Applications/Apple Configurator.app/Contents/MacOS/cfgutil&quot;
 &quot;$CFG&quot; list
 &quot;$CFG&quot; --format JSON get-icon-layout &gt; layout.json
 </code></pre>
-<p>The output is a nested array: the first element is the dock, each following element is a page; a folder is <code>[&quot;Folder name&quot;, [apps on page 1], [apps on page 2]]</code>, and apps are bundle ids. Widgets are not included.</p>
-<p>Bundle ids are hard to read. Xcode&#39;s <code>devicectl</code> can map them to app names:</p>
+<p>The output is a nested array. The first element is the dock and each one after it is a page. A folder looks like <code>[&quot;Folder name&quot;, [apps on page 1], [apps on page 2]]</code>, and apps are bundle ids. Widgets aren&#39;t included.</p>
+<p>Bundle ids are hard to read, but Xcode&#39;s <code>devicectl</code> can turn them into names:</p>
 <pre><code class="language-bash">xcrun devicectl list devices
 xcrun devicectl device info apps --device &lt;device id&gt; --include-all-apps --json-output apps.json
 </code></pre>
-<p>Join the two files and you get a listing of which page, which folder and what is in it. That listing alone showed a lot: three folders all named &quot;Productivity&quot;, a &quot;Books&quot; folder full of music and video apps, and Settings and the App Store hidden on the second page of a folder.</p>
+<p>Put the two files together and you can see what&#39;s on every page and in every folder. That&#39;s when I saw what a mess it was: three folders called &quot;Productivity&quot;, a &quot;Books&quot; folder full of music and video apps, and Settings and the App Store on the second page of a folder.</p>
 <h2 id="step-2-install-pymobiledevice3-and-back-up">Step 2: install pymobiledevice3 and back up</h2>
-<p><a rel="noopener" target="_blank" href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a> is an open-source Python tool that talks to the iPhone&#39;s system services over USB. One of them, the SpringBoard service (the home screen process), can read and write the icon layout; it is what iTunes used to arrange icons.</p>
-<p>Install it into its own virtual environment so it stays out of the system Python:</p>
+<p><a rel="noopener" target="_blank" href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a> is an open-source Python tool that talks to the iPhone&#39;s system services over USB. The home screen process is called SpringBoard, and its service can read and write the icon layout. iTunes used the same interface.</p>
+<p>Put it in its own virtual environment:</p>
 <pre><code class="language-bash">python3 -m venv ~/.pmd3
 ~/.pmd3/bin/pip install pymobiledevice3
 </code></pre>
-<p><strong>Back up before changing anything.</strong> This script saves the current layout as a plist, exactly as the phone reports it. That file is your undo button:</p>
+<p>Back up before you change anything. This script saves the current layout as a plist, exactly as the phone reports it. If the new one goes wrong, this is how you get the old one back:</p>
 <pre><code class="language-python"># sb_get.py: save the current home screen layout as a plist
 import asyncio, inspect, plistlib, sys
 from pymobiledevice3.lockdown import create_using_usbmux
@@ -157,18 +151,17 @@ asyncio.run(main())
 </code></pre>
 <pre><code class="language-bash">~/.pmd3/bin/python sb_get.py backup.plist
 </code></pre>
-<p>In our setup the script prints an <code>Event loop is closed</code> traceback as it exits. That happens while the connection is being torn down; the file has already been written and the error can be ignored.</p>
-<h2 id="reading-the-layout-file">Reading the layout file</h2>
-<p><code>backup.plist</code> has much more detail than the <code>cfgutil</code> output:</p>
+<p>On my setup the script prints an <code>Event loop is closed</code> error as it exits. That comes from closing the connection. The file has already been written, so ignore it.</p>
+<h2 id="what-the-layout-file-looks-like">What the layout file looks like</h2>
+<p><code>backup.plist</code> has a lot more detail than <code>cfgutil</code> gives you. The top level is an array: item 0 is the dock, and each later item is a page. Inside you&#39;ll find:</p>
 <ul>
-<li>The top level is an array: item 0 is the dock, each later item is a page.</li>
-<li>An app is a dictionary with <code>bundleIdentifier</code>, <code>displayName</code> and a few more fields.</li>
-<li>A folder is a dictionary with <code>listType: folder</code>; <code>displayName</code> is its name and <code>iconLists</code> holds its pages, one array per page.</li>
-<li>Widgets carry <code>elementType: widget</code> and a <code>gridSize</code> (small, medium and so on). A widget stack keeps its widgets in <code>elements</code>. Siri Suggestions is <code>elementType: appPredictions</code>.</li>
+<li>apps, as dictionaries with <code>bundleIdentifier</code>, <code>displayName</code> and a few more fields;</li>
+<li>folders, with <code>listType: folder</code>, the name in <code>displayName</code>, and <code>iconLists</code> holding one array per page;</li>
+<li>widgets, with <code>elementType: widget</code> and a <code>gridSize</code> (small, medium and so on). A stack keeps its widgets in <code>elements</code>, and Siri Suggestions is <code>elementType: appPredictions</code>.</li>
 </ul>
-<p>Widgets take up grid cells too. A page has 4 columns and 6 rows, 24 cells; a small widget takes 4 and a medium one 8. Our first page had one medium widget, three small ones and 4 apps, exactly 24 cells. So when building the new layout it is best to keep the widget pages as they are.</p>
-<h2 id="step-3-build-the-new-layout-in-a-script">Step 3: build the new layout in a script</h2>
-<p>The idea is simple: put every app dictionary into a &quot;pool&quot; keyed by name, take them out one by one into the folders you define, and at the end check that the pool is empty. Anything left over is an error, so no app gets lost.</p>
+<p>Widgets take up cells too. A page is 4 columns by 6 rows, 24 cells. A small widget takes 4 and a medium one 8. My first page had one medium, three small and 4 apps, which filled it exactly. It&#39;s best to leave a page with widgets the way it is.</p>
+<h2 id="step-3-build-the-new-layout">Step 3: build the new layout</h2>
+<p>The script puts every app into a &quot;pool&quot; by name, then takes them out one by one into the folders you define. If anything is left in the pool at the end, it stops with an error, so no app gets lost.</p>
 <pre><code class="language-python"># build.py: build a new layout from your categories (excerpt)
 import plistlib, sys
 
@@ -212,12 +205,7 @@ if left:
 
 plistlib.dump([S[0], S[1], page2, page3], open(sys.argv[2], &quot;wb&quot;), fmt=plistlib.FMT_XML)
 </code></pre>
-<p>A few details:</p>
-<ul>
-<li>Picking apps by <code>displayName</code> is convenient, but names repeat. Microsoft&#39;s and Google&#39;s authenticator apps are both called Authenticator, so each name in the pool maps to a list.</li>
-<li>A few app dictionaries have no <code>bundleIdentifier</code>, only <code>displayIdentifier</code> (GarageBand, in our case), so accept either.</li>
-<li>A folder page holds 9 apps; past that you have to swipe inside the folder. We kept every folder at 9 or fewer so each one shows everything as soon as it opens.</li>
-</ul>
+<p>Some things to watch for. Names repeat: Microsoft&#39;s and Google&#39;s authenticators are both called Authenticator, so each name in the pool holds a list. A few apps have no <code>bundleIdentifier</code>, only <code>displayIdentifier</code>. For me it was GarageBand, so accept both. And a folder page holds 9 apps before you have to swipe, so I kept every folder to 9 or fewer.</p>
 <h2 id="step-4-write-it-back">Step 4: write it back</h2>
 <pre><code class="language-python"># sb_set.py: write the new layout, then read it back and save a copy
 import asyncio, inspect, plistlib, sys
@@ -238,22 +226,15 @@ asyncio.run(main())
 </code></pre>
 <pre><code class="language-bash">~/.pmd3/bin/python sb_set.py new.plist after.plist
 </code></pre>
-<p>No restart is needed: reading the layout right after the write already returns the new one. To be safe, read it once more with <code>cfgutil get-icon-layout</code> and check that the total number of apps matches what you had before.</p>
-<p>To undo everything, write the backup from step 2 back:</p>
+<p>You don&#39;t need to restart. Read the layout right after writing and you get the new one. Then read it once more with <code>cfgutil get-icon-layout</code> and check that the number of apps is the same as before.</p>
+<p>To go back, write the backup:</p>
 <pre><code class="language-bash">~/.pmd3/bin/python sb_set.py backup.plist after.plist
 </code></pre>
-<h2 id="the-big-gotcha-app-library-apps-come-back">The big gotcha: App Library apps come back</h2>
-<p>After the first write the app count was right but there were more pages: fifty-odd apps that had lived only in the App Library, never on the home screen, had been appended to the end of the home screen, three extra pages of loose icons.</p>
-<p>SpringBoard treats any app the new layout does not mention as newly installed and places it on the home screen by its default rules. The interface has no way to say &quot;App Library only&quot;.</p>
-<p>The fix is to give every app a place in the new layout: write once, read it back, file the extra apps into folders, and write again. The &quot;pool must be empty&quot; check at the end of the script exists for exactly this. If you really want some apps to live only in the App Library, you still have to remove them from the home screen by hand on the phone after the write.</p>
-<h2 id="summary">Summary</h2>
-<ul>
-<li>Reading: <code>cfgutil get-icon-layout</code> gives a clean listing that is good for checking.</li>
-<li>Writing: pymobiledevice3&#39;s <code>set_icon_state</code> works on an unsupervised personal device, and widgets can be kept as they are.</li>
-<li>Always back up before writing, and always read back afterwards to check.</li>
-<li>Every app needs a place in the new layout, or the system puts it back on the home screen.</li>
-</ul>
-<p>Rearranging 160-odd apps this way took a few minutes from the first read to the final check. The time goes into deciding on the categories, not into dragging icons.</p>
+<h2 id="three-extra-pages">Three extra pages</h2>
+<p>After the first write no app was missing, but there were more pages. Fifty-odd apps that had only ever been in the App Library were now at the end of the home screen, loose, over three pages.</p>
+<p>If the new layout doesn&#39;t mention an app, SpringBoard treats it as newly installed and puts it on the home screen by its default rules. The interface has no way to say &quot;App Library only&quot;.</p>
+<p>So every app needs a place. Write once, read it back, sort the extra ones into folders and write again. That&#39;s what the empty-pool check at the end of the script is for. If you really want an app only in the App Library, you still have to remove it from the home screen by hand afterwards.</p>
+<p>From the first read to the final check it took a few minutes. Deciding on the folders took longer.</p>
       </article>
     </div>
 

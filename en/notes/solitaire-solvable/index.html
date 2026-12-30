@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Every deal is winnable: running a solver before dealing · SDK Pods</title>
-  <meta name="description" content="A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do." />
+  <meta name="description" content="Some randomly shuffled solitaire deals can't be won at all, and when you get stuck you can't tell whether it was you or the cards. So before Clock-Out Solitaire deals, the program solves the deal itself, and shuffles again if it can't. One check takes about 6 ms on average." />
   <meta property="og:title" content="Every deal is winnable: running a solver before dealing" />
-  <meta property="og:description" content="A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do." />
+  <meta property="og:description" content="Some randomly shuffled solitaire deals can't be won at all, and when you get stuck you can't tell whether it was you or the cards. So before Clock-Out Solitaire deals, the program solves the deal itself, and shuffles again if it can't. One check takes about 6 ms on average." />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Every deal is winnable: running a solver before dealing","description":"A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/solitaire-solvable/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Every deal is winnable: running a solver before dealing","description":"Some randomly shuffled solitaire deals can't be won at all, and when you get stuck you can't tell whether it was you or the cards. So before Clock-Out Solitaire deals, the program solves the deal itself, and shuffles again if it can't. One check takes about 6 ms on average.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/solitaire-solvable/"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
         <div class="words">
           <a class="back" href="/en/notes/">← All notes</a>
           <h1>Every deal is winnable: running a solver before dealing</h1>
-          <p class="tagline">How the deals in Clock-Out Solitaire are made</p>
+          <p class="tagline">Clock-Out Solitaire plays every deal itself first</p>
           <p class="meta"><span>Game development</span><span>Published <time datetime="2026-12-07">2026-12-07</time></span></p>
         </div>
         <img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="A pea in glasses with a fan of playing cards" fetchpriority="high" />
@@ -65,42 +65,34 @@
       <details class="note-toc" open>
         <summary>On this page</summary>
         <ul>
-          <li><a href="#the-problem-dead-deals-make-you-doubt-yourself">The problem: dead deals make you doubt yourself</a></li>
-          <li><a href="#reducing-the-rules-to-a-searchable-state">Reducing the rules to a searchable state</a></li>
-          <li><a href="#which-move-to-try-first">Which move to try first</a></li>
-          <li><a href="#a-budget-for-predictable-timing">A budget for predictable timing</a></li>
-          <li><a href="#daily-challenge-everyone-gets-the-same-deal">Daily challenge: everyone gets the same deal</a></li>
-          <li><a href="#what-it-doesnt-do">What it doesn&#39;t do</a></li>
+          <li><a href="#the-stock-doesnt-need-an-order">The stock doesn&#39;t need an order</a></li>
+          <li><a href="#what-to-try-first">What to try first</a></li>
+          <li><a href="#9-000-steps-and-no-more">9,000 steps and no more</a></li>
+          <li><a href="#winnable-can-still-be-hard">Winnable can still be hard</a></li>
         </ul>
       </details>
       <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
-<p class="lead">A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.</p>
-<h2 id="the-problem-dead-deals-make-you-doubt-yourself">The problem: dead deals make you doubt yourself</h2>
-<p>A randomly shuffled Klondike deal is not guaranteed to be winnable. A common estimate is that with draw-one and unlimited passes about eight in ten deals can be won in theory, many of them only by a precise line of play; the rest cannot be won whatever you do.</p>
-<p>For a game you play for a few minutes at lunch, that is a bad experience. You get stuck at the end and don&#39;t know whether you went wrong or the deal was hopeless. So Clock-Out Solitaire has one rule: <strong>every deal it shows you has already been solved once by the program</strong>.</p>
-<h2 id="reducing-the-rules-to-a-searchable-state">Reducing the rules to a searchable state</h2>
-<p>The solver is a depth-first search with pruning. A state has three parts: the seven columns (cards, and how many are still face down), how far each foundation has been built, and which cards remain in the stock.</p>
-<p>The key simplification is the stock. With draw-one and unlimited passes, <strong>any</strong> card in the stock can be brought to the top if you are willing to cycle through it. So the solver doesn&#39;t simulate which card is showing: it treats the stock as an unordered set from which any card can be taken. That cuts the number of states by an order of magnitude and makes repeated states easy to spot.</p>
+<p class="lead">Some randomly shuffled solitaire deals can't be won at all, and when you get stuck you can't tell whether it was you or the cards. So before Clock-Out Solitaire deals, the program solves the deal itself, and shuffles again if it can't. One check takes about 6 ms on average.</p>
+<p>For Klondike with draw-one and unlimited passes, a common estimate is that about eight in ten deals can be won in theory, many of them only with very exact play. The rest are dead whatever you do.</p>
+<p>You play for a few minutes at lunch, get stuck at the end, and don&#39;t know whether to blame yourself or the cards. That&#39;s no fun. So I made one rule: every deal the game shows you has already been solved once by the program.</p>
+<h2 id="the-stock-doesnt-need-an-order">The stock doesn&#39;t need an order</h2>
+<p>The solver is a depth-first search with pruning. It keeps track of three things: the seven columns, including which cards are still face down, how far each foundation has got, and which cards are left in the stock.</p>
+<p>The stock is where I could save work. With unlimited passes you can reach any card in it if you&#39;re willing to go round again, so there&#39;s no need to simulate which one is showing. It&#39;s just a pile you can take anything from. That cuts the number of states by an order of magnitude.</p>
 <pre><code>function key() {
   var s = found.join(&#39;&#39;) + &#39;|&#39;;
   for (var i = 0; i &lt; 7; i++) s += cols[i].down + &#39;:&#39; + cols[i].cards.join(&#39;,&#39;) + &#39;;&#39;;
   return s + &#39;|&#39; + tl.slice().sort(function (a, b) { return a - b; }).join(&#39;,&#39;);
 }
 </code></pre>
-<p>The stock is sorted before it goes into the state key, so stocks with the same cards in a different order count as the same state and are never searched twice.</p>
-<h2 id="which-move-to-try-first">Which move to try first</h2>
-<p>Move order decides the speed. At each level the solver tries, in order:</p>
-<ol>
-<li><strong>Safe foundation moves, done automatically</strong>. A card whose rank is at most two above the lower of the two opposite-colour foundations can never block a later move, so it goes up without backtracking. Aces and twos are always safe.</li>
-<li><strong>Column tops to the foundations</strong>.</li>
-<li><strong>Column to column</strong>. Only whole face-up runs are moved, and only when that turns over a face-down card or empties a column. Moving a king from one empty column to another is skipped, and with several empty columns only one is tried, since they are interchangeable.</li>
-<li><strong>Stock to a column</strong>.</li>
-<li><strong>Stock straight to a foundation</strong> (the unsafe kind), last.</li>
-</ol>
-<p>Each move edits the arrays in place and is undone from a log on failure; the position is never copied. In JavaScript that matters a lot for speed.</p>
-<h2 id="a-budget-for-predictable-timing">A budget for predictable timing</h2>
-<p>A depth-first search can run for a long time on a hard deal, and the deal has to be ready the moment the player presses Start. So each search has a node budget of 9,000 states. If it runs out without a win, the deal counts as unwinnable and the next one is tried.</p>
+<p>The stock is sorted before it goes into the key. Two stocks with the same cards in a different order become the same state, and it&#39;s never searched twice.</p>
+<h2 id="what-to-try-first">What to try first</h2>
+<p>How fast the search runs depends mostly on what it tries first.</p>
+<p>Cards that are safe to put up go up straight away, with no backtracking. Safe means the rank is at most two above the lower of the two opposite-colour foundations. A card like that can&#39;t block anything later, and aces and twos always qualify. Next it tries the top card of each column on the foundations, then moves between columns, then stock to column. Moves from the stock straight to a foundation that aren&#39;t safe come last.</p>
+<p>Between columns it only moves whole face-up runs, and only if that turns over a card or empties a column. Moving a king from one empty column to another achieves nothing, so it&#39;s skipped. If several columns are empty, it only tries one.</p>
+<p>Every move changes the arrays in place and is undone from a log if it leads nowhere. The position is never copied, which makes a big difference to speed in JavaScript.</p>
+<h2 id="9-000-steps-and-no-more">9,000 steps and no more</h2>
+<p>A hard deal can keep the search busy for a long time, but the cards should be there when the player presses Start. So each deal gets at most 9,000 states. If it isn&#39;t solved by then, I count it as unwinnable and try the next one.</p>
 <pre><code>for (var attempt = 0; attempt &lt; 60; attempt++) {
   var deck = shuffledDeck();
   /* …deal seven columns… */
@@ -108,17 +100,13 @@
   if (Date.now() - t0 &gt; 900) break;
 }
 </code></pre>
-<p>This throws away some deals that are winnable but very hard, which is what we want anyway: if the program can find a win within 9,000 steps, a person has a fair chance too.</p>
-<p>On an ordinary laptop one check takes about 6 ms on average, and about 57% of random deals are solved within the budget, so a deal is usually found on the first or second try. Two more limits sit outside: at most 60 shuffles, and a stop after 0.9 seconds. If it ever stops (it practically never has), the last deal is used rather than making the player wait.</p>
-<h2 id="daily-challenge-everyone-gets-the-same-deal">Daily challenge: everyone gets the same deal</h2>
-<p>Shuffling goes through the arcade&#39;s shared random-number helper. In normal play it is ordinary randomness; in the daily challenge it becomes a pseudo-random generator seeded with the date. The solver is deterministic, so the same seed produces the same sequence of shuffles and the same deal passes the check. Everyone gets the same winnable deal that day, which makes scores comparable.</p>
-<h2 id="what-it-doesnt-do">What it doesn&#39;t do</h2>
-<ul>
-<li>Winnable means a path exists, not that it is easy. Some deals have only one narrow path.</li>
-<li>The solver doesn&#39;t find the best line, so the in-game hint uses a simpler set of rules (build foundations when you can, then moves that turn over a face-down card, then draw from the stock) instead of reading out the solver&#39;s route.</li>
-<li>One bad move can still turn a deal into a dead end. When no useful move is left the game tells you, and a Settle button appears in the bottom bar so you aren&#39;t left cycling the stock.</li>
-</ul>
-<p><a href="/en/games/solitaire/">Clock-Out Solitaire</a> is in the arcade if you&#39;d like to try it. There&#39;s no sign-up, and progress stays in your own browser.</p>
+<p>This throws out some deals that could be won but are very hard, and I&#39;m fine with that. If the program finds a way within 9,000 steps, a person has a fair chance too.</p>
+<p>On an ordinary laptop one check averages about 6 ms, and about 57% of random deals are solved within the budget, so it usually takes one or two tries. It stops after 60 shuffles or 0.9 seconds in total and uses the last deal, so the player isn&#39;t left waiting. That has practically never happened.</p>
+<p>The daily challenge uses the date as the random seed. The solver always gives the same answer for the same cards, so everyone gets the same winnable deal that day and scores can be compared directly.</p>
+<h2 id="winnable-can-still-be-hard">Winnable can still be hard</h2>
+<p>Some deals have one narrow way through, and one wrong move kills them. When there&#39;s no useful move left, the game tells you, and a Settle button appears in the bottom bar so you don&#39;t keep cycling the stock for nothing.</p>
+<p>The in-game hint doesn&#39;t read out the solver&#39;s answer either. The solver doesn&#39;t look for the best line, so the hint uses simpler rules: put cards up if you can, otherwise find a move that turns over a face-down card, otherwise draw from the stock.</p>
+<p><a href="/en/games/solitaire/">Clock-Out Solitaire</a> is in the arcade. There&#39;s no sign-up, and your progress stays in your own browser.</p>
 <a class="from" href="/en/games/solitaire/"><img src="/assets/img/covers/solitaire.svg" alt="" loading="lazy" /><div><span>This note is about</span><b>Clock-Out Solitaire</b></div></a>
       </article>
     </div>

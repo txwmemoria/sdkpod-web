@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>每一局都能解：发牌之前先跑一遍求解器 · SDK Pods</title>
-  <meta name="description" content="随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。" />
+  <meta name="description" content="随机洗的接龙有一部分根本解不开，玩家卡住了，却不知道是自己走错还是牌有问题。所以《下班前接龙》每次发牌前，程序先自己解一遍，解不开就换一副。单次平均 6 毫秒左右。" />
   <meta property="og:title" content="每一局都能解：发牌之前先跑一遍求解器" />
-  <meta property="og:description" content="随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。" />
+  <meta property="og:description" content="随机洗的接龙有一部分根本解不开，玩家卡住了，却不知道是自己走错还是牌有问题。所以《下班前接龙》每次发牌前，程序先自己解一遍，解不开就换一副。单次平均 6 毫秒左右。" />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"每一局都能解：发牌之前先跑一遍求解器","description":"随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/solitaire-solvable/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"每一局都能解：发牌之前先跑一遍求解器","description":"随机洗的接龙有一部分根本解不开，玩家卡住了，却不知道是自己走错还是牌有问题。所以《下班前接龙》每次发牌前，程序先自己解一遍，解不开就换一副。单次平均 6 毫秒左右。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/solitaire-solvable/"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -54,7 +54,7 @@
         <div class="words">
           <a class="back" href="/zh/notes/">← 全部笔记</a>
           <h1>每一局<wbr>都能解：<wbr>发牌<wbr>之前<wbr>先跑<wbr>一遍<wbr>求解器</h1>
-          <p class="tagline">《下班前<wbr>接龙》<wbr>的发牌是<wbr>怎么<wbr>做的</p>
+          <p class="tagline">《下班前<wbr>接龙》<wbr>发牌前，<wbr>程序<wbr>先自己玩<wbr>一遍</p>
           <p class="meta"><span>游戏开发</span><span>发布 <time datetime="2026-12-07">2026-12-07</time></span></p>
         </div>
         <img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="一颗戴眼镜的豆子面前摊着一手扑克牌" fetchpriority="high" />
@@ -65,42 +65,34 @@
       <details class="note-toc" open>
         <summary>本页目录</summary>
         <ul>
-          <li><a href="#s1">问题：死局让人怀疑自己</a></li>
-          <li><a href="#s2">把规则化简成可以搜索的状态</a></li>
-          <li><a href="#s3">先试哪一步</a></li>
-          <li><a href="#s4">用预算换确定的耗时</a></li>
-          <li><a href="#s5">每日挑战：所有人拿到同一副牌</a></li>
-          <li><a href="#s6">没做到的地方</a></li>
+          <li><a href="#s1">牌堆不用排队</a></li>
+          <li><a href="#s2">先走哪一步</a></li>
+          <li><a href="#s3">最多想 9000 步</a></li>
+          <li><a href="#s4">能解的牌也可能很难</a></li>
         </ul>
       </details>
       <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
-<p class="lead">随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p>
-<h2 id="s1">问题：死局让人怀疑自己</h2>
-<p>经典的 Klondike 接龙，一副随机洗好的牌并不保证能解。常见的估计是，单张翻牌、不限轮数的规则下，大约八成的牌局理论上可解，但其中不少需要非常精确的走法；剩下的那部分，无论怎么走都解不开。</p>
-<p>对一个午休时玩几分钟的游戏来说，死局的体验很差。玩家走到最后卡住，不知道是哪一步走错了，还是这副牌根本没救。所以《下班前接龙》定了一条规则：<strong>发出来的每一局，都要先被程序解开过一次</strong>。</p>
-<h2 id="s2">把规则化简成可以搜索的状态</h2>
-<p>求解器是一个带剪枝的深度优先搜索。状态包括三部分：七列牌（每列记录牌和其中几张还扣着）、四个收牌区各收到了第几张、牌堆里剩下哪些牌。</p>
-<p>最关键的化简在牌堆。规则是单张翻牌、不限轮数，也就是说，只要愿意多翻几轮，牌堆里的<strong>任何一张</strong>都能翻到面上。于是求解器不必模拟「翻到第几张」，可以把牌堆当成一个无序集合：任何一张都可以直接拿出来用。这让状态数少了一个量级，也让重复状态更容易识别。</p>
+<p class="lead">随机洗的接龙有一部分根本解不开，玩家卡住了，却不知道是自己走错还是牌有问题。所以《下班前接龙》每次发牌前，程序先自己解一遍，解不开就换一副。单次平均 6 毫秒左右。</p>
+<p>单张翻牌、不限轮数的 Klondike 接龙，常见的估计是大约八成的牌局理论上能解，其中不少要走得非常精确。剩下的怎么走都是死局。</p>
+<p>午休玩几分钟，最后卡住，还不知道该怪自己还是怪牌，这很扫兴。所以我定了一条规则：发出来的每一局，程序都得先解开过一次。</p>
+<h2 id="s1">牌堆不用排队</h2>
+<p>求解器是一个带剪枝的深度优先搜索，要记住三样东西：七列牌（包括哪几张还扣着）、四个收牌区各收到了第几张、牌堆里还剩什么。</p>
+<p>省事的地方在牌堆。既然不限轮数，愿意多翻几圈的话，牌堆里任何一张都能翻到面上，那就没必要模拟「现在翻到第几张」，当成一堆随便拿的牌就行。状态数因此少了一个量级。</p>
 <pre><code>function key() {
   var s = found.join(&#39;&#39;) + &#39;|&#39;;
   for (var i = 0; i &lt; 7; i++) s += cols[i].down + &#39;:&#39; + cols[i].cards.join(&#39;,&#39;) + &#39;;&#39;;
   return s + &#39;|&#39; + tl.slice().sort(function (a, b) { return a - b; }).join(&#39;,&#39;);
 }
 </code></pre>
-<p>牌堆在拼状态键之前先排序，所以不同顺序、同样内容的牌堆被看作同一个状态，搜索过的就不再搜。</p>
-<h2 id="s3">先试哪一步</h2>
-<p>搜索顺序决定了速度。求解器每一层按这个顺序尝试：</p>
-<ol>
-<li><strong>「安全」的收牌先自动做掉</strong>。一张牌如果点数不超过对面颜色两个收牌区里较小的那个加二，收上去就不会挡住任何以后的走法，可以不回溯、直接收。A 和 2 永远安全。</li>
-<li><strong>列顶收牌</strong>。</li>
-<li><strong>列到列</strong>。只挪整段翻开的牌，并且只在能翻开下面的暗牌或者腾出空列时才有意义。挪一张 K 到另一个空列这种原地打转的走法直接跳过；有好几个空列时也只试一个，因为空列之间没有区别。</li>
-<li><strong>牌堆到列</strong>。</li>
-<li><strong>牌堆直接收牌</strong>（不安全的那种），放在最后。</li>
-</ol>
-<p>每一步都在原数组上改，失败了按日志原样改回去，不复制整个局面。JavaScript 里这一点对速度影响很大。</p>
-<h2 id="s4">用预算换确定的耗时</h2>
-<p>深度优先搜索遇到难解的牌局可能跑很久，而发牌必须在玩家点「开始」之后立刻完成。所以每次搜索都带一个节点预算：最多展开 9000 个状态。预算用完还没解开，就当作「解不开」，换下一副。</p>
+<p>拼状态键之前先给牌堆排个序，内容一样、顺序不同的牌堆就成了同一个状态，搜过的不会再搜。</p>
+<h2 id="s2">先走哪一步</h2>
+<p>搜索快不快，主要看先试什么。</p>
+<p>能安全收上去的牌直接收，不回溯。「安全」是指点数不超过对面颜色两个收牌区里较小的那个加二，这样的牌收走不会挡住后面任何走法，A 和 2 永远满足。然后试各列最上面的牌能不能收，再试列和列之间的挪动，再试从牌堆拿到列上。从牌堆直接收牌、又不满足「安全」的，留到最后。</p>
+<p>列之间只挪整段翻开的牌，而且要能翻开一张暗牌或者腾出一个空列。把 K 从一个空列挪到另一个空列，等于什么也没干，跳过。空列有好几个时也只试一个。</p>
+<p>每一步都直接改原数组，走不通再按日志改回去，不复制整个局面。在 JavaScript 里，这对速度影响很大。</p>
+<h2 id="s3">最多想 9000 步</h2>
+<p>难的牌局能让搜索跑很久，可玩家点了「开始」就该看到牌。所以每副牌最多展开 9000 个状态，没解开就算它解不开，换下一副。</p>
 <pre><code>for (var attempt = 0; attempt &lt; 60; attempt++) {
   var deck = shuffledDeck();
   /* …按七列发牌… */
@@ -108,17 +100,13 @@
   if (Date.now() - t0 &gt; 900) break;
 }
 </code></pre>
-<p>这样做会误杀一部分其实能解、只是太难的牌局，但这正好也是我们想要的：在 9000 步内能被程序找到解的牌，人也有合理的机会找到。</p>
-<p>实测在普通笔记本上，单次判断平均约 6 毫秒，随机牌局里约 57% 能在预算内被解开，所以通常一两副就能发出来。外层还有两道保险：最多试 60 副，总耗时超过 0.9 秒就停。真的停下来（几乎没发生过），会用最后一副牌，不会让玩家等。</p>
-<h2 id="s5">每日挑战：所有人拿到同一副牌</h2>
-<p>洗牌用的是摸鱼司统一的随机数接口。普通模式下它就是普通随机；每日挑战时，它换成以日期为种子的伪随机数生成器。因为求解器本身是确定的，同一个种子洗出的同一串牌，会在同一副上通过检查，所以那天所有人拿到的都是同一副可解的牌，成绩才能互相比较。</p>
-<h2 id="s6">没做到的地方</h2>
-<ul>
-<li>「可解」只保证存在一条路，不代表容易。有的牌局只有一条很窄的路。</li>
-<li>求解器不给出最优解，所以游戏里的「提示」用的是另一套更简单的规则：能收牌先收，其次是能翻开暗牌的挪动，再其次才去翻牌堆，而不是把求解器的路线念给你听。</li>
-<li>如果你在中途走了一步坏棋，局面可能变成死局。找不到任何有用的走法时，游戏会提示你，底栏也会出现「结算」按钮，不用一直空翻牌堆。</li>
-</ul>
-<p>想试试的话，<a href="/games/solitaire/">《下班前接龙》</a>就在摸鱼司里，不用注册，进度只存在你自己的浏览器。</p>
+<p>这样会错杀一些能解但很难的牌局，我觉得正好。程序 9000 步内能找到解的牌，人也比较有机会解开。</p>
+<p>在普通笔记本上，单次判断平均约 6 毫秒，随机牌局里大约 57% 能在预算内解开，通常一两副就能发出来。最多试 60 副，总共超过 0.9 秒也会停，用最后那副牌，不让玩家干等。这种情况几乎没发生过。</p>
+<p>每日挑战用日期当随机种子。求解器每次的判断都一样，所以那天所有人拿到的是同一副能解的牌，成绩可以直接比。</p>
+<h2 id="s4">能解的牌也可能很难</h2>
+<p>有的牌局只有一条很窄的路，走错一步就成了死局。找不到有用的走法时，游戏会提示你，底栏也会出现「结算」按钮，免得你一直空翻牌堆。</p>
+<p>游戏里的「提示」也没有照着求解器的答案念。求解器找到的不是最好的走法，所以提示用了一套更简单的规则：能收牌先收，然后找能翻开暗牌的挪动，都没有再去翻牌堆。</p>
+<p><a href="/games/solitaire/">《下班前接龙》</a>在摸鱼司里，不用注册，进度只存在你自己的浏览器。</p>
 <a class="from" href="/games/solitaire/"><img src="/assets/img/covers/solitaire.svg" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>下班前接龙</b></div></a>
       </article>
     </div>

@@ -1,7 +1,7 @@
 ---
 title: 'Cups hanging in mid-air: Matter.js sleeping and level verification'
-tagline: The first physics bug fixed after Cup Tower Slingshot shipped
-lede: Soon after Cup Tower Slingshot launched, a player reported that on level 4 the top cups stayed floating after the cups under them were knocked away. The cause was the physics engine's sleeping optimisation. This note covers where the bug came from, how it was fixed, and how all twenty levels were later checked by simulation.
+tagline: 'On level 4 the bottom cups flew off and the top ones stayed'
+lede: 'Soon after Cup Tower Slingshot launched, a player said that on level 4 the top cups kept floating after the ones below were knocked away. The physics engine had put them to sleep. The fix was a few lines. After that I wrote a program to play through all twenty levels.'
 topic: Game development
 date: '2026-12-07'
 related_url: /en/games/sling/
@@ -9,23 +9,19 @@ related_label: Cup Tower Slingshot
 draft: false
 ---
 
-## The symptom: nothing underneath, still standing
+The physics in Cup Tower Slingshot runs on [Matter.js](https://brm.io/matter-js/) 0.20. Cups, books, boxes and rulers are all rigid bodies. A paper ball hits them and the tower falls according to the collisions.
 
-Cup Tower Slingshot uses [Matter.js](https://brm.io/matter-js/) (0.20) for 2D rigid-body physics. Cups, books, boxes and rulers are all rigid bodies, and when a paper ball hits them the tower falls according to the collisions.
+Level 4 didn't do that. The bottom cups flew off and the top ones just hung there. A floating cup doesn't count as knocked down, so you couldn't finish the level.
 
-The report after launch: on level 4, once the bottom cups were knocked away, the top cups didn't fall. They just hung there. Besides looking wrong, it made the level impossible to finish, because a floating cup doesn't count as knocked down.
+## They were asleep
 
-## The cause: sleeping bodies don't wake when their support disappears
+Matter.js has an optimisation called sleeping. If a body has barely moved for a number of frames, the engine treats it as asleep and stops calculating it, which saves a lot of work. It wakes up when something hits it.
 
-Matter.js has an optimisation called sleeping. If a body has barely moved for a number of frames, the engine marks it as asleep and stops simulating it, which saves a lot of work. A sleeping body wakes up when something **collides** with it.
+Nothing had hit the top cups. The floor had just gone from under them. The engine saw something that hadn't moved and hadn't been touched, and let it sleep.
 
-The catch is that only collisions wake it. When the bottom cup flies away, nothing hits the top cup; it simply loses what was holding it up. As far as the engine is concerned it still hasn't moved and hasn't been touched, so it stays asleep, in place.
+I had turned sleeping on myself. When a level starts, everything drops into place and jostles a little, and with sleeping on it settles quickly and the tower looks solid. Once play began, the same switch was a bug.
 
-We had turned sleeping on so freshly built towers would settle. At the start of a level everything drops into place and jostles a little; with sleeping on, the jitter stops quickly and the tower looks solid. The same switch became a bug once play started.
-
-## The fix: sleep only while the tower is being built
-
-The change is small. Sleeping is on when a level is built; the engine runs 90 fixed steps (1.5 seconds of simulated time) to let the tower settle, and the starting position of each cup is recorded. The moment the player releases a shot, sleeping is switched off and every body is woken.
+Now it only sleeps while the tower is being built. The engine runs 90 fixed steps, or 1.5 seconds of simulated time, to let it settle, and I record where each cup stands. When the player lets go of a shot, sleeping goes off and everything is woken up.
 
 ```
 /* After a launch nothing may sleep: otherwise, when the cups below are knocked out,
@@ -34,35 +30,26 @@ engine.enableSleeping = false;
 wakeAll();
 ```
 
-The cost is simulating every body on every frame while a shot is in flight. A level has at most twenty or thirty bodies, which is no burden for today's phones and laptops. Physics advances in fixed 1/60 s steps, catching up at most four steps per frame so a slow frame doesn't snowball.
+The cost is calculating every body on every frame while the ball is flying. A level has twenty or thirty at most, which today's phones and computers can handle. Physics moves in steps of 1/60 s and catches up at most four per frame, so a slow frame doesn't make the next one slower.
 
-With sleeping off, "is this shot finished?" can no longer mean "has everything fallen asleep?". Instead, the game waits until the fastest body still in play (rotation included) has stayed below a threshold for a while: 0.9 s if cups remain, 0.5 s once they're all down, and never more than 10 s in total.
+There was a knock-on problem. "Everything is asleep" used to mean the shot was over, and now nothing sleeps. So the game watches the fastest body still in play, rotation included, and waits until it has stayed below a threshold: 0.9 s if there are cups left, 0.5 s if they're all down, and 10 s at the very most.
 
-## What counts as knocked down
+## A cup can be down and still standing
 
-Fixing the floating cups exposed the opposite problem: some cups were shoved to the edge of a ruler, clearly out of place, yet still upright, so a "tilted means down" rule didn't count them. The final rule is that any one of four conditions counts:
+With the floating fixed, the opposite turned up. Some cups were shoved to the edge of a ruler, clearly out of place but still upright, and "tilted means down" didn't count them. To the player, that cup had been knocked off.
 
-- tilted more than 0.7 radians (about 40°);
-- more than 24 px below its starting height (it fell from a higher level);
-- pushed more than 30 px sideways (shoved off its platform);
-- out of the scene.
+Now any of four things counts: tilted more than 0.7 radians (about 40°), more than 24 px below where it started, pushed more than 30 px sideways, or out of the scene. A cup that counts as down fades and loses its orange outline.
 
-Knocked-down cups fade and lose their orange outline, so you can see at a glance which ones are left.
+## Letting a program play twenty levels
 
-## How the twenty levels were checked
+Pull the same shot slightly harder and you get a completely different result, so testing by hand couldn't keep up. When the game went from 8 levels to 20, I had a program check each one in two ways.
 
-The floating-cup bug showed that testing levels by hand isn't reliable: physics is continuous, and a slightly different pull gives a completely different result. So when the game went from 8 levels to 20, every level was checked by program for two things.
+First, does the tower fall over on its own? The game runs off-screen with sleeping off and no shots at all, for 30 s of simulated time on the first 8 levels and 20 s on the other 12. If a cup slid down by itself, I reworked the tower until it held.
 
-**1\. The tower doesn't collapse by itself**. The game was mounted off-screen in a browser with sleeping off, and each level was run with no shots at all for a stretch of simulated time (30 s for the first 8 levels, 20 s for the other 12), checking that no cup was ever counted as down. Any structure that slowly slid over was reworked until it held.
+Then, are plain paper balls enough? From a set of angles and strengths, the program takes the shot that knocks down the most cups, then picks the next one, until the level is clear or the balls run out. It doesn't use items, so the ball count on every level is enough without them.
 
-**2\. Plain paper balls can clear it within the ball limit**. Each level got a greedy search: from a grid of launch angles and strengths, take the shot that knocks down the most cups, then continue from the new position until the level is clear or the balls run out. Items were left out, so each level's ball count is set so it can be beaten without items; items only make it easier.
+It did find problems. On level 3, two cups under the ruler couldn't be hit from the slingshot at all, so I moved them. On level 5 a wall of stacked books fell over in one piece on the first shot, and I replaced it with a fixed monitor. Level 8 I redesigned completely.
 
-This caught several problems straight away. On level 3, the two cups under the ruler couldn't be reached from the slingshot at all, so they were moved. On level 5, a wall made of stacked books fell over in one piece on the first shot, so it became a fixed monitor. Level 8 was redesigned completely. We also measured what the items do: on the hardest shots, the big ball found about 8 times as many winning shots as a plain one, the popper about 4 times, and the triple shot about 3 times.
+I measured the items while I was at it. On the hardest shots, the big ball had about 8 times as many winning combinations of angle and strength as a plain one, the popper about 4 times, and the triple shot about 3 times.
 
-## Takeaways
-
-- A physics engine's performance switches (sleeping, iteration counts, step size) change how a game plays. Think through what each one means at every stage of the game before turning it on.
-- Don't test by hand what you can simulate. With an off-screen level runner, every level change can be checked in seconds.
-- Base the rules on what the player sees. A cup pushed off its platform is, to the player, knocked down, even if it's still upright.
-
-[Cup Tower Slingshot](/en/games/sling/) now has twenty levels and four items, and after reaching level 6, 11 or 16 you can start from there.
+When I change a level now, I know within seconds whether it can still be beaten. [Cup Tower Slingshot](/en/games/sling/) has twenty levels and four items, and once you reach level 6, 11 or 16 you can start from there.

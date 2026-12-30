@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>没人碰手机，画面反而卡了 · SDK Pods</title>
-  <meta name="description" content="《一竿巨物》在手机上放着不动，过一会儿就从 60 帧掉到三十几帧。手机不热，场景也没变。最后查到是显卡自己降了速。这篇写怎么量出来的、做了什么补救，以及为什么我们还不能说它修好了。" />
+  <meta name="description" content="《一竿巨物》放在手机上不碰它，半分钟后会从 60 帧掉到 36 帧左右，温度也正常。查下来是显卡自己降到了最低档。我加了个补救，但装上以后掉帧没再出现，补救也一次没用上，所以还不知道它管不管用。" />
   <meta property="og:title" content="没人碰手机，画面反而卡了" />
-  <meta property="og:description" content="《一竿巨物》在手机上放着不动，过一会儿就从 60 帧掉到三十几帧。手机不热，场景也没变。最后查到是显卡自己降了速。这篇写怎么量出来的、做了什么补救，以及为什么我们还不能说它修好了。" />
+  <meta property="og:description" content="《一竿巨物》放在手机上不碰它，半分钟后会从 60 帧掉到 36 帧左右，温度也正常。查下来是显卡自己降到了最低档。我加了个补救，但装上以后掉帧没再出现，补救也一次没用上，所以还不知道它管不管用。" />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"没人碰手机，画面反而卡了","description":"《一竿巨物》在手机上放着不动，过一会儿就从 60 帧掉到三十几帧。手机不热，场景也没变。最后查到是显卡自己降了速。这篇写怎么量出来的、做了什么补救，以及为什么我们还不能说它修好了。","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/fishing-frame-drops/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"没人碰手机，画面反而卡了","description":"《一竿巨物》放在手机上不碰它，半分钟后会从 60 帧掉到 36 帧左右，温度也正常。查下来是显卡自己降到了最低档。我加了个补救，但装上以后掉帧没再出现，补救也一次没用上，所以还不知道它管不管用。","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/fishing-frame-drops/"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -54,7 +54,7 @@
         <div class="words">
           <a class="back" href="/zh/notes/">← 全部笔记</a>
           <h1>没人碰<wbr>手机，<wbr>画面<wbr>反而卡了</h1>
-          <p class="tagline">一次还<wbr>没有<wbr>完全结案的掉帧</p>
+          <p class="tagline">60 帧<wbr>掉到 <wbr>36 帧，<wbr>温度<wbr>正常</p>
           <p class="meta"><span>游戏开发</span><span>发布 <time datetime="2026-12-30">2026-12-30</time></span></p>
         </div>
         <img src="/assets/img/note-art/doze.webp" width="1200" height="900" alt="一部戴着睡帽打瞌睡的手机，旁边放着一只浮漂" fetchpriority="high" />
@@ -65,86 +65,33 @@
       <details class="note-toc" open>
         <summary>本页目录</summary>
         <ul>
-          <li><a href="#s1">现象：站着不动才卡</a></li>
-          <li><a href="#s2">原因：显卡以为没事可做</a></li>
-          <li><a href="#s3">哪种画质撑得住</a></li>
-          <li><a href="#s4">补救：卡住了就少画一点</a></li>
-          <li><a href="#s5">为什么还不能说修好了</a></li>
+          <li><a href="#s1">差了 0.3 毫秒</a></li>
+          <li><a href="#s2">卡了就画粗一点</a></li>
+          <li><a href="#s3">然后它不卡了，我不知道为什么</a></li>
         </ul>
       </details>
       <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
-<p class="lead">《一竿巨物》在手机上放着不动，过一会儿就从 60 帧掉到三十几帧。手机不热，场景也没变。最后查到是显卡自己降了速。这篇写怎么量出来的、做了什么补救，以及为什么我们还不能说它修好了。</p>
-<h2 id="s1">现象：站着不动才卡</h2>
-<p>《一竿巨物》是我们正在做的 iPhone 路亚游戏，还没有上架。它的画面按每秒 60 帧来画，留给每一帧的时间是 16.7 毫秒。</p>
-<p>12 月 24 日在真机上测帧率时，我们关掉了「没人操作就降到 30 帧」的省电设置，让手机自己待着。前半分钟很稳，大约 28 秒后帧率掉到 36 左右，之后一直这样。重复四次，四次都是。</p>
-<p>系统报告的温度状态是正常，所以不是常见的过热降频。</p>
-<figure><img loading="lazy" src="/assets/img/notes/lunkercast-jiangnan-sluice.jpg" alt="江南水闸：水面后是一座两层的闸房和白墙黑瓦的房子" width="1080" height="473" /><figcaption>测试用的钓点之一：江南水闸。游戏内画面。</figcaption></figure>
-<h2 id="s2">原因：显卡以为没事可做</h2>
-<p>用 Xcode 自带的 Metal System Trace 在两个时刻各录两秒，看显卡处在哪一档：</p>
-<div class="table-scroll">
-<table>
-<thead>
-<tr>
-<th>时刻</th>
-<th>显卡的档位</th>
-<th>画面</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>第 12 秒</td>
-<td>约一半时间在中档</td>
-<td>几乎每帧准时</td>
-</tr>
-<tr>
-<td>第 45 秒</td>
-<td>全部时间在最低档</td>
-<td>一帧要画约 17 毫秒</td>
-</tr>
-</tbody></table>
-</div>
-<p>手机一段时间没人碰，系统就把显卡调到最低档省电。同样的画面，原来画得完，现在要 17 毫秒，只比 16.7 多一点点。</p>
-<p>可屏幕不等人。晚了 0.3 毫秒，这一帧就要等下一次刷新，变成 33 毫秒。于是画面在 60 帧和 30 帧之间来回跳，看起来比老老实实的 30 帧还难受。</p>
-<p>这不只是测试里的事。实际钓鱼时的记录是 39.5 到 60 帧，多数在 45 到 58 之间。</p>
-<h2 id="s3">哪种画质撑得住</h2>
-<p>同样放着不动 50 秒：</p>
-<div class="table-scroll">
-<table>
-<thead>
-<tr>
-<th>画质</th>
-<th>每点像素</th>
-<th>结果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>流畅（没有阴影和灯光）</td>
-<td>1.8</td>
-<td>59.8 帧</td>
-</tr>
-<tr>
-<td>高</td>
-<td>2.2</td>
-<td>掉到 37 帧</td>
-</tr>
-</tbody></table>
-</div>
-<p>「高」平时是每点 2.4 像素，那次只有 2.2，多半是手机已经有点温，先自动降过一次。中间那档「均衡」当时没有测。但方向很清楚：差的不多，少画一点就能回到 16.7 毫秒以内。</p>
-<h2 id="s4">补救：卡住了就少画一点</h2>
-<p>我们加了一个很小的「帧率看守」：</p>
-<ol>
-<li>每 2 秒数一次，迟到（超过 24 毫秒）的帧占到两成，就算这 2 秒不合格。</li>
-<li>连续两次不合格，才把 3D 画面画粗一档，每个点少 0.2 个像素。偶尔一帧迟到不算。</li>
-<li>最多降三档，不低于 1.8，再低就看得出模糊。文字和按钮始终是最清晰的。</li>
-<li><strong>降下去就不再自动升回来。</strong> 如果升回来，显卡提速后够用，一降速又不够，画面就会在两种清晰度之间来回跳，比一直粗一点更显眼。</li>
-<li>玩家自己选了「极致」画质，就一个像素也不减。</li>
-</ol>
-<p>另外去掉了月光的影子。夜里它几乎看不出来，却照样要多画一遍。</p>
-<h2 id="s5">为什么还不能说修好了</h2>
-<p>12 月 29 日，新版本装到手机上，在江南水闸放着不动 60 秒，白天和夜里都是 59 到 60 帧。</p>
-<p>听起来修好了，其实不能这么算：这次「帧率看守」一次都没有出手。而白天的画面，代码和五天前没有区别，却也没有再掉。也就是说，那天的 36 帧这次没有出现，是因为别的原因，我们还不知道是什么。看守的规则有测试，但它在真手机上还没有真正接过一次活。</p>
-<p>还有一件没成的事：站着不动时，本来想让游戏主动降到 30 帧省电。在 iOS 27 上，系统不理会这个请求，画面照样按 60 帧跑。</p>
-<p>所以这件事先记在这里：原因量到了，补救装上了，效果还要等实际钓上一阵才知道。</p>
+<p class="lead">《一竿巨物》放在手机上不碰它，半分钟后会从 60 帧掉到 36 帧左右，温度也正常。查下来是显卡自己降到了最低档。我加了个补救，但装上以后掉帧没再出现，补救也一次没用上，所以还不知道它管不管用。</p>
+<p>《一竿巨物》是我在做的 iPhone 路亚游戏，还没上架。12 月 24 日我在真机上测帧率，先把「没人操作就降到 30 帧」的省电设置关了，然后把手机放在那儿不动。</p>
+<p>前半分钟都很稳。到 28 秒左右，帧率掉到 36，再也没上来。我又跑了三次，每次都这样。</p>
+<p>不是过热，系统报的温度状态是正常。</p>
+<figure><img loading="lazy" src="/assets/img/notes/lunkercast-jiangnan-sluice.jpg" alt="江南水闸：水面后是一座两层的闸房和白墙黑瓦的房子" width="1080" height="473" /><figcaption>江南水闸，测试用的钓点之一。游戏内画面。</figcaption></figure>
+<h2 id="s1">差了 0.3 毫秒</h2>
+<p>我用 Xcode 的 Metal System Trace 录了两段，每段两秒，一段在第 12 秒，一段在第 45 秒。</p>
+<p>第 12 秒时，显卡大约一半时间在中档，几乎每帧都准时。到第 45 秒，它已经一直待在最低档，画一帧要 17 毫秒左右。手机没人碰，系统就让显卡省电去了。</p>
+<p>60 帧的游戏，每帧只有 16.7 毫秒。17 毫秒只超了一点点，但屏幕是按固定节奏刷新的，错过这一次就得等下一次，这一帧就成了 33 毫秒。画面于是在 60 和 30 之间来回跳，看着比一直 30 帧还难受。</p>
+<p>真正钓鱼时也有这个问题。我自己玩的那次，记录是 39.5 到 60 帧，多数时候在 45 到 58。</p>
+<p>接着换画质再测，每档放 50 秒。「流畅」没有阴影和灯光，每点画 1.8 个像素，稳在 59.8 帧。「高」掉到了 37 帧。「高」平时是每点 2.4 像素，那次只有 2.2，多半是手机有点温，已经自动降过一次。中间的「均衡」我没测。</p>
+<h2 id="s2">卡了就画粗一点</h2>
+<p>既然只差一点点，那就少画一点。我加了一段代码盯着帧率，每 2 秒算一次，有两成的帧超过 24 毫秒就记一次不合格。连着两次不合格，3D 画面每点少画 0.2 个像素。最多降三次，到 1.8 为止，再低就看得出糊了。文字和按钮不受影响。玩家要是自己选了「极致」，就一个像素都不减。</p>
+<p>降下去以后，它不会自己升回来。因为显卡一提速，精细的画面又画得动了，升上去，过一会儿显卡降速，又得降下来，画面就一会儿清楚一会儿糊。</p>
+<p>顺手还去掉了月光的影子，太淡了，几乎看不见，却要多画一遍。</p>
+<h2 id="s3">然后它不卡了，我不知道为什么</h2>
+<p>12 月 29 日新版本装上手机，在江南水闸放 60 秒不动，白天和夜里都是 59 到 60 帧。</p>
+<p>可是那段盯帧率的代码一次都没触发。白天的画面，代码和五天前一样，也没再掉。所以 24 日那个 36 帧为什么这次没出现，我不知道。补救的规则有测试，在真手机上还没派上过用场。</p>
+<p>另外，我本来想让游戏在没人操作时自己降到 30 帧省电，iOS 27 不理这个请求，照样跑 60。这个也还没解决。</p>
+<p>补救到底管不管用，要实际钓上一阵才知道。</p>
 <a class="from" href="https://lunkercast.com/zh/" target="_blank" rel="noopener"><img src="/assets/img/notes/lunkercast.jpg" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>一竿巨物 Lunkercast</b></div></a>
       </article>
     </div>

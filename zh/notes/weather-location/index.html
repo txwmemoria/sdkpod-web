@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="hue" style="--n:#8fb2c9;--ni:#1a3b32;--nd:#144a74;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,8 +14,8 @@
   <meta property="og:url" content="https://sdkpod.com/zh/notes/weather-location/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/zh/notes/weather-location/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#8fb2c9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#144a74" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/weather-location/" />
   <link rel="alternate" hreflang="en" href="/en/notes/weather-location/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"网页天气为什么总定位到上海：时区、IP 和城市搜索","description":"摸鱼司大厅的窗外会随真实天气下雨、下雪。上线后有人反馈「天气定位不准」：明明在北京，显示的却是上海。这篇讲一个不要定位权限的网页，能用哪些办法猜出用户的城市，各自的问题，以及我们最后的优先级。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/weather-location/"}</script>
 </head>
 <body>
@@ -49,19 +49,34 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/zh/notes/">← 全部笔记</a>
-        <p class="spec">前端</p>
-        <h1>网页天气为什么总定位到上海：时区、IP 和城市搜索</h1>
-        <p class="tagline">摸鱼司大厅那块小天气是怎么决定「你在哪」的</p>
-        <p class="lede">摸鱼司大厅的窗外会随真实天气下雨、下雪。上线后有人反馈「天气定位不准」：明明在北京，显示的却是上海。这篇讲一个不要定位权限的网页，能用哪些办法猜出用户的城市，各自的问题，以及我们最后的优先级。</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="words">
+          <a class="back" href="/zh/notes/">← 全部笔记</a>
+          <h1>网页<wbr>天气<wbr>为什么<wbr>总定位到<wbr>上海：<wbr>时区、<wbr>IP 和<wbr>城市<wbr>搜索</h1>
+          <p class="tagline">摸鱼司<wbr>大厅那块小<wbr>天气是<wbr>怎么<wbr>决定<wbr>「你在哪」<wbr>的</p>
+          <p class="meta"><span>前端</span><span>发布 <time datetime="2026-12-07">2026-12-07</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/rain.webp" width="1200" height="900" alt="一朵云只在一枚定位针上下雨" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>本页目录</summary>
+        <ul>
+          <li><a href="#s1">为什么总是上海</a></li>
+          <li><a href="#s2">不弹权限框，还能怎么知道城市</a></li>
+          <li><a href="#s3">用时区给 IP 结果把关</a></li>
+          <li><a href="#s4">把英文城市名换成中文</a></li>
+          <li><a href="#s5">最可靠的：让用户自己选</a></li>
+          <li><a href="#s6">最后的优先级</a></li>
+          <li><a href="#s7">经验</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">摸鱼司大厅的窗外会随真实天气下雨、下雪。上线后有人反馈「天气定位不准」：明明在北京，显示的却是上海。这篇讲一个不要定位权限的网页，能用哪些办法猜出用户的城市，各自的问题，以及我们最后的优先级。</p>
 <h2 id="s1">为什么总是上海</h2>
 <p>最早的版本只看浏览器时区。<code>Intl.DateTimeFormat().resolvedOptions().timeZone</code> 不需要任何权限，也不联网，拿到 <code>Asia/Shanghai</code> 就显示上海的天气。</p>
 <p>问题是，中国大陆几乎所有设备的时区都是 <code>Asia/Shanghai</code>，从哈尔滨到三亚都一样。时区能告诉你大概在哪个国家，城市就无从谈起了。北京的用户看到上海的天气，这就是那条反馈的由来。</p>
@@ -101,33 +116,17 @@ rec.lon = Math.round(lon * 100) / 100;
 <li>IP 定位要假设用户可能开着代理，最好有另一个独立的信号交叉检查。</li>
 <li>自动猜测之外，一定留一个让用户纠正的入口，而且要放在用户看得到的地方：我们直接把城市名做成了按钮。</li>
 </ul>
+<a class="from" href="/games/"><img class="whole" src="/assets/img/peas/games.webp" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>摸鱼司大厅</b></div></a>
       </article>
-
-      <aside class="side" aria-label="详情">
-        <dl class="facts">
-          <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
-          <div><dt>分类</dt><dd>前端</dd></div>
-          <div><dt>相关作品</dt><dd><a href="/games/">摸鱼司大厅</a></dd></div>
-        </dl>
-        <p class="side-label">本页目录</p>
-        <ul class="toc">
-          <li><a href="#s1">为什么总是上海</a></li>
-          <li><a href="#s2">不弹权限框，还能怎么知道城市</a></li>
-          <li><a href="#s3">用时区给 IP 结果把关</a></li>
-          <li><a href="#s4">把英文城市名换成中文</a></li>
-          <li><a href="#s5">最可靠的：让用户自己选</a></li>
-          <li><a href="#s6">最后的优先级</a></li>
-          <li><a href="#s7">经验</a></li>
-        </ul>
-        <p class="side-label">其他笔记</p>
-        <ul class="more-notes">
-          <li><a href="/zh/notes/ios-home-screen-layout/">用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱</a></li>
-          <li><a href="/zh/notes/native-aot-desktop/">把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</a></li>
-          <li><a href="/zh/notes/sling-physics/">悬在半空的纸杯：Matter.js 的休眠和关卡验证</a></li>
-          <li><a href="/zh/notes/solitaire-solvable/">每一局都能解：发牌之前先跑一遍求解器</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#51c4d3;--ni:#1a3b32;--nd:#134857;--ndi:#f0f5e5" href="/zh/notes/fishing-fifty-waters/">
+      <div class="wrap">
+        <div class="words"><p class="label">下一篇</p><h2>五十个钓点，<wbr>一张表</h2></div>
+        <img src="/assets/img/note-art/waters.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/zh/notes/">全部笔记</a></p>
   </main>
 
   <footer class="foot">
@@ -139,7 +138,8 @@ rec.lon = Math.round(lon * 100) / 100;
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

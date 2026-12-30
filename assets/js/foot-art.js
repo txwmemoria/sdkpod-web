@@ -10,7 +10,7 @@
 .foot-art { flex-basis: 100%; width: 100%; margin-top: 0.9rem; text-align: left; }
 .foot-art-in { position: relative; width: min(100% - var(--gutter, 0px) * 2, var(--max, 1120px)); margin-inline: auto; padding-top: 1.5rem; }
 .foot-art canvas { display: block; width: 100%; aspect-ratio: 5.4; touch-action: pan-y; cursor: crosshair; }
-.foot-art-hint { position: absolute; right: 0; top: 0; margin: 0; font: 0.72rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-2, var(--muted, #667)); font-variant-numeric: tabular-nums; pointer-events: none; }
+.foot-art-hint { position: absolute; right: 0; top: 0; margin: 0; font: 0.85rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; color: var(--ink-2, var(--muted, #667)); font-variant-numeric: tabular-nums; pointer-events: none; }
 body.faking .foot-art { visibility: hidden; }
 `;
   const foot = document.querySelector("footer.foot");
@@ -57,11 +57,10 @@ body.faking .foot-art { visibility: hidden; }
     lastW = w;
     cell = Math.max(4, Math.min(9, Math.round(w / 150)));
     const cols = Math.floor(w / cell);
-    const font = (px) => `700 ${px}px ${(getComputedStyle(root).getPropertyValue("--mono").trim() || 'ui-monospace, "SF Mono", Menlo, Consolas, monospace')}`;
+    const font = (px) => `700 ${px}px "SDK Pods Display", "Helvetica Neue", Arial, sans-serif`; // the site's heading face
     // Fit the word to the width on a small grid canvas: one pixel per dot.
     const g = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-    // Monospace spaces are wide, so set the two words with a narrower gap.
-    const GAP = 0.12;
+    const GAP = 0.24;
     g.font = font(100);
     const wide = g.measureText("SDK").width + g.measureText("Pods").width + 100 * GAP;
     const size = Math.floor(100 * cols / wide);
@@ -211,5 +210,9 @@ body.faking .foot-art { visibility: hidden; }
     if (isZh() !== zh) { zh = isZh(); hint.textContent = brushed ? said(brushed) : idle(); }
   }).observe(root, { attributes: true, attributeFilter: ["data-theme", "lang"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastW = -1; if (built) build(); });
+  // The game pages do not carry the heading face in their styles, so the script brings it along.
+  if (window.FontFace) {
+    new FontFace("SDK Pods Display", 'url("/assets/fonts/familjen-grotesk.woff2")', { weight: "400 700" }).load()
+      .then((f) => { document.fonts.add(f); lastW = -1; if (built) build(); }).catch(() => {});
+  }
 })();

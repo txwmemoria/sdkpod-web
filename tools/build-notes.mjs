@@ -12,6 +12,11 @@
 //   related_url, related_label    optional link to the related work
 //   draft                         true keeps the note off the site
 // The body is Markdown. Every "## heading" becomes an entry in the table of contents.
+// A picture on its own line, ![alt](/assets/img/notes/x.webp "caption"), becomes a figure.
+//
+// Colours and pictures: content/notes-art.json gives a note its ground and its scene in
+// assets/img/note-art/ (drawn by tools/build-note-art.mjs). A note without an entry gets
+// the notebook scene and a ground picked by its slug, so nothing is needed to publish one.
 //
 // Besides the note pages and the two indexes, this script rewrites the parts of
 // zh/index.html, en/index.html and sitemap.xml between "notes:start" and "notes:end"
@@ -28,22 +33,68 @@ const SITE = 'https://sdkpod.com';
 const SRC = path.join(root, 'content/notes');
 const LANGS = ['zh', 'en'];
 const HOME_COUNT = 5;
+const TILES = 5; // newest notes shown as large tiles on the list page; the rest are rows
+const V = '20261231'; // cache version of notes.css and notes.js
 const T = {
-  zh: { section: '开发笔记', back: '← 全部笔记', published: '发布', updated: '更新', topic: '分类', related: '相关作品',
-        toc: '本页目录', more: '其他笔记', by: 'SDK Pods', details: '详情',
+  zh: { section: '开发笔记', back: '← 全部笔记', published: '发布', updated: '更新', topic: '分类', from: '这篇笔记说的是',
+        toc: '本页目录', next: '下一篇', all: '全部笔记',
         indexTitle: '开发笔记 · SDK Pods', indexH1: '开发笔记',
         indexTag: '做这些小软件和小游戏时碰到的问题，以及怎么解决的',
-        indexLede: '这里记录 SDK Pods 的作品在开发过程中遇到的具体问题：一个 bug 的来龙去脉、一个算法为什么这样写、一个工具链的坑。每篇都对应仓库里真实的代码，写的是我们实际做了什么、量到了什么，也写没解决的地方。',
-        indexDesc: 'SDK Pods 的开发笔记：纸牌接龙求解器、Matter.js 物理 bug、网页天气定位、.NET Native AOT 发布等，每篇都基于真实代码。' },
-  en: { section: 'Dev notes', back: '← All notes', published: 'Published', updated: 'Updated', topic: 'Topic', related: 'Related',
-        toc: 'On this page', more: 'More notes', by: 'SDK Pods', details: 'Details',
+        indexDesc: 'SDK Pods 的开发笔记：iPhone 3D 钓鱼游戏的确定性模拟和掉帧、纸牌接龙求解器、Matter.js 物理 bug、.NET Native AOT 发布等，每篇都基于真实代码。' },
+  en: { section: 'Dev notes', back: '← All notes', published: 'Published', updated: 'Updated', topic: 'Topic', from: 'This note is about',
+        toc: 'On this page', next: 'Next note', all: 'All notes',
         indexTitle: 'Dev notes · SDK Pods', indexH1: 'Dev notes',
         indexTag: 'Problems we ran into building these small apps and games, and how we solved them',
-        indexLede: 'Write-ups of specific problems from building SDK Pods projects: where a bug came from, why an algorithm is written the way it is, a toolchain pitfall. Each one is tied to real code in the repository and says what we actually did and measured, including what is still unsolved.',
-        indexDesc: 'Dev notes from SDK Pods: a solitaire solver, a Matter.js physics bug, web weather geolocation, .NET Native AOT publishing and more, each based on real code.' },
+        indexDesc: 'Dev notes from SDK Pods: deterministic simulation and dropped frames in a 3D fishing game for iPhone, a solitaire solver, a Matter.js physics bug, .NET Native AOT publishing and more, each based on real code.' },
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const day = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v == null || v === '' ? null : String(v).slice(0, 10));
+
+// ---------- Colours and pictures ----------
+const ART = JSON.parse(fs.readFileSync(path.join(root, 'content/notes-art.json'), 'utf8'));
+const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const artOf = (slug) => ({ scene: 'notebook', ...ART.spare[hash(slug) % ART.spare.length], ...ART.notes[slug] });
+const hue = (a) => `--n:${a.ground};--ni:${a.ink};--nd:${a.dark};--ndi:${a.darkInk}`;
+const picture = (a, lang, extra = '') => `<img src="/assets/img/note-art/${a.scene}.webp" width="1200" height="900" alt="${esc(a.alt ? a.alt[lang] : '')}"${extra} />`;
+
+// Width and height of a local picture, so the page does not jump while it loads.
+function sizeOf(src) {
+  const file = path.join(root, src);
+  if (!src.startsWith('/') || !fs.existsSync(file)) { if (src.startsWith('/')) throw new Error(`picture not found: ${src}`); return ''; }
+  const b = fs.readFileSync(file);
+  let w, h;
+  if (b.toString('latin1', 8, 12) === 'WEBP') {
+    const k = b.toString('latin1', 12, 16);
+    if (k === 'VP8X') { w = b.readUIntLE(24, 3) + 1; h = b.readUIntLE(27, 3) + 1; }
+    else if (k === 'VP8 ') { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
+    else { const n = b.readUInt32LE(21); w = (n & 0x3fff) + 1; h = ((n >>> 14) & 0x3fff) + 1; }
+  } else if (b.readUInt32BE(0) === 0x89504e47) { w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
+  else if (b.readUInt16BE(0) === 0xffd8) {
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { h = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return w ? ` width="${w}" height="${h}"` : '';
+}
+
+// Chinese titles may only break at a <wbr>, set between words. The segmenter cuts too finely (服务|器), so a lone
+// character stays with the word before it, or with the one after it if it is one that leads (不|越狱).
+const words = new Intl.Segmenter('zh', { granularity: 'word' });
+const LEADS = '不没先都两每同总主把用再最第';
+const title = (s, lang) => {
+  if (lang !== 'zh') return esc(s);
+  let out = '', prev = '';
+  for (const { segment } of words.segment(s)) {
+    const starts = /[《「（“]/.test(segment) || (/[\p{L}\p{N}]/u.test(segment) && ([...segment].length > 1 || LEADS.includes(segment)));
+    if (prev && !/[《「（“]$/.test(prev) && !LEADS.includes(prev) && (starts || (/[，。：、；！？》」）”]$/.test(prev) && /[\p{L}\p{N}]/u.test(segment)))) out += '<wbr>';
+    out += esc(segment);
+    prev = segment;
+  }
+  return out;
+};
 
 // ---------- Markdown ----------
 function render(md) {
@@ -66,7 +117,12 @@ function render(md) {
       const html = base.link.call(this, token);
       return /^https?:\/\//.test(token.href) && !token.href.startsWith(SITE) ? html.replace('<a ', '<a rel="noopener" target="_blank" ') : html;
     },
-    image(token) { return base.image.call(this, token).replace('<img ', '<img loading="lazy" '); },
+    image(token) { return `<img loading="lazy" src="${esc(token.href)}" alt="${esc(token.text)}"${sizeOf(token.href)} />`; },
+    paragraph(token) {
+      if (token.tokens.length !== 1 || token.tokens[0].type !== 'image') return false;
+      const pic = token.tokens[0];
+      return `<figure>${this.image(pic)}${pic.title ? `<figcaption>${esc(pic.title)}</figcaption>` : ''}</figure>\n`;
+    },
   } });
   return { html: m.parse(md), toc };
 }
@@ -104,7 +160,7 @@ function shell(lang) {
 }
 
 // Rewrites the shared head for a page at `url`. otherUrl: the same page in the other language, or null.
-function head(base, lang, url, title, desc, otherUrl, ld) {
+function head(base, lang, url, title, desc, otherUrl, ld, art) {
   const other = lang === 'zh' ? 'en' : 'zh';
   let h = base.head
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
@@ -123,8 +179,10 @@ function head(base, lang, url, title, desc, otherUrl, ld) {
        .replace(/href="\.\.\/\.\.\/"/g, `href="/${lang}/"`)
        .replace(/href="\.\.\/\.\.\/#works"/g, `href="/${lang}/#works"`)
        .replace(/href="\.\.\/\.\.\/\.\.\/games\/"/g, 'href="/games/"');
-  h = h.replace(/(<meta name="theme-color" content=")[^"]*(" media="\(prefers-color-scheme: light\)")/, '$1#f0f5e5$2');
-  h = h.replace('</head>', `  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />\n${ld ? `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`);
+  h = h.replace(/(<meta name="theme-color" content=")[^"]*(" media="\(prefers-color-scheme: light\)")/, `$1${art ? art.ground : '#f0f5e5'}$2`)
+       .replace(/(<meta name="theme-color" content=")[^"]*(" media="\(prefers-color-scheme: dark\)")/, `$1${art ? art.dark : '#1b2c25'}$2`)
+       .replace(/<html lang="([^"]*)"[^>]*>/, art ? `<html lang="$1" class="hue" style="${hue(art)}">` : '<html lang="$1" class="notes-index">');
+  h = h.replace('</head>', `  <link rel="stylesheet" href="/assets/css/notes.css?v=${V}" />\n${ld ? `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`);
   if (/apps\/lumishot/.test(h.replace(/<meta[^>]*description[^>]*>/g, ''))) throw new Error('shell leftover in ' + url);
   return h;
 }
@@ -132,7 +190,15 @@ function foot(base, lang) {
   return base.foot
     .replace(/\b(href|src)="(?:\.\.\/)+(assets\/[^"]*)"/g, '$1="/$2"')
     .replace(/href="\.\.\/\.\.\/"/g, `href="/${lang}/"`)
-    .replace(/href="\.\.\/\.\.\/privacy\/"/g, `href="/${lang}/privacy/"`);
+    .replace(/href="\.\.\/\.\.\/privacy\/"/g, `href="/${lang}/privacy/"`)
+    .replace('</body>', `  <script src="/assets/js/notes.js?v=${V}" defer></script>\n</body>`);
+}
+
+// The work a note is about: a game shows its cover, an app its pea, anything else the picture named in notes-art.json.
+function relatedPicture(url) {
+  const game = url.match(/\/games\/([a-z0-9-]+)\/$/), app = url.match(/\/apps\/([a-z0-9-]+)\/$/);
+  const tries = [ART.related[url], game && `/assets/img/covers/${game[1]}.svg`, app && `/assets/img/peas/${app[1]}.webp`, /\/games\/$/.test(url) && '/assets/img/peas/games.webp'];
+  return tries.find((p) => p && fs.existsSync(path.join(root, p))) || null;
 }
 
 // Replaces the text between `<!-- notes:start -->` and `<!-- notes:end -->` in a file.
@@ -168,67 +234,74 @@ for (const lang of LANGS) {
       datePublished: n.date, dateModified: n.updated, inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
       author: { '@type': 'Organization', name: 'SDK Pods', url: `${SITE}/${lang}/about/` },
       publisher: { '@type': 'Organization', name: 'SDK Pods', url: `${SITE}/` }, mainEntityOfPage: `${SITE}${url}` };
-    const facts = [
-      `          <div><dt>${t.published}</dt><dd class="mono">${n.date}</dd></div>`,
-      n.updated !== n.date ? `          <div><dt>${t.updated}</dt><dd class="mono">${n.updated}</dd></div>` : '',
-      `          <div><dt>${t.topic}</dt><dd>${esc(n.topic)}</dd></div>`,
-      n.related ? `          <div><dt>${t.related}</dt><dd><a href="${esc(n.related[0])}">${esc(n.related[1])}</a></dd></div>` : '',
-    ].filter(Boolean).join('\n');
-    const others = all.filter((x) => x !== n);
+    const art = artOf(n.slug), next = all[(all.indexOf(n) + 1) % all.length], na = artOf(next.slug);
+    const pic = n.related && relatedPicture(n.related[0]);
     const main = `  <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/${lang}/notes/">${t.back}</a>
-        <p class="spec">${esc(n.topic)}</p>
-        <h1>${esc(n.title)}</h1>
-${n.tagline ? `        <p class="tagline">${esc(n.tagline)}</p>\n` : ''}        <p class="lede">${esc(n.lede)}</p>
-        <p class="note-meta"><span>${t.by}</span><time datetime="${n.date}">${n.date}</time></p>
+        <div class="words">
+          <a class="back" href="/${lang}/notes/">${t.back}</a>
+          <h1>${title(n.title, lang)}</h1>
+${n.tagline ? `          <p class="tagline">${title(n.tagline, lang)}</p>\n` : ''}          <p class="meta"><span>${esc(n.topic)}</span><span>${t.published} <time datetime="${n.date}">${n.date}</time></span>${n.updated !== n.date ? `<span>${t.updated} <time datetime="${n.updated}">${n.updated}</time></span>` : ''}</p>
+        </div>
+        ${picture(art, lang, ' fetchpriority="high"')}
       </div>
     </section>
 
-    <div class="wrap app-layout">
-      <article class="prose">
-${n.body}      </article>
-
-      <aside class="side" aria-label="${t.details}">
-        <dl class="facts">
-${facts}
-        </dl>
-${n.toc.length ? `        <p class="side-label">${t.toc}</p>
-        <ul class="toc">
+    <div class="wrap note-body">
+${n.toc.length ? `      <details class="note-toc" open>
+        <summary>${t.toc}</summary>
+        <ul>
 ${n.toc.map(([id, h]) => `          <li><a href="#${id}">${h}</a></li>`).join('\n')}
         </ul>
-` : ''}${others.length ? `        <p class="side-label">${t.more}</p>
-        <ul class="more-notes">
-${others.map((x) => `          <li><a href="/${lang}/notes/${x.slug}/">${esc(x.title)}</a></li>`).join('\n')}
-        </ul>
-` : ''}      </aside>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
+` : ''}      <article class="prose">
+<p class="lead">${esc(n.lede)}</p>
+${n.body}${n.related ? `<a class="from" href="${esc(n.related[0])}"${/^https?:/.test(n.related[0]) ? ' target="_blank" rel="noopener"' : ''}>${pic ? `<img${/peas\//.test(pic) ? ' class="whole"' : ''} src="${pic}" alt="" loading="lazy" />` : ''}<div><span>${t.from}</span><b>${esc(n.related[1])}</b></div></a>
+` : ''}      </article>
     </div>
+
+${next !== n ? `    <a class="next hue" style="${hue(na)}" href="/${lang}/notes/${next.slug}/">
+      <div class="wrap">
+        <div class="words"><p class="label">${t.next}</p><h2>${title(next.title, lang)}</h2></div>
+        ${picture({ ...na, alt: null }, lang, ' loading="lazy"')}
+      </div>
+    </a>
+` : ''}    <p class="wrap all-notes"><a href="/${lang}/notes/">${t.all}</a></p>
 `;
     const out = path.join(root, lang, 'notes', n.slug, 'index.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, head(base, lang, url, `${n.title} · SDK Pods`, n.lede, otherUrl, ld) + main + foot(base, lang));
+    fs.writeFileSync(out, head(base, lang, url, `${n.title} · SDK Pods`, n.lede, otherUrl, ld, art) + main + foot(base, lang));
     written.push(out);
   });
 
   // Index
   const url = `/${lang}/notes/`;
+  const line = (n) => `<p class="meta"><span>${esc(n.topic)}</span><time datetime="${n.date}">${n.date}</time></p>`;
+  const tile = (n, i) => { const a = artOf(n.slug);
+    return `      <a class="tile hue" style="${hue(a)}" href="/${lang}/notes/${n.slug}/"><div class="words">${line(n)}<h2>${title(n.title, lang)}</h2>${n.tagline ? `<p class="sum">${title(n.tagline, lang)}</p>` : ''}</div>${picture({ ...a, alt: null }, lang, i ? ' loading="lazy"' : ' fetchpriority="high"')}</a>`; };
+  const row = (n) => { const a = artOf(n.slug);
+    return `        <li><a class="row" href="/${lang}/notes/${n.slug}/"><span class="pic hue" style="${hue(a)}">${picture({ ...a, alt: null }, lang, ' loading="lazy"')}</span><div>${line(n)}<h2>${title(n.title, lang)}</h2></div></a></li>`; };
+  // One wide tile, then pairs: an odd number fills the grid.
+  const big = Math.min(TILES, all.length % 2 ? all.length : all.length - 1);
   const main = `  <main id="main">
-    <section class="app-hero note-hero">
+    <section class="notes-top">
       <div class="wrap">
-        <a class="back" href="/${lang}/">${lang === 'zh' ? '← 返回首页' : '← Home'}</a>
         <h1>${t.indexH1}</h1>
-        <p class="tagline">${t.indexTag}</p>
-        <p class="lede">${t.indexLede}</p>
+        <p>${t.indexTag}${lang === 'zh' ? '。写实际做了什么、量到了什么，也写没解决的地方。' : '. What we did, what we measured, and what is still unsolved.'}</p>
       </div>
     </section>
 
-    <div class="wrap" style="padding-block: 2.5rem 4rem; max-width: 52rem;">
-      <ul class="note-list">
-${all.map((n) => `        <li><a class="note-card" href="/${lang}/notes/${n.slug}/"><span class="note-tag">${esc(n.topic)}</span><time datetime="${n.date}">${n.date}</time><h2>${esc(n.title)}</h2><p>${esc(n.lede)}</p></a></li>`).join('\n')}
+    <div class="tiles">
+${all.slice(0, big).map(tile).join('\n')}
+    </div>
+${all.length > big ? `    <div class="wrap">
+      <ul class="rows">
+${all.slice(big).map(row).join('\n')}
       </ul>
     </div>
-`;
+` : ''}`;
   const out = path.join(root, lang, 'notes', 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, head(base, lang, url, t.indexTitle, t.indexDesc, `/${other}/notes/`, null) + main + foot(base, lang));

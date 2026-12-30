@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="hue" style="--n:#fbb957;--ni:#1a3b32;--nd:#5a1f1b;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,8 +14,8 @@
   <meta property="og:url" content="https://sdkpod.com/zh/notes/sling-physics/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/zh/notes/sling-physics/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbb957" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#5a1f1b" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/sling-physics/" />
   <link rel="alternate" hreflang="en" href="/en/notes/sling-physics/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"悬在半空的纸杯：Matter.js 的休眠和关卡验证","description":"《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/sling-physics/"}</script>
 </head>
 <body>
@@ -49,19 +49,33 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/zh/notes/">← 全部笔记</a>
-        <p class="spec">游戏开发</p>
-        <h1>悬在半空的纸杯：Matter.js 的休眠和关卡验证</h1>
-        <p class="tagline">《弹倒纸杯塔》上线后修的第一个物理 bug</p>
-        <p class="lede">《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="words">
+          <a class="back" href="/zh/notes/">← 全部笔记</a>
+          <h1>悬在<wbr>半空的纸杯：<wbr>Matter.js 的<wbr>休眠和关卡<wbr>验证</h1>
+          <p class="tagline">《弹倒纸杯塔》<wbr>上线后修的<wbr>第一个<wbr>物理 <wbr>bug</p>
+          <p class="meta"><span>游戏开发</span><span>发布 <time datetime="2026-12-07">2026-12-07</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/cups.webp" width="1200" height="900" alt="三只睡着的纸杯停在半空，下面的杯子已经被打掉" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>本页目录</summary>
+        <ul>
+          <li><a href="#s1">现象：下面空了，上面还停着</a></li>
+          <li><a href="#s2">原因：休眠的刚体不会因为「支撑消失」而醒来</a></li>
+          <li><a href="#s3">修法：只在搭塔时休眠</a></li>
+          <li><a href="#s4">怎样才算「倒了」</a></li>
+          <li><a href="#s5">二十关是怎么验证的</a></li>
+          <li><a href="#s6">经验</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。</p>
 <h2 id="s1">现象：下面空了，上面还停着</h2>
 <p>《弹倒纸杯塔》用 <a rel="noopener" target="_blank" href="https://brm.io/matter-js/">Matter.js</a>（0.20）做二维刚体物理：纸杯、书、纸箱、尺子都是刚体，纸团打过去，塔按真实的碰撞倒下。</p>
 <p>上线后收到的反馈是：第四关把底层的杯子打飞以后，顶上的杯子没有跟着掉，就那样悬在空中。这不只是难看，还会让关卡打不完，因为悬着的杯子不算倒。</p>
@@ -98,32 +112,17 @@ wakeAll();
 <li>判定规则要从玩家的眼睛出发。「被推下台子但还站着」在玩家看来就是打掉了。</li>
 </ul>
 <p><a href="/games/sling/">《弹倒纸杯塔》</a>现在有二十关、四种道具，打到第 6、11、16 关后可以从那里开始。</p>
+<a class="from" href="/games/sling/"><img src="/assets/img/covers/sling.svg" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>弹倒纸杯塔</b></div></a>
       </article>
-
-      <aside class="side" aria-label="详情">
-        <dl class="facts">
-          <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
-          <div><dt>分类</dt><dd>游戏开发</dd></div>
-          <div><dt>相关作品</dt><dd><a href="/games/sling/">弹倒纸杯塔</a></dd></div>
-        </dl>
-        <p class="side-label">本页目录</p>
-        <ul class="toc">
-          <li><a href="#s1">现象：下面空了，上面还停着</a></li>
-          <li><a href="#s2">原因：休眠的刚体不会因为「支撑消失」而醒来</a></li>
-          <li><a href="#s3">修法：只在搭塔时休眠</a></li>
-          <li><a href="#s4">怎样才算「倒了」</a></li>
-          <li><a href="#s5">二十关是怎么验证的</a></li>
-          <li><a href="#s6">经验</a></li>
-        </ul>
-        <p class="side-label">其他笔记</p>
-        <ul class="more-notes">
-          <li><a href="/zh/notes/ios-home-screen-layout/">用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱</a></li>
-          <li><a href="/zh/notes/native-aot-desktop/">把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</a></li>
-          <li><a href="/zh/notes/solitaire-solvable/">每一局都能解：发牌之前先跑一遍求解器</a></li>
-          <li><a href="/zh/notes/weather-location/">网页天气为什么总定位到上海：时区、IP 和城市搜索</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#1a6840;--ni:#ffffff;--nd:#1a3b32;--ndi:#f0f5e5" href="/zh/notes/solitaire-solvable/">
+      <div class="wrap">
+        <div class="words"><p class="label">下一篇</p><h2>每一局<wbr>都能解：<wbr>发牌<wbr>之前<wbr>先跑<wbr>一遍<wbr>求解器</h2></div>
+        <img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/zh/notes/">全部笔记</a></p>
   </main>
 
   <footer class="foot">
@@ -135,7 +134,8 @@ wakeAll();
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

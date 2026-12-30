@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="hue" style="--n:#51c4d3;--ni:#1a3b32;--nd:#134857;--ndi:#f0f5e5">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>五十个钓点，一张表 · SDK Pods</title>
+  <meta name="description" content="《一竿巨物》最早的七个钓点是一个一个写出来的，气候、镜头、水底、鱼群散在许多文件里。要加到五十个，这样写不下去。我们先把七个钓点改成一张表里的七行，确认游戏一点没变，再开始加新的。这篇写怎么拆、怎么确认没变，以及表格管不到的部分。" />
+  <meta property="og:title" content="五十个钓点，一张表" />
+  <meta property="og:description" content="《一竿巨物》最早的七个钓点是一个一个写出来的，气候、镜头、水底、鱼群散在许多文件里。要加到五十个，这样写不下去。我们先把七个钓点改成一张表里的七行，确认游戏一点没变，再开始加新的。这篇写怎么拆、怎么确认没变，以及表格管不到的部分。" />
+  <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sdkpod.com/zh/notes/fishing-fifty-waters/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sdkpod.com/zh/notes/fishing-fifty-waters/" />
+  <meta name="theme-color" content="#51c4d3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#134857" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="zh-CN" href="/zh/notes/fishing-fifty-waters/" />
+  <link rel="alternate" hreflang="en" href="/en/notes/fishing-fifty-waters/" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"五十个钓点，一张表","description":"《一竿巨物》最早的七个钓点是一个一个写出来的，气候、镜头、水底、鱼群散在许多文件里。要加到五十个，这样写不下去。我们先把七个钓点改成一张表里的七行，确认游戏一点没变，再开始加新的。这篇写怎么拆、怎么确认没变，以及表格管不到的部分。","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/fishing-fifty-waters/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="SDK Pods 首页">
+        <img src="/assets/img/mark.svg" width="26" height="26" alt="" />
+        SDK Pods
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/works/">作品</a>
+        <a href="/games/">小游戏</a>
+        <a href="https://ledger.sdkpod.com/" target="_blank" rel="noopener noreferrer">理财工具</a>
+        <a href="/zh/notes/">笔记</a>        <a class="hide-s" href="/zh/colors/">传统色</a>
+        <a href="/zh/about/">关于</a>
+        <span class="tools">
+          <a class="pill" href="/en/notes/fishing-fifty-waters/" hreflang="en" lang="en" data-lang-switch="en" aria-label="Switch to English">EN</a>
+          <button type="button" data-theme-toggle aria-label="切换浅色或深色主题"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="note-top">
+      <div class="wrap">
+        <div class="words">
+          <a class="back" href="/zh/notes/">← 全部笔记</a>
+          <h1>五十个钓点，<wbr>一张表</h1>
+          <p class="tagline">加<wbr>第八个钓点<wbr>之前，<wbr>先把前<wbr>七个拆成<wbr>参数</p>
+          <p class="meta"><span>游戏开发</span><span>发布 <time datetime="2026-12-30">2026-12-30</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/waters.webp" width="1200" height="900" alt="九块小水面拼成一张表，上面有鸟居、灯塔、红屋和小船" fetchpriority="high" />
+      </div>
+    </section>
+
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>本页目录</summary>
+        <ul>
+          <li><a href="#s1">现在的样子</a></li>
+          <li><a href="#s2">问题：到处都在问「你是哪个钓点」</a></li>
+          <li><a href="#s3">先证明什么都没变</a></li>
+          <li><a href="#s4">让测试说出还缺什么</a></li>
+          <li><a href="#s5">表格管不到的部分</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
+      <article class="prose">
+<p class="lead">《一竿巨物》最早的七个钓点是一个一个写出来的，气候、镜头、水底、鱼群散在许多文件里。要加到五十个，这样写不下去。我们先把七个钓点改成一张表里的七行，确认游戏一点没变，再开始加新的。这篇写怎么拆、怎么确认没变，以及表格管不到的部分。</p>
+<h2 id="s1">现在的样子</h2>
+<p>《一竿巨物》是我们正在做的 iPhone 路亚游戏，还没有上架。现在有 10 个地区，每个地区 5 个钓点。</p>
+<figure><img loading="lazy" src="/assets/img/notes/lunkercast-fifty-waters.jpg" alt="五十个钓点的游戏画面拼图，一行一个地区" width="1600" height="1400" /><figcaption>五十个钓点，一行一个地区：中国、北美北部、北美南部、北美海岸、日本、北欧、中南欧、南亚和东南亚、南美和非洲、大洋洲和远海。都是游戏内画面。</figcaption></figure>
+<h2 id="s2">问题：到处都在问「你是哪个钓点」</h2>
+<p>只有七个钓点时，代码里很多地方写着「如果是山溪就这样，如果是石堤就那样」：天气、水温、镜头高度、环境声、随机事件、水底形状、岸边的景物。每加一个钓点，就要把这些地方全找一遍，漏掉一处不会报错，只会在某个角落悄悄用了别人的设定。</p>
+<p>所以先反过来：代码不再问你是谁，只读这个钓点自己带的参数。一个钓点的主要参数长这样：</p>
+<pre><code class="language-swift">traits: SpotTraits(
+    region: .southernAmerica, map: MapPoint(33.8, -84.4),
+    unlockLevel: 4, water: .lake(.cityPark), body: .lake,
+    climate: SpotClimate(airMeanC: 17.5, airSwingC: 9.5, …),
+    ambience: .lake,
+    population: .schools([
+        FishSchool(species: .bluegill, home: .weedEdge, count: 3...3, …),
+        FishSchool(species: .channelCatfish, home: .dropOff, count: 2...3, …)
+    ]),
+    …
+)
+</code></pre>
+<p>这是城市公园池塘。蓝鳃太阳鱼守着草边，鲶鱼待在喷泉旁的深坑里，它们住哪儿、有几条，都写在表里。</p>
+<figure><img loading="lazy" src="/assets/img/notes/lunkercast-city-park.jpg" alt="城市公园池塘：水面后面是一排高楼，远处有一座喷泉" width="1080" height="473" /><figcaption>城市公园池塘，第十一个钓点。游戏内画面。</figcaption></figure>
+<h2 id="s3">先证明什么都没变</h2>
+<p>这次改动涉及 66 个文件，加了 6401 行，删了 614 行。这么大的重写，靠眼睛看不出哪里多了一度水温。</p>
+<p>动手之前，先给七个钓点各拍一份「底片」，一共 28 个文本文件，记下四类东西：</p>
+<ul>
+<li>设定和气候，取一年里的 80 个日期；</li>
+<li>水底的深度和鱼的位置，用 3 个随机种子；</li>
+<li>模拟钓鱼的结果，4 种饵各抛 25 次；</li>
+<li>场景里每个有名字的部件和它的三角形数量。</li>
+</ul>
+<p>改完再生成一遍，逐行比较，一行都不能差。第三类最严：随机数必须按原来的顺序取，多取一个，后面的渔获就全变了。七个钓点全部对上，才算搬完。</p>
+<p>以后真要改某个钓点，就删掉它的底片重跑，再把差别读一遍。改了什么，一目了然。</p>
+<h2 id="s4">让测试说出还缺什么</h2>
+<p>加一个钓点要改的东西不止一行表，还有三个站位、一条传说中的鱼、一张地图小图、七种语言的名字和说明。靠记性一定会漏，所以让测试来查：</p>
+<ul>
+<li>每个钓点都有三个站位、一条传说鱼、一张图；</li>
+<li>七种语言里，每一条文字都在；</li>
+<li>地图上的点落在陆地上，不在大湖里，彼此隔开至少 2.5 度，手指点得准；</li>
+<li>卡片上写的鱼，就是水里真有的鱼。</li>
+</ul>
+<p>还有一个「机器人钓手」，按固定的手法在新钓点反复抛投，看哪种饵太好用、哪种鱼钓不上来。</p>
+<h2 id="s5">表格管不到的部分</h2>
+<p>表格让加钓点变得有规矩，没有让它变成填空。城市公园池塘在表里是三十几行，它的天际线、夜里亮灯的窗户和喷泉另外写了 337 行场景代码。一个地方像不像，还是要一处一处做。</p>
+<p>另外两个踩过的坑：</p>
+<ul>
+<li>天空是一个半径 200 米的球，比它更远的东西永远看不见。所有远山远楼都得压进 195 米以内，再按比例缩小。</li>
+<li>参数能随意组合，不代表组合出来能用。所以专门有一个现实里不存在的湖，把荷叶、栈桥、防波堤、枯木和水草全放进去，测试它们放在一起也不出错。</li>
+</ul>
+<p>还没做完的是：五十个钓点在模拟器里都看过了，真手机上还没有逐个钓过。机器人钓手也只能说明数字合理，好不好玩要人来判断。</p>
+<a class="from" href="https://lunkercast.com/zh/" target="_blank" rel="noopener"><img src="/assets/img/notes/lunkercast.jpg" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>一竿巨物 Lunkercast</b></div></a>
+      </article>
+    </div>
+
+    <a class="next hue" style="--n:#2e317c;--ni:#ffffff;--nd:#1f2040;--ndi:#f0f5e5" href="/zh/notes/fishing-frame-drops/">
+      <div class="wrap">
+        <div class="words"><p class="label">下一篇</p><h2>没人碰<wbr>手机，<wbr>画面<wbr>反而卡了</h2></div>
+        <img src="/assets/img/note-art/doze.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/zh/notes/">全部笔记</a></p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/mark.svg" width="18" height="18" alt="" />SDK Pods</a>
+      <p>© 2026 SDK Pods. 小巧、精致、高效。</p>
+      <nav class="foot-links" aria-label="页脚"><a href="/zh/privacy/">隐私说明</a><a href="/zh/about/">关于</a><a href="/zh/terms/">使用条款</a><a href="https://x.com/oom_dev" target="_blank" rel="me noopener">X</a><a href="https://github.com/txwmemoria" target="_blank" rel="me noopener">GitHub</a></nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
+</body>
+</html>

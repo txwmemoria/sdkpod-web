@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="hue" style="--n:#1a6840;--ni:#ffffff;--nd:#1a3b32;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://sdkpod.com/zh/notes/solitaire-solvable/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/zh/notes/solitaire-solvable/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a6840" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/solitaire-solvable/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"每一局都能解：发牌之前先跑一遍求解器","description":"随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/zh/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/zh/notes/solitaire-solvable/"}</script>
 </head>
 <body>
@@ -49,19 +49,33 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/zh/notes/">← 全部笔记</a>
-        <p class="spec">游戏开发</p>
-        <h1>每一局都能解：发牌之前先跑一遍求解器</h1>
-        <p class="tagline">《下班前接龙》的发牌是怎么做的</p>
-        <p class="lede">随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="words">
+          <a class="back" href="/zh/notes/">← 全部笔记</a>
+          <h1>每一局<wbr>都能解：<wbr>发牌<wbr>之前<wbr>先跑<wbr>一遍<wbr>求解器</h1>
+          <p class="tagline">《下班前<wbr>接龙》<wbr>的发牌是<wbr>怎么<wbr>做的</p>
+          <p class="meta"><span>游戏开发</span><span>发布 <time datetime="2026-12-07">2026-12-07</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="一颗戴眼镜的豆子面前摊着一手扑克牌" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>本页目录</summary>
+        <ul>
+          <li><a href="#s1">问题：死局让人怀疑自己</a></li>
+          <li><a href="#s2">把规则化简成可以搜索的状态</a></li>
+          <li><a href="#s3">先试哪一步</a></li>
+          <li><a href="#s4">用预算换确定的耗时</a></li>
+          <li><a href="#s5">每日挑战：所有人拿到同一副牌</a></li>
+          <li><a href="#s6">没做到的地方</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p>
 <h2 id="s1">问题：死局让人怀疑自己</h2>
 <p>经典的 Klondike 接龙，一副随机洗好的牌并不保证能解。常见的估计是，单张翻牌、不限轮数的规则下，大约八成的牌局理论上可解，但其中不少需要非常精确的走法；剩下的那部分，无论怎么走都解不开。</p>
 <p>对一个午休时玩几分钟的游戏来说，死局的体验很差。玩家走到最后卡住，不知道是哪一步走错了，还是这副牌根本没救。所以《下班前接龙》定了一条规则：<strong>发出来的每一局，都要先被程序解开过一次</strong>。</p>
@@ -105,32 +119,17 @@
 <li>如果你在中途走了一步坏棋，局面可能变成死局。找不到任何有用的走法时，游戏会提示你，底栏也会出现「结算」按钮，不用一直空翻牌堆。</li>
 </ul>
 <p>想试试的话，<a href="/games/solitaire/">《下班前接龙》</a>就在摸鱼司里，不用注册，进度只存在你自己的浏览器。</p>
+<a class="from" href="/games/solitaire/"><img src="/assets/img/covers/solitaire.svg" alt="" loading="lazy" /><div><span>这篇笔记说的是</span><b>下班前接龙</b></div></a>
       </article>
-
-      <aside class="side" aria-label="详情">
-        <dl class="facts">
-          <div><dt>发布</dt><dd class="mono">2026-12-07</dd></div>
-          <div><dt>分类</dt><dd>游戏开发</dd></div>
-          <div><dt>相关作品</dt><dd><a href="/games/solitaire/">下班前接龙</a></dd></div>
-        </dl>
-        <p class="side-label">本页目录</p>
-        <ul class="toc">
-          <li><a href="#s1">问题：死局让人怀疑自己</a></li>
-          <li><a href="#s2">把规则化简成可以搜索的状态</a></li>
-          <li><a href="#s3">先试哪一步</a></li>
-          <li><a href="#s4">用预算换确定的耗时</a></li>
-          <li><a href="#s5">每日挑战：所有人拿到同一副牌</a></li>
-          <li><a href="#s6">没做到的地方</a></li>
-        </ul>
-        <p class="side-label">其他笔记</p>
-        <ul class="more-notes">
-          <li><a href="/zh/notes/ios-home-screen-layout/">用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱</a></li>
-          <li><a href="/zh/notes/native-aot-desktop/">把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</a></li>
-          <li><a href="/zh/notes/sling-physics/">悬在半空的纸杯：Matter.js 的休眠和关卡验证</a></li>
-          <li><a href="/zh/notes/weather-location/">网页天气为什么总定位到上海：时区、IP 和城市搜索</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#8fb2c9;--ni:#1a3b32;--nd:#144a74;--ndi:#f0f5e5" href="/zh/notes/weather-location/">
+      <div class="wrap">
+        <div class="words"><p class="label">下一篇</p><h2>网页<wbr>天气<wbr>为什么<wbr>总定位到<wbr>上海：<wbr>时区、<wbr>IP 和<wbr>城市<wbr>搜索</h2></div>
+        <img src="/assets/img/note-art/rain.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/zh/notes/">全部笔记</a></p>
   </main>
 
   <footer class="foot">
@@ -142,7 +141,8 @@
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

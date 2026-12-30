@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'content/notes/**'
+      - 'content/notes-art.json'
       - 'content/works.json'
       - 'tools/build-notes.mjs'
       - 'tools/build-works.mjs'

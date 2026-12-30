@@ -33,6 +33,17 @@ Then open <http://localhost:8080>.
 
 Edit the HTML directly. Each page exists once per language; keep `en/` and `zh/` in step. To add an app, copy `en/apps/sync-work/` and `zh/apps/sync-work/` to a new folder, then add the work to `content/works.json` as below.
 
+### Notes
+
+Notes are Markdown in `content/notes/<slug>.{zh,en}.md`, written by hand or at `/admin/`; `npm run build` turns them into pages. `content/notes-art.json` gives a note its colour (day and dark) and its picture. A note without an entry gets the notebook picture and a colour picked by its slug. A picture on its own line, `![alt](/assets/img/notes/x.jpg "caption")`, becomes a figure.
+
+The pictures are small 3D scenes in `tools/peas/notes.js`:
+
+```bash
+node tools/build-note-art.mjs           # redraw all (needs Chrome, about 20 s)
+node tools/build-note-art.mjs cups      # redraw one; SAMPLES=16 for a quick draft
+```
+
 ### Works and the pod
 
 `content/works.json` drives the pod at the top of the home pages, the game covers on the home pages, both works pages and their sitemap entries. The first six entries with `"featured": true` sit in the pod; every entry appears on the works pages. `pea.look` is one of `prompt`, `glasses`, `nap`, `lens`, `stripes`, `coin`, `smile` or `glyph`.

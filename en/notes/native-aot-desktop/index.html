@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hue" style="--n:#f7cdbc;--ni:#1a3b32;--nd:#66462a;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,8 +14,8 @@
   <meta property="og:url" content="https://sdkpod.com/en/notes/native-aot-desktop/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/en/notes/native-aot-desktop/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7cdbc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#66462a" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/native-aot-desktop/" />
   <link rel="alternate" hreflang="en" href="/en/notes/native-aot-desktop/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compiling an Avalonia desktop app into one native exe: notes on Native AOT","description":"A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/native-aot-desktop/"}</script>
 </head>
 <body>
@@ -49,19 +49,34 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/en/notes/">← All notes</a>
-        <p class="spec">Desktop</p>
-        <h1>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h1>
-        <p class="tagline">Packaging and automated releases for Lumishot 0.1.0</p>
-        <p class="lede">A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="words">
+          <a class="back" href="/en/notes/">← All notes</a>
+          <h1>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h1>
+          <p class="tagline">Packaging and automated releases for Lumishot 0.1.0</p>
+          <p class="meta"><span>Desktop</span><span>Published <time datetime="2026-12-07">2026-12-07</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/blocks.webp" width="1200" height="900" alt="Four blocks sized like the files in the release" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>On this page</summary>
+        <ul>
+          <li><a href="#why-native-aot">Why Native AOT</a></li>
+          <li><a href="#project-settings-for-aot">Project settings for AOT</a></li>
+          <li><a href="#where-the-size-goes">Where the size goes</a></li>
+          <li><a href="#aot-needs-a-c-toolchain">AOT needs a C++ toolchain</a></li>
+          <li><a href="#the-release-pipeline">The release pipeline</a></li>
+          <li><a href="#an-aside-dont-lose-user-data-when-you-rename">An aside: don&#39;t lose user data when you rename</a></li>
+          <li><a href="#still-open">Still open</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.</p>
 <h2 id="why-native-aot">Why Native AOT</h2>
 <p>A regular .NET program has the JIT compile intermediate code to machine code at start-up, and again the first time each window opens. For a tray app summoned by a hotkey, that delay is noticeable. Native AOT compiles the whole program to native code at publish time: no JIT at start-up, less memory, and an exe that doesn&#39;t depend on the .NET runtime.</p>
 <p>The cost is that things decided at run time either stop working or need rewriting: reflection, generated code, looking types up by name. Avalonia and .NET 9 are well prepared for this, but the project&#39;s own code has to cooperate.</p>
@@ -138,33 +153,17 @@
 <li>The app isn&#39;t code-signed, so SmartScreen stops it on first run until you choose Run anyway. A signing certificate is the next thing to look at.</li>
 <li>It is Windows x64 only. Capture, recording and OCR call Windows APIs directly, so another platform is more than a change of build target.</li>
 </ul>
+<a class="from" href="/en/apps/lumishot/"><img class="whole" src="/assets/img/peas/lumishot.webp" alt="" loading="lazy" /><div><span>This note is about</span><b>Lumishot</b></div></a>
       </article>
-
-      <aside class="side" aria-label="Details">
-        <dl class="facts">
-          <div><dt>Published</dt><dd class="mono">2026-12-07</dd></div>
-          <div><dt>Topic</dt><dd>Desktop</dd></div>
-          <div><dt>Related</dt><dd><a href="/en/apps/lumishot/">Lumishot</a></dd></div>
-        </dl>
-        <p class="side-label">On this page</p>
-        <ul class="toc">
-          <li><a href="#why-native-aot">Why Native AOT</a></li>
-          <li><a href="#project-settings-for-aot">Project settings for AOT</a></li>
-          <li><a href="#where-the-size-goes">Where the size goes</a></li>
-          <li><a href="#aot-needs-a-c-toolchain">AOT needs a C++ toolchain</a></li>
-          <li><a href="#the-release-pipeline">The release pipeline</a></li>
-          <li><a href="#an-aside-dont-lose-user-data-when-you-rename">An aside: don&#39;t lose user data when you rename</a></li>
-          <li><a href="#still-open">Still open</a></li>
-        </ul>
-        <p class="side-label">More notes</p>
-        <ul class="more-notes">
-          <li><a href="/en/notes/ios-home-screen-layout/">Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</a></li>
-          <li><a href="/en/notes/sling-physics/">Cups hanging in mid-air: Matter.js sleeping and level verification</a></li>
-          <li><a href="/en/notes/solitaire-solvable/">Every deal is winnable: running a solver before dealing</a></li>
-          <li><a href="/en/notes/weather-location/">Why the web weather always said Shanghai: time zones, IP and city search</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#fbb957;--ni:#1a3b32;--nd:#5a1f1b;--ndi:#f0f5e5" href="/en/notes/sling-physics/">
+      <div class="wrap">
+        <div class="words"><p class="label">Next note</p><h2>Cups hanging in mid-air: Matter.js sleeping and level verification</h2></div>
+        <img src="/assets/img/note-art/cups.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/en/notes/">All notes</a></p>
   </main>
 
   <footer class="foot">
@@ -176,7 +175,8 @@
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hue" style="--n:#1a6840;--ni:#ffffff;--nd:#1a3b32;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://sdkpod.com/en/notes/solitaire-solvable/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/en/notes/solitaire-solvable/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a6840" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/solitaire-solvable/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Every deal is winnable: running a solver before dealing","description":"A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/solitaire-solvable/"}</script>
 </head>
 <body>
@@ -49,19 +49,33 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/en/notes/">← All notes</a>
-        <p class="spec">Game development</p>
-        <h1>Every deal is winnable: running a solver before dealing</h1>
-        <p class="tagline">How the deals in Clock-Out Solitaire are made</p>
-        <p class="lede">A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="words">
+          <a class="back" href="/en/notes/">← All notes</a>
+          <h1>Every deal is winnable: running a solver before dealing</h1>
+          <p class="tagline">How the deals in Clock-Out Solitaire are made</p>
+          <p class="meta"><span>Game development</span><span>Published <time datetime="2026-12-07">2026-12-07</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="A pea in glasses with a fan of playing cards" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>On this page</summary>
+        <ul>
+          <li><a href="#the-problem-dead-deals-make-you-doubt-yourself">The problem: dead deals make you doubt yourself</a></li>
+          <li><a href="#reducing-the-rules-to-a-searchable-state">Reducing the rules to a searchable state</a></li>
+          <li><a href="#which-move-to-try-first">Which move to try first</a></li>
+          <li><a href="#a-budget-for-predictable-timing">A budget for predictable timing</a></li>
+          <li><a href="#daily-challenge-everyone-gets-the-same-deal">Daily challenge: everyone gets the same deal</a></li>
+          <li><a href="#what-it-doesnt-do">What it doesn&#39;t do</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.</p>
 <h2 id="the-problem-dead-deals-make-you-doubt-yourself">The problem: dead deals make you doubt yourself</h2>
 <p>A randomly shuffled Klondike deal is not guaranteed to be winnable. A common estimate is that with draw-one and unlimited passes about eight in ten deals can be won in theory, many of them only by a precise line of play; the rest cannot be won whatever you do.</p>
 <p>For a game you play for a few minutes at lunch, that is a bad experience. You get stuck at the end and don&#39;t know whether you went wrong or the deal was hopeless. So Clock-Out Solitaire has one rule: <strong>every deal it shows you has already been solved once by the program</strong>.</p>
@@ -105,32 +119,17 @@
 <li>One bad move can still turn a deal into a dead end. When no useful move is left the game tells you, and a Settle button appears in the bottom bar so you aren&#39;t left cycling the stock.</li>
 </ul>
 <p><a href="/en/games/solitaire/">Clock-Out Solitaire</a> is in the arcade if you&#39;d like to try it. There&#39;s no sign-up, and progress stays in your own browser.</p>
+<a class="from" href="/en/games/solitaire/"><img src="/assets/img/covers/solitaire.svg" alt="" loading="lazy" /><div><span>This note is about</span><b>Clock-Out Solitaire</b></div></a>
       </article>
-
-      <aside class="side" aria-label="Details">
-        <dl class="facts">
-          <div><dt>Published</dt><dd class="mono">2026-12-07</dd></div>
-          <div><dt>Topic</dt><dd>Game development</dd></div>
-          <div><dt>Related</dt><dd><a href="/en/games/solitaire/">Clock-Out Solitaire</a></dd></div>
-        </dl>
-        <p class="side-label">On this page</p>
-        <ul class="toc">
-          <li><a href="#the-problem-dead-deals-make-you-doubt-yourself">The problem: dead deals make you doubt yourself</a></li>
-          <li><a href="#reducing-the-rules-to-a-searchable-state">Reducing the rules to a searchable state</a></li>
-          <li><a href="#which-move-to-try-first">Which move to try first</a></li>
-          <li><a href="#a-budget-for-predictable-timing">A budget for predictable timing</a></li>
-          <li><a href="#daily-challenge-everyone-gets-the-same-deal">Daily challenge: everyone gets the same deal</a></li>
-          <li><a href="#what-it-doesnt-do">What it doesn&#39;t do</a></li>
-        </ul>
-        <p class="side-label">More notes</p>
-        <ul class="more-notes">
-          <li><a href="/en/notes/ios-home-screen-layout/">Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</a></li>
-          <li><a href="/en/notes/native-aot-desktop/">Compiling an Avalonia desktop app into one native exe: notes on Native AOT</a></li>
-          <li><a href="/en/notes/sling-physics/">Cups hanging in mid-air: Matter.js sleeping and level verification</a></li>
-          <li><a href="/en/notes/weather-location/">Why the web weather always said Shanghai: time zones, IP and city search</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#8fb2c9;--ni:#1a3b32;--nd:#144a74;--ndi:#f0f5e5" href="/en/notes/weather-location/">
+      <div class="wrap">
+        <div class="words"><p class="label">Next note</p><h2>Why the web weather always said Shanghai: time zones, IP and city search</h2></div>
+        <img src="/assets/img/note-art/rain.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/en/notes/">All notes</a></p>
   </main>
 
   <footer class="foot">
@@ -142,7 +141,8 @@
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

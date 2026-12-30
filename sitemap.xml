@@ -51,15 +51,51 @@
   <!-- notes:start -->
   <url>
     <loc>https://sdkpod.com/zh/notes/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/en/notes/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/fishing-fifty-waters/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/fishing-fifty-waters/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/fishing-fifty-waters/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/fishing-fifty-waters/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/fishing-fifty-waters/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/fishing-fifty-waters/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/fishing-frame-drops/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/fishing-frame-drops/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/fishing-frame-drops/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/fishing-frame-drops/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/fishing-frame-drops/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/fishing-frame-drops/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/zh/notes/fishing-same-water/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/fishing-same-water/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/fishing-same-water/"/>
+  </url>
+  <url>
+    <loc>https://sdkpod.com/en/notes/fishing-same-water/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdkpod.com/en/notes/fishing-same-water/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sdkpod.com/zh/notes/fishing-same-water/"/>
   </url>
   <url>
     <loc>https://sdkpod.com/zh/notes/ios-home-screen-layout/</loc>

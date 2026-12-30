@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="notes-index">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dev notes · SDK Pods</title>
-  <meta name="description" content="Dev notes from SDK Pods: a solitaire solver, a Matter.js physics bug, web weather geolocation, .NET Native AOT publishing and more, each based on real code." />
+  <meta name="description" content="Dev notes from SDK Pods: deterministic simulation and dropped frames in a 3D fishing game for iPhone, a solitaire solver, a Matter.js physics bug, .NET Native AOT publishing and more, each based on real code." />
   <meta property="og:title" content="Dev notes" />
-  <meta property="og:description" content="Dev notes from SDK Pods: a solitaire solver, a Matter.js physics bug, web weather geolocation, .NET Native AOT publishing and more, each based on real code." />
+  <meta property="og:description" content="Dev notes from SDK Pods: deterministic simulation and dropped frames in a 3D fishing game for iPhone, a solitaire solver, a Matter.js physics bug, .NET Native AOT publishing and more, each based on real code." />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/en/notes/" />
   <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#1b2c25" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/" />
   <link rel="alternate" hreflang="en" href="/en/notes/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -48,22 +48,25 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="notes-top">
       <div class="wrap">
-        <a class="back" href="/en/">← Home</a>
         <h1>Dev notes</h1>
-        <p class="tagline">Problems we ran into building these small apps and games, and how we solved them</p>
-        <p class="lede">Write-ups of specific problems from building SDK Pods projects: where a bug came from, why an algorithm is written the way it is, a toolchain pitfall. Each one is tied to real code in the repository and says what we actually did and measured, including what is still unsolved.</p>
+        <p>Problems we ran into building these small apps and games, and how we solved them. What we did, what we measured, and what is still unsolved.</p>
       </div>
     </section>
 
-    <div class="wrap" style="padding-block: 2.5rem 4rem; max-width: 52rem;">
-      <ul class="note-list">
-        <li><a class="note-card" href="/en/notes/ios-home-screen-layout/"><span class="note-tag">Tools</span><time datetime="2026-12-14">2026-12-14</time><h2>Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</h2><p>A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are.</p></a></li>
-        <li><a class="note-card" href="/en/notes/native-aot-desktop/"><span class="note-tag">Desktop</span><time datetime="2026-12-07">2026-12-07</time><h2>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h2><p>A screenshot tool has to be fast: press the shortcut and the window should already be there. Lumishot is written with Avalonia 12 and .NET 9 and published with Native AOT, so users don't need .NET installed. This note records the project settings AOT needed, where the package size goes, and what we ran into automating releases with GitHub Actions.</p></a></li>
-        <li><a class="note-card" href="/en/notes/sling-physics/"><span class="note-tag">Game development</span><time datetime="2026-12-07">2026-12-07</time><h2>Cups hanging in mid-air: Matter.js sleeping and level verification</h2><p>Soon after Cup Tower Slingshot launched, a player reported that on level 4 the top cups stayed floating after the cups under them were knocked away. The cause was the physics engine's sleeping optimisation. This note covers where the bug came from, how it was fixed, and how all twenty levels were later checked by simulation.</p></a></li>
-        <li><a class="note-card" href="/en/notes/solitaire-solvable/"><span class="note-tag">Game development</span><time datetime="2026-12-07">2026-12-07</time><h2>Every deal is winnable: running a solver before dealing</h2><p>A fair share of randomly shuffled Klondike deals are dead ends, and players can't tell whether they made a mistake or the cards were never going to work out. Our approach is to have the program play each deal first and reshuffle if it can't win. This note covers how the solver works, why it is fast enough, and what it doesn't do.</p></a></li>
-        <li><a class="note-card" href="/en/notes/weather-location/"><span class="note-tag">Front end</span><time datetime="2026-12-07">2026-12-07</time><h2>Why the web weather always said Shanghai: time zones, IP and city search</h2><p>The window in the Slack Inc. arcade lobby rains and snows with the real weather. After launch, someone reported the location was wrong: they were in Beijing and it showed Shanghai. This note looks at the ways a web page can guess a visitor's city without asking for location permission, what goes wrong with each, and the order we settled on.</p></a></li>
+    <div class="tiles">
+      <a class="tile hue" style="--n:#51c4d3;--ni:#1a3b32;--nd:#134857;--ndi:#f0f5e5" href="/en/notes/fishing-fifty-waters/"><div class="words"><p class="meta"><span>Game development</span><time datetime="2026-12-30">2026-12-30</time></p><h2>Fifty waters, one table</h2><p class="sum">Before adding the eighth spot, we took the first seven apart</p></div><img src="/assets/img/note-art/waters.webp" width="1200" height="900" alt="" fetchpriority="high" /></a>
+      <a class="tile hue" style="--n:#2e317c;--ni:#ffffff;--nd:#1f2040;--ndi:#f0f5e5" href="/en/notes/fishing-frame-drops/"><div class="words"><p class="meta"><span>Game development</span><time datetime="2026-12-30">2026-12-30</time></p><h2>Nobody touched the phone, and the game began to stutter</h2><p class="sum">A dropped-frame case that isn't quite closed</p></div><img src="/assets/img/note-art/doze.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+      <a class="tile hue" style="--n:#eea08c;--ni:#1a3b32;--nd:#5a191b;--ndi:#f0f5e5" href="/en/notes/fishing-same-water/"><div class="words"><p class="meta"><span>Game development</span><time datetime="2026-12-30">2026-12-30</time></p><h2>Same water, two phones: a friend challenge without a server</h2><p class="sum">Twelve characters hold the weather, the tide and every fish in the water</p></div><img src="/assets/img/note-art/twins.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+      <a class="tile hue" style="--n:#c8adc4;--ni:#1a3b32;--nd:#4b1e2f;--ndi:#f0f5e5" href="/en/notes/ios-home-screen-layout/"><div class="words"><p class="meta"><span>Tools</span><time datetime="2026-12-14">2026-12-14</time></p><h2>Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</h2><p class="sum">Read the layout, reshape it in a script, write it back in one go</p></div><img src="/assets/img/note-art/phone.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+      <a class="tile hue" style="--n:#f7cdbc;--ni:#1a3b32;--nd:#66462a;--ndi:#f0f5e5" href="/en/notes/native-aot-desktop/"><div class="words"><p class="meta"><span>Desktop</span><time datetime="2026-12-07">2026-12-07</time></p><h2>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h2><p class="sum">Packaging and automated releases for Lumishot 0.1.0</p></div><img src="/assets/img/note-art/blocks.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+    </div>
+    <div class="wrap">
+      <ul class="rows">
+        <li><a class="row" href="/en/notes/sling-physics/"><span class="pic hue" style="--n:#fbb957;--ni:#1a3b32;--nd:#5a1f1b;--ndi:#f0f5e5"><img src="/assets/img/note-art/cups.webp" width="1200" height="900" alt="" loading="lazy" /></span><div><p class="meta"><span>Game development</span><time datetime="2026-12-07">2026-12-07</time></p><h2>Cups hanging in mid-air: Matter.js sleeping and level verification</h2></div></a></li>
+        <li><a class="row" href="/en/notes/solitaire-solvable/"><span class="pic hue" style="--n:#1a6840;--ni:#ffffff;--nd:#1a3b32;--ndi:#f0f5e5"><img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="" loading="lazy" /></span><div><p class="meta"><span>Game development</span><time datetime="2026-12-07">2026-12-07</time></p><h2>Every deal is winnable: running a solver before dealing</h2></div></a></li>
+        <li><a class="row" href="/en/notes/weather-location/"><span class="pic hue" style="--n:#8fb2c9;--ni:#1a3b32;--nd:#144a74;--ndi:#f0f5e5"><img src="/assets/img/note-art/rain.webp" width="1200" height="900" alt="" loading="lazy" /></span><div><p class="meta"><span>Front end</span><time datetime="2026-12-07">2026-12-07</time></p><h2>Why the web weather always said Shanghai: time zones, IP and city search</h2></div></a></li>
       </ul>
     </div>
   </main>
@@ -77,7 +80,8 @@
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

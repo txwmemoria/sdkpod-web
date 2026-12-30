@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="notes-index">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>开发笔记 · SDK Pods</title>
-  <meta name="description" content="SDK Pods 的开发笔记：纸牌接龙求解器、Matter.js 物理 bug、网页天气定位、.NET Native AOT 发布等，每篇都基于真实代码。" />
+  <meta name="description" content="SDK Pods 的开发笔记：iPhone 3D 钓鱼游戏的确定性模拟和掉帧、纸牌接龙求解器、Matter.js 物理 bug、.NET Native AOT 发布等，每篇都基于真实代码。" />
   <meta property="og:title" content="开发笔记" />
-  <meta property="og:description" content="SDK Pods 的开发笔记：纸牌接龙求解器、Matter.js 物理 bug、网页天气定位、.NET Native AOT 发布等，每篇都基于真实代码。" />
+  <meta property="og:description" content="SDK Pods 的开发笔记：iPhone 3D 钓鱼游戏的确定性模拟和掉帧、纸牌接龙求解器、Matter.js 物理 bug、.NET Native AOT 发布等，每篇都基于真实代码。" />
   <meta property="og:image" content="https://sdkpod.com/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/zh/notes/" />
   <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#1b2c25" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/" />
   <link rel="alternate" hreflang="en" href="/en/notes/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -48,22 +48,25 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="notes-top">
       <div class="wrap">
-        <a class="back" href="/zh/">← 返回首页</a>
         <h1>开发笔记</h1>
-        <p class="tagline">做这些小软件和小游戏时碰到的问题，以及怎么解决的</p>
-        <p class="lede">这里记录 SDK Pods 的作品在开发过程中遇到的具体问题：一个 bug 的来龙去脉、一个算法为什么这样写、一个工具链的坑。每篇都对应仓库里真实的代码，写的是我们实际做了什么、量到了什么，也写没解决的地方。</p>
+        <p>做这些小软件和小游戏时碰到的问题，以及怎么解决的。写实际做了什么、量到了什么，也写没解决的地方。</p>
       </div>
     </section>
 
-    <div class="wrap" style="padding-block: 2.5rem 4rem; max-width: 52rem;">
-      <ul class="note-list">
-        <li><a class="note-card" href="/zh/notes/ios-home-screen-layout/"><span class="note-tag">工具</span><time datetime="2026-12-14">2026-12-14</time><h2>用 Mac 自动整理 iPhone 主屏幕：不抹机、不越狱</h2><p>手机里装了一百多个 App，散在五六页上，文件夹重名、分类乱放。手动拖一遍要很久，iOS 也没有给普通用户提供批量排列图标的办法。这篇记下我们实际用过的一套流程：用数据线连上 Mac，先读出主屏幕布局，用脚本生成新布局，再一次写回手机。全程不抹机、不越狱，小组件也能保留。</p></a></li>
-        <li><a class="note-card" href="/zh/notes/native-aot-desktop/"><span class="note-tag">桌面开发</span><time datetime="2026-12-07">2026-12-07</time><h2>把 Avalonia 桌面应用编成一个原生 exe：Native AOT 发布记录</h2><p>截图工具最怕慢：按下快捷键，窗口要立刻出来。Lumishot 用 Avalonia 12 和 .NET 9 写成，发布时用 Native AOT 编译成原生程序，用户不需要装 .NET。这篇记下项目里为 AOT 做的几处设置、包的体积都花在哪，以及用 GitHub Actions 自动出包时踩到的坑。</p></a></li>
-        <li><a class="note-card" href="/zh/notes/sling-physics/"><span class="note-tag">游戏开发</span><time datetime="2026-12-07">2026-12-07</time><h2>悬在半空的纸杯：Matter.js 的休眠和关卡验证</h2><p>《弹倒纸杯塔》上线后，有玩家反馈第四关打掉下面的杯子后，顶上的杯子停在半空不掉。原因是物理引擎的「休眠」优化。这篇写这个 bug 怎么来的、怎么修，以及后来二十关是怎么用模拟逐关验证的。</p></a></li>
-        <li><a class="note-card" href="/zh/notes/solitaire-solvable/"><span class="note-tag">游戏开发</span><time datetime="2026-12-07">2026-12-07</time><h2>每一局都能解：发牌之前先跑一遍求解器</h2><p>随机洗出来的纸牌接龙，有相当一部分是死局，玩家却分不清是自己走错了还是牌本来就解不开。我们的做法是发牌前先让程序自己玩一遍，解不开就换一副。这篇记录这个求解器怎么写、为什么够快，以及它没做到的地方。</p></a></li>
-        <li><a class="note-card" href="/zh/notes/weather-location/"><span class="note-tag">前端</span><time datetime="2026-12-07">2026-12-07</time><h2>网页天气为什么总定位到上海：时区、IP 和城市搜索</h2><p>摸鱼司大厅的窗外会随真实天气下雨、下雪。上线后有人反馈「天气定位不准」：明明在北京，显示的却是上海。这篇讲一个不要定位权限的网页，能用哪些办法猜出用户的城市，各自的问题，以及我们最后的优先级。</p></a></li>
+    <div class="tiles">
+      <a class="tile hue" style="--n:#51c4d3;--ni:#1a3b32;--nd:#134857;--ndi:#f0f5e5" href="/zh/notes/fishing-fifty-waters/"><div class="words"><p class="meta"><span>游戏开发</span><time datetime="2026-12-30">2026-12-30</time></p><h2>五十个钓点，<wbr>一张表</h2><p class="sum">加<wbr>第八个钓点<wbr>之前，<wbr>先把前<wbr>七个拆成<wbr>参数</p></div><img src="/assets/img/note-art/waters.webp" width="1200" height="900" alt="" fetchpriority="high" /></a>
+      <a class="tile hue" style="--n:#2e317c;--ni:#ffffff;--nd:#1f2040;--ndi:#f0f5e5" href="/zh/notes/fishing-frame-drops/"><div class="words"><p class="meta"><span>游戏开发</span><time datetime="2026-12-30">2026-12-30</time></p><h2>没人碰<wbr>手机，<wbr>画面<wbr>反而卡了</h2><p class="sum">一次还<wbr>没有<wbr>完全结案的掉帧</p></div><img src="/assets/img/note-art/doze.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+      <a class="tile hue" style="--n:#eea08c;--ni:#1a3b32;--nd:#5a191b;--ndi:#f0f5e5" href="/zh/notes/fishing-same-water/"><div class="words"><p class="meta"><span>游戏开发</span><time datetime="2026-12-30">2026-12-30</time></p><h2>同一片水，<wbr>两台<wbr>手机：<wbr>不用<wbr>服务器的<wbr>好友<wbr>挑战</h2><p class="sum">十二个<wbr>字符，<wbr>装下<wbr>天气、<wbr>潮水和<wbr>水里的<wbr>每一条鱼</p></div><img src="/assets/img/note-art/twins.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+      <a class="tile hue" style="--n:#c8adc4;--ni:#1a3b32;--nd:#4b1e2f;--ndi:#f0f5e5" href="/zh/notes/ios-home-screen-layout/"><div class="words"><p class="meta"><span>工具</span><time datetime="2026-12-14">2026-12-14</time></p><h2>用 <wbr>Mac <wbr>自动<wbr>整理 <wbr>iPhone <wbr>主屏幕：<wbr>不抹机、<wbr>不越狱</h2><p class="sum">读出<wbr>布局、<wbr>改成<wbr>想要的<wbr>样子、<wbr>一次写回<wbr>手机</p></div><img src="/assets/img/note-art/phone.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+      <a class="tile hue" style="--n:#f7cdbc;--ni:#1a3b32;--nd:#66462a;--ndi:#f0f5e5" href="/zh/notes/native-aot-desktop/"><div class="words"><p class="meta"><span>桌面开发</span><time datetime="2026-12-07">2026-12-07</time></p><h2>把 <wbr>Avalonia <wbr>桌面<wbr>应用编成<wbr>一个<wbr>原生 <wbr>exe：Native <wbr>AOT <wbr>发布<wbr>记录</h2><p class="sum">Lumishot <wbr>0.1.0 的<wbr>打包与<wbr>自动<wbr>发布</p></div><img src="/assets/img/note-art/blocks.webp" width="1200" height="900" alt="" loading="lazy" /></a>
+    </div>
+    <div class="wrap">
+      <ul class="rows">
+        <li><a class="row" href="/zh/notes/sling-physics/"><span class="pic hue" style="--n:#fbb957;--ni:#1a3b32;--nd:#5a1f1b;--ndi:#f0f5e5"><img src="/assets/img/note-art/cups.webp" width="1200" height="900" alt="" loading="lazy" /></span><div><p class="meta"><span>游戏开发</span><time datetime="2026-12-07">2026-12-07</time></p><h2>悬在<wbr>半空的纸杯：<wbr>Matter.js 的<wbr>休眠和关卡<wbr>验证</h2></div></a></li>
+        <li><a class="row" href="/zh/notes/solitaire-solvable/"><span class="pic hue" style="--n:#1a6840;--ni:#ffffff;--nd:#1a3b32;--ndi:#f0f5e5"><img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="" loading="lazy" /></span><div><p class="meta"><span>游戏开发</span><time datetime="2026-12-07">2026-12-07</time></p><h2>每一局<wbr>都能解：<wbr>发牌<wbr>之前<wbr>先跑<wbr>一遍<wbr>求解器</h2></div></a></li>
+        <li><a class="row" href="/zh/notes/weather-location/"><span class="pic hue" style="--n:#8fb2c9;--ni:#1a3b32;--nd:#144a74;--ndi:#f0f5e5"><img src="/assets/img/note-art/rain.webp" width="1200" height="900" alt="" loading="lazy" /></span><div><p class="meta"><span>前端</span><time datetime="2026-12-07">2026-12-07</time></p><h2>网页<wbr>天气<wbr>为什么<wbr>总定位到<wbr>上海：<wbr>时区、<wbr>IP 和<wbr>城市<wbr>搜索</h2></div></a></li>
       </ul>
     </div>
   </main>
@@ -77,7 +80,8 @@
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hue" style="--n:#c8adc4;--ni:#1a3b32;--nd:#4b1e2f;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,8 +14,8 @@
   <meta property="og:url" content="https://sdkpod.com/en/notes/ios-home-screen-layout/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/en/notes/ios-home-screen-layout/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#c8adc4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#4b1e2f" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/ios-home-screen-layout/" />
   <link rel="alternate" hreflang="en" href="/en/notes/ios-home-screen-layout/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak","description":"A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/ios-home-screen-layout/"}</script>
 </head>
 <body>
@@ -49,19 +49,36 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/en/notes/">← All notes</a>
-        <p class="spec">Tools</p>
-        <h1>Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</h1>
-        <p class="tagline">Read the layout, reshape it in a script, write it back in one go</p>
-        <p class="lede">A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are.</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-14">2026-12-14</time></p>
+        <div class="words">
+          <a class="back" href="/en/notes/">← All notes</a>
+          <h1>Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</h1>
+          <p class="tagline">Read the layout, reshape it in a script, write it back in one go</p>
+          <p class="meta"><span>Tools</span><span>Published <time datetime="2026-12-14">2026-12-14</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/phone.webp" width="1200" height="900" alt="App icons lifting off a phone, about to be put back in order" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>On this page</summary>
+        <ul>
+          <li><a href="#the-short-version">The short version</a></li>
+          <li><a href="#why-ios-cant-do-it-on-its-own">Why iOS can&#39;t do it on its own</a></li>
+          <li><a href="#step-1-read-the-current-layout">Step 1: read the current layout</a></li>
+          <li><a href="#step-2-install-pymobiledevice3-and-back-up">Step 2: install pymobiledevice3 and back up</a></li>
+          <li><a href="#reading-the-layout-file">Reading the layout file</a></li>
+          <li><a href="#step-3-build-the-new-layout-in-a-script">Step 3: build the new layout in a script</a></li>
+          <li><a href="#step-4-write-it-back">Step 4: write it back</a></li>
+          <li><a href="#the-big-gotcha-app-library-apps-come-back">The big gotcha: App Library apps come back</a></li>
+          <li><a href="#summary">Summary</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">A phone with over a hundred apps spread across five or six pages, folders with duplicate names, things filed in the wrong place. Dragging it all by hand takes ages, and iOS gives ordinary users no way to arrange icons in bulk. This note records the process we actually used: connect the phone to a Mac by cable, read the home screen layout, generate a new one with a script, and write it back in one go. No wipe, no jailbreak, and the widgets stay where they are.</p>
 <h2 id="the-short-version">The short version</h2>
 <div class="table-scroll">
 <table>
@@ -238,33 +255,15 @@ asyncio.run(main())
 </ul>
 <p>Rearranging 160-odd apps this way took a few minutes from the first read to the final check. The time goes into deciding on the categories, not into dragging icons.</p>
       </article>
-
-      <aside class="side" aria-label="Details">
-        <dl class="facts">
-          <div><dt>Published</dt><dd class="mono">2026-12-14</dd></div>
-          <div><dt>Topic</dt><dd>Tools</dd></div>
-        </dl>
-        <p class="side-label">On this page</p>
-        <ul class="toc">
-          <li><a href="#the-short-version">The short version</a></li>
-          <li><a href="#why-ios-cant-do-it-on-its-own">Why iOS can&#39;t do it on its own</a></li>
-          <li><a href="#step-1-read-the-current-layout">Step 1: read the current layout</a></li>
-          <li><a href="#step-2-install-pymobiledevice3-and-back-up">Step 2: install pymobiledevice3 and back up</a></li>
-          <li><a href="#reading-the-layout-file">Reading the layout file</a></li>
-          <li><a href="#step-3-build-the-new-layout-in-a-script">Step 3: build the new layout in a script</a></li>
-          <li><a href="#step-4-write-it-back">Step 4: write it back</a></li>
-          <li><a href="#the-big-gotcha-app-library-apps-come-back">The big gotcha: App Library apps come back</a></li>
-          <li><a href="#summary">Summary</a></li>
-        </ul>
-        <p class="side-label">More notes</p>
-        <ul class="more-notes">
-          <li><a href="/en/notes/native-aot-desktop/">Compiling an Avalonia desktop app into one native exe: notes on Native AOT</a></li>
-          <li><a href="/en/notes/sling-physics/">Cups hanging in mid-air: Matter.js sleeping and level verification</a></li>
-          <li><a href="/en/notes/solitaire-solvable/">Every deal is winnable: running a solver before dealing</a></li>
-          <li><a href="/en/notes/weather-location/">Why the web weather always said Shanghai: time zones, IP and city search</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#f7cdbc;--ni:#1a3b32;--nd:#66462a;--ndi:#f0f5e5" href="/en/notes/native-aot-desktop/">
+      <div class="wrap">
+        <div class="words"><p class="label">Next note</p><h2>Compiling an Avalonia desktop app into one native exe: notes on Native AOT</h2></div>
+        <img src="/assets/img/note-art/blocks.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/en/notes/">All notes</a></p>
   </main>
 
   <footer class="foot">
@@ -276,7 +275,8 @@ asyncio.run(main())
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

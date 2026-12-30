@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hue" style="--n:#fbb957;--ni:#1a3b32;--nd:#5a1f1b;--ndi:#f0f5e5">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,8 +14,8 @@
   <meta property="og:url" content="https://sdkpod.com/en/notes/sling-physics/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://sdkpod.com/en/notes/sling-physics/" />
-  <meta name="theme-color" content="#f0f5e5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a3b32" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbb957" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#5a1f1b" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml" />
   <link rel="alternate" hreflang="zh-CN" href="/zh/notes/sling-physics/" />
   <link rel="alternate" hreflang="en" href="/en/notes/sling-physics/" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css?v=20261230" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8749238606288275"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/css/notes.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/css/notes.css?v=20261231" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Cups hanging in mid-air: Matter.js sleeping and level verification","description":"Soon after Cup Tower Slingshot launched, a player reported that on level 4 the top cups stayed floating after the cups under them were knocked away. The cause was the physics engine's sleeping optimisation. This note covers where the bug came from, how it was fixed, and how all twenty levels were later checked by simulation.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/en/about/"},"publisher":{"@type":"Organization","name":"SDK Pods","url":"https://sdkpod.com/"},"mainEntityOfPage":"https://sdkpod.com/en/notes/sling-physics/"}</script>
 </head>
 <body>
@@ -49,19 +49,33 @@
   </header>
 
   <main id="main">
-    <section class="app-hero note-hero">
+    <section class="note-top">
       <div class="wrap">
-        <a class="back" href="/en/notes/">← All notes</a>
-        <p class="spec">Game development</p>
-        <h1>Cups hanging in mid-air: Matter.js sleeping and level verification</h1>
-        <p class="tagline">The first physics bug fixed after Cup Tower Slingshot shipped</p>
-        <p class="lede">Soon after Cup Tower Slingshot launched, a player reported that on level 4 the top cups stayed floating after the cups under them were knocked away. The cause was the physics engine's sleeping optimisation. This note covers where the bug came from, how it was fixed, and how all twenty levels were later checked by simulation.</p>
-        <p class="note-meta"><span>SDK Pods</span><time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="words">
+          <a class="back" href="/en/notes/">← All notes</a>
+          <h1>Cups hanging in mid-air: Matter.js sleeping and level verification</h1>
+          <p class="tagline">The first physics bug fixed after Cup Tower Slingshot shipped</p>
+          <p class="meta"><span>Game development</span><span>Published <time datetime="2026-12-07">2026-12-07</time></span></p>
+        </div>
+        <img src="/assets/img/note-art/cups.webp" width="1200" height="900" alt="Three sleeping paper cups in mid-air, the cups below already knocked away" fetchpriority="high" />
       </div>
     </section>
 
-    <div class="wrap app-layout">
+    <div class="wrap note-body">
+      <details class="note-toc" open>
+        <summary>On this page</summary>
+        <ul>
+          <li><a href="#the-symptom-nothing-underneath-still-standing">The symptom: nothing underneath, still standing</a></li>
+          <li><a href="#the-cause-sleeping-bodies-dont-wake-when-their-support-disappears">The cause: sleeping bodies don&#39;t wake when their support disappears</a></li>
+          <li><a href="#the-fix-sleep-only-while-the-tower-is-being-built">The fix: sleep only while the tower is being built</a></li>
+          <li><a href="#what-counts-as-knocked-down">What counts as knocked down</a></li>
+          <li><a href="#how-the-twenty-levels-were-checked">How the twenty levels were checked</a></li>
+          <li><a href="#takeaways">Takeaways</a></li>
+        </ul>
+      </details>
+      <script>if(innerWidth<1000)document.currentScript.previousElementSibling.open=false</script>
       <article class="prose">
+<p class="lead">Soon after Cup Tower Slingshot launched, a player reported that on level 4 the top cups stayed floating after the cups under them were knocked away. The cause was the physics engine's sleeping optimisation. This note covers where the bug came from, how it was fixed, and how all twenty levels were later checked by simulation.</p>
 <h2 id="the-symptom-nothing-underneath-still-standing">The symptom: nothing underneath, still standing</h2>
 <p>Cup Tower Slingshot uses <a rel="noopener" target="_blank" href="https://brm.io/matter-js/">Matter.js</a> (0.20) for 2D rigid-body physics. Cups, books, boxes and rulers are all rigid bodies, and when a paper ball hits them the tower falls according to the collisions.</p>
 <p>The report after launch: on level 4, once the bottom cups were knocked away, the top cups didn&#39;t fall. They just hung there. Besides looking wrong, it made the level impossible to finish, because a floating cup doesn&#39;t count as knocked down.</p>
@@ -99,32 +113,17 @@ wakeAll();
 <li>Base the rules on what the player sees. A cup pushed off its platform is, to the player, knocked down, even if it&#39;s still upright.</li>
 </ul>
 <p><a href="/en/games/sling/">Cup Tower Slingshot</a> now has twenty levels and four items, and after reaching level 6, 11 or 16 you can start from there.</p>
+<a class="from" href="/en/games/sling/"><img src="/assets/img/covers/sling.svg" alt="" loading="lazy" /><div><span>This note is about</span><b>Cup Tower Slingshot</b></div></a>
       </article>
-
-      <aside class="side" aria-label="Details">
-        <dl class="facts">
-          <div><dt>Published</dt><dd class="mono">2026-12-07</dd></div>
-          <div><dt>Topic</dt><dd>Game development</dd></div>
-          <div><dt>Related</dt><dd><a href="/en/games/sling/">Cup Tower Slingshot</a></dd></div>
-        </dl>
-        <p class="side-label">On this page</p>
-        <ul class="toc">
-          <li><a href="#the-symptom-nothing-underneath-still-standing">The symptom: nothing underneath, still standing</a></li>
-          <li><a href="#the-cause-sleeping-bodies-dont-wake-when-their-support-disappears">The cause: sleeping bodies don&#39;t wake when their support disappears</a></li>
-          <li><a href="#the-fix-sleep-only-while-the-tower-is-being-built">The fix: sleep only while the tower is being built</a></li>
-          <li><a href="#what-counts-as-knocked-down">What counts as knocked down</a></li>
-          <li><a href="#how-the-twenty-levels-were-checked">How the twenty levels were checked</a></li>
-          <li><a href="#takeaways">Takeaways</a></li>
-        </ul>
-        <p class="side-label">More notes</p>
-        <ul class="more-notes">
-          <li><a href="/en/notes/ios-home-screen-layout/">Rearranging the iPhone home screen from a Mac: no wipe, no jailbreak</a></li>
-          <li><a href="/en/notes/native-aot-desktop/">Compiling an Avalonia desktop app into one native exe: notes on Native AOT</a></li>
-          <li><a href="/en/notes/solitaire-solvable/">Every deal is winnable: running a solver before dealing</a></li>
-          <li><a href="/en/notes/weather-location/">Why the web weather always said Shanghai: time zones, IP and city search</a></li>
-        </ul>
-      </aside>
     </div>
+
+    <a class="next hue" style="--n:#1a6840;--ni:#ffffff;--nd:#1a3b32;--ndi:#f0f5e5" href="/en/notes/solitaire-solvable/">
+      <div class="wrap">
+        <div class="words"><p class="label">Next note</p><h2>Every deal is winnable: running a solver before dealing</h2></div>
+        <img src="/assets/img/note-art/cards.webp" width="1200" height="900" alt="" loading="lazy" />
+      </div>
+    </a>
+    <p class="wrap all-notes"><a href="/en/notes/">All notes</a></p>
   </main>
 
   <footer class="foot">
@@ -136,7 +135,8 @@ wakeAll();
   </footer>
 
   <script src="/assets/js/site.js?v=20261230" defer></script>
-  <script src="/assets/js/foot-art.js?v=20261230" defer></script>
+  <script src="/assets/js/foot-art.js?v=20261231" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bdb262375d70410ba112a2309ac7cb1f"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="/assets/js/notes.js?v=20261231" defer></script>
 </body>
 </html>

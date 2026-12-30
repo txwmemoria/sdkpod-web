@@ -30,7 +30,8 @@ main p { text-wrap: pretty; }
 .pod-lip img { z-index: 2; pointer-events: none; }
 .pea { position: absolute; left: var(--wx); top: var(--wy); width: var(--ww); aspect-ratio: 1; text-decoration: none; clip-path: none; }
 .pea img { position: relative; z-index: 1; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); animation: drop 0.62s cubic-bezier(0.3, 1.35, 0.5, 1) calc(0.08s + var(--i) * 0.07s) backwards; }
-@keyframes drop { from { transform: translateY(-85%) rotate(-24deg); opacity: 0; } 45% { opacity: 1; } }
+/* Always visible, even on the first frame: a page opened in a background tab holds that frame. */
+@keyframes drop { from { transform: translateY(-34%) rotate(-16deg); } }
 .pea:hover img, .pea:focus-visible img { transform: translateY(-17%) rotate(-7deg); }
 .pea:nth-of-type(even):hover img, .pea:nth-of-type(even):focus-visible img { transform: translateY(-17%) rotate(7deg); }
 .pea:focus-visible { outline: 0; }
